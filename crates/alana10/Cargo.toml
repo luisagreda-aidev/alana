@@ -1,0 +1,12 @@
+[package]
+name = "alana10"
+version = "0.10.0"
+edition = "2021"
+description = "ALANA 0.10: Composable 6-Micro-Op World Algebra, Autonomous Program Synthesis, Signed Integer Arithmetic, Bounded Counterfactual Simulation & Contradiction Detection (0 FLOPs, O(1))"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = false
+strip = true

@@ -1,0 +1,4362 @@
+{
+  "version": "0.2",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "lock": {
+    "version": "0.2",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "config": {
+      "n_trees": 96,
+      "max_depth": 12,
+      "min_leaf": 20,
+      "max_features": 20,
+      "criterion": "entropy",
+      "seed_base": 202600,
+      "bag": "example"
+    },
+    "fields_count": 97,
+    "train_meta": {
+      "tokens": 382444,
+      "used_tokens": 380399,
+      "sentences": 14187,
+      "repeated": 93,
+      "excluded_overlap": 0,
+      "groups": 29,
+      "samples": 38347
+    },
+    "train_sha256": "81af0ef69a5ec0f9a8b37352057d06fd27a66f1e13f7d926562ea1ff5c335fdb",
+    "addresses": 68010,
+    "total_nodes": 113130,
+    "avg_nodes_per_tree": 1178.4375,
+    "timings": {
+      "memory_s": 1.194894000000204,
+      "lobo_features_s": 4.71223469999677,
+      "forest_s": 80.81477529999393,
+      "alana02_total_s": 86.7219039999909,
+      "nolobo_s": 33.00667489999614,
+      "shuffled_s": 77.28127220000897,
+      "perceptron_s": 2.2108297999948263
+    },
+    "code_sha256": {
+      "alana.py": "a9662bbd801bea6afa130f32d035d73e9528e52d50edd813de464eea994b8c16",
+      "alana02.py": "a4c7d5b6429345bd58fb060398bf71507edcf106e95de13835d2b4e51dd24254",
+      "corpus.py": "310105d0e757e92701cce4c07320c85e67bde5d411494fcbc325716f02bb89a5",
+      "corpus02.py": "71391ad89190fa1ba02815615dfffac87d7a498f905661df21d924a5dc4532de",
+      "evaluar.py": "669003596fb9148bc78fc0db16734cab6acadaab13377dec4d375837f368fbc5",
+      "entrenar02.py": "aa61af5a03adcfd9cf7783dc582fe9036092773ae56fa9598f0b7f16c97e4c8a",
+      "evaluar02.py": "2c821634bae05bda84a57c8c6974f59a32e1986b6449a5d25336b2de4ff0fe65",
+      "Alana02.lean": "1036f0f64a1eb04dc21cdabd58ab685c237811b316aeaaec1870b4018a841682"
+    },
+    "artifacts": {
+      "alana02.json.gz": {
+        "bytes": 838089,
+        "sha256": "fbc1e0411faec82c30784d3e8d0c6439f15d0903548f0575e294a46670572689"
+      },
+      "alana02_nolobo.json.gz": {
+        "bytes": 409161,
+        "sha256": "fe6596d0b6d1d2f5ba5c702b496b4e789295109623c8246d3c2acfe192bc8db8"
+      },
+      "alana02_shuffled.json.gz": {
+        "bytes": 953219,
+        "sha256": "45eb6f9c7ed422487e0d68ef3b45ddcb7683ca08b7f4e9db75c6125ee7df69e1"
+      },
+      "perceptron_ref.json.gz": {
+        "bytes": 259668,
+        "sha256": "06cfb9794a42134d9d9ac6144851387af92579125cc9662bb94d2d5bdecd683a"
+      }
+    }
+  },
+  "corpora_sha256": {
+    "train": [
+      "GSD",
+      "train",
+      "81af0ef69a5ec0f9a8b37352057d06fd27a66f1e13f7d926562ea1ff5c335fdb"
+    ],
+    "gsd_dev": [
+      "GSD",
+      "dev",
+      "d5018974cb6a4adb03435f76ac4914a388f4fc763b35b6c4a6a2dc27874b0dff"
+    ],
+    "gsd": [
+      "GSD",
+      "test",
+      "37612cb7cc13eab62e6f95b06504a31f252ecc56acb52a06d142bf872318b872"
+    ],
+    "ancora": [
+      "AnCora",
+      "test",
+      "2a24316503a56e171f07b38cf2ec13c22e3b62a337c6dbf2d9d1a54ada2b012b"
+    ],
+    "pud": [
+      "PUD",
+      "test",
+      "4c143cbf4ea9debebc94659a1fcee516e0de2ceba342ac943df3582f333f56de"
+    ],
+    "ancora_dev": [
+      "AnCora",
+      "dev",
+      "e257745f4c339be53d5158867a28a2bfbcb98d890db86faa324e5f45f0284afc"
+    ]
+  },
+  "splits": {
+    "gsd": {
+      "meta": {
+        "tokens": 12002,
+        "used_tokens": 11996,
+        "sentences": 427,
+        "repeated": 1,
+        "excluded_overlap": 0,
+        "groups": 3,
+        "samples": 1215
+      },
+      "k_target": 1079,
+      "target": {
+        "alana02": {
+          "n": 1215,
+          "answered": 1079,
+          "correct": 1062,
+          "errors": 17,
+          "silent": 136,
+          "coverage": 0.8880658436213992,
+          "risk": 0.015755329008341055
+        },
+        "alana02_best": {
+          "n": 1215,
+          "answered": 1079,
+          "correct": 1060,
+          "errors": 19,
+          "silent": 136,
+          "coverage": 0.8880658436213992,
+          "risk": 0.017608897126969416
+        },
+        "alana02_nolobo": {
+          "n": 1215,
+          "answered": 1079,
+          "correct": 1053,
+          "errors": 26,
+          "silent": 136,
+          "coverage": 0.8880658436213992,
+          "risk": 0.024096385542168676
+        },
+        "alana02_single_tree": {
+          "n": 1215,
+          "answered": 1079,
+          "correct": 1056,
+          "errors": 23,
+          "silent": 136,
+          "coverage": 0.8880658436213992,
+          "risk": 0.021316033364226137
+        },
+        "alana02_lookup": {
+          "n": 1215,
+          "answered": 1079,
+          "correct": 1037,
+          "errors": 42,
+          "silent": 136,
+          "coverage": 0.8880658436213992,
+          "risk": 0.03892493049119555
+        },
+        "alana02_pred_lookup_rank": {
+          "n": 1215,
+          "answered": 1079,
+          "correct": 1045,
+          "errors": 34,
+          "silent": 136,
+          "coverage": 0.8880658436213992,
+          "risk": 0.03151065801668211
+        },
+        "lookup_pred_alana02_rank": {
+          "n": 1215,
+          "answered": 1079,
+          "correct": 1058,
+          "errors": 21,
+          "silent": 136,
+          "coverage": 0.8880658436213992,
+          "risk": 0.019462465245597776
+        },
+        "alana02_shuffled": {
+          "n": 1215,
+          "answered": 1079,
+          "correct": 481,
+          "errors": 598,
+          "silent": 136,
+          "coverage": 0.8880658436213992,
+          "risk": 0.5542168674698795
+        },
+        "perceptron": {
+          "n": 1215,
+          "answered": 1079,
+          "correct": 1056,
+          "errors": 23,
+          "silent": 136,
+          "coverage": 0.8880658436213992,
+          "risk": 0.021316033364226137
+        },
+        "majority": {
+          "n": 1215,
+          "answered": 1079,
+          "correct": 497,
+          "errors": 582,
+          "silent": 136,
+          "coverage": 0.8880658436213992,
+          "risk": 0.5393883225208527
+        },
+        "alana01_natural": {
+          "n": 1215,
+          "answered": 1079,
+          "correct": 1049,
+          "errors": 30,
+          "silent": 136,
+          "coverage": 0.8880658436213992,
+          "risk": 0.027803521779425393
+        }
+      },
+      "diff_pp_vs_perceptron": 0.5560704355885081,
+      "curves": {
+        "50": {
+          "alana02": {
+            "n": 1215,
+            "answered": 608,
+            "correct": 606,
+            "errors": 2,
+            "silent": 607,
+            "coverage": 0.5004115226337449,
+            "risk": 0.003289473684210526
+          },
+          "alana02_best": {
+            "n": 1215,
+            "answered": 608,
+            "correct": 607,
+            "errors": 1,
+            "silent": 607,
+            "coverage": 0.5004115226337449,
+            "risk": 0.001644736842105263
+          },
+          "alana02_nolobo": {
+            "n": 1215,
+            "answered": 608,
+            "correct": 601,
+            "errors": 7,
+            "silent": 607,
+            "coverage": 0.5004115226337449,
+            "risk": 0.011513157894736841
+          },
+          "alana02_single_tree": {
+            "n": 1215,
+            "answered": 608,
+            "correct": 606,
+            "errors": 2,
+            "silent": 607,
+            "coverage": 0.5004115226337449,
+            "risk": 0.003289473684210526
+          },
+          "alana02_lookup": {
+            "n": 1215,
+            "answered": 608,
+            "correct": 601,
+            "errors": 7,
+            "silent": 607,
+            "coverage": 0.5004115226337449,
+            "risk": 0.011513157894736841
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 1215,
+            "answered": 608,
+            "correct": 601,
+            "errors": 7,
+            "silent": 607,
+            "coverage": 0.5004115226337449,
+            "risk": 0.011513157894736841
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 1215,
+            "answered": 608,
+            "correct": 606,
+            "errors": 2,
+            "silent": 607,
+            "coverage": 0.5004115226337449,
+            "risk": 0.003289473684210526
+          },
+          "alana02_shuffled": {
+            "n": 1215,
+            "answered": 608,
+            "correct": 259,
+            "errors": 349,
+            "silent": 607,
+            "coverage": 0.5004115226337449,
+            "risk": 0.5740131578947368
+          },
+          "perceptron": {
+            "n": 1215,
+            "answered": 608,
+            "correct": 604,
+            "errors": 4,
+            "silent": 607,
+            "coverage": 0.5004115226337449,
+            "risk": 0.006578947368421052
+          },
+          "majority": {
+            "n": 1215,
+            "answered": 608,
+            "correct": 292,
+            "errors": 316,
+            "silent": 607,
+            "coverage": 0.5004115226337449,
+            "risk": 0.5197368421052632
+          }
+        },
+        "70": {
+          "alana02": {
+            "n": 1215,
+            "answered": 850,
+            "correct": 846,
+            "errors": 4,
+            "silent": 365,
+            "coverage": 0.6995884773662552,
+            "risk": 0.004705882352941176
+          },
+          "alana02_best": {
+            "n": 1215,
+            "answered": 850,
+            "correct": 846,
+            "errors": 4,
+            "silent": 365,
+            "coverage": 0.6995884773662552,
+            "risk": 0.004705882352941176
+          },
+          "alana02_nolobo": {
+            "n": 1215,
+            "answered": 850,
+            "correct": 839,
+            "errors": 11,
+            "silent": 365,
+            "coverage": 0.6995884773662552,
+            "risk": 0.012941176470588235
+          },
+          "alana02_single_tree": {
+            "n": 1215,
+            "answered": 850,
+            "correct": 845,
+            "errors": 5,
+            "silent": 365,
+            "coverage": 0.6995884773662552,
+            "risk": 0.0058823529411764705
+          },
+          "alana02_lookup": {
+            "n": 1215,
+            "answered": 850,
+            "correct": 836,
+            "errors": 14,
+            "silent": 365,
+            "coverage": 0.6995884773662552,
+            "risk": 0.01647058823529412
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 1215,
+            "answered": 850,
+            "correct": 837,
+            "errors": 13,
+            "silent": 365,
+            "coverage": 0.6995884773662552,
+            "risk": 0.015294117647058824
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 1215,
+            "answered": 850,
+            "correct": 846,
+            "errors": 4,
+            "silent": 365,
+            "coverage": 0.6995884773662552,
+            "risk": 0.004705882352941176
+          },
+          "alana02_shuffled": {
+            "n": 1215,
+            "answered": 850,
+            "correct": 361,
+            "errors": 489,
+            "silent": 365,
+            "coverage": 0.6995884773662552,
+            "risk": 0.5752941176470588
+          },
+          "perceptron": {
+            "n": 1215,
+            "answered": 850,
+            "correct": 843,
+            "errors": 7,
+            "silent": 365,
+            "coverage": 0.6995884773662552,
+            "risk": 0.00823529411764706
+          },
+          "majority": {
+            "n": 1215,
+            "answered": 850,
+            "correct": 394,
+            "errors": 456,
+            "silent": 365,
+            "coverage": 0.6995884773662552,
+            "risk": 0.5364705882352941
+          }
+        },
+        "80": {
+          "alana02": {
+            "n": 1215,
+            "answered": 972,
+            "correct": 967,
+            "errors": 5,
+            "silent": 243,
+            "coverage": 0.8,
+            "risk": 0.0051440329218107
+          },
+          "alana02_best": {
+            "n": 1215,
+            "answered": 972,
+            "correct": 965,
+            "errors": 7,
+            "silent": 243,
+            "coverage": 0.8,
+            "risk": 0.00720164609053498
+          },
+          "alana02_nolobo": {
+            "n": 1215,
+            "answered": 972,
+            "correct": 958,
+            "errors": 14,
+            "silent": 243,
+            "coverage": 0.8,
+            "risk": 0.01440329218106996
+          },
+          "alana02_single_tree": {
+            "n": 1215,
+            "answered": 972,
+            "correct": 967,
+            "errors": 5,
+            "silent": 243,
+            "coverage": 0.8,
+            "risk": 0.0051440329218107
+          },
+          "alana02_lookup": {
+            "n": 1215,
+            "answered": 972,
+            "correct": 943,
+            "errors": 29,
+            "silent": 243,
+            "coverage": 0.8,
+            "risk": 0.029835390946502057
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 1215,
+            "answered": 972,
+            "correct": 947,
+            "errors": 25,
+            "silent": 243,
+            "coverage": 0.8,
+            "risk": 0.0257201646090535
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 1215,
+            "answered": 972,
+            "correct": 967,
+            "errors": 5,
+            "silent": 243,
+            "coverage": 0.8,
+            "risk": 0.0051440329218107
+          },
+          "alana02_shuffled": {
+            "n": 1215,
+            "answered": 972,
+            "correct": 420,
+            "errors": 552,
+            "silent": 243,
+            "coverage": 0.8,
+            "risk": 0.5679012345679012
+          },
+          "perceptron": {
+            "n": 1215,
+            "answered": 972,
+            "correct": 961,
+            "errors": 11,
+            "silent": 243,
+            "coverage": 0.8,
+            "risk": 0.01131687242798354
+          },
+          "majority": {
+            "n": 1215,
+            "answered": 972,
+            "correct": 451,
+            "errors": 521,
+            "silent": 243,
+            "coverage": 0.8,
+            "risk": 0.5360082304526749
+          }
+        },
+        "target": {
+          "alana02": {
+            "n": 1215,
+            "answered": 1079,
+            "correct": 1062,
+            "errors": 17,
+            "silent": 136,
+            "coverage": 0.8880658436213992,
+            "risk": 0.015755329008341055
+          },
+          "alana02_best": {
+            "n": 1215,
+            "answered": 1079,
+            "correct": 1060,
+            "errors": 19,
+            "silent": 136,
+            "coverage": 0.8880658436213992,
+            "risk": 0.017608897126969416
+          },
+          "alana02_nolobo": {
+            "n": 1215,
+            "answered": 1079,
+            "correct": 1053,
+            "errors": 26,
+            "silent": 136,
+            "coverage": 0.8880658436213992,
+            "risk": 0.024096385542168676
+          },
+          "alana02_single_tree": {
+            "n": 1215,
+            "answered": 1079,
+            "correct": 1056,
+            "errors": 23,
+            "silent": 136,
+            "coverage": 0.8880658436213992,
+            "risk": 0.021316033364226137
+          },
+          "alana02_lookup": {
+            "n": 1215,
+            "answered": 1079,
+            "correct": 1037,
+            "errors": 42,
+            "silent": 136,
+            "coverage": 0.8880658436213992,
+            "risk": 0.03892493049119555
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 1215,
+            "answered": 1079,
+            "correct": 1045,
+            "errors": 34,
+            "silent": 136,
+            "coverage": 0.8880658436213992,
+            "risk": 0.03151065801668211
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 1215,
+            "answered": 1079,
+            "correct": 1058,
+            "errors": 21,
+            "silent": 136,
+            "coverage": 0.8880658436213992,
+            "risk": 0.019462465245597776
+          },
+          "alana02_shuffled": {
+            "n": 1215,
+            "answered": 1079,
+            "correct": 481,
+            "errors": 598,
+            "silent": 136,
+            "coverage": 0.8880658436213992,
+            "risk": 0.5542168674698795
+          },
+          "perceptron": {
+            "n": 1215,
+            "answered": 1079,
+            "correct": 1056,
+            "errors": 23,
+            "silent": 136,
+            "coverage": 0.8880658436213992,
+            "risk": 0.021316033364226137
+          },
+          "majority": {
+            "n": 1215,
+            "answered": 1079,
+            "correct": 497,
+            "errors": 582,
+            "silent": 136,
+            "coverage": 0.8880658436213992,
+            "risk": 0.5393883225208527
+          }
+        },
+        "90": {
+          "alana02": {
+            "n": 1215,
+            "answered": 1094,
+            "correct": 1072,
+            "errors": 22,
+            "silent": 121,
+            "coverage": 0.9004115226337449,
+            "risk": 0.02010968921389397
+          },
+          "alana02_best": {
+            "n": 1215,
+            "answered": 1094,
+            "correct": 1072,
+            "errors": 22,
+            "silent": 121,
+            "coverage": 0.9004115226337449,
+            "risk": 0.02010968921389397
+          },
+          "alana02_nolobo": {
+            "n": 1215,
+            "answered": 1094,
+            "correct": 1063,
+            "errors": 31,
+            "silent": 121,
+            "coverage": 0.9004115226337449,
+            "risk": 0.0283363802559415
+          },
+          "alana02_single_tree": {
+            "n": 1215,
+            "answered": 1094,
+            "correct": 1067,
+            "errors": 27,
+            "silent": 121,
+            "coverage": 0.9004115226337449,
+            "risk": 0.024680073126142597
+          },
+          "alana02_lookup": {
+            "n": 1215,
+            "answered": 1094,
+            "correct": 1052,
+            "errors": 42,
+            "silent": 121,
+            "coverage": 0.9004115226337449,
+            "risk": 0.038391224862888484
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 1215,
+            "answered": 1094,
+            "correct": 1060,
+            "errors": 34,
+            "silent": 121,
+            "coverage": 0.9004115226337449,
+            "risk": 0.031078610603290677
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 1215,
+            "answered": 1094,
+            "correct": 1068,
+            "errors": 26,
+            "silent": 121,
+            "coverage": 0.9004115226337449,
+            "risk": 0.02376599634369287
+          },
+          "alana02_shuffled": {
+            "n": 1215,
+            "answered": 1094,
+            "correct": 491,
+            "errors": 603,
+            "silent": 121,
+            "coverage": 0.9004115226337449,
+            "risk": 0.5511882998171846
+          },
+          "perceptron": {
+            "n": 1215,
+            "answered": 1094,
+            "correct": 1070,
+            "errors": 24,
+            "silent": 121,
+            "coverage": 0.9004115226337449,
+            "risk": 0.021937842778793418
+          },
+          "majority": {
+            "n": 1215,
+            "answered": 1094,
+            "correct": 507,
+            "errors": 587,
+            "silent": 121,
+            "coverage": 0.9004115226337449,
+            "risk": 0.5365630712979891
+          }
+        },
+        "95": {
+          "alana02": {
+            "n": 1215,
+            "answered": 1154,
+            "correct": 1117,
+            "errors": 37,
+            "silent": 61,
+            "coverage": 0.9497942386831276,
+            "risk": 0.032062391681109186
+          },
+          "alana02_best": {
+            "n": 1215,
+            "answered": 1154,
+            "correct": 1116,
+            "errors": 38,
+            "silent": 61,
+            "coverage": 0.9497942386831276,
+            "risk": 0.03292894280762565
+          },
+          "alana02_nolobo": {
+            "n": 1215,
+            "answered": 1154,
+            "correct": 1106,
+            "errors": 48,
+            "silent": 61,
+            "coverage": 0.9497942386831276,
+            "risk": 0.0415944540727903
+          },
+          "alana02_single_tree": {
+            "n": 1215,
+            "answered": 1154,
+            "correct": 1110,
+            "errors": 44,
+            "silent": 61,
+            "coverage": 0.9497942386831276,
+            "risk": 0.038128249566724434
+          },
+          "alana02_lookup": {
+            "n": 1215,
+            "answered": 1154,
+            "correct": 1098,
+            "errors": 56,
+            "silent": 61,
+            "coverage": 0.9497942386831276,
+            "risk": 0.04852686308492201
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 1215,
+            "answered": 1154,
+            "correct": 1109,
+            "errors": 45,
+            "silent": 61,
+            "coverage": 0.9497942386831276,
+            "risk": 0.0389948006932409
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 1215,
+            "answered": 1154,
+            "correct": 1098,
+            "errors": 56,
+            "silent": 61,
+            "coverage": 0.9497942386831276,
+            "risk": 0.04852686308492201
+          },
+          "alana02_shuffled": {
+            "n": 1215,
+            "answered": 1154,
+            "correct": 526,
+            "errors": 628,
+            "silent": 61,
+            "coverage": 0.9497942386831276,
+            "risk": 0.5441941074523396
+          },
+          "perceptron": {
+            "n": 1215,
+            "answered": 1154,
+            "correct": 1110,
+            "errors": 44,
+            "silent": 61,
+            "coverage": 0.9497942386831276,
+            "risk": 0.038128249566724434
+          },
+          "majority": {
+            "n": 1215,
+            "answered": 1154,
+            "correct": 531,
+            "errors": 623,
+            "silent": 61,
+            "coverage": 0.9497942386831276,
+            "risk": 0.5398613518197574
+          }
+        },
+        "100": {
+          "alana02": {
+            "n": 1215,
+            "answered": 1215,
+            "correct": 1155,
+            "errors": 60,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.04938271604938271
+          },
+          "alana02_best": {
+            "n": 1215,
+            "answered": 1215,
+            "correct": 1155,
+            "errors": 60,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.04938271604938271
+          },
+          "alana02_nolobo": {
+            "n": 1215,
+            "answered": 1215,
+            "correct": 1146,
+            "errors": 69,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.056790123456790124
+          },
+          "alana02_single_tree": {
+            "n": 1215,
+            "answered": 1215,
+            "correct": 1147,
+            "errors": 68,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.05596707818930041
+          },
+          "alana02_lookup": {
+            "n": 1215,
+            "answered": 1215,
+            "correct": 1133,
+            "errors": 82,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.06748971193415639
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 1215,
+            "answered": 1215,
+            "correct": 1155,
+            "errors": 60,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.04938271604938271
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 1215,
+            "answered": 1215,
+            "correct": 1133,
+            "errors": 82,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.06748971193415639
+          },
+          "alana02_shuffled": {
+            "n": 1215,
+            "answered": 1215,
+            "correct": 555,
+            "errors": 660,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.5432098765432098
+          },
+          "perceptron": {
+            "n": 1215,
+            "answered": 1215,
+            "correct": 1140,
+            "errors": 75,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.06172839506172839
+          },
+          "majority": {
+            "n": 1215,
+            "answered": 1215,
+            "correct": 562,
+            "errors": 653,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.5374485596707819
+          }
+        }
+      },
+      "unseen_next": {
+        "n": 189,
+        "k": 163,
+        "matched": {
+          "alana02": {
+            "n": 189,
+            "answered": 163,
+            "correct": 142,
+            "errors": 21,
+            "silent": 26,
+            "coverage": 0.8624338624338624,
+            "risk": 0.12883435582822086
+          },
+          "alana02_best": {
+            "n": 189,
+            "answered": 163,
+            "correct": 143,
+            "errors": 20,
+            "silent": 26,
+            "coverage": 0.8624338624338624,
+            "risk": 0.12269938650306748
+          },
+          "alana02_nolobo": {
+            "n": 189,
+            "answered": 163,
+            "correct": 134,
+            "errors": 29,
+            "silent": 26,
+            "coverage": 0.8624338624338624,
+            "risk": 0.17791411042944785
+          },
+          "alana02_single_tree": {
+            "n": 189,
+            "answered": 163,
+            "correct": 143,
+            "errors": 20,
+            "silent": 26,
+            "coverage": 0.8624338624338624,
+            "risk": 0.12269938650306748
+          },
+          "alana02_lookup": {
+            "n": 189,
+            "answered": 163,
+            "correct": 136,
+            "errors": 27,
+            "silent": 26,
+            "coverage": 0.8624338624338624,
+            "risk": 0.1656441717791411
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 189,
+            "answered": 163,
+            "correct": 142,
+            "errors": 21,
+            "silent": 26,
+            "coverage": 0.8624338624338624,
+            "risk": 0.12883435582822086
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 189,
+            "answered": 163,
+            "correct": 134,
+            "errors": 29,
+            "silent": 26,
+            "coverage": 0.8624338624338624,
+            "risk": 0.17791411042944785
+          },
+          "alana02_shuffled": {
+            "n": 189,
+            "answered": 163,
+            "correct": 68,
+            "errors": 95,
+            "silent": 26,
+            "coverage": 0.8624338624338624,
+            "risk": 0.5828220858895705
+          },
+          "perceptron": {
+            "n": 189,
+            "answered": 163,
+            "correct": 145,
+            "errors": 18,
+            "silent": 26,
+            "coverage": 0.8624338624338624,
+            "risk": 0.11042944785276074
+          },
+          "majority": {
+            "n": 189,
+            "answered": 163,
+            "correct": 77,
+            "errors": 86,
+            "silent": 26,
+            "coverage": 0.8624338624338624,
+            "risk": 0.5276073619631901
+          }
+        },
+        "full": {
+          "alana02": {
+            "n": 189,
+            "answered": 189,
+            "correct": 160,
+            "errors": 29,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.15343915343915343
+          },
+          "alana02_best": {
+            "n": 189,
+            "answered": 189,
+            "correct": 160,
+            "errors": 29,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.15343915343915343
+          },
+          "alana02_nolobo": {
+            "n": 189,
+            "answered": 189,
+            "correct": 151,
+            "errors": 38,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.20105820105820105
+          },
+          "alana02_single_tree": {
+            "n": 189,
+            "answered": 189,
+            "correct": 157,
+            "errors": 32,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.1693121693121693
+          },
+          "alana02_lookup": {
+            "n": 189,
+            "answered": 189,
+            "correct": 152,
+            "errors": 37,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.19576719576719576
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 189,
+            "answered": 189,
+            "correct": 160,
+            "errors": 29,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.15343915343915343
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 189,
+            "answered": 189,
+            "correct": 152,
+            "errors": 37,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.19576719576719576
+          },
+          "alana02_shuffled": {
+            "n": 189,
+            "answered": 189,
+            "correct": 85,
+            "errors": 104,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.5502645502645502
+          },
+          "perceptron": {
+            "n": 189,
+            "answered": 189,
+            "correct": 156,
+            "errors": 33,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.1746031746031746
+          },
+          "majority": {
+            "n": 189,
+            "answered": 189,
+            "correct": 87,
+            "errors": 102,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.5396825396825397
+          }
+        }
+      },
+      "perceptron_same_questions": {
+        "n": 1079,
+        "answered": 1079,
+        "correct": 1058,
+        "errors": 21,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.019462465245597776
+      },
+      "overrides": {
+        "total": 35,
+        "fixed": 28,
+        "broken": 6,
+        "both_wrong": 1
+      },
+      "bootstrap_sentences": {
+        "clusters": 363,
+        "replicates": 2000,
+        "diff_pp_mean": 0.5036595053118987,
+        "diff_pp_median": 0.4928537421906122,
+        "diff_pp_ci95": [
+          -0.28356058180855714,
+          1.2382816471784432
+        ],
+        "prob_alana_better": 0.8835,
+        "prob_alana_le_eq": 0.921,
+        "alana_risk_ci95_pct": [
+          0.8042626269151674,
+          2.599874703585962
+        ],
+        "perc_risk_ci95_pct": [
+          1.2522583809486862,
+          3.0499781129610595
+        ],
+        "seconds": 0.5130111000034958
+      },
+      "bootstrap_documents": null,
+      "leave_one_group_out": {
+        "groups": 3,
+        "alana_risk_min": 0.012835472578763127,
+        "alana_risk_max": 0.01843817787418655,
+        "perc_risk_min": 0.01871657754010695,
+        "perc_risk_max": 0.022653721682847898,
+        "diff_pp_min": 0.28854429754631494,
+        "diff_pp_max": 0.8168028004667446
+      },
+      "timings": {
+        "alana02_infer_s": 0.8326111000060337,
+        "alana02_us_per_query": 685.2766255193693,
+        "perceptron_infer_s": 0.01269450000836514,
+        "perceptron_us_per_query": 10.448148155033037,
+        "keep_all_systems_ms": 4.416700001456775,
+        "bootstrap_total_s": 0.5130111000034958
+      }
+    },
+    "ancora": {
+      "meta": {
+        "tokens": 53622,
+        "used_tokens": 53596,
+        "sentences": 1721,
+        "repeated": 8,
+        "excluded_overlap": 0,
+        "groups": 168,
+        "samples": 5960
+      },
+      "k_target": 5110,
+      "target": {
+        "alana02": {
+          "n": 5960,
+          "answered": 5110,
+          "correct": 5021,
+          "errors": 89,
+          "silent": 850,
+          "coverage": 0.8573825503355704,
+          "risk": 0.017416829745596867
+        },
+        "alana02_best": {
+          "n": 5960,
+          "answered": 5110,
+          "correct": 5020,
+          "errors": 90,
+          "silent": 850,
+          "coverage": 0.8573825503355704,
+          "risk": 0.01761252446183953
+        },
+        "alana02_nolobo": {
+          "n": 5960,
+          "answered": 5110,
+          "correct": 4910,
+          "errors": 200,
+          "silent": 850,
+          "coverage": 0.8573825503355704,
+          "risk": 0.03913894324853229
+        },
+        "alana02_single_tree": {
+          "n": 5960,
+          "answered": 5110,
+          "correct": 5008,
+          "errors": 102,
+          "silent": 850,
+          "coverage": 0.8573825503355704,
+          "risk": 0.019960861056751468
+        },
+        "alana02_lookup": {
+          "n": 5960,
+          "answered": 5110,
+          "correct": 4910,
+          "errors": 200,
+          "silent": 850,
+          "coverage": 0.8573825503355704,
+          "risk": 0.03913894324853229
+        },
+        "alana02_pred_lookup_rank": {
+          "n": 5960,
+          "answered": 5110,
+          "correct": 4940,
+          "errors": 170,
+          "silent": 850,
+          "coverage": 0.8573825503355704,
+          "risk": 0.033268101761252444
+        },
+        "lookup_pred_alana02_rank": {
+          "n": 5960,
+          "answered": 5110,
+          "correct": 5002,
+          "errors": 108,
+          "silent": 850,
+          "coverage": 0.8573825503355704,
+          "risk": 0.021135029354207437
+        },
+        "alana02_shuffled": {
+          "n": 5960,
+          "answered": 5110,
+          "correct": 2255,
+          "errors": 2855,
+          "silent": 850,
+          "coverage": 0.8573825503355704,
+          "risk": 0.5587084148727984
+        },
+        "perceptron": {
+          "n": 5960,
+          "answered": 5110,
+          "correct": 4997,
+          "errors": 113,
+          "silent": 850,
+          "coverage": 0.8573825503355704,
+          "risk": 0.022113502935420744
+        },
+        "majority": {
+          "n": 5960,
+          "answered": 5110,
+          "correct": 2275,
+          "errors": 2835,
+          "silent": 850,
+          "coverage": 0.8573825503355704,
+          "risk": 0.5547945205479452
+        },
+        "alana01_natural": {
+          "n": 5960,
+          "answered": 5110,
+          "correct": 4990,
+          "errors": 120,
+          "silent": 850,
+          "coverage": 0.8573825503355704,
+          "risk": 0.023483365949119372
+        }
+      },
+      "diff_pp_vs_perceptron": 0.4696673189823877,
+      "curves": {
+        "50": {
+          "alana02": {
+            "n": 5960,
+            "answered": 2980,
+            "correct": 2975,
+            "errors": 5,
+            "silent": 2980,
+            "coverage": 0.5,
+            "risk": 0.0016778523489932886
+          },
+          "alana02_best": {
+            "n": 5960,
+            "answered": 2980,
+            "correct": 2977,
+            "errors": 3,
+            "silent": 2980,
+            "coverage": 0.5,
+            "risk": 0.0010067114093959733
+          },
+          "alana02_nolobo": {
+            "n": 5960,
+            "answered": 2980,
+            "correct": 2942,
+            "errors": 38,
+            "silent": 2980,
+            "coverage": 0.5,
+            "risk": 0.012751677852348993
+          },
+          "alana02_single_tree": {
+            "n": 5960,
+            "answered": 2980,
+            "correct": 2977,
+            "errors": 3,
+            "silent": 2980,
+            "coverage": 0.5,
+            "risk": 0.0010067114093959733
+          },
+          "alana02_lookup": {
+            "n": 5960,
+            "answered": 2980,
+            "correct": 2912,
+            "errors": 68,
+            "silent": 2980,
+            "coverage": 0.5,
+            "risk": 0.022818791946308724
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5960,
+            "answered": 2980,
+            "correct": 2919,
+            "errors": 61,
+            "silent": 2980,
+            "coverage": 0.5,
+            "risk": 0.02046979865771812
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5960,
+            "answered": 2980,
+            "correct": 2975,
+            "errors": 5,
+            "silent": 2980,
+            "coverage": 0.5,
+            "risk": 0.0016778523489932886
+          },
+          "alana02_shuffled": {
+            "n": 5960,
+            "answered": 2980,
+            "correct": 1302,
+            "errors": 1678,
+            "silent": 2980,
+            "coverage": 0.5,
+            "risk": 0.5630872483221476
+          },
+          "perceptron": {
+            "n": 5960,
+            "answered": 2980,
+            "correct": 2952,
+            "errors": 28,
+            "silent": 2980,
+            "coverage": 0.5,
+            "risk": 0.009395973154362415
+          },
+          "majority": {
+            "n": 5960,
+            "answered": 2980,
+            "correct": 1338,
+            "errors": 1642,
+            "silent": 2980,
+            "coverage": 0.5,
+            "risk": 0.5510067114093959
+          }
+        },
+        "70": {
+          "alana02": {
+            "n": 5960,
+            "answered": 4172,
+            "correct": 4150,
+            "errors": 22,
+            "silent": 1788,
+            "coverage": 0.7,
+            "risk": 0.0052732502396931925
+          },
+          "alana02_best": {
+            "n": 5960,
+            "answered": 4172,
+            "correct": 4145,
+            "errors": 27,
+            "silent": 1788,
+            "coverage": 0.7,
+            "risk": 0.006471716203259827
+          },
+          "alana02_nolobo": {
+            "n": 5960,
+            "answered": 4172,
+            "correct": 4091,
+            "errors": 81,
+            "silent": 1788,
+            "coverage": 0.7,
+            "risk": 0.019415148609779484
+          },
+          "alana02_single_tree": {
+            "n": 5960,
+            "answered": 4172,
+            "correct": 4142,
+            "errors": 30,
+            "silent": 1788,
+            "coverage": 0.7,
+            "risk": 0.007190795781399808
+          },
+          "alana02_lookup": {
+            "n": 5960,
+            "answered": 4172,
+            "correct": 4050,
+            "errors": 122,
+            "silent": 1788,
+            "coverage": 0.7,
+            "risk": 0.029242569511025888
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5960,
+            "answered": 4172,
+            "correct": 4065,
+            "errors": 107,
+            "silent": 1788,
+            "coverage": 0.7,
+            "risk": 0.02564717162032598
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5960,
+            "answered": 4172,
+            "correct": 4150,
+            "errors": 22,
+            "silent": 1788,
+            "coverage": 0.7,
+            "risk": 0.0052732502396931925
+          },
+          "alana02_shuffled": {
+            "n": 5960,
+            "answered": 4172,
+            "correct": 1834,
+            "errors": 2338,
+            "silent": 1788,
+            "coverage": 0.7,
+            "risk": 0.5604026845637584
+          },
+          "perceptron": {
+            "n": 5960,
+            "answered": 4172,
+            "correct": 4113,
+            "errors": 59,
+            "silent": 1788,
+            "coverage": 0.7,
+            "risk": 0.01414189837008629
+          },
+          "majority": {
+            "n": 5960,
+            "answered": 4172,
+            "correct": 1871,
+            "errors": 2301,
+            "silent": 1788,
+            "coverage": 0.7,
+            "risk": 0.5515340364333653
+          }
+        },
+        "80": {
+          "alana02": {
+            "n": 5960,
+            "answered": 4768,
+            "correct": 4708,
+            "errors": 60,
+            "silent": 1192,
+            "coverage": 0.8,
+            "risk": 0.012583892617449664
+          },
+          "alana02_best": {
+            "n": 5960,
+            "answered": 4768,
+            "correct": 4708,
+            "errors": 60,
+            "silent": 1192,
+            "coverage": 0.8,
+            "risk": 0.012583892617449664
+          },
+          "alana02_nolobo": {
+            "n": 5960,
+            "answered": 4768,
+            "correct": 4607,
+            "errors": 161,
+            "silent": 1192,
+            "coverage": 0.8,
+            "risk": 0.033766778523489936
+          },
+          "alana02_single_tree": {
+            "n": 5960,
+            "answered": 4768,
+            "correct": 4701,
+            "errors": 67,
+            "silent": 1192,
+            "coverage": 0.8,
+            "risk": 0.014052013422818792
+          },
+          "alana02_lookup": {
+            "n": 5960,
+            "answered": 4768,
+            "correct": 4614,
+            "errors": 154,
+            "silent": 1192,
+            "coverage": 0.8,
+            "risk": 0.03229865771812081
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5960,
+            "answered": 4768,
+            "correct": 4635,
+            "errors": 133,
+            "silent": 1192,
+            "coverage": 0.8,
+            "risk": 0.027894295302013424
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5960,
+            "answered": 4768,
+            "correct": 4708,
+            "errors": 60,
+            "silent": 1192,
+            "coverage": 0.8,
+            "risk": 0.012583892617449664
+          },
+          "alana02_shuffled": {
+            "n": 5960,
+            "answered": 4768,
+            "correct": 2097,
+            "errors": 2671,
+            "silent": 1192,
+            "coverage": 0.8,
+            "risk": 0.5601929530201343
+          },
+          "perceptron": {
+            "n": 5960,
+            "answered": 4768,
+            "correct": 4680,
+            "errors": 88,
+            "silent": 1192,
+            "coverage": 0.8,
+            "risk": 0.018456375838926176
+          },
+          "majority": {
+            "n": 5960,
+            "answered": 4768,
+            "correct": 2122,
+            "errors": 2646,
+            "silent": 1192,
+            "coverage": 0.8,
+            "risk": 0.5549496644295302
+          }
+        },
+        "target": {
+          "alana02": {
+            "n": 5960,
+            "answered": 5110,
+            "correct": 5021,
+            "errors": 89,
+            "silent": 850,
+            "coverage": 0.8573825503355704,
+            "risk": 0.017416829745596867
+          },
+          "alana02_best": {
+            "n": 5960,
+            "answered": 5110,
+            "correct": 5020,
+            "errors": 90,
+            "silent": 850,
+            "coverage": 0.8573825503355704,
+            "risk": 0.01761252446183953
+          },
+          "alana02_nolobo": {
+            "n": 5960,
+            "answered": 5110,
+            "correct": 4910,
+            "errors": 200,
+            "silent": 850,
+            "coverage": 0.8573825503355704,
+            "risk": 0.03913894324853229
+          },
+          "alana02_single_tree": {
+            "n": 5960,
+            "answered": 5110,
+            "correct": 5008,
+            "errors": 102,
+            "silent": 850,
+            "coverage": 0.8573825503355704,
+            "risk": 0.019960861056751468
+          },
+          "alana02_lookup": {
+            "n": 5960,
+            "answered": 5110,
+            "correct": 4910,
+            "errors": 200,
+            "silent": 850,
+            "coverage": 0.8573825503355704,
+            "risk": 0.03913894324853229
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5960,
+            "answered": 5110,
+            "correct": 4940,
+            "errors": 170,
+            "silent": 850,
+            "coverage": 0.8573825503355704,
+            "risk": 0.033268101761252444
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5960,
+            "answered": 5110,
+            "correct": 5002,
+            "errors": 108,
+            "silent": 850,
+            "coverage": 0.8573825503355704,
+            "risk": 0.021135029354207437
+          },
+          "alana02_shuffled": {
+            "n": 5960,
+            "answered": 5110,
+            "correct": 2255,
+            "errors": 2855,
+            "silent": 850,
+            "coverage": 0.8573825503355704,
+            "risk": 0.5587084148727984
+          },
+          "perceptron": {
+            "n": 5960,
+            "answered": 5110,
+            "correct": 4997,
+            "errors": 113,
+            "silent": 850,
+            "coverage": 0.8573825503355704,
+            "risk": 0.022113502935420744
+          },
+          "majority": {
+            "n": 5960,
+            "answered": 5110,
+            "correct": 2275,
+            "errors": 2835,
+            "silent": 850,
+            "coverage": 0.8573825503355704,
+            "risk": 0.5547945205479452
+          }
+        },
+        "90": {
+          "alana02": {
+            "n": 5960,
+            "answered": 5364,
+            "correct": 5236,
+            "errors": 128,
+            "silent": 596,
+            "coverage": 0.9,
+            "risk": 0.023862788963460103
+          },
+          "alana02_best": {
+            "n": 5960,
+            "answered": 5364,
+            "correct": 5244,
+            "errors": 120,
+            "silent": 596,
+            "coverage": 0.9,
+            "risk": 0.02237136465324385
+          },
+          "alana02_nolobo": {
+            "n": 5960,
+            "answered": 5364,
+            "correct": 5111,
+            "errors": 253,
+            "silent": 596,
+            "coverage": 0.9,
+            "risk": 0.047166293810589115
+          },
+          "alana02_single_tree": {
+            "n": 5960,
+            "answered": 5364,
+            "correct": 5215,
+            "errors": 149,
+            "silent": 596,
+            "coverage": 0.9,
+            "risk": 0.027777777777777776
+          },
+          "alana02_lookup": {
+            "n": 5960,
+            "answered": 5364,
+            "correct": 5121,
+            "errors": 243,
+            "silent": 596,
+            "coverage": 0.9,
+            "risk": 0.04530201342281879
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5960,
+            "answered": 5364,
+            "correct": 5168,
+            "errors": 196,
+            "silent": 596,
+            "coverage": 0.9,
+            "risk": 0.036539895600298286
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5960,
+            "answered": 5364,
+            "correct": 5189,
+            "errors": 175,
+            "silent": 596,
+            "coverage": 0.9,
+            "risk": 0.03262490678598061
+          },
+          "alana02_shuffled": {
+            "n": 5960,
+            "answered": 5364,
+            "correct": 2367,
+            "errors": 2997,
+            "silent": 596,
+            "coverage": 0.9,
+            "risk": 0.5587248322147651
+          },
+          "perceptron": {
+            "n": 5960,
+            "answered": 5364,
+            "correct": 5204,
+            "errors": 160,
+            "silent": 596,
+            "coverage": 0.9,
+            "risk": 0.02982848620432513
+          },
+          "majority": {
+            "n": 5960,
+            "answered": 5364,
+            "correct": 2405,
+            "errors": 2959,
+            "silent": 596,
+            "coverage": 0.9,
+            "risk": 0.5516405667412378
+          }
+        },
+        "95": {
+          "alana02": {
+            "n": 5960,
+            "answered": 5662,
+            "correct": 5449,
+            "errors": 213,
+            "silent": 298,
+            "coverage": 0.95,
+            "risk": 0.037619215824796895
+          },
+          "alana02_best": {
+            "n": 5960,
+            "answered": 5662,
+            "correct": 5435,
+            "errors": 227,
+            "silent": 298,
+            "coverage": 0.95,
+            "risk": 0.04009184033910279
+          },
+          "alana02_nolobo": {
+            "n": 5960,
+            "answered": 5662,
+            "correct": 5324,
+            "errors": 338,
+            "silent": 298,
+            "coverage": 0.95,
+            "risk": 0.05969622041681385
+          },
+          "alana02_single_tree": {
+            "n": 5960,
+            "answered": 5662,
+            "correct": 5407,
+            "errors": 255,
+            "silent": 298,
+            "coverage": 0.95,
+            "risk": 0.04503708936771459
+          },
+          "alana02_lookup": {
+            "n": 5960,
+            "answered": 5662,
+            "correct": 5346,
+            "errors": 316,
+            "silent": 298,
+            "coverage": 0.95,
+            "risk": 0.055810667608618865
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5960,
+            "answered": 5662,
+            "correct": 5424,
+            "errors": 238,
+            "silent": 298,
+            "coverage": 0.95,
+            "risk": 0.04203461674320028
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5960,
+            "answered": 5662,
+            "correct": 5360,
+            "errors": 302,
+            "silent": 298,
+            "coverage": 0.95,
+            "risk": 0.05333804309431296
+          },
+          "alana02_shuffled": {
+            "n": 5960,
+            "answered": 5662,
+            "correct": 2504,
+            "errors": 3158,
+            "silent": 298,
+            "coverage": 0.95,
+            "risk": 0.5577534440127163
+          },
+          "perceptron": {
+            "n": 5960,
+            "answered": 5662,
+            "correct": 5410,
+            "errors": 252,
+            "silent": 298,
+            "coverage": 0.95,
+            "risk": 0.04450724125750618
+          },
+          "majority": {
+            "n": 5960,
+            "answered": 5662,
+            "correct": 2539,
+            "errors": 3123,
+            "silent": 298,
+            "coverage": 0.95,
+            "risk": 0.5515718827269516
+          }
+        },
+        "100": {
+          "alana02": {
+            "n": 5960,
+            "answered": 5960,
+            "correct": 5586,
+            "errors": 374,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.06275167785234899
+          },
+          "alana02_best": {
+            "n": 5960,
+            "answered": 5960,
+            "correct": 5586,
+            "errors": 374,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.06275167785234899
+          },
+          "alana02_nolobo": {
+            "n": 5960,
+            "answered": 5960,
+            "correct": 5511,
+            "errors": 449,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.07533557046979866
+          },
+          "alana02_single_tree": {
+            "n": 5960,
+            "answered": 5960,
+            "correct": 5555,
+            "errors": 405,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.06795302013422819
+          },
+          "alana02_lookup": {
+            "n": 5960,
+            "answered": 5960,
+            "correct": 5475,
+            "errors": 485,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.08137583892617449
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5960,
+            "answered": 5960,
+            "correct": 5586,
+            "errors": 374,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.06275167785234899
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5960,
+            "answered": 5960,
+            "correct": 5475,
+            "errors": 485,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.08137583892617449
+          },
+          "alana02_shuffled": {
+            "n": 5960,
+            "answered": 5960,
+            "correct": 2664,
+            "errors": 3296,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.553020134228188
+          },
+          "perceptron": {
+            "n": 5960,
+            "answered": 5960,
+            "correct": 5572,
+            "errors": 388,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.06510067114093959
+          },
+          "majority": {
+            "n": 5960,
+            "answered": 5960,
+            "correct": 2678,
+            "errors": 3282,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.5506711409395973
+          }
+        }
+      },
+      "unseen_next": {
+        "n": 1078,
+        "k": 930,
+        "matched": {
+          "alana02": {
+            "n": 1078,
+            "answered": 930,
+            "correct": 863,
+            "errors": 67,
+            "silent": 148,
+            "coverage": 0.862708719851577,
+            "risk": 0.07204301075268817
+          },
+          "alana02_best": {
+            "n": 1078,
+            "answered": 930,
+            "correct": 857,
+            "errors": 73,
+            "silent": 148,
+            "coverage": 0.862708719851577,
+            "risk": 0.07849462365591398
+          },
+          "alana02_nolobo": {
+            "n": 1078,
+            "answered": 930,
+            "correct": 803,
+            "errors": 127,
+            "silent": 148,
+            "coverage": 0.862708719851577,
+            "risk": 0.13655913978494624
+          },
+          "alana02_single_tree": {
+            "n": 1078,
+            "answered": 930,
+            "correct": 859,
+            "errors": 71,
+            "silent": 148,
+            "coverage": 0.862708719851577,
+            "risk": 0.07634408602150537
+          },
+          "alana02_lookup": {
+            "n": 1078,
+            "answered": 930,
+            "correct": 805,
+            "errors": 125,
+            "silent": 148,
+            "coverage": 0.862708719851577,
+            "risk": 0.13440860215053763
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 1078,
+            "answered": 930,
+            "correct": 830,
+            "errors": 100,
+            "silent": 148,
+            "coverage": 0.862708719851577,
+            "risk": 0.10752688172043011
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 1078,
+            "answered": 930,
+            "correct": 831,
+            "errors": 99,
+            "silent": 148,
+            "coverage": 0.862708719851577,
+            "risk": 0.1064516129032258
+          },
+          "alana02_shuffled": {
+            "n": 1078,
+            "answered": 930,
+            "correct": 377,
+            "errors": 553,
+            "silent": 148,
+            "coverage": 0.862708719851577,
+            "risk": 0.5946236559139785
+          },
+          "perceptron": {
+            "n": 1078,
+            "answered": 930,
+            "correct": 860,
+            "errors": 70,
+            "silent": 148,
+            "coverage": 0.862708719851577,
+            "risk": 0.07526881720430108
+          },
+          "majority": {
+            "n": 1078,
+            "answered": 930,
+            "correct": 380,
+            "errors": 550,
+            "silent": 148,
+            "coverage": 0.862708719851577,
+            "risk": 0.5913978494623656
+          }
+        },
+        "full": {
+          "alana02": {
+            "n": 1078,
+            "answered": 1078,
+            "correct": 953,
+            "errors": 125,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.11595547309833024
+          },
+          "alana02_best": {
+            "n": 1078,
+            "answered": 1078,
+            "correct": 953,
+            "errors": 125,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.11595547309833024
+          },
+          "alana02_nolobo": {
+            "n": 1078,
+            "answered": 1078,
+            "correct": 899,
+            "errors": 179,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.1660482374768089
+          },
+          "alana02_single_tree": {
+            "n": 1078,
+            "answered": 1078,
+            "correct": 948,
+            "errors": 130,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.12059369202226346
+          },
+          "alana02_lookup": {
+            "n": 1078,
+            "answered": 1078,
+            "correct": 896,
+            "errors": 182,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.16883116883116883
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 1078,
+            "answered": 1078,
+            "correct": 953,
+            "errors": 125,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.11595547309833024
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 1078,
+            "answered": 1078,
+            "correct": 896,
+            "errors": 182,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.16883116883116883
+          },
+          "alana02_shuffled": {
+            "n": 1078,
+            "answered": 1078,
+            "correct": 449,
+            "errors": 629,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.5834879406307978
+          },
+          "perceptron": {
+            "n": 1078,
+            "answered": 1078,
+            "correct": 963,
+            "errors": 115,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.10667903525046382
+          },
+          "majority": {
+            "n": 1078,
+            "answered": 1078,
+            "correct": 454,
+            "errors": 624,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.5788497217068646
+          }
+        }
+      },
+      "perceptron_same_questions": {
+        "n": 5110,
+        "answered": 5110,
+        "correct": 5011,
+        "errors": 99,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.019373776908023485
+      },
+      "overrides": {
+        "total": 227,
+        "fixed": 155,
+        "broken": 44,
+        "both_wrong": 28
+      },
+      "bootstrap_sentences": {
+        "clusters": 1509,
+        "replicates": 2000,
+        "diff_pp_mean": 0.4875831860456433,
+        "diff_pp_median": 0.4818793730940121,
+        "diff_pp_ci95": [
+          0.21276287269003127,
+          0.7779091747687052
+        ],
+        "prob_alana_better": 1.0,
+        "prob_alana_le_eq": 1.0,
+        "alana_risk_ci95_pct": [
+          1.3606617965821797,
+          2.196731416453595
+        ],
+        "perc_risk_ci95_pct": [
+          1.8124363187643422,
+          2.6921576277799453
+        ],
+        "seconds": 2.3308483000000706
+      },
+      "bootstrap_documents": {
+        "clusters": 168,
+        "replicates": 2000,
+        "diff_pp_mean": 0.4948928163073964,
+        "diff_pp_median": 0.4942598549668888,
+        "diff_pp_ci95": [
+          0.21281343226872385,
+          0.7883060708723604
+        ],
+        "prob_alana_better": 1.0,
+        "prob_alana_le_eq": 1.0,
+        "alana_risk_ci95_pct": [
+          1.2531374473840298,
+          2.326556337080894
+        ],
+        "perc_risk_ci95_pct": [
+          1.7124455806078849,
+          2.8626954959038953
+        ],
+        "seconds": 1.8128884000034304
+      },
+      "leave_one_group_out": {
+        "groups": 168,
+        "alana_risk_min": 0.016324905434999006,
+        "alana_risk_max": 0.01775384001595851,
+        "perc_risk_min": 0.020717131474103586,
+        "perc_risk_max": 0.022425084342131377,
+        "diff_pp_min": 0.4139120779561377,
+        "diff_pp_max": 0.5160499467572841
+      },
+      "timings": {
+        "alana02_infer_s": 4.9421779999975115,
+        "alana02_us_per_query": 829.2244966438777,
+        "perceptron_infer_s": 0.07555259999935515,
+        "perceptron_us_per_query": 12.676610738146838,
+        "keep_all_systems_ms": 29.782800003886223,
+        "bootstrap_total_s": 4.143736700003501
+      }
+    },
+    "pud": {
+      "meta": {
+        "tokens": 23284,
+        "used_tokens": 23284,
+        "sentences": 1000,
+        "repeated": 0,
+        "excluded_overlap": 0,
+        "groups": 397,
+        "samples": 2528
+      },
+      "k_target": 2181,
+      "target": {
+        "alana02": {
+          "n": 2528,
+          "answered": 2181,
+          "correct": 2164,
+          "errors": 17,
+          "silent": 347,
+          "coverage": 0.8627373417721519,
+          "risk": 0.007794589637780834
+        },
+        "alana02_best": {
+          "n": 2528,
+          "answered": 2181,
+          "correct": 2163,
+          "errors": 18,
+          "silent": 347,
+          "coverage": 0.8627373417721519,
+          "risk": 0.008253094910591471
+        },
+        "alana02_nolobo": {
+          "n": 2528,
+          "answered": 2181,
+          "correct": 2126,
+          "errors": 55,
+          "silent": 347,
+          "coverage": 0.8627373417721519,
+          "risk": 0.02521779000458505
+        },
+        "alana02_single_tree": {
+          "n": 2528,
+          "answered": 2181,
+          "correct": 2162,
+          "errors": 19,
+          "silent": 347,
+          "coverage": 0.8627373417721519,
+          "risk": 0.00871160018340211
+        },
+        "alana02_lookup": {
+          "n": 2528,
+          "answered": 2181,
+          "correct": 2137,
+          "errors": 44,
+          "silent": 347,
+          "coverage": 0.8627373417721519,
+          "risk": 0.020174232003668042
+        },
+        "alana02_pred_lookup_rank": {
+          "n": 2528,
+          "answered": 2181,
+          "correct": 2143,
+          "errors": 38,
+          "silent": 347,
+          "coverage": 0.8627373417721519,
+          "risk": 0.01742320036680422
+        },
+        "lookup_pred_alana02_rank": {
+          "n": 2528,
+          "answered": 2181,
+          "correct": 2164,
+          "errors": 17,
+          "silent": 347,
+          "coverage": 0.8627373417721519,
+          "risk": 0.007794589637780834
+        },
+        "alana02_shuffled": {
+          "n": 2528,
+          "answered": 2181,
+          "correct": 919,
+          "errors": 1262,
+          "silent": 347,
+          "coverage": 0.8627373417721519,
+          "risk": 0.5786336542870243
+        },
+        "perceptron": {
+          "n": 2528,
+          "answered": 2181,
+          "correct": 2150,
+          "errors": 31,
+          "silent": 347,
+          "coverage": 0.8627373417721519,
+          "risk": 0.014213663457129757
+        },
+        "majority": {
+          "n": 2528,
+          "answered": 2181,
+          "correct": 958,
+          "errors": 1223,
+          "silent": 347,
+          "coverage": 0.8627373417721519,
+          "risk": 0.5607519486474094
+        },
+        "alana01_natural": {
+          "n": 2528,
+          "answered": 2217,
+          "correct": 2180,
+          "errors": 37,
+          "silent": 311,
+          "coverage": 0.8769778481012658,
+          "risk": 0.016689219666215605
+        }
+      },
+      "diff_pp_vs_perceptron": 0.6419073819348923,
+      "curves": {
+        "50": {
+          "alana02": {
+            "n": 2528,
+            "answered": 1264,
+            "correct": 1262,
+            "errors": 2,
+            "silent": 1264,
+            "coverage": 0.5,
+            "risk": 0.0015822784810126582
+          },
+          "alana02_best": {
+            "n": 2528,
+            "answered": 1264,
+            "correct": 1262,
+            "errors": 2,
+            "silent": 1264,
+            "coverage": 0.5,
+            "risk": 0.0015822784810126582
+          },
+          "alana02_nolobo": {
+            "n": 2528,
+            "answered": 1264,
+            "correct": 1251,
+            "errors": 13,
+            "silent": 1264,
+            "coverage": 0.5,
+            "risk": 0.010284810126582278
+          },
+          "alana02_single_tree": {
+            "n": 2528,
+            "answered": 1264,
+            "correct": 1262,
+            "errors": 2,
+            "silent": 1264,
+            "coverage": 0.5,
+            "risk": 0.0015822784810126582
+          },
+          "alana02_lookup": {
+            "n": 2528,
+            "answered": 1264,
+            "correct": 1248,
+            "errors": 16,
+            "silent": 1264,
+            "coverage": 0.5,
+            "risk": 0.012658227848101266
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 2528,
+            "answered": 1264,
+            "correct": 1248,
+            "errors": 16,
+            "silent": 1264,
+            "coverage": 0.5,
+            "risk": 0.012658227848101266
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 2528,
+            "answered": 1264,
+            "correct": 1262,
+            "errors": 2,
+            "silent": 1264,
+            "coverage": 0.5,
+            "risk": 0.0015822784810126582
+          },
+          "alana02_shuffled": {
+            "n": 2528,
+            "answered": 1264,
+            "correct": 505,
+            "errors": 759,
+            "silent": 1264,
+            "coverage": 0.5,
+            "risk": 0.6004746835443038
+          },
+          "perceptron": {
+            "n": 2528,
+            "answered": 1264,
+            "correct": 1260,
+            "errors": 4,
+            "silent": 1264,
+            "coverage": 0.5,
+            "risk": 0.0031645569620253164
+          },
+          "majority": {
+            "n": 2528,
+            "answered": 1264,
+            "correct": 552,
+            "errors": 712,
+            "silent": 1264,
+            "coverage": 0.5,
+            "risk": 0.5632911392405063
+          }
+        },
+        "70": {
+          "alana02": {
+            "n": 2528,
+            "answered": 1770,
+            "correct": 1766,
+            "errors": 4,
+            "silent": 758,
+            "coverage": 0.7001582278481012,
+            "risk": 0.0022598870056497176
+          },
+          "alana02_best": {
+            "n": 2528,
+            "answered": 1770,
+            "correct": 1762,
+            "errors": 8,
+            "silent": 758,
+            "coverage": 0.7001582278481012,
+            "risk": 0.004519774011299435
+          },
+          "alana02_nolobo": {
+            "n": 2528,
+            "answered": 1770,
+            "correct": 1747,
+            "errors": 23,
+            "silent": 758,
+            "coverage": 0.7001582278481012,
+            "risk": 0.012994350282485875
+          },
+          "alana02_single_tree": {
+            "n": 2528,
+            "answered": 1770,
+            "correct": 1765,
+            "errors": 5,
+            "silent": 758,
+            "coverage": 0.7001582278481012,
+            "risk": 0.002824858757062147
+          },
+          "alana02_lookup": {
+            "n": 2528,
+            "answered": 1770,
+            "correct": 1746,
+            "errors": 24,
+            "silent": 758,
+            "coverage": 0.7001582278481012,
+            "risk": 0.013559322033898305
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 2528,
+            "answered": 1770,
+            "correct": 1748,
+            "errors": 22,
+            "silent": 758,
+            "coverage": 0.7001582278481012,
+            "risk": 0.012429378531073447
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 2528,
+            "answered": 1770,
+            "correct": 1766,
+            "errors": 4,
+            "silent": 758,
+            "coverage": 0.7001582278481012,
+            "risk": 0.0022598870056497176
+          },
+          "alana02_shuffled": {
+            "n": 2528,
+            "answered": 1770,
+            "correct": 723,
+            "errors": 1047,
+            "silent": 758,
+            "coverage": 0.7001582278481012,
+            "risk": 0.5915254237288136
+          },
+          "perceptron": {
+            "n": 2528,
+            "answered": 1770,
+            "correct": 1760,
+            "errors": 10,
+            "silent": 758,
+            "coverage": 0.7001582278481012,
+            "risk": 0.005649717514124294
+          },
+          "majority": {
+            "n": 2528,
+            "answered": 1770,
+            "correct": 769,
+            "errors": 1001,
+            "silent": 758,
+            "coverage": 0.7001582278481012,
+            "risk": 0.5655367231638418
+          }
+        },
+        "80": {
+          "alana02": {
+            "n": 2528,
+            "answered": 2022,
+            "correct": 2008,
+            "errors": 14,
+            "silent": 506,
+            "coverage": 0.7998417721518988,
+            "risk": 0.006923837784371909
+          },
+          "alana02_best": {
+            "n": 2528,
+            "answered": 2022,
+            "correct": 2008,
+            "errors": 14,
+            "silent": 506,
+            "coverage": 0.7998417721518988,
+            "risk": 0.006923837784371909
+          },
+          "alana02_nolobo": {
+            "n": 2528,
+            "answered": 2022,
+            "correct": 1992,
+            "errors": 30,
+            "silent": 506,
+            "coverage": 0.7998417721518988,
+            "risk": 0.01483679525222552
+          },
+          "alana02_single_tree": {
+            "n": 2528,
+            "answered": 2022,
+            "correct": 2009,
+            "errors": 13,
+            "silent": 506,
+            "coverage": 0.7998417721518988,
+            "risk": 0.006429277942631058
+          },
+          "alana02_lookup": {
+            "n": 2528,
+            "answered": 2022,
+            "correct": 1989,
+            "errors": 33,
+            "silent": 506,
+            "coverage": 0.7998417721518988,
+            "risk": 0.016320474777448073
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 2528,
+            "answered": 2022,
+            "correct": 1989,
+            "errors": 33,
+            "silent": 506,
+            "coverage": 0.7998417721518988,
+            "risk": 0.016320474777448073
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 2528,
+            "answered": 2022,
+            "correct": 2008,
+            "errors": 14,
+            "silent": 506,
+            "coverage": 0.7998417721518988,
+            "risk": 0.006923837784371909
+          },
+          "alana02_shuffled": {
+            "n": 2528,
+            "answered": 2022,
+            "correct": 841,
+            "errors": 1181,
+            "silent": 506,
+            "coverage": 0.7998417721518988,
+            "risk": 0.5840751730959446
+          },
+          "perceptron": {
+            "n": 2528,
+            "answered": 2022,
+            "correct": 2004,
+            "errors": 18,
+            "silent": 506,
+            "coverage": 0.7998417721518988,
+            "risk": 0.008902077151335312
+          },
+          "majority": {
+            "n": 2528,
+            "answered": 2022,
+            "correct": 887,
+            "errors": 1135,
+            "silent": 506,
+            "coverage": 0.7998417721518988,
+            "risk": 0.5613254203758655
+          }
+        },
+        "target": {
+          "alana02": {
+            "n": 2528,
+            "answered": 2181,
+            "correct": 2164,
+            "errors": 17,
+            "silent": 347,
+            "coverage": 0.8627373417721519,
+            "risk": 0.007794589637780834
+          },
+          "alana02_best": {
+            "n": 2528,
+            "answered": 2181,
+            "correct": 2163,
+            "errors": 18,
+            "silent": 347,
+            "coverage": 0.8627373417721519,
+            "risk": 0.008253094910591471
+          },
+          "alana02_nolobo": {
+            "n": 2528,
+            "answered": 2181,
+            "correct": 2126,
+            "errors": 55,
+            "silent": 347,
+            "coverage": 0.8627373417721519,
+            "risk": 0.02521779000458505
+          },
+          "alana02_single_tree": {
+            "n": 2528,
+            "answered": 2181,
+            "correct": 2162,
+            "errors": 19,
+            "silent": 347,
+            "coverage": 0.8627373417721519,
+            "risk": 0.00871160018340211
+          },
+          "alana02_lookup": {
+            "n": 2528,
+            "answered": 2181,
+            "correct": 2137,
+            "errors": 44,
+            "silent": 347,
+            "coverage": 0.8627373417721519,
+            "risk": 0.020174232003668042
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 2528,
+            "answered": 2181,
+            "correct": 2143,
+            "errors": 38,
+            "silent": 347,
+            "coverage": 0.8627373417721519,
+            "risk": 0.01742320036680422
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 2528,
+            "answered": 2181,
+            "correct": 2164,
+            "errors": 17,
+            "silent": 347,
+            "coverage": 0.8627373417721519,
+            "risk": 0.007794589637780834
+          },
+          "alana02_shuffled": {
+            "n": 2528,
+            "answered": 2181,
+            "correct": 919,
+            "errors": 1262,
+            "silent": 347,
+            "coverage": 0.8627373417721519,
+            "risk": 0.5786336542870243
+          },
+          "perceptron": {
+            "n": 2528,
+            "answered": 2181,
+            "correct": 2150,
+            "errors": 31,
+            "silent": 347,
+            "coverage": 0.8627373417721519,
+            "risk": 0.014213663457129757
+          },
+          "majority": {
+            "n": 2528,
+            "answered": 2181,
+            "correct": 958,
+            "errors": 1223,
+            "silent": 347,
+            "coverage": 0.8627373417721519,
+            "risk": 0.5607519486474094
+          }
+        },
+        "90": {
+          "alana02": {
+            "n": 2528,
+            "answered": 2275,
+            "correct": 2253,
+            "errors": 22,
+            "silent": 253,
+            "coverage": 0.8999208860759493,
+            "risk": 0.00967032967032967
+          },
+          "alana02_best": {
+            "n": 2528,
+            "answered": 2275,
+            "correct": 2254,
+            "errors": 21,
+            "silent": 253,
+            "coverage": 0.8999208860759493,
+            "risk": 0.009230769230769232
+          },
+          "alana02_nolobo": {
+            "n": 2528,
+            "answered": 2275,
+            "correct": 2213,
+            "errors": 62,
+            "silent": 253,
+            "coverage": 0.8999208860759493,
+            "risk": 0.027252747252747254
+          },
+          "alana02_single_tree": {
+            "n": 2528,
+            "answered": 2275,
+            "correct": 2249,
+            "errors": 26,
+            "silent": 253,
+            "coverage": 0.8999208860759493,
+            "risk": 0.011428571428571429
+          },
+          "alana02_lookup": {
+            "n": 2528,
+            "answered": 2275,
+            "correct": 2220,
+            "errors": 55,
+            "silent": 253,
+            "coverage": 0.8999208860759493,
+            "risk": 0.024175824175824177
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 2528,
+            "answered": 2275,
+            "correct": 2232,
+            "errors": 43,
+            "silent": 253,
+            "coverage": 0.8999208860759493,
+            "risk": 0.018901098901098902
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 2528,
+            "answered": 2275,
+            "correct": 2248,
+            "errors": 27,
+            "silent": 253,
+            "coverage": 0.8999208860759493,
+            "risk": 0.011868131868131869
+          },
+          "alana02_shuffled": {
+            "n": 2528,
+            "answered": 2275,
+            "correct": 962,
+            "errors": 1313,
+            "silent": 253,
+            "coverage": 0.8999208860759493,
+            "risk": 0.5771428571428572
+          },
+          "perceptron": {
+            "n": 2528,
+            "answered": 2275,
+            "correct": 2234,
+            "errors": 41,
+            "silent": 253,
+            "coverage": 0.8999208860759493,
+            "risk": 0.01802197802197802
+          },
+          "majority": {
+            "n": 2528,
+            "answered": 2275,
+            "correct": 1002,
+            "errors": 1273,
+            "silent": 253,
+            "coverage": 0.8999208860759493,
+            "risk": 0.5595604395604395
+          }
+        },
+        "95": {
+          "alana02": {
+            "n": 2528,
+            "answered": 2402,
+            "correct": 2357,
+            "errors": 45,
+            "silent": 126,
+            "coverage": 0.9501582278481012,
+            "risk": 0.018734388009991675
+          },
+          "alana02_best": {
+            "n": 2528,
+            "answered": 2402,
+            "correct": 2355,
+            "errors": 47,
+            "silent": 126,
+            "coverage": 0.9501582278481012,
+            "risk": 0.019567027477102414
+          },
+          "alana02_nolobo": {
+            "n": 2528,
+            "answered": 2402,
+            "correct": 2312,
+            "errors": 90,
+            "silent": 126,
+            "coverage": 0.9501582278481012,
+            "risk": 0.03746877601998335
+          },
+          "alana02_single_tree": {
+            "n": 2528,
+            "answered": 2402,
+            "correct": 2349,
+            "errors": 53,
+            "silent": 126,
+            "coverage": 0.9501582278481012,
+            "risk": 0.022064945878434637
+          },
+          "alana02_lookup": {
+            "n": 2528,
+            "answered": 2402,
+            "correct": 2328,
+            "errors": 74,
+            "silent": 126,
+            "coverage": 0.9501582278481012,
+            "risk": 0.030807660283097418
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 2528,
+            "answered": 2402,
+            "correct": 2346,
+            "errors": 56,
+            "silent": 126,
+            "coverage": 0.9501582278481012,
+            "risk": 0.02331390507910075
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 2528,
+            "answered": 2402,
+            "correct": 2335,
+            "errors": 67,
+            "silent": 126,
+            "coverage": 0.9501582278481012,
+            "risk": 0.027893422148209824
+          },
+          "alana02_shuffled": {
+            "n": 2528,
+            "answered": 2402,
+            "correct": 1038,
+            "errors": 1364,
+            "silent": 126,
+            "coverage": 0.9501582278481012,
+            "risk": 0.5678601165695254
+          },
+          "perceptron": {
+            "n": 2528,
+            "answered": 2402,
+            "correct": 2341,
+            "errors": 61,
+            "silent": 126,
+            "coverage": 0.9501582278481012,
+            "risk": 0.0253955037468776
+          },
+          "majority": {
+            "n": 2528,
+            "answered": 2402,
+            "correct": 1049,
+            "errors": 1353,
+            "silent": 126,
+            "coverage": 0.9501582278481012,
+            "risk": 0.5632805995004163
+          }
+        },
+        "100": {
+          "alana02": {
+            "n": 2528,
+            "answered": 2528,
+            "correct": 2431,
+            "errors": 97,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.038370253164556965
+          },
+          "alana02_best": {
+            "n": 2528,
+            "answered": 2528,
+            "correct": 2431,
+            "errors": 97,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.038370253164556965
+          },
+          "alana02_nolobo": {
+            "n": 2528,
+            "answered": 2528,
+            "correct": 2398,
+            "errors": 130,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.051424050632911396
+          },
+          "alana02_single_tree": {
+            "n": 2528,
+            "answered": 2528,
+            "correct": 2413,
+            "errors": 115,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.045490506329113924
+          },
+          "alana02_lookup": {
+            "n": 2528,
+            "answered": 2528,
+            "correct": 2389,
+            "errors": 139,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.054984177215189875
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 2528,
+            "answered": 2528,
+            "correct": 2431,
+            "errors": 97,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.038370253164556965
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 2528,
+            "answered": 2528,
+            "correct": 2389,
+            "errors": 139,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.054984177215189875
+          },
+          "alana02_shuffled": {
+            "n": 2528,
+            "answered": 2528,
+            "correct": 1100,
+            "errors": 1428,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.564873417721519
+          },
+          "perceptron": {
+            "n": 2528,
+            "answered": 2528,
+            "correct": 2418,
+            "errors": 110,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.043512658227848104
+          },
+          "majority": {
+            "n": 2528,
+            "answered": 2528,
+            "correct": 1102,
+            "errors": 1426,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.5640822784810127
+          }
+        }
+      },
+      "unseen_next": {
+        "n": 325,
+        "k": 280,
+        "matched": {
+          "alana02": {
+            "n": 325,
+            "answered": 280,
+            "correct": 263,
+            "errors": 17,
+            "silent": 45,
+            "coverage": 0.8615384615384616,
+            "risk": 0.060714285714285714
+          },
+          "alana02_best": {
+            "n": 325,
+            "answered": 280,
+            "correct": 260,
+            "errors": 20,
+            "silent": 45,
+            "coverage": 0.8615384615384616,
+            "risk": 0.07142857142857142
+          },
+          "alana02_nolobo": {
+            "n": 325,
+            "answered": 280,
+            "correct": 242,
+            "errors": 38,
+            "silent": 45,
+            "coverage": 0.8615384615384616,
+            "risk": 0.1357142857142857
+          },
+          "alana02_single_tree": {
+            "n": 325,
+            "answered": 280,
+            "correct": 263,
+            "errors": 17,
+            "silent": 45,
+            "coverage": 0.8615384615384616,
+            "risk": 0.060714285714285714
+          },
+          "alana02_lookup": {
+            "n": 325,
+            "answered": 280,
+            "correct": 250,
+            "errors": 30,
+            "silent": 45,
+            "coverage": 0.8615384615384616,
+            "risk": 0.10714285714285714
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 325,
+            "answered": 280,
+            "correct": 258,
+            "errors": 22,
+            "silent": 45,
+            "coverage": 0.8615384615384616,
+            "risk": 0.07857142857142857
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 325,
+            "answered": 280,
+            "correct": 256,
+            "errors": 24,
+            "silent": 45,
+            "coverage": 0.8615384615384616,
+            "risk": 0.08571428571428572
+          },
+          "alana02_shuffled": {
+            "n": 325,
+            "answered": 280,
+            "correct": 96,
+            "errors": 184,
+            "silent": 45,
+            "coverage": 0.8615384615384616,
+            "risk": 0.6571428571428571
+          },
+          "perceptron": {
+            "n": 325,
+            "answered": 280,
+            "correct": 259,
+            "errors": 21,
+            "silent": 45,
+            "coverage": 0.8615384615384616,
+            "risk": 0.075
+          },
+          "majority": {
+            "n": 325,
+            "answered": 280,
+            "correct": 109,
+            "errors": 171,
+            "silent": 45,
+            "coverage": 0.8615384615384616,
+            "risk": 0.6107142857142858
+          }
+        },
+        "full": {
+          "alana02": {
+            "n": 325,
+            "answered": 325,
+            "correct": 292,
+            "errors": 33,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.10153846153846154
+          },
+          "alana02_best": {
+            "n": 325,
+            "answered": 325,
+            "correct": 292,
+            "errors": 33,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.10153846153846154
+          },
+          "alana02_nolobo": {
+            "n": 325,
+            "answered": 325,
+            "correct": 273,
+            "errors": 52,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.16
+          },
+          "alana02_single_tree": {
+            "n": 325,
+            "answered": 325,
+            "correct": 285,
+            "errors": 40,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.12307692307692308
+          },
+          "alana02_lookup": {
+            "n": 325,
+            "answered": 325,
+            "correct": 273,
+            "errors": 52,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.16
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 325,
+            "answered": 325,
+            "correct": 292,
+            "errors": 33,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.10153846153846154
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 325,
+            "answered": 325,
+            "correct": 273,
+            "errors": 52,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.16
+          },
+          "alana02_shuffled": {
+            "n": 325,
+            "answered": 325,
+            "correct": 120,
+            "errors": 205,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.6307692307692307
+          },
+          "perceptron": {
+            "n": 325,
+            "answered": 325,
+            "correct": 292,
+            "errors": 33,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.10153846153846154
+          },
+          "majority": {
+            "n": 325,
+            "answered": 325,
+            "correct": 124,
+            "errors": 201,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.6184615384615385
+          }
+        }
+      },
+      "perceptron_same_questions": {
+        "n": 2181,
+        "answered": 2181,
+        "correct": 2163,
+        "errors": 18,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.008253094910591471
+      },
+      "overrides": {
+        "total": 82,
+        "fixed": 58,
+        "broken": 16,
+        "both_wrong": 8
+      },
+      "bootstrap_sentences": {
+        "clusters": 882,
+        "replicates": 2000,
+        "diff_pp_mean": 0.5942571510271513,
+        "diff_pp_median": 0.5919854280510018,
+        "diff_pp_ci95": [
+          0.22696065750959954,
+          1.0027576036835697
+        ],
+        "prob_alana_better": 0.999,
+        "prob_alana_le_eq": 1.0,
+        "alana_risk_ci95_pct": [
+          0.45390589633405537,
+          1.1955680966728832
+        ],
+        "perc_risk_ci95_pct": [
+          0.941509274114551,
+          1.9256863259245292
+        ],
+        "seconds": 0.9932200000039302
+      },
+      "bootstrap_documents": {
+        "clusters": 382,
+        "replicates": 2000,
+        "diff_pp_mean": 0.597091260443737,
+        "diff_pp_median": 0.5904397961920085,
+        "diff_pp_ci95": [
+          0.1881467544684854,
+          1.063427236671222
+        ],
+        "prob_alana_better": 0.999,
+        "prob_alana_le_eq": 0.9995,
+        "alana_risk_ci95_pct": [
+          0.45475216007276037,
+          1.2010676156583628
+        ],
+        "perc_risk_ci95_pct": [
+          0.9237237020008658,
+          1.9467219045561202
+        ],
+        "seconds": 0.79292500000156
+      },
+      "leave_one_group_out": {
+        "groups": 381,
+        "alana_risk_min": 0.0073428178063331805,
+        "alana_risk_max": 0.007884972170686457,
+        "perc_risk_min": 0.013376383763837638,
+        "perc_risk_max": 0.014371812702828002,
+        "diff_pp_min": 0.5535055350553505,
+        "diff_pp_max": 0.6915413524232151
+      },
+      "timings": {
+        "alana02_infer_s": 1.8790349000046263,
+        "alana02_us_per_query": 743.289121837273,
+        "perceptron_infer_s": 0.03369770001154393,
+        "perceptron_us_per_query": 13.32978639697149,
+        "keep_all_systems_ms": 5.512599993380718,
+        "bootstrap_total_s": 1.7861450000054901
+      }
+    },
+    "ancora_dev": {
+      "meta": {
+        "tokens": 53476,
+        "used_tokens": 53388,
+        "sentences": 1654,
+        "repeated": 2,
+        "excluded_overlap": 0,
+        "groups": 155,
+        "samples": 5955
+      },
+      "k_target": 5137,
+      "target": {
+        "alana02": {
+          "n": 5955,
+          "answered": 5137,
+          "correct": 5059,
+          "errors": 78,
+          "silent": 818,
+          "coverage": 0.8626364399664148,
+          "risk": 0.015183959509441309
+        },
+        "alana02_best": {
+          "n": 5955,
+          "answered": 5137,
+          "correct": 5061,
+          "errors": 76,
+          "silent": 818,
+          "coverage": 0.8626364399664148,
+          "risk": 0.014794627214327428
+        },
+        "alana02_nolobo": {
+          "n": 5955,
+          "answered": 5137,
+          "correct": 4944,
+          "errors": 193,
+          "silent": 818,
+          "coverage": 0.8626364399664148,
+          "risk": 0.037570566478489394
+        },
+        "alana02_single_tree": {
+          "n": 5955,
+          "answered": 5137,
+          "correct": 5036,
+          "errors": 101,
+          "silent": 818,
+          "coverage": 0.8626364399664148,
+          "risk": 0.019661280903250925
+        },
+        "alana02_lookup": {
+          "n": 5955,
+          "answered": 5137,
+          "correct": 4924,
+          "errors": 213,
+          "silent": 818,
+          "coverage": 0.8626364399664148,
+          "risk": 0.04146388942962819
+        },
+        "alana02_pred_lookup_rank": {
+          "n": 5955,
+          "answered": 5137,
+          "correct": 4963,
+          "errors": 174,
+          "silent": 818,
+          "coverage": 0.8626364399664148,
+          "risk": 0.03387190967490753
+        },
+        "lookup_pred_alana02_rank": {
+          "n": 5955,
+          "answered": 5137,
+          "correct": 5029,
+          "errors": 108,
+          "silent": 818,
+          "coverage": 0.8626364399664148,
+          "risk": 0.021023943936149505
+        },
+        "alana02_shuffled": {
+          "n": 5955,
+          "answered": 5137,
+          "correct": 2341,
+          "errors": 2796,
+          "silent": 818,
+          "coverage": 0.8626364399664148,
+          "risk": 0.5442865485692038
+        },
+        "perceptron": {
+          "n": 5955,
+          "answered": 5137,
+          "correct": 5016,
+          "errors": 121,
+          "silent": 818,
+          "coverage": 0.8626364399664148,
+          "risk": 0.023554603854389723
+        },
+        "majority": {
+          "n": 5955,
+          "answered": 5137,
+          "correct": 2364,
+          "errors": 2773,
+          "silent": 818,
+          "coverage": 0.8626364399664148,
+          "risk": 0.5398092271753941
+        },
+        "alana01_natural": {
+          "n": 5955,
+          "answered": 5062,
+          "correct": 4953,
+          "errors": 109,
+          "silent": 893,
+          "coverage": 0.8500419815281276,
+          "risk": 0.021532990912682733
+        }
+      },
+      "diff_pp_vs_perceptron": 0.8370644344948414,
+      "curves": {
+        "50": {
+          "alana02": {
+            "n": 5955,
+            "answered": 2978,
+            "correct": 2977,
+            "errors": 1,
+            "silent": 2977,
+            "coverage": 0.5000839630562552,
+            "risk": 0.000335795836131632
+          },
+          "alana02_best": {
+            "n": 5955,
+            "answered": 2978,
+            "correct": 2977,
+            "errors": 1,
+            "silent": 2977,
+            "coverage": 0.5000839630562552,
+            "risk": 0.000335795836131632
+          },
+          "alana02_nolobo": {
+            "n": 5955,
+            "answered": 2978,
+            "correct": 2954,
+            "errors": 24,
+            "silent": 2977,
+            "coverage": 0.5000839630562552,
+            "risk": 0.008059100067159167
+          },
+          "alana02_single_tree": {
+            "n": 5955,
+            "answered": 2978,
+            "correct": 2975,
+            "errors": 3,
+            "silent": 2977,
+            "coverage": 0.5000839630562552,
+            "risk": 0.0010073875083948958
+          },
+          "alana02_lookup": {
+            "n": 5955,
+            "answered": 2978,
+            "correct": 2915,
+            "errors": 63,
+            "silent": 2977,
+            "coverage": 0.5000839630562552,
+            "risk": 0.021155137676292814
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5955,
+            "answered": 2978,
+            "correct": 2922,
+            "errors": 56,
+            "silent": 2977,
+            "coverage": 0.5000839630562552,
+            "risk": 0.01880456682337139
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5955,
+            "answered": 2978,
+            "correct": 2977,
+            "errors": 1,
+            "silent": 2977,
+            "coverage": 0.5000839630562552,
+            "risk": 0.000335795836131632
+          },
+          "alana02_shuffled": {
+            "n": 5955,
+            "answered": 2978,
+            "correct": 1352,
+            "errors": 1626,
+            "silent": 2977,
+            "coverage": 0.5000839630562552,
+            "risk": 0.5460040295500336
+          },
+          "perceptron": {
+            "n": 5955,
+            "answered": 2978,
+            "correct": 2956,
+            "errors": 22,
+            "silent": 2977,
+            "coverage": 0.5000839630562552,
+            "risk": 0.007387508394895903
+          },
+          "majority": {
+            "n": 5955,
+            "answered": 2978,
+            "correct": 1365,
+            "errors": 1613,
+            "silent": 2977,
+            "coverage": 0.5000839630562552,
+            "risk": 0.5416386836803224
+          }
+        },
+        "70": {
+          "alana02": {
+            "n": 5955,
+            "answered": 4168,
+            "correct": 4154,
+            "errors": 14,
+            "silent": 1787,
+            "coverage": 0.6999160369437447,
+            "risk": 0.0033589251439539347
+          },
+          "alana02_best": {
+            "n": 5955,
+            "answered": 4168,
+            "correct": 4152,
+            "errors": 16,
+            "silent": 1787,
+            "coverage": 0.6999160369437447,
+            "risk": 0.003838771593090211
+          },
+          "alana02_nolobo": {
+            "n": 5955,
+            "answered": 4168,
+            "correct": 4105,
+            "errors": 63,
+            "silent": 1787,
+            "coverage": 0.6999160369437447,
+            "risk": 0.015115163147792706
+          },
+          "alana02_single_tree": {
+            "n": 5955,
+            "answered": 4168,
+            "correct": 4151,
+            "errors": 17,
+            "silent": 1787,
+            "coverage": 0.6999160369437447,
+            "risk": 0.004078694817658349
+          },
+          "alana02_lookup": {
+            "n": 5955,
+            "answered": 4168,
+            "correct": 4056,
+            "errors": 112,
+            "silent": 1787,
+            "coverage": 0.6999160369437447,
+            "risk": 0.026871401151631478
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5955,
+            "answered": 4168,
+            "correct": 4068,
+            "errors": 100,
+            "silent": 1787,
+            "coverage": 0.6999160369437447,
+            "risk": 0.02399232245681382
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5955,
+            "answered": 4168,
+            "correct": 4154,
+            "errors": 14,
+            "silent": 1787,
+            "coverage": 0.6999160369437447,
+            "risk": 0.0033589251439539347
+          },
+          "alana02_shuffled": {
+            "n": 5955,
+            "answered": 4168,
+            "correct": 1878,
+            "errors": 2290,
+            "silent": 1787,
+            "coverage": 0.6999160369437447,
+            "risk": 0.5494241842610365
+          },
+          "perceptron": {
+            "n": 5955,
+            "answered": 4168,
+            "correct": 4110,
+            "errors": 58,
+            "silent": 1787,
+            "coverage": 0.6999160369437447,
+            "risk": 0.013915547024952015
+          },
+          "majority": {
+            "n": 5955,
+            "answered": 4168,
+            "correct": 1917,
+            "errors": 2251,
+            "silent": 1787,
+            "coverage": 0.6999160369437447,
+            "risk": 0.5400671785028791
+          }
+        },
+        "80": {
+          "alana02": {
+            "n": 5955,
+            "answered": 4764,
+            "correct": 4716,
+            "errors": 48,
+            "silent": 1191,
+            "coverage": 0.8,
+            "risk": 0.010075566750629723
+          },
+          "alana02_best": {
+            "n": 5955,
+            "answered": 4764,
+            "correct": 4709,
+            "errors": 55,
+            "silent": 1191,
+            "coverage": 0.8,
+            "risk": 0.011544920235096557
+          },
+          "alana02_nolobo": {
+            "n": 5955,
+            "answered": 4764,
+            "correct": 4635,
+            "errors": 129,
+            "silent": 1191,
+            "coverage": 0.8,
+            "risk": 0.02707808564231738
+          },
+          "alana02_single_tree": {
+            "n": 5955,
+            "answered": 4764,
+            "correct": 4710,
+            "errors": 54,
+            "silent": 1191,
+            "coverage": 0.8,
+            "risk": 0.011335012594458438
+          },
+          "alana02_lookup": {
+            "n": 5955,
+            "answered": 4764,
+            "correct": 4603,
+            "errors": 161,
+            "silent": 1191,
+            "coverage": 0.8,
+            "risk": 0.0337951301427372
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5955,
+            "answered": 4764,
+            "correct": 4623,
+            "errors": 141,
+            "silent": 1191,
+            "coverage": 0.8,
+            "risk": 0.02959697732997481
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5955,
+            "answered": 4764,
+            "correct": 4715,
+            "errors": 49,
+            "silent": 1191,
+            "coverage": 0.8,
+            "risk": 0.010285474391267842
+          },
+          "alana02_shuffled": {
+            "n": 5955,
+            "answered": 4764,
+            "correct": 2132,
+            "errors": 2632,
+            "silent": 1191,
+            "coverage": 0.8,
+            "risk": 0.5524769101595298
+          },
+          "perceptron": {
+            "n": 5955,
+            "answered": 4764,
+            "correct": 4674,
+            "errors": 90,
+            "silent": 1191,
+            "coverage": 0.8,
+            "risk": 0.018891687657430732
+          },
+          "majority": {
+            "n": 5955,
+            "answered": 4764,
+            "correct": 2177,
+            "errors": 2587,
+            "silent": 1191,
+            "coverage": 0.8,
+            "risk": 0.5430310663308144
+          }
+        },
+        "target": {
+          "alana02": {
+            "n": 5955,
+            "answered": 5137,
+            "correct": 5059,
+            "errors": 78,
+            "silent": 818,
+            "coverage": 0.8626364399664148,
+            "risk": 0.015183959509441309
+          },
+          "alana02_best": {
+            "n": 5955,
+            "answered": 5137,
+            "correct": 5061,
+            "errors": 76,
+            "silent": 818,
+            "coverage": 0.8626364399664148,
+            "risk": 0.014794627214327428
+          },
+          "alana02_nolobo": {
+            "n": 5955,
+            "answered": 5137,
+            "correct": 4944,
+            "errors": 193,
+            "silent": 818,
+            "coverage": 0.8626364399664148,
+            "risk": 0.037570566478489394
+          },
+          "alana02_single_tree": {
+            "n": 5955,
+            "answered": 5137,
+            "correct": 5036,
+            "errors": 101,
+            "silent": 818,
+            "coverage": 0.8626364399664148,
+            "risk": 0.019661280903250925
+          },
+          "alana02_lookup": {
+            "n": 5955,
+            "answered": 5137,
+            "correct": 4924,
+            "errors": 213,
+            "silent": 818,
+            "coverage": 0.8626364399664148,
+            "risk": 0.04146388942962819
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5955,
+            "answered": 5137,
+            "correct": 4963,
+            "errors": 174,
+            "silent": 818,
+            "coverage": 0.8626364399664148,
+            "risk": 0.03387190967490753
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5955,
+            "answered": 5137,
+            "correct": 5029,
+            "errors": 108,
+            "silent": 818,
+            "coverage": 0.8626364399664148,
+            "risk": 0.021023943936149505
+          },
+          "alana02_shuffled": {
+            "n": 5955,
+            "answered": 5137,
+            "correct": 2341,
+            "errors": 2796,
+            "silent": 818,
+            "coverage": 0.8626364399664148,
+            "risk": 0.5442865485692038
+          },
+          "perceptron": {
+            "n": 5955,
+            "answered": 5137,
+            "correct": 5016,
+            "errors": 121,
+            "silent": 818,
+            "coverage": 0.8626364399664148,
+            "risk": 0.023554603854389723
+          },
+          "majority": {
+            "n": 5955,
+            "answered": 5137,
+            "correct": 2364,
+            "errors": 2773,
+            "silent": 818,
+            "coverage": 0.8626364399664148,
+            "risk": 0.5398092271753941
+          }
+        },
+        "90": {
+          "alana02": {
+            "n": 5955,
+            "answered": 5360,
+            "correct": 5243,
+            "errors": 117,
+            "silent": 595,
+            "coverage": 0.9000839630562553,
+            "risk": 0.021828358208955224
+          },
+          "alana02_best": {
+            "n": 5955,
+            "answered": 5360,
+            "correct": 5245,
+            "errors": 115,
+            "silent": 595,
+            "coverage": 0.9000839630562553,
+            "risk": 0.021455223880597014
+          },
+          "alana02_nolobo": {
+            "n": 5955,
+            "answered": 5360,
+            "correct": 5118,
+            "errors": 242,
+            "silent": 595,
+            "coverage": 0.9000839630562553,
+            "risk": 0.045149253731343285
+          },
+          "alana02_single_tree": {
+            "n": 5955,
+            "answered": 5360,
+            "correct": 5217,
+            "errors": 143,
+            "silent": 595,
+            "coverage": 0.9000839630562553,
+            "risk": 0.02667910447761194
+          },
+          "alana02_lookup": {
+            "n": 5955,
+            "answered": 5360,
+            "correct": 5115,
+            "errors": 245,
+            "silent": 595,
+            "coverage": 0.9000839630562553,
+            "risk": 0.0457089552238806
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5955,
+            "answered": 5360,
+            "correct": 5160,
+            "errors": 200,
+            "silent": 595,
+            "coverage": 0.9000839630562553,
+            "risk": 0.03731343283582089
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5955,
+            "answered": 5360,
+            "correct": 5195,
+            "errors": 165,
+            "silent": 595,
+            "coverage": 0.9000839630562553,
+            "risk": 0.030783582089552237
+          },
+          "alana02_shuffled": {
+            "n": 5955,
+            "answered": 5360,
+            "correct": 2434,
+            "errors": 2926,
+            "silent": 595,
+            "coverage": 0.9000839630562553,
+            "risk": 0.5458955223880597
+          },
+          "perceptron": {
+            "n": 5955,
+            "answered": 5360,
+            "correct": 5198,
+            "errors": 162,
+            "silent": 595,
+            "coverage": 0.9000839630562553,
+            "risk": 0.030223880597014925
+          },
+          "majority": {
+            "n": 5955,
+            "answered": 5360,
+            "correct": 2467,
+            "errors": 2893,
+            "silent": 595,
+            "coverage": 0.9000839630562553,
+            "risk": 0.5397388059701492
+          }
+        },
+        "95": {
+          "alana02": {
+            "n": 5955,
+            "answered": 5657,
+            "correct": 5446,
+            "errors": 211,
+            "silent": 298,
+            "coverage": 0.9499580184718723,
+            "risk": 0.037298921689941665
+          },
+          "alana02_best": {
+            "n": 5955,
+            "answered": 5657,
+            "correct": 5439,
+            "errors": 218,
+            "silent": 298,
+            "coverage": 0.9499580184718723,
+            "risk": 0.038536326674916035
+          },
+          "alana02_nolobo": {
+            "n": 5955,
+            "answered": 5657,
+            "correct": 5327,
+            "errors": 330,
+            "silent": 298,
+            "coverage": 0.9499580184718723,
+            "risk": 0.05833480643450592
+          },
+          "alana02_single_tree": {
+            "n": 5955,
+            "answered": 5657,
+            "correct": 5405,
+            "errors": 252,
+            "silent": 298,
+            "coverage": 0.9499580184718723,
+            "risk": 0.04454657945907725
+          },
+          "alana02_lookup": {
+            "n": 5955,
+            "answered": 5657,
+            "correct": 5344,
+            "errors": 313,
+            "silent": 298,
+            "coverage": 0.9499580184718723,
+            "risk": 0.05532968004242531
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5955,
+            "answered": 5657,
+            "correct": 5415,
+            "errors": 242,
+            "silent": 298,
+            "coverage": 0.9499580184718723,
+            "risk": 0.04277885805197101
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5955,
+            "answered": 5657,
+            "correct": 5358,
+            "errors": 299,
+            "silent": 298,
+            "coverage": 0.9499580184718723,
+            "risk": 0.05285487007247658
+          },
+          "alana02_shuffled": {
+            "n": 5955,
+            "answered": 5657,
+            "correct": 2584,
+            "errors": 3073,
+            "silent": 298,
+            "coverage": 0.9499580184718723,
+            "risk": 0.5432207884037475
+          },
+          "perceptron": {
+            "n": 5955,
+            "answered": 5657,
+            "correct": 5396,
+            "errors": 261,
+            "silent": 298,
+            "coverage": 0.9499580184718723,
+            "risk": 0.046137528725472866
+          },
+          "majority": {
+            "n": 5955,
+            "answered": 5657,
+            "correct": 2610,
+            "errors": 3047,
+            "silent": 298,
+            "coverage": 0.9499580184718723,
+            "risk": 0.5386247127452714
+          }
+        },
+        "100": {
+          "alana02": {
+            "n": 5955,
+            "answered": 5955,
+            "correct": 5602,
+            "errors": 353,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.05927791771620487
+          },
+          "alana02_best": {
+            "n": 5955,
+            "answered": 5955,
+            "correct": 5602,
+            "errors": 353,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.05927791771620487
+          },
+          "alana02_nolobo": {
+            "n": 5955,
+            "answered": 5955,
+            "correct": 5496,
+            "errors": 459,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.07707808564231738
+          },
+          "alana02_single_tree": {
+            "n": 5955,
+            "answered": 5955,
+            "correct": 5547,
+            "errors": 408,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.06851385390428212
+          },
+          "alana02_lookup": {
+            "n": 5955,
+            "answered": 5955,
+            "correct": 5481,
+            "errors": 474,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.07959697732997481
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 5955,
+            "answered": 5955,
+            "correct": 5602,
+            "errors": 353,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.05927791771620487
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 5955,
+            "answered": 5955,
+            "correct": 5481,
+            "errors": 474,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.07959697732997481
+          },
+          "alana02_shuffled": {
+            "n": 5955,
+            "answered": 5955,
+            "correct": 2742,
+            "errors": 3213,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.5395465994962216
+          },
+          "perceptron": {
+            "n": 5955,
+            "answered": 5955,
+            "correct": 5564,
+            "errors": 391,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.0656591099916037
+          },
+          "majority": {
+            "n": 5955,
+            "answered": 5955,
+            "correct": 2760,
+            "errors": 3195,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.5365239294710328
+          }
+        }
+      },
+      "unseen_next": {
+        "n": 1001,
+        "k": 863,
+        "matched": {
+          "alana02": {
+            "n": 1001,
+            "answered": 863,
+            "correct": 772,
+            "errors": 91,
+            "silent": 138,
+            "coverage": 0.8621378621378621,
+            "risk": 0.10544611819235226
+          },
+          "alana02_best": {
+            "n": 1001,
+            "answered": 863,
+            "correct": 762,
+            "errors": 101,
+            "silent": 138,
+            "coverage": 0.8621378621378621,
+            "risk": 0.11703360370799537
+          },
+          "alana02_nolobo": {
+            "n": 1001,
+            "answered": 863,
+            "correct": 702,
+            "errors": 161,
+            "silent": 138,
+            "coverage": 0.8621378621378621,
+            "risk": 0.186558516801854
+          },
+          "alana02_single_tree": {
+            "n": 1001,
+            "answered": 863,
+            "correct": 762,
+            "errors": 101,
+            "silent": 138,
+            "coverage": 0.8621378621378621,
+            "risk": 0.11703360370799537
+          },
+          "alana02_lookup": {
+            "n": 1001,
+            "answered": 863,
+            "correct": 722,
+            "errors": 141,
+            "silent": 138,
+            "coverage": 0.8621378621378621,
+            "risk": 0.1633835457705678
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 1001,
+            "answered": 863,
+            "correct": 738,
+            "errors": 125,
+            "silent": 138,
+            "coverage": 0.8621378621378621,
+            "risk": 0.14484356894553882
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 1001,
+            "answered": 863,
+            "correct": 744,
+            "errors": 119,
+            "silent": 138,
+            "coverage": 0.8621378621378621,
+            "risk": 0.13789107763615296
+          },
+          "alana02_shuffled": {
+            "n": 1001,
+            "answered": 863,
+            "correct": 385,
+            "errors": 478,
+            "silent": 138,
+            "coverage": 0.8621378621378621,
+            "risk": 0.5538818076477404
+          },
+          "perceptron": {
+            "n": 1001,
+            "answered": 863,
+            "correct": 771,
+            "errors": 92,
+            "silent": 138,
+            "coverage": 0.8621378621378621,
+            "risk": 0.10660486674391657
+          },
+          "majority": {
+            "n": 1001,
+            "answered": 863,
+            "correct": 401,
+            "errors": 462,
+            "silent": 138,
+            "coverage": 0.8621378621378621,
+            "risk": 0.5353418308227115
+          }
+        },
+        "full": {
+          "alana02": {
+            "n": 1001,
+            "answered": 1001,
+            "correct": 848,
+            "errors": 153,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.15284715284715283
+          },
+          "alana02_best": {
+            "n": 1001,
+            "answered": 1001,
+            "correct": 848,
+            "errors": 153,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.15284715284715283
+          },
+          "alana02_nolobo": {
+            "n": 1001,
+            "answered": 1001,
+            "correct": 783,
+            "errors": 218,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.2177822177822178
+          },
+          "alana02_single_tree": {
+            "n": 1001,
+            "answered": 1001,
+            "correct": 829,
+            "errors": 172,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.17182817182817184
+          },
+          "alana02_lookup": {
+            "n": 1001,
+            "answered": 1001,
+            "correct": 807,
+            "errors": 194,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.1938061938061938
+          },
+          "alana02_pred_lookup_rank": {
+            "n": 1001,
+            "answered": 1001,
+            "correct": 848,
+            "errors": 153,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.15284715284715283
+          },
+          "lookup_pred_alana02_rank": {
+            "n": 1001,
+            "answered": 1001,
+            "correct": 807,
+            "errors": 194,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.1938061938061938
+          },
+          "alana02_shuffled": {
+            "n": 1001,
+            "answered": 1001,
+            "correct": 461,
+            "errors": 540,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.5394605394605395
+          },
+          "perceptron": {
+            "n": 1001,
+            "answered": 1001,
+            "correct": 861,
+            "errors": 140,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.13986013986013987
+          },
+          "majority": {
+            "n": 1001,
+            "answered": 1001,
+            "correct": 466,
+            "errors": 535,
+            "silent": 0,
+            "coverage": 1.0,
+            "risk": 0.5344655344655345
+          }
+        }
+      },
+      "perceptron_same_questions": {
+        "n": 5137,
+        "answered": 5137,
+        "correct": 5031,
+        "errors": 106,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.020634611641035625
+      },
+      "overrides": {
+        "total": 197,
+        "fixed": 150,
+        "broken": 29,
+        "both_wrong": 18
+      },
+      "bootstrap_sentences": {
+        "clusters": 1463,
+        "replicates": 2000,
+        "diff_pp_mean": 0.793637870434518,
+        "diff_pp_median": 0.7931901721803056,
+        "diff_pp_ci95": [
+          0.4938443108411365,
+          1.0993748283667473
+        ],
+        "prob_alana_better": 1.0,
+        "prob_alana_le_eq": 1.0,
+        "alana_risk_ci95_pct": [
+          1.1862103334286918,
+          1.925658741919741
+        ],
+        "perc_risk_ci95_pct": [
+          1.9283033736001056,
+          2.8094358919737563
+        ],
+        "seconds": 2.614686000000802
+      },
+      "bootstrap_documents": {
+        "clusters": 155,
+        "replicates": 2000,
+        "diff_pp_mean": 0.77869177195168,
+        "diff_pp_median": 0.7743625996972358,
+        "diff_pp_ci95": [
+          0.39292426218495047,
+          1.162360238310991
+        ],
+        "prob_alana_better": 1.0,
+        "prob_alana_le_eq": 1.0,
+        "alana_risk_ci95_pct": [
+          1.1402571071399323,
+          1.9800170288581185
+        ],
+        "perc_risk_ci95_pct": [
+          1.8022419915667978,
+          2.899195171494319
+        ],
+        "seconds": 1.6492327000014484
+      },
+      "leave_one_group_out": {
+        "groups": 155,
+        "alana_risk_min": 0.014364423455332545,
+        "alana_risk_max": 0.015460852329038653,
+        "perc_risk_min": 0.02232760324046631,
+        "perc_risk_max": 0.023894154818325436,
+        "diff_pp_min": 0.7319704346311493,
+        "diff_pp_max": 0.8899118211464428
+      },
+      "timings": {
+        "alana02_infer_s": 4.9010149000096135,
+        "alana02_us_per_query": 823.0083795146286,
+        "perceptron_infer_s": 0.09656989999348298,
+        "perceptron_us_per_query": 16.21660789143291,
+        "keep_all_systems_ms": 20.006099992315285,
+        "bootstrap_total_s": 4.26391870000225
+      }
+    }
+  },
+  "combined": {
+    "regression_gsd_ancora": {
+      "splits": [
+        "gsd",
+        "ancora"
+      ],
+      "n": 7175,
+      "answered": 6189,
+      "alana02_errors": 106,
+      "alana02_risk": 0.01712716109226046,
+      "perceptron_errors": 136,
+      "perceptron_risk": 0.021974470835353047,
+      "diff_pp": 0.4847309743092585,
+      "bootstrap_sentences_pooled": {
+        "clusters": 1872,
+        "replicates": 2000,
+        "diff_pp_mean": 0.5225106334701037,
+        "diff_pp_median": 0.5233513607980933,
+        "diff_pp_ci95": [
+          0.2761959698741316,
+          0.7645105087489947
+        ],
+        "prob_alana_better": 1.0,
+        "prob_alana_le_eq": 1.0,
+        "alana_risk_ci95_pct": [
+          1.3362745958625062,
+          2.0654238770119457
+        ],
+        "perc_risk_ci95_pct": [
+          1.8222459164087574,
+          2.6119353690352654
+        ],
+        "seconds": 5.454299400007585
+      }
+    },
+    "confirmation_pud_ancora_dev": {
+      "splits": [
+        "pud",
+        "ancora_dev"
+      ],
+      "n": 8483,
+      "answered": 7318,
+      "alana02_errors": 95,
+      "alana02_risk": 0.012981688986061765,
+      "perceptron_errors": 152,
+      "perceptron_risk": 0.020770702377698826,
+      "diff_pp": 0.7789013391637061,
+      "bootstrap_sentences_pooled": {
+        "clusters": 2345,
+        "replicates": 2000,
+        "diff_pp_mean": 0.771001958465036,
+        "diff_pp_median": 0.7682809857871858,
+        "diff_pp_ci95": [
+          0.5412089005931447,
+          1.0131629029441307
+        ],
+        "prob_alana_better": 1.0,
+        "prob_alana_le_eq": 1.0,
+        "alana_risk_ci95_pct": [
+          1.0235694579939807,
+          1.5565454728811488
+        ],
+        "perc_risk_ci95_pct": [
+          1.733913896972208,
+          2.385346332277416
+        ],
+        "seconds": 8.512192500013043
+      }
+    },
+    "all_four": {
+      "splits": [
+        "gsd",
+        "ancora",
+        "pud",
+        "ancora_dev"
+      ],
+      "n": 15658,
+      "answered": 13507,
+      "alana02_errors": 201,
+      "alana02_risk": 0.014881172725253572,
+      "perceptron_errors": 288,
+      "perceptron_risk": 0.02132227733767676,
+      "diff_pp": 0.6441104612423186,
+      "bootstrap_sentences_pooled": {
+        "clusters": 4217,
+        "replicates": 2000,
+        "diff_pp_mean": 0.655502639210252,
+        "diff_pp_median": 0.653401694354567,
+        "diff_pp_ci95": [
+          0.4797587248723765,
+          0.830173996718784
+        ],
+        "prob_alana_better": 1.0,
+        "prob_alana_le_eq": 1.0,
+        "alana_risk_ci95_pct": [
+          1.2552756099669384,
+          1.6907817966569532
+        ],
+        "perc_risk_ci95_pct": [
+          1.8766141721474976,
+          2.3830652827894663
+        ],
+        "seconds": 17.930187999998452
+      }
+    }
+  },
+  "scale": [
+    {
+      "samples": 1000,
+      "addresses": 5407,
+      "mem_train_ms": 19.660600009956397,
+      "us_per_query": 650.0179687236596,
+      "rounds": [
+        [
+          19.660600009956397,
+          648.0769530980979
+        ],
+        [
+          28.09490000072401,
+          867.7781249843974
+        ],
+        [
+          18.546000006608665,
+          650.0179687236596
+        ]
+      ]
+    },
+    {
+      "samples": 4000,
+      "addresses": 14859,
+      "mem_train_ms": 79.98300000326708,
+      "us_per_query": 756.1437499816748,
+      "rounds": [
+        [
+          79.98300000326708,
+          805.6097656208294
+        ],
+        [
+          358.8478000019677,
+          537.4550781311882
+        ],
+        [
+          67.94359999184962,
+          756.1437499816748
+        ]
+      ]
+    },
+    {
+      "samples": 16000,
+      "addresses": 38173,
+      "mem_train_ms": 698.9984999963781,
+      "us_per_query": 1384.1171875128566,
+      "rounds": [
+        [
+          681.5787000086857,
+          1295.7925781051927
+        ],
+        [
+          1249.6917999960715,
+          1384.1171875128566
+        ],
+        [
+          698.9984999963781,
+          1586.396874984075
+        ]
+      ]
+    },
+    {
+      "samples": 38347,
+      "addresses": 68010,
+      "mem_train_ms": 1514.985899993917,
+      "us_per_query": 861.2562500047716,
+      "rounds": [
+        [
+          1789.929199992912,
+          944.5437499948639
+        ],
+        [
+          1514.985899993917,
+          861.2562500047716
+        ],
+        [
+          1214.000499996473,
+          616.6058593635171
+        ]
+      ]
+    }
+  ]
+}

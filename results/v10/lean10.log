@@ -1,0 +1,8 @@
+'Alana10.purchaseConservesTotalMoney' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.guardedPurchaseConservesTotalMoney' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.guardedPurchaseNonNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.atomicSwapInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.simulatorNonMutating' depends on axioms: [propext]
+'Alana10.contradictionGuardPreservesState' depends on axioms: [propext]
+'Alana10.programCommitteeSoundness' depends on axioms: [propext, Quot.sound]
+'Alana10.microOpEngineLinearWork' depends on axioms: [propext, Quot.sound]

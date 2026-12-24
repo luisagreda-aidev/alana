@@ -1,0 +1,18 @@
+{
+  "corpus": "ru_syntagrus",
+  "version": "0.6.1",
+  "train_bytes": 4610492, "test_bytes": 1638554, "train_blocks": 24, "test_docs": 11,
+  "train_sha256": "d78db4e6a53643adfd6de4d40136c652249cb1970acbcc542d76eacd2526a18d", "test_sha256": "3647d06bdeb9810e2a97d89c0a9d8ffa8441ab267ee73487664eabb7776e9c8f",
+  "compact_entries": 7455601, "compact_mem_mb": 113.751, "bytes_per_occupied_entry": 16.00, "alana_file_mb": 113.751,
+  "alana06": {"bpb": 1.24916, "bpb_sel80_pre": 0.84904, "top1_acc_all": 0.70329, "top1_acc_sel80_pre": 0.80334, "bpb_sel80_retro": 0.78642, "top1_acc_sel80_retro": 0.80892, "hc80_acc": 0.99825, "bps": 23362.0, "us_per_byte": 42.805, "avg_comps_per_byte": 2616.9, "core_flops_per_byte": 0, "train_secs": 119.69},
+  "alana06_ob": {"bpb": null, "bps": 0.0, "train_secs": 0.00},
+  "alana06_noep": {"bpb": 1.26147},
+  "alana06_nolobo": {"bpb": 5.00990},
+  "kn6": {"bpb": 1.66754, "bps": 3280714.8, "train_secs": 0.95},
+  "mixer_offline": {"bpb": 1.24978, "bpb_sel80_pre": 0.84460, "top1_acc_sel80_pre": 0.79390, "bpb_sel80_retro": 0.76025, "bps": 58985.1, "train_secs": 43.02},
+  "paq_online": {"bpb": 1.22718, "bpb_sel80_pre": 0.82574, "top1_acc_sel80_pre": 0.79606, "bpb_sel80_retro": 0.75439, "bps": 65762.2},
+  "boot_vs_kn6": {"diff": 0.41035, "lo": 0.37429, "hi": 0.42651, "p": 1.0000},
+  "boot_vs_mixer_off": {"diff": 0.00141, "lo": -0.00557, "hi": 0.01177, "p": 0.6245},
+  "boot_vs_paq_online": {"diff": -0.01992, "lo": -0.02407, "hi": -0.01076, "p": 0.0000},
+  "boot_vs_noep": {"diff": 0.01216, "lo": 0.00954, "hi": 0.01386, "p": 1.0000}
+}

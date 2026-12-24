@@ -1,0 +1,13 @@
+[package]
+name = "alana11"
+version = "0.11.0"
+edition = "2021"
+description = "ALANA 0.11 Camino A: 0-FLOPs Encyclopedic Discourse Planner, Bounded Pure-Integer KB Retriever, and Verified Copy-Gated Multi-Sentence Realizer"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = false

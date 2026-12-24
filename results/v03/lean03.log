@@ -1,0 +1,13 @@
+'Alana03.exactCellLobo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.dynSlotLoboExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.dynTopologyLoboExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.schemaLocality' depends on axioms: [propext, Quot.sound]
+'Alana03.tabulaRasaValid' does not depend on any axioms
+'Alana03.growStep_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.growLoop_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.pruneStep_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.pruneLoop_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.neurogenesisEndToEndBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.treeBoundedWork' depends on axioms: [propext, Quot.sound]
+'Alana03.boundedQueryWork03' depends on axioms: [propext, Quot.sound]
+'Alana03.trustLtUnit' depends on axioms: [propext, Classical.choice, Quot.sound]

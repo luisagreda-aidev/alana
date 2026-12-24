@@ -1,0 +1,77 @@
+=== ALANA 0.7 — LOCK VERIFIED, STARTING TRAINING (TRAIN ONLY) ===
+Trained Stage A/B/C in 2390 ms | Stage B Spanish induction: 360/360 train Q&A | indexed_evals=7560 vs naive_evals=71280 (9.43x speedup)
+Dev calibration selected low_margin_threshold = 0 (dev utility 225.00)
+
+=== SUITE 1: ASTRA 48 ADVERSARIAL ORDER-SWAP PAIRS + 12 POSITIVE CONTROLS ===
+  Recency-Entity           | pair-both=24/48 ( 50.0%) | query=48/96 | err=48 | abst=0 | us/turn=8.27
+  Lexical-Search           | pair-both=24/48 ( 50.0%) | query=48/96 | err=48 | abst=0 | us/turn=14.50
+  ALANA-0.7-OracleEvents   | pair-both=48/48 (100.0%) | query=96/96 | err=0 | abst=0 | us/turn=1.07
+  ALANA-0.7-FreeText       | pair-both=48/48 (100.0%) | query=96/96 | err=0 | abst=0 | us/turn=40.68
+  ALANA-0.7-NoCommittee    | pair-both=48/48 (100.0%) | query=96/96 | err=0 | abst=0 | us/turn=44.75
+  Positive controls (12): OracleEvents=12/12 | FreeText=12/12
+
+=== SUITE 2: HELD-OUT NATURAL SPANISH BENCHMARK (600 PAIRS / 1,200 QUERIES, 2 DOMAINS) ===
+  Recency-Entity           | PairBoth=228/600 ( 38.0% [ 34.0,  41.7]) | DomA=114/300 DomB=114/300 | Chg=178/400 Prs= 50/200 | Q= 626/1200 | SelPrec= 52.2% Abst=0 Err=574
+  Lexical-Search           | PairBoth=246/600 ( 41.0% [ 37.2,  44.8]) | DomA=126/300 DomB=120/300 | Chg= 96/400 Prs=150/200 | Q= 570/1200 | SelPrec= 47.5% Abst=0 Err=630
+  ALANA-0.7-OracleEvents   | PairBoth=600/600 (100.0% [100.0, 100.0]) | DomA=300/300 DomB=300/300 | Chg=400/400 Prs=200/200 | Q=1200/1200 | SelPrec=100.0% Abst=0 Err=0
+  ALANA-0.7-FreeText       | PairBoth=563/600 ( 93.8% [ 91.8,  95.7]) | DomA=279/300 DomB=284/300 | Chg=387/400 Prs=176/200 | Q=1153/1200 | SelPrec= 96.1% Abst=0 Err=47
+  ALANA-0.7-NoCommittee    | PairBoth=563/600 ( 93.8% [ 91.8,  95.7]) | DomA=279/300 DomB=284/300 | Chg=387/400 Prs=176/200 | Q=1153/1200 | SelPrec= 96.1% Abst=0 Err=47
+
+  --- Story-Clustered Paired Bootstrap (2,000 replicates, Pair-Both Advantage pp) ---
+  FreeText vs Recency-Entity (ALL 600): +55.78 pp (95% CI [+51.50, +60.00], P>0=1.0000)
+  FreeText vs Lexical-Search (ALL 600): +52.79 pp (95% CI [+48.00, +57.67], P>0=1.0000)
+  FreeText vs Recency-Entity (Dom A):   +55.06 pp (95% CI [+48.67, +61.00])
+  FreeText vs Recency-Entity (Dom B):   +56.66 pp (95% CI [+51.00, +62.00])
+  OracleEvents vs FreeText (NL gap):    +6.16 pp (95% CI [+4.33, +8.17])
+  FreeText vs NoCommittee (ALL 600):    +0.00 pp (95% CI [+0.00, +0.00])
+
+  --- Honest Per-Category Breakdown (OracleEvents vs FreeText vs Recency) ---
+  multihop_before          | tot= 32 | Oracle= 32 (100.0%) | FreeText= 32 (100.0%) | NoComm= 32 | Recency=  0 | Lexical=  0
+  multihop_carry_drop      | tot= 34 | Oracle= 34 (100.0%) | FreeText= 34 (100.0%) | NoComm= 34 | Recency=  0 | Lexical=  0
+  negation_revoke          | tot= 66 | Oracle= 66 (100.0%) | FreeText= 64 ( 97.0%) | NoComm= 64 | Recency=  0 | Lexical=  0
+  order_swap_first         | tot= 68 | Oracle= 68 (100.0%) | FreeText= 68 (100.0%) | NoComm= 68 | Recency=  0 | Lexical= 16
+  order_swap_now           | tot= 68 | Oracle= 68 (100.0%) | FreeText= 68 (100.0%) | NoComm= 68 | Recency= 68 | Lexical= 46
+  preserve_distractor      | tot= 50 | Oracle= 50 (100.0%) | FreeText= 50 (100.0%) | NoComm= 50 | Recency= 50 | Lexical= 50
+  preserve_modal_rumor     | tot= 50 | Oracle= 50 (100.0%) | FreeText= 26 ( 52.0%) | NoComm= 26 | Recency=  0 | Lexical= 50
+  preserve_nonmatch_neg    | tot= 50 | Oracle= 50 (100.0%) | FreeText= 50 (100.0%) | NoComm= 50 | Recency=  0 | Lexical= 50
+  preserve_unanswerable    | tot= 50 | Oracle= 50 (100.0%) | FreeText= 50 (100.0%) | NoComm= 50 | Recency=  0 | Lexical=  0
+  retro_correct            | tot= 66 | Oracle= 66 (100.0%) | FreeText= 55 ( 83.3%) | NoComm= 55 | Recency= 66 | Lexical= 34
+  transfer_3arg            | tot= 44 | Oracle= 44 (100.0%) | FreeText= 44 (100.0%) | NoComm= 44 | Recency= 44 | Lexical=  0
+  transfer_hard_inv        | tot= 22 | Oracle= 22 (100.0%) | FreeText= 22 (100.0%) | NoComm= 22 | Recency=  0 | Lexical=  0
+
+=== SUITE 2B: O(1) SCALING BENCHMARK (128 / 512 / 2,048 / 8,192 TOKENS) ===
+   128 tok (~   20 turns) | Oracle:  0.22 us/turn (max_ops= 7, both=24/24) | FreeText:  34.00 us/turn (max_ops=64, both= 0/24) | Recency:  1.01 us/turn | Lexical:   4.83 us/turn
+   512 tok (~   78 turns) | Oracle:  0.07 us/turn (max_ops= 7, both=24/24) | FreeText:  36.14 us/turn (max_ops=64, both= 0/24) | Recency:  0.89 us/turn | Lexical:   6.37 us/turn
+  2048 tok (~  310 turns) | Oracle:  0.03 us/turn (max_ops= 7, both=24/24) | FreeText:  37.01 us/turn (max_ops=64, both= 0/24) | Recency:  0.31 us/turn | Lexical:   5.32 us/turn
+  8192 tok (~ 1237 turns) | Oracle:  0.01 us/turn (max_ops= 7, both=24/24) | FreeText:  36.46 us/turn (max_ops=64, both= 0/24) | Recency:  0.50 us/turn | Lexical:   5.50 us/turn
+
+=== SUITE 3A: NATURAL SPANISH ACTIVE DOUBT (6 STRICTLY UNSEEN VERBS, 120 TEST STORIES) ===
+  verb=marcho     (MoveFollow) | turns=0 [unbranched] | Ignore=10/10/ 0 | Blanket= 0/ 9/11 | Comm=10/10/ 0 | AfterClarify=10/10/ 0
+  verb=levanto    (PickUp    ) | turns=1 [SetFact,PickUp] | Ignore=10/ 0/10 | Blanket=10/ 0/10 | Comm=10/ 4/ 6 | AfterClarify=16/ 4/ 0
+  verb=abandono   (DropFreeze) | turns=1 [DropFreeze] | Ignore=10/10/ 0 | Blanket= 4/10/ 6 | Comm=10/10/ 0 | AfterClarify=10/10/ 0
+  verb=cedio      (Transfer  ) | turns=1 [Transfer] | Ignore=10/10/ 0 | Blanket= 9/ 2/ 9 | Comm=10/ 2/ 8 | AfterClarify=18/ 2/ 0
+  verb=custodia   (SetFact   ) | turns=1 [SetFact,PickUp] | Ignore=10/10/ 0 | Blanket= 8/ 4/ 8 | Comm=10/ 4/ 6 | AfterClarify=16/ 4/ 0
+  verb=examino    (Skip      ) | turns=1 [Skip,DropFreeze] | Ignore=20/ 0/ 0 | Blanket=11/ 0/ 9 | Comm=18/ 0/ 2 | AfterClarify=20/ 0/ 0
+
+=== SUITE 4: STANDARD ENGLISH bAbI QA1 / QA2 / QA3 (3,000 OFFICIAL TEST QUESTIONS) ===
+  Indexed induction (QA1+QA2 train, 0 support IDs): 2000/2000 | indexed_evals=19692 vs naive_evals=62400 (3.17x speedup) | rules=13
+  QA1 (n=1000) | FullState=1000/1000 (max_ops=3) | LastMentioned= 527 | NoFollow=1000 | OnlyNow=1000
+  QA2 (n=1000) | FullState=1000/1000 (max_ops=9) | LastMentioned= 399 | NoFollow= 680 | OnlyNow=1000
+  QA3 (n=1000) | FullState=1000/1000 (max_ops=9) | LastMentioned= 140 | NoFollow=  57 | OnlyNow=  31
+
+=== SUITE 3B: bAbI 13-PREDICATE ACTIVE DOUBT RECOVERY (3,000 TEST QUERIES EACH) ===
+  discarded the            (DropFreeze) | turns=1 | Ignore=2966/ 34/  0 | Blanket=1777/  0/1223 | Comm=2782/  0/ 218 | After=3000/  0/  0
+  dropped the              (DropFreeze) | turns=2 | Ignore=2961/ 39/  0 | Blanket=1816/  0/1184 | Comm=2799/  0/ 201 | After=3000/  0/  0
+  got the                  (PickUp    ) | turns=1 | Ignore=2700/116/184 | Blanket=1621/  0/1379 | Comm=2573/  0/ 427 | After=3000/  0/  0
+  grabbed the              (PickUp    ) | turns=2 | Ignore=2661/146/193 | Blanket=1575/  0/1425 | Comm=2510/  0/ 490 | After=3000/  0/  0
+  journeyed to the         (MoveFollow) | turns=1 | Ignore=2278/399/323 | Blanket= 508/  0/2492 | Comm=2278/  0/ 722 | After=3000/  0/  0
+  left the                 (DropFreeze) | turns=2 | Ignore=2948/ 52/  0 | Blanket=1745/  0/1255 | Comm=2757/  0/ 243 | After=3000/  0/  0
+  moved to the             (MoveFollow) | turns=1 | Ignore=2246/439/315 | Blanket= 547/  0/2453 | Comm=2246/  0/ 754 | After=3000/  0/  0
+  picked up the            (PickUp    ) | turns=2 | Ignore=2650/136/214 | Blanket=1558/  0/1442 | Comm=2518/  0/ 482 | After=3000/  0/  0
+  put down the             (DropFreeze) | turns=2 | Ignore=2966/ 34/  0 | Blanket=1836/  0/1164 | Comm=2799/  0/ 201 | After=3000/  0/  0
+  took the                 (PickUp    ) | turns=1 | Ignore=2709/123/168 | Blanket=1623/  0/1377 | Comm=2585/  0/ 415 | After=3000/  0/  0
+  travelled to the         (MoveFollow) | turns=1 | Ignore=2233/437/330 | Blanket= 526/  0/2474 | Comm=2233/  0/ 767 | After=3000/  0/  0
+  went back to the         (MoveFollow) | turns=1 | Ignore=2254/419/327 | Blanket= 540/  0/2460 | Comm=2254/  0/ 746 | After=3000/  0/  0
+  went to the              (MoveFollow) | turns=1 | Ignore=2286/401/313 | Blanket= 563/  0/2437 | Comm=2286/  0/ 714 | After=3000/  0/  0
+
+Saved full benchmark results to C:\Users\luisa\Documents\ALANA\resultados\v07\resultados_v07.json

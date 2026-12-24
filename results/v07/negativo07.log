@@ -1,0 +1,50 @@
+=== neg_order_swap_equal (EXPECTED REJECTION, rc=1) ===
+'Alana07.stateDistinguishesOrderSwapNow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.stateDistinguishesOrderSwapFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.strictO1TurnWork' depends on axioms: [propext, Quot.sound]
+'Alana07.carryFollowPropagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.dropFreezeDetaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.negationPreservesHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.committeeConditionalSoundness' depends on axioms: [propext, Quot.sound]
+'Alana07.committeeReviseSoundness' depends on axioms: [propext, Quot.sound]
+'Alana07.incompleteSearchGuard' depends on axioms: [propext]
+C:\Users\luisa\AppData\Local\Temp\tmptafx77gr.lean:203:177: error: Tactic `decide` proved that the proposition
+  (Alana07.setFact (Alana07.setFact Alana07.emptyWorld 1 10) 1 20).histNow 1 =
+    (Alana07.setFact (Alana07.setFact Alana07.emptyWorld 1 20) 1 10).histNow 1
+is false
+
+
+
+=== neg_incomplete_answers (EXPECTED REJECTION, rc=1) ===
+'Alana07.stateDistinguishesOrderSwapNow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.stateDistinguishesOrderSwapFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.strictO1TurnWork' depends on axioms: [propext, Quot.sound]
+'Alana07.carryFollowPropagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.dropFreezeDetaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.negationPreservesHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.committeeConditionalSoundness' depends on axioms: [propext, Quot.sound]
+'Alana07.committeeReviseSoundness' depends on axioms: [propext, Quot.sound]
+'Alana07.incompleteSearchGuard' depends on axioms: [propext]
+C:\Users\luisa\AppData\Local\Temp\tmp1x_07xb4.lean:203:144: error: Tactic `decide` proved that the proposition
+  (Alana07.safeDecide { live := [1], searchIncomplete := true } fun x => some true) = some true
+is false
+
+
+
+=== neg_drop_still_moves (EXPECTED REJECTION, rc=1) ===
+'Alana07.stateDistinguishesOrderSwapNow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.stateDistinguishesOrderSwapFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.strictO1TurnWork' depends on axioms: [propext, Quot.sound]
+'Alana07.carryFollowPropagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.dropFreezeDetaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.negationPreservesHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana07.committeeConditionalSoundness' depends on axioms: [propext, Quot.sound]
+'Alana07.committeeReviseSoundness' depends on axioms: [propext, Quot.sound]
+'Alana07.incompleteSearchGuard' depends on axioms: [propext]
+C:\Users\luisa\AppData\Local\Temp\tmpztwpt9dd.lean:203:155: error: Tactic `decide` proved that the proposition
+  (Alana07.moveFollow (Alana07.dropFreeze (Alana07.pickUp (Alana07.moveFollow Alana07.emptyWorld 1 5) 1 2) 1 2) 1 9).pos
+      2 =
+    some 9
+is false
+
+

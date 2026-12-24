@@ -1,0 +1,22 @@
+{
+  "corpus": "pycode",
+  "model": "ByteGPT-4L-192d-fp32",
+  "params": 1850496,
+  "model_fp32_mb": 7.059,
+  "flops_per_byte": 4094208,
+  "train_bytes": 9596468,
+  "train_steps": 1200,
+  "tokens_seen": 4915200,
+  "train_secs": 747.12,
+  "splits": {
+    "pycode": {
+      "eval_bytes": 250014,
+      "bpb": 2.10514,
+      "bpb_sel80": 1.53285,
+      "us_per_byte_1core_ar": 10775.92,
+      "us_per_byte_1core_chunk": 84.19,
+      "bps_1core_ar": 92.8,
+      "bps_1core_chunk": 11878.3
+    }
+  }
+}

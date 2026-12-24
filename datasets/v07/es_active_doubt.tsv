@@ -1,0 +1,120 @@
+marcho	MoveFollow	0	true	Valeria fue a la azotea. || Bruno fue al auditorio. || Valeria marchó hacia la biblioteca.	Valeria	biblioteca
+marcho	MoveFollow	1	false	Héctor fue al garaje. || Claudia fue al laboratorio. || Héctor marchó hacia el comedor.	Claudia	laboratorio
+marcho	MoveFollow	2	true	Natalia fue a la biblioteca. || Félix fue a la cafetería. || Natalia marchó hacia el vestíbulo.	Natalia	vestíbulo
+marcho	MoveFollow	3	false	Bruno fue al comedor. || Daniela fue a la azotea. || Bruno marchó hacia el auditorio.	Daniela	azotea
+marcho	MoveFollow	4	true	Claudia fue al vestíbulo. || Samuel fue al garaje. || Claudia marchó hacia el laboratorio.	Claudia	laboratorio
+marcho	MoveFollow	5	false	Félix fue al auditorio. || Sofía fue a la biblioteca. || Félix marchó hacia la cafetería.	Sofía	biblioteca
+marcho	MoveFollow	6	true	Daniela fue al laboratorio. || Tomás fue al comedor. || Daniela marchó hacia la azotea.	Daniela	azotea
+marcho	MoveFollow	7	false	Samuel fue a la cafetería. || Beatriz fue al vestíbulo. || Samuel marchó hacia el garaje.	Beatriz	vestíbulo
+marcho	MoveFollow	8	true	Sofía fue a la azotea. || Marcos fue al auditorio. || Sofía marchó hacia la biblioteca.	Sofía	biblioteca
+marcho	MoveFollow	9	false	Tomás fue al garaje. || Valeria fue al laboratorio. || Tomás marchó hacia el comedor.	Valeria	laboratorio
+marcho	MoveFollow	10	true	Beatriz fue a la biblioteca. || Héctor fue a la cafetería. || Beatriz marchó hacia el vestíbulo.	Beatriz	vestíbulo
+marcho	MoveFollow	11	false	Marcos fue al comedor. || Natalia fue a la azotea. || Marcos marchó hacia el auditorio.	Natalia	azotea
+marcho	MoveFollow	12	true	Valeria fue al vestíbulo. || Bruno fue al garaje. || Valeria marchó hacia el laboratorio.	Valeria	laboratorio
+marcho	MoveFollow	13	false	Héctor fue al auditorio. || Claudia fue a la biblioteca. || Héctor marchó hacia la cafetería.	Claudia	biblioteca
+marcho	MoveFollow	14	true	Natalia fue al laboratorio. || Félix fue al comedor. || Natalia marchó hacia la azotea.	Natalia	azotea
+marcho	MoveFollow	15	false	Bruno fue a la cafetería. || Daniela fue al vestíbulo. || Bruno marchó hacia el garaje.	Daniela	vestíbulo
+marcho	MoveFollow	16	true	Claudia fue a la azotea. || Samuel fue al auditorio. || Claudia marchó hacia la biblioteca.	Claudia	biblioteca
+marcho	MoveFollow	17	false	Félix fue al garaje. || Sofía fue al laboratorio. || Félix marchó hacia el comedor.	Sofía	laboratorio
+marcho	MoveFollow	18	true	Daniela fue a la biblioteca. || Tomás fue a la cafetería. || Daniela marchó hacia el vestíbulo.	Daniela	vestíbulo
+marcho	MoveFollow	19	false	Samuel fue al comedor. || Beatriz fue a la azotea. || Samuel marchó hacia el auditorio.	Beatriz	azotea
+levanto	PickUp	0	true	Héctor fue al garaje. || Claudia tiene el maletín. || Héctor levantó la factura. || Héctor fue al comedor.	factura	comedor
+levanto	PickUp	1	false	Natalia fue a la biblioteca. || Félix tiene el paquete. || Natalia levantó la credencial. || Natalia fue al vestíbulo.	paquete	Félix
+levanto	PickUp	2	true	Bruno fue al comedor. || Daniela tiene el informe. || Bruno levantó el contrato. || Bruno fue al auditorio.	contrato	auditorio
+levanto	PickUp	3	false	Claudia fue al vestíbulo. || Samuel tiene el expediente. || Claudia levantó el teclado. || Claudia fue al laboratorio.	expediente	Samuel
+levanto	PickUp	4	true	Félix fue al auditorio. || Sofía tiene el portátil. || Félix levantó el maletín. || Félix fue a la cafetería.	maletín	cafetería
+levanto	PickUp	5	false	Daniela fue al laboratorio. || Tomás tiene el proyector. || Daniela levantó el paquete. || Daniela fue a la azotea.	proyector	Tomás
+levanto	PickUp	6	true	Samuel fue a la cafetería. || Beatriz tiene la factura. || Samuel levantó el informe. || Samuel fue al garaje.	informe	garaje
+levanto	PickUp	7	false	Sofía fue a la azotea. || Marcos tiene la credencial. || Sofía levantó el expediente. || Sofía fue a la biblioteca.	credencial	Marcos
+levanto	PickUp	8	true	Tomás fue al garaje. || Valeria tiene el contrato. || Tomás levantó el portátil. || Tomás fue al comedor.	portátil	comedor
+levanto	PickUp	9	false	Beatriz fue a la biblioteca. || Héctor tiene el teclado. || Beatriz levantó el proyector. || Beatriz fue al vestíbulo.	teclado	Héctor
+levanto	PickUp	10	true	Marcos fue al comedor. || Natalia tiene el maletín. || Marcos levantó la factura. || Marcos fue al auditorio.	factura	auditorio
+levanto	PickUp	11	false	Valeria fue al vestíbulo. || Bruno tiene el paquete. || Valeria levantó la credencial. || Valeria fue al laboratorio.	paquete	Bruno
+levanto	PickUp	12	true	Héctor fue al auditorio. || Claudia tiene el informe. || Héctor levantó el contrato. || Héctor fue a la cafetería.	contrato	cafetería
+levanto	PickUp	13	false	Natalia fue al laboratorio. || Félix tiene el expediente. || Natalia levantó el teclado. || Natalia fue a la azotea.	expediente	Félix
+levanto	PickUp	14	true	Bruno fue a la cafetería. || Daniela tiene el portátil. || Bruno levantó el maletín. || Bruno fue al garaje.	maletín	garaje
+levanto	PickUp	15	false	Claudia fue a la azotea. || Samuel tiene el proyector. || Claudia levantó el paquete. || Claudia fue a la biblioteca.	proyector	Samuel
+levanto	PickUp	16	true	Félix fue al garaje. || Sofía tiene la factura. || Félix levantó el informe. || Félix fue al comedor.	informe	comedor
+levanto	PickUp	17	false	Daniela fue a la biblioteca. || Tomás tiene la credencial. || Daniela levantó el expediente. || Daniela fue al vestíbulo.	credencial	Tomás
+levanto	PickUp	18	true	Samuel fue al comedor. || Beatriz tiene el contrato. || Samuel levantó el portátil. || Samuel fue al auditorio.	portátil	auditorio
+levanto	PickUp	19	false	Sofía fue al vestíbulo. || Marcos tiene el teclado. || Sofía levantó el proyector. || Sofía fue al laboratorio.	teclado	Marcos
+abandono	DropFreeze	0	true	Natalia fue a la biblioteca. || Natalia recogió la credencial. || Natalia fue al vestíbulo. || Natalia abandonó la credencial. || Natalia fue a la cafetería.	credencial	vestíbulo
+abandono	DropFreeze	1	false	Bruno fue al comedor. || Bruno recogió el contrato. || Bruno fue al auditorio. || Bruno abandonó el contrato. || Bruno fue a la azotea.	Bruno	azotea
+abandono	DropFreeze	2	true	Claudia fue al vestíbulo. || Claudia recogió el teclado. || Claudia fue al laboratorio. || Claudia abandonó el teclado. || Claudia fue al garaje.	teclado	laboratorio
+abandono	DropFreeze	3	false	Félix fue al auditorio. || Félix recogió el maletín. || Félix fue a la cafetería. || Félix abandonó el maletín. || Félix fue a la biblioteca.	Félix	biblioteca
+abandono	DropFreeze	4	true	Daniela fue al laboratorio. || Daniela recogió el paquete. || Daniela fue a la azotea. || Daniela abandonó el paquete. || Daniela fue al comedor.	paquete	azotea
+abandono	DropFreeze	5	false	Samuel fue a la cafetería. || Samuel recogió el informe. || Samuel fue al garaje. || Samuel abandonó el informe. || Samuel fue al vestíbulo.	Samuel	vestíbulo
+abandono	DropFreeze	6	true	Sofía fue a la azotea. || Sofía recogió el expediente. || Sofía fue a la biblioteca. || Sofía abandonó el expediente. || Sofía fue al auditorio.	expediente	biblioteca
+abandono	DropFreeze	7	false	Tomás fue al garaje. || Tomás recogió el portátil. || Tomás fue al comedor. || Tomás abandonó el portátil. || Tomás fue al laboratorio.	Tomás	laboratorio
+abandono	DropFreeze	8	true	Beatriz fue a la biblioteca. || Beatriz recogió el proyector. || Beatriz fue al vestíbulo. || Beatriz abandonó el proyector. || Beatriz fue a la cafetería.	proyector	vestíbulo
+abandono	DropFreeze	9	false	Marcos fue al comedor. || Marcos recogió la factura. || Marcos fue al auditorio. || Marcos abandonó la factura. || Marcos fue a la azotea.	Marcos	azotea
+abandono	DropFreeze	10	true	Valeria fue al vestíbulo. || Valeria recogió la credencial. || Valeria fue al laboratorio. || Valeria abandonó la credencial. || Valeria fue al garaje.	credencial	laboratorio
+abandono	DropFreeze	11	false	Héctor fue al auditorio. || Héctor recogió el contrato. || Héctor fue a la cafetería. || Héctor abandonó el contrato. || Héctor fue a la biblioteca.	Héctor	biblioteca
+abandono	DropFreeze	12	true	Natalia fue al laboratorio. || Natalia recogió el teclado. || Natalia fue a la azotea. || Natalia abandonó el teclado. || Natalia fue al comedor.	teclado	azotea
+abandono	DropFreeze	13	false	Bruno fue a la cafetería. || Bruno recogió el maletín. || Bruno fue al garaje. || Bruno abandonó el maletín. || Bruno fue al vestíbulo.	Bruno	vestíbulo
+abandono	DropFreeze	14	true	Claudia fue a la azotea. || Claudia recogió el paquete. || Claudia fue a la biblioteca. || Claudia abandonó el paquete. || Claudia fue al auditorio.	paquete	biblioteca
+abandono	DropFreeze	15	false	Félix fue al garaje. || Félix recogió el informe. || Félix fue al comedor. || Félix abandonó el informe. || Félix fue al laboratorio.	Félix	laboratorio
+abandono	DropFreeze	16	true	Daniela fue a la biblioteca. || Daniela recogió el expediente. || Daniela fue al vestíbulo. || Daniela abandonó el expediente. || Daniela fue a la cafetería.	expediente	vestíbulo
+abandono	DropFreeze	17	false	Samuel fue al comedor. || Samuel recogió el portátil. || Samuel fue al auditorio. || Samuel abandonó el portátil. || Samuel fue a la azotea.	Samuel	azotea
+abandono	DropFreeze	18	true	Sofía fue al vestíbulo. || Sofía recogió el proyector. || Sofía fue al laboratorio. || Sofía abandonó el proyector. || Sofía fue al garaje.	proyector	laboratorio
+abandono	DropFreeze	19	false	Tomás fue al auditorio. || Tomás recogió la factura. || Tomás fue a la cafetería. || Tomás abandonó la factura. || Tomás fue a la biblioteca.	Tomás	biblioteca
+cedio	Transfer	0	true	Bruno tiene el contrato. || Daniela tiene el informe. || Bruno cedió el contrato a Daniela.	contrato	Daniela
+cedio	Transfer	1	false	Claudia tiene el teclado. || Samuel tiene el expediente. || Claudia cedió el teclado a Samuel.	expediente	Samuel
+cedio	Transfer	2	true	Félix tiene el maletín. || Sofía tiene el portátil. || Félix cedió el maletín a Sofía.	maletín	Sofía
+cedio	Transfer	3	false	Daniela tiene el paquete. || Tomás tiene el proyector. || Daniela cedió el paquete a Tomás.	proyector	Tomás
+cedio	Transfer	4	true	Samuel tiene el informe. || Beatriz tiene la factura. || Samuel cedió el informe a Beatriz.	informe	Beatriz
+cedio	Transfer	5	false	Sofía tiene el expediente. || Marcos tiene la credencial. || Sofía cedió el expediente a Marcos.	credencial	Marcos
+cedio	Transfer	6	true	Tomás tiene el portátil. || Valeria tiene el contrato. || Tomás cedió el portátil a Valeria.	portátil	Valeria
+cedio	Transfer	7	false	Beatriz tiene el proyector. || Héctor tiene el teclado. || Beatriz cedió el proyector a Héctor.	teclado	Héctor
+cedio	Transfer	8	true	Marcos tiene la factura. || Natalia tiene el maletín. || Marcos cedió la factura a Natalia.	factura	Natalia
+cedio	Transfer	9	false	Valeria tiene la credencial. || Bruno tiene el paquete. || Valeria cedió la credencial a Bruno.	paquete	Bruno
+cedio	Transfer	10	true	Héctor tiene el contrato. || Claudia tiene el informe. || Héctor cedió el contrato a Claudia.	contrato	Claudia
+cedio	Transfer	11	false	Natalia tiene el teclado. || Félix tiene el expediente. || Natalia cedió el teclado a Félix.	expediente	Félix
+cedio	Transfer	12	true	Bruno tiene el maletín. || Daniela tiene el portátil. || Bruno cedió el maletín a Daniela.	maletín	Daniela
+cedio	Transfer	13	false	Claudia tiene el paquete. || Samuel tiene el proyector. || Claudia cedió el paquete a Samuel.	proyector	Samuel
+cedio	Transfer	14	true	Félix tiene el informe. || Sofía tiene la factura. || Félix cedió el informe a Sofía.	informe	Sofía
+cedio	Transfer	15	false	Daniela tiene el expediente. || Tomás tiene la credencial. || Daniela cedió el expediente a Tomás.	credencial	Tomás
+cedio	Transfer	16	true	Samuel tiene el portátil. || Beatriz tiene el contrato. || Samuel cedió el portátil a Beatriz.	portátil	Beatriz
+cedio	Transfer	17	false	Sofía tiene el proyector. || Marcos tiene el teclado. || Sofía cedió el proyector a Marcos.	teclado	Marcos
+cedio	Transfer	18	true	Tomás tiene la factura. || Valeria tiene el maletín. || Tomás cedió la factura a Valeria.	factura	Valeria
+cedio	Transfer	19	false	Beatriz tiene la credencial. || Héctor tiene el paquete. || Beatriz cedió la credencial a Héctor.	paquete	Héctor
+custodia	SetFact	0	true	Claudia tiene el teclado. || Claudia tiene el expediente. || Samuel custodia el teclado.	teclado	Samuel
+custodia	SetFact	1	false	Félix tiene el maletín. || Félix tiene el portátil. || Sofía custodia el maletín.	portátil	Félix
+custodia	SetFact	2	true	Daniela tiene el paquete. || Daniela tiene el proyector. || Tomás custodia el paquete.	paquete	Tomás
+custodia	SetFact	3	false	Samuel tiene el informe. || Samuel tiene la factura. || Beatriz custodia el informe.	factura	Samuel
+custodia	SetFact	4	true	Sofía tiene el expediente. || Sofía tiene la credencial. || Marcos custodia el expediente.	expediente	Marcos
+custodia	SetFact	5	false	Tomás tiene el portátil. || Tomás tiene el contrato. || Valeria custodia el portátil.	contrato	Tomás
+custodia	SetFact	6	true	Beatriz tiene el proyector. || Beatriz tiene el teclado. || Héctor custodia el proyector.	proyector	Héctor
+custodia	SetFact	7	false	Marcos tiene la factura. || Marcos tiene el maletín. || Natalia custodia la factura.	maletín	Marcos
+custodia	SetFact	8	true	Valeria tiene la credencial. || Valeria tiene el paquete. || Bruno custodia la credencial.	credencial	Bruno
+custodia	SetFact	9	false	Héctor tiene el contrato. || Héctor tiene el informe. || Claudia custodia el contrato.	informe	Héctor
+custodia	SetFact	10	true	Natalia tiene el teclado. || Natalia tiene el expediente. || Félix custodia el teclado.	teclado	Félix
+custodia	SetFact	11	false	Bruno tiene el maletín. || Bruno tiene el portátil. || Daniela custodia el maletín.	portátil	Bruno
+custodia	SetFact	12	true	Claudia tiene el paquete. || Claudia tiene el proyector. || Samuel custodia el paquete.	paquete	Samuel
+custodia	SetFact	13	false	Félix tiene el informe. || Félix tiene la factura. || Sofía custodia el informe.	factura	Félix
+custodia	SetFact	14	true	Daniela tiene el expediente. || Daniela tiene la credencial. || Tomás custodia el expediente.	expediente	Tomás
+custodia	SetFact	15	false	Samuel tiene el portátil. || Samuel tiene el contrato. || Beatriz custodia el portátil.	contrato	Samuel
+custodia	SetFact	16	true	Sofía tiene el proyector. || Sofía tiene el teclado. || Marcos custodia el proyector.	proyector	Marcos
+custodia	SetFact	17	false	Tomás tiene la factura. || Tomás tiene el maletín. || Valeria custodia la factura.	maletín	Tomás
+custodia	SetFact	18	true	Beatriz tiene la credencial. || Beatriz tiene el paquete. || Héctor custodia la credencial.	credencial	Héctor
+custodia	SetFact	19	false	Marcos tiene el contrato. || Marcos tiene el informe. || Natalia custodia el contrato.	informe	Marcos
+examino	Skip	0	true	Félix tiene el maletín. || Sofía tiene el portátil. || Sofía examinó el maletín.	maletín	Félix
+examino	Skip	1	false	Daniela tiene el paquete. || Tomás tiene el proyector. || Tomás examinó el paquete.	proyector	Tomás
+examino	Skip	2	true	Samuel tiene el informe. || Beatriz tiene la factura. || Beatriz examinó el informe.	informe	Samuel
+examino	Skip	3	false	Sofía tiene el expediente. || Marcos tiene la credencial. || Marcos examinó el expediente.	credencial	Marcos
+examino	Skip	4	true	Tomás tiene el portátil. || Valeria tiene el contrato. || Valeria examinó el portátil.	portátil	Tomás
+examino	Skip	5	false	Beatriz tiene el proyector. || Héctor tiene el teclado. || Héctor examinó el proyector.	teclado	Héctor
+examino	Skip	6	true	Marcos tiene la factura. || Natalia tiene el maletín. || Natalia examinó la factura.	factura	Marcos
+examino	Skip	7	false	Valeria tiene la credencial. || Bruno tiene el paquete. || Bruno examinó la credencial.	paquete	Bruno
+examino	Skip	8	true	Héctor tiene el contrato. || Claudia tiene el informe. || Claudia examinó el contrato.	contrato	Héctor
+examino	Skip	9	false	Natalia tiene el teclado. || Félix tiene el expediente. || Félix examinó el teclado.	expediente	Félix
+examino	Skip	10	true	Bruno tiene el maletín. || Daniela tiene el portátil. || Daniela examinó el maletín.	maletín	Bruno
+examino	Skip	11	false	Claudia tiene el paquete. || Samuel tiene el proyector. || Samuel examinó el paquete.	proyector	Samuel
+examino	Skip	12	true	Félix tiene el informe. || Sofía tiene la factura. || Sofía examinó el informe.	informe	Félix
+examino	Skip	13	false	Daniela tiene el expediente. || Tomás tiene la credencial. || Tomás examinó el expediente.	credencial	Tomás
+examino	Skip	14	true	Samuel tiene el portátil. || Beatriz tiene el contrato. || Beatriz examinó el portátil.	portátil	Samuel
+examino	Skip	15	false	Sofía tiene el proyector. || Marcos tiene el teclado. || Marcos examinó el proyector.	teclado	Marcos
+examino	Skip	16	true	Tomás tiene la factura. || Valeria tiene el maletín. || Valeria examinó la factura.	factura	Tomás
+examino	Skip	17	false	Beatriz tiene la credencial. || Héctor tiene el paquete. || Héctor examinó la credencial.	paquete	Héctor
+examino	Skip	18	true	Marcos tiene el contrato. || Natalia tiene el informe. || Natalia examinó el contrato.	contrato	Marcos
+examino	Skip	19	false	Valeria tiene el teclado. || Bruno tiene el expediente. || Bruno examinó el teclado.	expediente	Bruno

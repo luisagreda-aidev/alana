@@ -1,0 +1,634 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "train": {
+    "tokens": 382444,
+    "used_tokens": 380399,
+    "sentences": 14187,
+    "repeated": 93,
+    "train_overlap": 0,
+    "groups": 29,
+    "samples": 38347
+  },
+  "sha256": {
+    "train": [
+      "GSD",
+      "train",
+      "81af0ef69a5ec0f9a8b37352057d06fd27a66f1e13f7d926562ea1ff5c335fdb"
+    ],
+    "gsd": [
+      "GSD",
+      "test",
+      "37612cb7cc13eab62e6f95b06504a31f252ecc56acb52a06d142bf872318b872"
+    ],
+    "ancora": [
+      "AnCora",
+      "test",
+      "2a24316503a56e171f07b38cf2ec13c22e3b62a337c6dbf2d9d1a54ada2b012b"
+    ]
+  },
+  "sources": {
+    "es-train-001": 0,
+    "es-train-002": 1,
+    "es-train-003": 2,
+    "es-train-004": 3,
+    "es-train-005": 4,
+    "es-train-006": 5,
+    "es-train-007": 6,
+    "es-train-008": 7,
+    "es-train-009": 8,
+    "es-train-010": 9,
+    "es-train-011": 10,
+    "es-train-012": 11,
+    "es-train-013": 12,
+    "es-train-014": 13,
+    "es-train-015": 14,
+    "es-train-016": 15,
+    "es-train-017": 16,
+    "es-train-018": 17,
+    "es-train-019": 18,
+    "es-train-020": 19,
+    "es-train-021": 20,
+    "es-train-022": 21,
+    "es-train-023": 22,
+    "es-train-024": 23,
+    "es-train-025": 24,
+    "es-train-026": 25,
+    "es-train-027": 26,
+    "es-train-028": 27,
+    "es-train-029": 28
+  },
+  "alana_s": 1.6542907999973977,
+  "perceptron_s": 5.637276000008569,
+  "addresses": 68010,
+  "gz_bytes": 364516,
+  "json_bytes": 2744859,
+  "gsd": {
+    "all": {
+      "alana": {
+        "n": 1215,
+        "answered": 1079,
+        "correct": 1049,
+        "errors": 30,
+        "silent": 136,
+        "coverage": 0.8880658436213992,
+        "risk": 0.027803521779425355
+      },
+      "raw": {
+        "n": 1215,
+        "answered": 1140,
+        "correct": 1100,
+        "errors": 40,
+        "silent": 75,
+        "coverage": 0.9382716049382716,
+        "risk": 0.03508771929824561
+      },
+      "branches": {
+        "n": 1215,
+        "answered": 545,
+        "correct": 532,
+        "errors": 13,
+        "silent": 670,
+        "coverage": 0.448559670781893,
+        "risk": 0.023853211009174258
+      },
+      "shuffled": {
+        "n": 1215,
+        "answered": 122,
+        "correct": 48,
+        "errors": 74,
+        "silent": 1093,
+        "coverage": 0.10041152263374485,
+        "risk": 0.6065573770491803
+      },
+      "perceptron": {
+        "n": 1215,
+        "answered": 1215,
+        "correct": 1140,
+        "errors": 75,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.06172839506172845
+      },
+      "majority": {
+        "n": 1215,
+        "answered": 1215,
+        "correct": 562,
+        "errors": 653,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.5374485596707819
+      },
+      "perceptron_matched": {
+        "n": 1215,
+        "answered": 1079,
+        "correct": 1056,
+        "errors": 23,
+        "silent": 136,
+        "coverage": 0.8880658436213992,
+        "risk": 0.02131603336422616
+      }
+    },
+    "unseen_next": {
+      "alana": {
+        "n": 189,
+        "answered": 138,
+        "correct": 120,
+        "errors": 18,
+        "silent": 51,
+        "coverage": 0.7301587301587301,
+        "risk": 0.13043478260869568
+      },
+      "raw": {
+        "n": 189,
+        "answered": 155,
+        "correct": 133,
+        "errors": 22,
+        "silent": 34,
+        "coverage": 0.8201058201058201,
+        "risk": 0.14193548387096777
+      },
+      "branches": {
+        "n": 189,
+        "answered": 59,
+        "correct": 53,
+        "errors": 6,
+        "silent": 130,
+        "coverage": 0.31216931216931215,
+        "risk": 0.10169491525423724
+      },
+      "shuffled": {
+        "n": 189,
+        "answered": 21,
+        "correct": 9,
+        "errors": 12,
+        "silent": 168,
+        "coverage": 0.1111111111111111,
+        "risk": 0.5714285714285714
+      },
+      "perceptron": {
+        "n": 189,
+        "answered": 189,
+        "correct": 156,
+        "errors": 33,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.17460317460317465
+      },
+      "majority": {
+        "n": 189,
+        "answered": 189,
+        "correct": 87,
+        "errors": 102,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.5396825396825398
+      },
+      "perceptron_matched": {
+        "n": 189,
+        "answered": 138,
+        "correct": 126,
+        "errors": 12,
+        "silent": 51,
+        "coverage": 0.7301587301587301,
+        "risk": 0.08695652173913049
+      }
+    },
+    "sensitive_answers": {
+      "alana": {
+        "n": 61,
+        "answered": 0,
+        "correct": 0,
+        "errors": 0,
+        "silent": 61,
+        "coverage": 0.0,
+        "risk": null
+      },
+      "raw": {
+        "n": 61,
+        "answered": 61,
+        "correct": 51,
+        "errors": 10,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.16393442622950816
+      },
+      "branches": {
+        "n": 61,
+        "answered": 0,
+        "correct": 0,
+        "errors": 0,
+        "silent": 61,
+        "coverage": 0.0,
+        "risk": null
+      },
+      "shuffled": {
+        "n": 61,
+        "answered": 7,
+        "correct": 3,
+        "errors": 4,
+        "silent": 54,
+        "coverage": 0.11475409836065574,
+        "risk": 0.5714285714285714
+      },
+      "perceptron": {
+        "n": 61,
+        "answered": 61,
+        "correct": 42,
+        "errors": 19,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.3114754098360656
+      },
+      "majority": {
+        "n": 61,
+        "answered": 61,
+        "correct": 27,
+        "errors": 34,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.5573770491803278
+      },
+      "perceptron_matched": {
+        "n": 61,
+        "answered": 0,
+        "correct": 0,
+        "errors": 0,
+        "silent": 61,
+        "coverage": 0.0,
+        "risk": null
+      }
+    },
+    "perceptron_same_questions": {
+      "n": 1079,
+      "answered": 1079,
+      "correct": 1041,
+      "errors": 38,
+      "silent": 0,
+      "coverage": 1.0,
+      "risk": 0.03521779425393878
+    },
+    "sensitivity": {
+      "alana": {
+        "groups": 3,
+        "min": 0.026744186046511628,
+        "max": 0.029094827586206896
+      },
+      "raw": {
+        "groups": 3,
+        "min": 0.03197353914002205,
+        "max": 0.0379746835443038
+      },
+      "perceptron_matched": {
+        "groups": 3,
+        "min": 0.01871657754010695,
+        "max": 0.022653721682847898
+      }
+    },
+    "meta": {
+      "tokens": 12002,
+      "used_tokens": 11996,
+      "sentences": 427,
+      "repeated": 1,
+      "train_overlap": 0,
+      "groups": 3,
+      "samples": 1215
+    },
+    "seconds": 0.28206840000348166,
+    "exception_count": {
+      "0": 1111,
+      "2": 14,
+      "1": 89,
+      "3": 1
+    },
+    "changes_to_other_article": 16
+  },
+  "ancora": {
+    "all": {
+      "alana": {
+        "n": 5960,
+        "answered": 5110,
+        "correct": 4990,
+        "errors": 120,
+        "silent": 850,
+        "coverage": 0.8573825503355704,
+        "risk": 0.023483365949119372
+      },
+      "raw": {
+        "n": 5960,
+        "answered": 5459,
+        "correct": 5232,
+        "errors": 227,
+        "silent": 501,
+        "coverage": 0.9159395973154363,
+        "risk": 0.041582707455577905
+      },
+      "branches": {
+        "n": 5960,
+        "answered": 2544,
+        "correct": 2500,
+        "errors": 44,
+        "silent": 3416,
+        "coverage": 0.4268456375838926,
+        "risk": 0.01729559748427678
+      },
+      "shuffled": {
+        "n": 5960,
+        "answered": 627,
+        "correct": 219,
+        "errors": 408,
+        "silent": 5333,
+        "coverage": 0.10520134228187919,
+        "risk": 0.6507177033492824
+      },
+      "perceptron": {
+        "n": 5960,
+        "answered": 5960,
+        "correct": 5572,
+        "errors": 388,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.06510067114093965
+      },
+      "majority": {
+        "n": 5960,
+        "answered": 5960,
+        "correct": 2678,
+        "errors": 3282,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.5506711409395972
+      },
+      "perceptron_matched": {
+        "n": 5960,
+        "answered": 5110,
+        "correct": 4997,
+        "errors": 113,
+        "silent": 850,
+        "coverage": 0.8573825503355704,
+        "risk": 0.022113502935420692
+      }
+    },
+    "unseen_next": {
+      "alana": {
+        "n": 1078,
+        "answered": 779,
+        "correct": 727,
+        "errors": 52,
+        "silent": 299,
+        "coverage": 0.7226345083487941,
+        "risk": 0.06675224646983313
+      },
+      "raw": {
+        "n": 1078,
+        "answered": 893,
+        "correct": 799,
+        "errors": 94,
+        "silent": 185,
+        "coverage": 0.8283858998144712,
+        "risk": 0.10526315789473684
+      },
+      "branches": {
+        "n": 1078,
+        "answered": 361,
+        "correct": 340,
+        "errors": 21,
+        "silent": 717,
+        "coverage": 0.33487940630797774,
+        "risk": 0.05817174515235457
+      },
+      "shuffled": {
+        "n": 1078,
+        "answered": 100,
+        "correct": 41,
+        "errors": 59,
+        "silent": 978,
+        "coverage": 0.09276437847866419,
+        "risk": 0.5900000000000001
+      },
+      "perceptron": {
+        "n": 1078,
+        "answered": 1078,
+        "correct": 963,
+        "errors": 115,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.10667903525046385
+      },
+      "majority": {
+        "n": 1078,
+        "answered": 1078,
+        "correct": 454,
+        "errors": 624,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.5788497217068646
+      },
+      "perceptron_matched": {
+        "n": 1078,
+        "answered": 779,
+        "correct": 744,
+        "errors": 35,
+        "silent": 299,
+        "coverage": 0.7226345083487941,
+        "risk": 0.04492939666238771
+      }
+    },
+    "sensitive_answers": {
+      "alana": {
+        "n": 349,
+        "answered": 0,
+        "correct": 0,
+        "errors": 0,
+        "silent": 349,
+        "coverage": 0.0,
+        "risk": null
+      },
+      "raw": {
+        "n": 349,
+        "answered": 349,
+        "correct": 242,
+        "errors": 107,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.3065902578796562
+      },
+      "branches": {
+        "n": 349,
+        "answered": 0,
+        "correct": 0,
+        "errors": 0,
+        "silent": 349,
+        "coverage": 0.0,
+        "risk": null
+      },
+      "shuffled": {
+        "n": 349,
+        "answered": 36,
+        "correct": 20,
+        "errors": 16,
+        "silent": 313,
+        "coverage": 0.10315186246418338,
+        "risk": 0.4444444444444444
+      },
+      "perceptron": {
+        "n": 349,
+        "answered": 349,
+        "correct": 251,
+        "errors": 98,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.2808022922636103
+      },
+      "majority": {
+        "n": 349,
+        "answered": 349,
+        "correct": 118,
+        "errors": 231,
+        "silent": 0,
+        "coverage": 1.0,
+        "risk": 0.66189111747851
+      },
+      "perceptron_matched": {
+        "n": 349,
+        "answered": 0,
+        "correct": 0,
+        "errors": 0,
+        "silent": 349,
+        "coverage": 0.0,
+        "risk": null
+      }
+    },
+    "perceptron_same_questions": {
+      "n": 5110,
+      "answered": 5110,
+      "correct": 4981,
+      "errors": 129,
+      "silent": 0,
+      "coverage": 1.0,
+      "risk": 0.025244618395303342
+    },
+    "sensitivity": {
+      "alana": {
+        "groups": 168,
+        "min": 0.021713147410358565,
+        "max": 0.023809523809523808
+      },
+      "raw": {
+        "groups": 168,
+        "min": 0.03990303934365094,
+        "max": 0.042122842827982926
+      },
+      "perceptron_matched": {
+        "groups": 168,
+        "min": 0.020717131474103586,
+        "max": 0.022425084342131377
+      }
+    },
+    "meta": {
+      "tokens": 53622,
+      "used_tokens": 53596,
+      "sentences": 1721,
+      "repeated": 8,
+      "train_overlap": 0,
+      "groups": 168,
+      "samples": 5960
+    },
+    "seconds": 1.369358199997805,
+    "exception_count": {
+      "0": 5345,
+      "1": 495,
+      "2": 99,
+      "3": 20,
+      "4": 1
+    },
+    "changes_to_other_article": 90
+  },
+  "scale": [
+    {
+      "samples": 1000,
+      "addresses": 5407,
+      "logical_states": 21628,
+      "train_ms": 61.190199994598515,
+      "us_per_query": 262.2939452976425,
+      "rounds": [
+        [
+          65.53300000086892,
+          262.2939452976425
+        ],
+        [
+          61.190199994598515,
+          220.39863281975158
+        ],
+        [
+          38.97850000066683,
+          271.94472656333346
+        ]
+      ]
+    },
+    {
+      "samples": 4000,
+      "addresses": 14859,
+      "logical_states": 59436,
+      "train_ms": 244.35399999492802,
+      "us_per_query": 258.1214843928592,
+      "rounds": [
+        [
+          185.2632999944035,
+          203.4042968830363
+        ],
+        [
+          668.1348999991314,
+          302.2785156190366
+        ],
+        [
+          244.35399999492802,
+          258.1214843928592
+        ]
+      ]
+    },
+    {
+      "samples": 16000,
+      "addresses": 38173,
+      "logical_states": 152692,
+      "train_ms": 1185.2063999976963,
+      "us_per_query": 229.27734374889042,
+      "rounds": [
+        [
+          1185.2063999976963,
+          222.47207030545724
+        ],
+        [
+          1295.3298000065843,
+          247.6949218817026
+        ],
+        [
+          808.4250999963842,
+          229.27734374889042
+        ]
+      ]
+    },
+    {
+      "samples": 38347,
+      "addresses": 68010,
+      "logical_states": 272040,
+      "train_ms": 2358.022499989602,
+      "us_per_query": 208.65078124643333,
+      "rounds": [
+        [
+          3448.122300003888,
+          208.65078124643333
+        ],
+        [
+          2311.296299987589,
+          211.58750001859516
+        ],
+        [
+          2358.022499989602,
+          205.9828125027252
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "protocol": "ALANA_1_0_HYBRID_COGNITIVE_OS_CAMINO_B",
+  "timestamp_utc": "2026-12-24T01:56:10Z",
+  "host_environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "ollama_version": "0.40.25"
+  },
+  "decoding_params": {
+    "model": "qwen2.5:0.5b",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "redactor_num_ctx": 512,
+    "redactor_num_predict": 64,
+    "open_num_ctx": 2048,
+    "open_num_predict": 256
+  },
+  "ollama_model": {
+    "name": "qwen2.5:0.5b",
+    "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "disk_size_bytes": 397821319,
+    "disk_size_mb": 397.82,
+    "parameter_count": 494032768,
+    "parameter_size_label": "494.03M",
+    "quantization_level": "Q4_K_M",
+    "architecture": "qwen2",
+    "native_context_length": 32768
+  },
+  "locked_files": {
+    "PROTOCOLO_10_OS.md": {
+      "sha256": "0009483208621049718dafecd8c3cea1126c5b4a74665a39b7f2355ff409c95f",
+      "bytes": 9572
+    },
+    "Alana10OS.lean": {
+      "sha256": "3f129163fd746db8685c3846223d717aa5cca0876bcf393e934abef0db7fa337",
+      "bytes": 10093
+    },
+    "verificar_lean10os.py": {
+      "sha256": "b62bdc67cbbdc5cf951908bb7b5a66b718c5a88cc3b66e841089dd21cea5db04",
+      "bytes": 3991
+    },
+    "alana_os/__init__.py": {
+      "sha256": "7e594183fdf8c351af69d25b022827218aed74175a432abb6a14c499d5b34849",
+      "bytes": 755
+    },
+    "alana_os/alana_os.py": {
+      "sha256": "b20762b66ef774c39efd74cad8aeb8b5fddae7cc48f91ab98490b28068437b13",
+      "bytes": 42447
+    },
+    "alana_os/bench_v10_os.py": {
+      "sha256": "654abbde36686c5d4a86340d9dfc975c259366cb2819020c117bde3adf634cef",
+      "bytes": 66232
+    },
+    "alana_os/bridge/Cargo.toml": {
+      "sha256": "08f797b98721b87eeed3134f904a4e20677fe4be9a60f1838af54797f4711808",
+      "bytes": 394
+    },
+    "alana_os/bridge/src/bin/alana08_bridge.rs": {
+      "sha256": "e93ad4917d48873d94c2de7eefdafa45d0f294c43a69ae6533bf91a74a6572f6",
+      "bytes": 8865
+    },
+    "alana_os/bridge/src/bin/alana10_bridge.rs": {
+      "sha256": "9d073562344a9408c05014bb81a198b0fc2bdbf178d7e9dd4e0148f58694be5c",
+      "bytes": 21406
+    },
+    "alana_os/bridge/target/release/alana08_bridge.exe": {
+      "sha256": "bad6dd7b9f452844541778e61b1ec5075eee9a0cd90758a8dc356e68cf210afe",
+      "bytes": 1246208
+    },
+    "alana_os/bridge/target/release/alana10_bridge.exe": {
+      "sha256": "bc7543312c1d57184a005946b68676149edfd0f12c06af4a4ec0c5db278c89cf",
+      "bytes": 1503232
+    },
+    "datos_v07/DATASETS_SHA256.json": {
+      "sha256": "b4dcc09cf1b3e74d694b6f061cb4584440f8de569af18c788a0a964e0112854b",
+      "bytes": 1504
+    },
+    "datos_v07/astra_48.tsv": {
+      "sha256": "83a5871c5f2ecdb4f6e0a907fe8573709974cdf3b66c2d79febb93b7c9735a78",
+      "bytes": 24758
+    },
+    "datos_v07/es_test_600.tsv": {
+      "sha256": "2b205bc5f9cc2fd2f83343cc27ee06b8a6a01ed9503e650929153dea4d949bfe",
+      "bytes": 251641
+    },
+    "resultados/v08/bench_coupled_dialogue.json": {
+      "sha256": "54ddf30cf97e7050ffc0ec9c018929433f6a3a9a116e7dba761debe9a7969e88",
+      "bytes": 19328
+    },
+    "resultados/v10/resultados_v10.json": {
+      "sha256": "9958204ffbaa76a2cff7929973d4f9e43d96d633df9f8ac983f0ac48326fa44f",
+      "bytes": 18843
+    },
+    "resultados/v10_slm_real/resultados_slm_real.json": {
+      "sha256": "b6d0c6a1cd2ec5d5547eac69298b1d5379872b8bd23ceb102161ff62f1567671",
+      "bytes": 54465
+    },
+    "resultados/v10_slm_real/open_ended_probe.json": {
+      "sha256": "a218c44c0e5de745322134eeff98d9e4867d5bbe8ba2133f4c9a2c42c1c1033b",
+      "bytes": 11577
+    }
+  }
+}

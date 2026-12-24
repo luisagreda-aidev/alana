@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: "ALANA: Zero-FLOPs Discrete Circuits, Composable World-State Synthesis, and Verified Hybrid Cognitive Orchestration"
+message: "If you use ALANA, its Lean 4 formal proofs, benchmarks, or reproducible artifacts in your research, please cite this work."
+type: software
+authors:
+  - family-names: "Agreda Gonzalez"
+    given-names: "Luis Eduardo"
+    affiliation: "Independent Researcher, Caracas, Venezuela"
+    orcid: "https://orcid.org/0009-0005-0761-9337"
+repository-code: "https://github.com/luisagreda-aidev/alana"
+url: "https://github.com/luisagreda-aidev/alana"
+abstract: >-
+  ALANA (v0.1-v1.0) is a zero-dependency Rust and WebAssembly architecture
+  unifying weightless zero-FLOPs Leave-One-Block-Out (LOBO) byte-level language
+  modeling, 4.56-byte pure-integer Minimal Perfect Hashing (MPH-4B), O(1)
+  mutable world-state tracking with OOV epistemic framing committees, autonomous
+  6-micro-operation program synthesis and 2-step counterfactual simulation,
+  0-FLOPs copy-gated encyclopedic planning (ALANA 0.11), and verified hybrid
+  cognitive orchestration with mandatory post-generation verification (ALANA 1.0),
+  backed by 93 standalone Lean 4.36.0 proofs (0 Mathlib, 0 sorryAx) and 10
+  pre-evaluation SHA-256 lock manifests.
+keywords:
+  - zero-FLOPs machine learning
+  - weightless neural networks
+  - Leave-One-Block-Out
+  - formal verification
+  - Lean 4
+  - minimal perfect hashing
+  - world-state tracking
+  - program synthesis
+  - hallucination mitigation
+  - hybrid cognitive systems
+  - Rust
+  - WebAssembly
+doi: "10.5281/zenodo.25588514"
+version: "1.0.0"
+date-released: "2026-12-23"
+license: MIT

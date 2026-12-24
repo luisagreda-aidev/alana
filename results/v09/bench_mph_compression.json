@@ -1,0 +1,75 @@
+{
+  "version": "ALANA 0.9b",
+  "core_flops": 0,
+  "codec": "LogLut6_4B_tag16",
+  "ig_threshold": 16,
+  "ig_max_delta": 4,
+  "corpora": [
+  {
+    "corpus": "es_gsd", "train_bytes": 2024059, "train_sha256": "47db2313d1a57b6f24071d61230c644e2924f297a8ce4ddff49a5b9f7440ed2b", "train_blocks": 24, "stride": 7, "sketch_min": 1, "prune_high": 2, "n_trees": 48, "depth": 12,
+    "build_secs": {"lobo_mem": 18.25, "extract": 26.15, "forests": 169.28, "open_addr": 0.34, "mph_4b": 2.97, "mph_4b_ig": 0.79, "total": 568.46},
+    "evaluations": [
+    {
+      "test_name": "es_ancora", "test_sha256": "19ff1c18abd54731b0ee30a50f5523d489b4a281a66463e377df2b9af8c36de9", "test_docs": 168,
+      "open_addr_8b": {"variant": "v0.6.1 Open-Addr 8B", "occupied_entries": 6315496, "pruned_entries": 0, "table_mem_mb": 83.251, "forest_mem_mb": 9.423, "total_mem_mb": 92.674, "bytes_per_occupied_entry": 13.82, "slot_occupancy": 0.5770, "overflow_pct": 0.0000, "test_bytes": 283945, "bpb": 1.90050, "bpb_sel80_pre": 1.35594, "top1_acc_all": 0.59488, "top1_acc_sel80_pre": 0.70295, "hc80_acc": 0.98607, "us_per_byte": 162.462, "bps": 6155.3, "avg_comps_per_byte": 3913.7, "core_flops_per_byte": 0},
+      "mph_4b": {"variant": "ALANA 0.9 MPH-4B", "occupied_entries": 6315496, "pruned_entries": 0, "table_mem_mb": 27.501, "forest_mem_mb": 9.423, "total_mem_mb": 36.924, "bytes_per_occupied_entry": 4.57, "slot_occupancy": 1.0000, "overflow_pct": 0.0042, "test_bytes": 283945, "bpb": 1.90256, "bpb_sel80_pre": 1.35660, "top1_acc_all": 0.59390, "top1_acc_sel80_pre": 0.70231, "hc80_acc": 0.98612, "us_per_byte": 91.560, "bps": 10921.9, "avg_comps_per_byte": 3914.7, "core_flops_per_byte": 0},
+      "mph_4b_ig_pruned": {"variant": "ALANA 0.9 MPH-4B + IG Prune", "occupied_entries": 3283756, "pruned_entries": 3031740, "table_mem_mb": 14.282, "forest_mem_mb": 8.226, "total_mem_mb": 22.508, "bytes_per_occupied_entry": 4.56, "slot_occupancy": 1.0000, "overflow_pct": 0.0041, "test_bytes": 283945, "bpb": 1.91829, "bpb_sel80_pre": 1.36721, "top1_acc_all": 0.59428, "top1_acc_sel80_pre": 0.70136, "hc80_acc": 0.98560, "us_per_byte": 61.423, "bps": 16280.4, "avg_comps_per_byte": 3914.2, "core_flops_per_byte": 0},
+      "sharded_cold": {"hot_tables_plus_forests_mb": 17.069, "lru_cache_mb": 2.001, "total_hot_ram_mb": 19.070, "cold_disk_mb": 5.449, "bpb": 1.91829, "bpb_abs_diff_vs_ram_mph": 0.00000000, "bit_exact_match": true, "lru_hits": 21277572, "lru_misses": 5979998, "lru_hit_rate_pct": 78.06, "us_per_byte": 165.177, "bps": 6054.1},
+      "compression_ratio_mph_vs_open": 3.027,
+      "compression_ratio_ig_vs_open": 5.829,
+      "boot_mph_vs_open": {"diff_bpb": -0.00206, "ci_lo": -0.00257, "ci_hi": -0.00153, "p_mph_better": 0.0000},
+      "boot_ig_vs_open": {"diff_bpb": -0.01782, "ci_lo": -0.01939, "ci_hi": -0.01635, "p_ig_better": 0.0000},
+      "boot_ig_vs_mph": {"diff_bpb": -0.01573, "ci_lo": -0.01741, "ci_hi": -0.01423, "p_ig_better": 0.0000}
+    },
+    {
+      "test_name": "es_coser", "test_sha256": "5c38e22880b30ba8585f9a657a8e07ae9226ffdeecbd4276933383e691a73361", "test_docs": 59,
+      "open_addr_8b": {"variant": "v0.6.1 Open-Addr 8B", "occupied_entries": 6315496, "pruned_entries": 0, "table_mem_mb": 83.251, "forest_mem_mb": 9.423, "total_mem_mb": 92.674, "bytes_per_occupied_entry": 13.82, "slot_occupancy": 0.5770, "overflow_pct": 0.0000, "test_bytes": 33832, "bpb": 2.42938, "bpb_sel80_pre": 1.96172, "top1_acc_all": 0.50310, "top1_acc_sel80_pre": 0.59554, "hc80_acc": 0.97143, "us_per_byte": 170.399, "bps": 5868.6, "avg_comps_per_byte": 3906.0, "core_flops_per_byte": 0},
+      "mph_4b": {"variant": "ALANA 0.9 MPH-4B", "occupied_entries": 6315496, "pruned_entries": 0, "table_mem_mb": 27.501, "forest_mem_mb": 9.423, "total_mem_mb": 36.924, "bytes_per_occupied_entry": 4.57, "slot_occupancy": 1.0000, "overflow_pct": 0.0042, "test_bytes": 33832, "bpb": 2.42851, "bpb_sel80_pre": 1.95847, "top1_acc_all": 0.50251, "top1_acc_sel80_pre": 0.59540, "hc80_acc": 0.97168, "us_per_byte": 57.863, "bps": 17282.3, "avg_comps_per_byte": 3908.2, "core_flops_per_byte": 0},
+      "mph_4b_ig_pruned": {"variant": "ALANA 0.9 MPH-4B + IG Prune", "occupied_entries": 3283756, "pruned_entries": 3031740, "table_mem_mb": 14.282, "forest_mem_mb": 8.226, "total_mem_mb": 22.508, "bytes_per_occupied_entry": 4.56, "slot_occupancy": 1.0000, "overflow_pct": 0.0041, "test_bytes": 33832, "bpb": 2.44570, "bpb_sel80_pre": 1.97846, "top1_acc_all": 0.50310, "top1_acc_sel80_pre": 0.59569, "hc80_acc": 0.97104, "us_per_byte": 57.895, "bps": 17272.6, "avg_comps_per_byte": 3900.2, "core_flops_per_byte": 0},
+      "sharded_cold": {"hot_tables_plus_forests_mb": 17.069, "lru_cache_mb": 2.001, "total_hot_ram_mb": 19.070, "cold_disk_mb": 5.449, "bpb": 2.44570, "bpb_abs_diff_vs_ram_mph": 0.00000000, "bit_exact_match": true, "lru_hits": 2514521, "lru_misses": 733185, "lru_hit_rate_pct": 77.42, "us_per_byte": 619.617, "bps": 1613.9},
+      "compression_ratio_mph_vs_open": 3.027,
+      "compression_ratio_ig_vs_open": 5.829,
+      "boot_mph_vs_open": {"diff_bpb": 0.00089, "ci_lo": -0.00142, "ci_hi": 0.00302, "p_mph_better": 0.7830},
+      "boot_ig_vs_open": {"diff_bpb": -0.01621, "ci_lo": -0.02233, "ci_hi": -0.00996, "p_ig_better": 0.0000},
+      "boot_ig_vs_mph": {"diff_bpb": -0.01726, "ci_lo": -0.02304, "ci_hi": -0.01142, "p_ig_better": 0.0000}
+    }
+    ]
+  },
+  {
+    "corpus": "wikitext2", "train_bytes": 10797148, "train_sha256": "9e9fa1ad55b1c2c95b08e37dd8e653f638fac2c6de904b79e813611eefbc985f", "train_blocks": 24, "stride": 29, "sketch_min": 2, "prune_high": 2, "n_trees": 48, "depth": 12,
+    "build_secs": {"lobo_mem": 157.80, "extract": 240.63, "forests": 92.29, "open_addr": 0.48, "mph_4b": 3.92, "mph_4b_ig": 2.78, "total": 1267.13},
+    "evaluations": [
+    {
+      "test_name": "wikitext2", "test_sha256": "d790b833ef8cf03a90db7bf1271b7520b83c45ce07ba3c1a9699df81e239eca0", "test_docs": 97,
+      "open_addr_8b": {"variant": "v0.6.1 Open-Addr 8B", "occupied_entries": 16836669, "pruned_entries": 0, "table_mem_mb": 254.251, "forest_mem_mb": 7.781, "total_mem_mb": 262.032, "bytes_per_occupied_entry": 15.83, "slot_occupancy": 0.5047, "overflow_pct": 0.0000, "test_bytes": 1256449, "bpb": 1.54151, "bpb_sel80_pre": 0.88100, "top1_acc_all": 0.67711, "top1_acc_sel80_pre": 0.81116, "hc80_acc": 0.99431, "us_per_byte": 47.652, "bps": 20985.6, "avg_comps_per_byte": 3500.2, "core_flops_per_byte": 0},
+      "mph_4b": {"variant": "ALANA 0.9 MPH-4B", "occupied_entries": 16836669, "pruned_entries": 0, "table_mem_mb": 73.374, "forest_mem_mb": 7.781, "total_mem_mb": 81.155, "bytes_per_occupied_entry": 4.57, "slot_occupancy": 1.0000, "overflow_pct": 0.0043, "test_bytes": 1256449, "bpb": 1.54177, "bpb_sel80_pre": 0.88116, "top1_acc_all": 0.67665, "top1_acc_sel80_pre": 0.81075, "hc80_acc": 0.99429, "us_per_byte": 55.531, "bps": 18008.1, "avg_comps_per_byte": 3501.3, "core_flops_per_byte": 0},
+      "mph_4b_ig_pruned": {"variant": "ALANA 0.9 MPH-4B + IG Prune", "occupied_entries": 9051885, "pruned_entries": 7784784, "table_mem_mb": 39.432, "forest_mem_mb": 6.975, "total_mem_mb": 46.406, "bytes_per_occupied_entry": 4.57, "slot_occupancy": 1.0000, "overflow_pct": 0.0045, "test_bytes": 1256449, "bpb": 1.56325, "bpb_sel80_pre": 0.90322, "top1_acc_all": 0.67350, "top1_acc_sel80_pre": 0.80693, "hc80_acc": 0.99399, "us_per_byte": 50.908, "bps": 19643.4, "avg_comps_per_byte": 3591.5, "core_flops_per_byte": 0},
+      "sharded_cold": {"hot_tables_plus_forests_mb": 14.841, "lru_cache_mb": 4.004, "total_hot_ram_mb": 18.845, "cold_disk_mb": 31.578, "bpb": 1.56325, "bpb_abs_diff_vs_ram_mph": 0.00000000, "bit_exact_match": true, "lru_hits": 77296157, "lru_misses": 43319299, "lru_hit_rate_pct": 64.08, "us_per_byte": 242.720, "bps": 4120.0},
+      "compression_ratio_mph_vs_open": 3.465,
+      "compression_ratio_ig_vs_open": 6.448,
+      "boot_mph_vs_open": {"diff_bpb": -0.00026, "ci_lo": -0.00049, "ci_hi": -0.00001, "p_mph_better": 0.0200},
+      "boot_ig_vs_open": {"diff_bpb": -0.02175, "ci_lo": -0.02258, "ci_hi": -0.02095, "p_ig_better": 0.0000},
+      "boot_ig_vs_mph": {"diff_bpb": -0.02147, "ci_lo": -0.02231, "ci_hi": -0.02066, "p_ig_better": 0.0000}
+    }
+    ]
+  },
+  {
+    "corpus": "text8_100m", "train_bytes": 90000000, "train_sha256": "af83e65b7d7aa95dfe2c571da8f3e2d1b0c385f177140a21f3db07520a3ac6f4", "train_blocks": 25, "stride": 197, "sketch_min": 3, "prune_high": 3, "n_trees": 48, "depth": 12,
+    "build_secs": {"lobo_mem": 851.94, "extract": 2493.38, "forests": 166.05, "open_addr": 1.48, "mph_4b": 19.62, "mph_4b_ig": 32.53, "total": 8617.10},
+    "evaluations": [
+    {
+      "test_name": "text8_5m", "test_sha256": "b336f67a7616a0d94ed6cc2049437928aafe01318e76a84abe6918320660f98c", "test_docs": 100,
+      "open_addr_8b": {"variant": "v0.6.1 Open-Addr 8B", "occupied_entries": 46841455, "pruned_entries": 0, "table_mem_mb": 853.251, "forest_mem_mb": 7.515, "total_mem_mb": 860.766, "bytes_per_occupied_entry": 19.10, "slot_occupancy": 0.4187, "overflow_pct": 0.0000, "test_bytes": 5000000, "bpb": 1.55684, "bpb_sel80_pre": 1.03648, "top1_acc_all": 0.65851, "top1_acc_sel80_pre": 0.78136, "hc80_acc": 0.99467, "us_per_byte": 86.298, "bps": 11587.8, "avg_comps_per_byte": 2808.3, "core_flops_per_byte": 0},
+      "mph_4b": {"variant": "ALANA 0.9 MPH-4B", "occupied_entries": 46841455, "pruned_entries": 0, "table_mem_mb": 204.200, "forest_mem_mb": 7.515, "total_mem_mb": 211.714, "bytes_per_occupied_entry": 4.57, "slot_occupancy": 1.0000, "overflow_pct": 0.0043, "test_bytes": 5000000, "bpb": 1.55888, "bpb_sel80_pre": 1.03985, "top1_acc_all": 0.65787, "top1_acc_sel80_pre": 0.78067, "hc80_acc": 0.99463, "us_per_byte": 134.342, "bps": 7443.7, "avg_comps_per_byte": 2816.5, "core_flops_per_byte": 0},
+      "mph_4b_ig_pruned": {"variant": "ALANA 0.9 MPH-4B + IG Prune", "occupied_entries": 33638657, "pruned_entries": 13202798, "table_mem_mb": 146.634, "forest_mem_mb": 6.991, "total_mem_mb": 153.625, "bytes_per_occupied_entry": 4.57, "slot_occupancy": 1.0000, "overflow_pct": 0.0044, "test_bytes": 5000000, "bpb": 1.57764, "bpb_sel80_pre": 1.05779, "top1_acc_all": 0.65584, "top1_acc_sel80_pre": 0.77764, "hc80_acc": 0.99423, "us_per_byte": 116.600, "bps": 8576.3, "avg_comps_per_byte": 2799.8, "core_flops_per_byte": 0},
+      "sharded_cold": null,
+      "compression_ratio_mph_vs_open": 4.179,
+      "compression_ratio_ig_vs_open": 5.819,
+      "boot_mph_vs_open": {"diff_bpb": -0.00205, "ci_lo": -0.00216, "ci_hi": -0.00193, "p_mph_better": 0.0000},
+      "boot_ig_vs_open": {"diff_bpb": -0.02080, "ci_lo": -0.02127, "ci_hi": -0.02032, "p_ig_better": 0.0000},
+      "boot_ig_vs_mph": {"diff_bpb": -0.01874, "ci_lo": -0.01921, "ci_hi": -0.01827, "p_ig_better": 0.0000}
+    }
+    ]
+  }
+  ]
+}

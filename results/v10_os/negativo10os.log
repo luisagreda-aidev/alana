@@ -1,0 +1,34 @@
+=== neg_hallucinated_draft_passes (EXPECTED REJECTION, rc=1) ===
+'Alana10OS.verifierBlocksHallucinatedDraft' depends on axioms: [propext]
+'Alana10OS.verifierEnforcesAbstention' depends on axioms: [propext]
+'Alana10OS.hybridContextCompressionLinear' depends on axioms: [propext, Quot.sound]
+'Alana10OS.epistemicModeDisjoint' depends on axioms: [propext]
+C:\Users\luisa\AppData\Local\Temp\tmp7po_q5en.lean:219:131: error: Tactic `decide` proved that the proposition
+  Alana10OS.verifyOrFallback pktNeg1 "Lo tiene Eva sin cita." badAudit1 = "Lo tiene Eva sin cita."
+is false
+
+
+
+=== neg_abstention_overridden_by_slm (EXPECTED REJECTION, rc=1) ===
+'Alana10OS.verifierBlocksHallucinatedDraft' depends on axioms: [propext]
+'Alana10OS.verifierEnforcesAbstention' depends on axioms: [propext]
+'Alana10OS.hybridContextCompressionLinear' depends on axioms: [propext, Quot.sound]
+'Alana10OS.epistemicModeDisjoint' depends on axioms: [propext]
+C:\Users\luisa\AppData\Local\Temp\tmpa5wlbbua.lean:219:157: error: Tactic `decide` proved that the proposition
+  (Alana10OS.hybridRespond Alana10OS.RouteMode.stateFactual pktNeg2 "Bruno tiene el proyector." okAudit2).text =
+    "Bruno tiene el proyector."
+is false
+
+
+
+=== neg_open_creative_claims_grounded (EXPECTED REJECTION, rc=1) ===
+'Alana10OS.verifierBlocksHallucinatedDraft' depends on axioms: [propext]
+'Alana10OS.verifierEnforcesAbstention' depends on axioms: [propext]
+'Alana10OS.hybridContextCompressionLinear' depends on axioms: [propext, Quot.sound]
+'Alana10OS.epistemicModeDisjoint' depends on axioms: [propext]
+C:\Users\luisa\AppData\Local\Temp\tmp5di_jhhx.lean:219:167: error: Tactic `decide` proved that the proposition
+  (Alana10OS.hybridRespond Alana10OS.RouteMode.openCreativeChat pktNeg3 "Había una vez un pirata." okAudit3).tag =
+    Alana10OS.EpistemicTag.formallyGrounded
+is false
+
+

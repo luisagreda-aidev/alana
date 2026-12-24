@@ -1,0 +1,19 @@
+{
+  "version": "0.6",
+  "locked_before_exam": true,
+  "files_sha256": {
+    "PROTOCOLO_06.md": "33f6f62202e5dfe459ad5c5a4131878291ce50ffa0a90f5a5a8b6b539763fae3",
+    "Alana06.lean": "8df3a8cd76f93a6395624eab149f6ceb47ddc597a68d3349a87b02fa3117003b",
+    "alana06/Cargo.toml": "671536caf546cde5afc67614bef4d429ca64dd61f77e2d23daec983603996f11",
+    "alana06/src/hash_sha.rs": "66e79f7ca796508700a7fffd2c8d12e5e2f42aff591d3e04493a6ab75a4b5aa3",
+    "alana06/src/compact_table.rs": "20f012068b22e0940cdb9e43122a530cf4871d3146655e6ab81a623a78019024",
+    "alana06/src/circuits.rs": "8a21fbc9b13b35e6b89274d6de396382bb932715960c9a4d7e1eeca57c55c3aa",
+    "alana06/src/alana04_core.rs": "73931cfba72648798d0c4520dc8f9315bcc0acdcb03ec0f0f3a4a88e112e8834",
+    "alana06/src/alana06_lm.rs": "866ab5a7053fc4acb1541c1fa455785f9e86a988a6b774dfff3404b2787cb072",
+    "alana06/src/lib.rs": "012ea08a67150ab6a73d76a32b356f9554e6261e966795da5a195d78a34d1711",
+    "alana06/src/main.rs": "c8725e77954a5f2c0e94171d398c1298941dc1307e05e756b00d8abbc2c9f698",
+    "bench_lgbm_v06.py": "cd80425a66aa22b5b3b377184ad5e8765561ed428785fb49df9433e500c1655b",
+    "bench_transformer_v06.py": "c0d43ba9ab8bbd497b73dc706d6a0e088647a7dc009e349dd4f447d44ecb04f2",
+    "datos_v06/DATASETS_SHA256.json": "9e62fcba7e66eb12574cb9b03f29dc57dc3fba2f83a3269f5631faf17530cf51"
+  }
+}

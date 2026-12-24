@@ -1,0 +1,43 @@
+{
+  "title": "ALANA: Zero-FLOPs Discrete Circuits, Composable World-State Synthesis, and Verified Hybrid Cognitive Orchestration — 93 Lean 4 Proofs, 4.56-Byte Minimal Perfect Hashing, and O(1) Multi-Step Reasoning Without GPUs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-23",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Agreda Gonzalez, Luis Eduardo",
+      "affiliation": "Independent Researcher, Caracas, Venezuela",
+      "orcid": "0009-0005-0761-9337"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Zero-FLOPs AI",
+    "Weightless Neural Networks",
+    "Leave-One-Block-Out (LOBO)",
+    "Formal Verification",
+    "Lean 4",
+    "Minimal Perfect Hashing",
+    "Byte-Level Language Modeling",
+    "World-State Tracking",
+    "Program Synthesis",
+    "Hallucination Mitigation",
+    "Hybrid Cognitive OS",
+    "Rust",
+    "WebAssembly"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/luisagreda-aidev/alana",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Complete reproducible Zenodo release bundle: English (alana_paper_en.pdf) and Spanish (alana_paper_es.pdf) compiled PDFs, LaTeX sources, 30 primary-source-verified BibTeX entries, 8 vector PDF + 300-DPI PNG publication figures, deterministic figure generation script (paper/generate_figures.py), 93 standalone Lean 4.36.0 proofs (0 Mathlib, 0 sorryAx, 30 negative controls verified rejected), 7 zero-dependency Rust crates, 10 cryptographic pre-evaluation SHA-256 lock manifests (139/139 files, 0 drift), pretrained SLM benchmark audit logs (SmolLM2-135M & Qwen2.5-0.5B), 242 KB WebAssembly browser demo, and master SHA-256 checksum manifest.",
+  "prereserve_doi": {
+    "doi": "10.5281/zenodo.25588514"
+  }
+}

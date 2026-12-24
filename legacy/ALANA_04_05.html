@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALANA 0.4 + 0.5 — Motor Nativo Rust, Multiescala y Primer LM Generativo Sin Pesos (0 FLOPs)</title>
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-alt: #f0ece3;
+  --ink: #1b2228;
+  --muted: #52606d;
+  --border: #d8d2c5;
+  --accent: #0f5c5c;
+  --accent-soft: #e3f1f0;
+  --warn: #a65400;
+  --warn-soft: #fff2e0;
+  --err: #a12020;
+  --err-soft: #fdecec;
+  --ok: #1b6b3a;
+  --ok-soft: #e6f5ec;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+header.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.25rem;
+}
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h1 {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+  line-height: 1.2;
+}
+.lead {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  max-width: 78ch;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.75rem;
+}
+.kpi {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+.kpi .val {
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.kpi .lbl {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Modern Web Guidance: Single-row scrollable accessible tablist with border-based underline */
+.tabs-shell {
+  margin-top: 1.25rem;
+}
+.tablist {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  scroll-snap-type: inline proximity;
+  scrollbar-width: thin;
+}
+.tablist [role="tab"] {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tablist [role="tab"]:hover { color: var(--ink); }
+.tablist [role="tab"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+.tablist [role="tab"][aria-selected="true"] {
+  color: var(--accent);
+}
+/* WCAG 1.4.1 & Forced Colors safe indicator via border on pseudo-element */
+.tablist [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--accent);
+}
+/* Modern Web Guidance: no padding/border/bg on hidden="until-found" panel element itself */
+.panels-grid {
+  display: grid;
+}
+.panels-grid > [role="tabpanel"] {
+  grid-area: 1 / 1;
+}
+.panel-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  padding: 1.35rem 1.5rem 1.75rem;
+}
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.22rem;
+}
+h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.02rem;
+}
+.note {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin: 0.75rem 0 1.1rem;
+}
+.warn-note {
+  background: var(--warn-soft);
+  border-left: 4px solid var(--warn);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin: 0.75rem 0 1.1rem;
+}
+
+/* Modern Web Guidance: Responsive @container data tables with sticky headers */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 75vh);
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 0.75rem 0 1.25rem;
+}
+.table-wrapper:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+caption {
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+thead th {
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  white-space: nowrap;
+}
+tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--surface);
+  z-index: 1;
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid #ece7dc;
+  font-weight: 700;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid #ece7dc;
+  white-space: nowrap;
+}
+tbody tr:hover td, tbody tr:hover th { background: #faf8f3; }
+.best { font-weight: 800; color: var(--ok); }
+.bad { font-weight: 700; color: var(--err); }
+
+@container (width < 600px) {
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }
+  tr {
+    margin-block-end: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    white-space: normal;
+  }
+  tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--muted);
+  }
+}
+
+/* Modern Web Guidance: Brand-consistent native range slider with fallback */
+.slider-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  margin: 0.75rem 0 1rem;
+}
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.slider-head label { font-weight: 700; }
+.slider-val {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+}
+input[type="range"] {
+  --slider-track-size: 0.5rem;
+  --slider-thumb-size: 1.25rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: #cfc8b8;
+  --slider-fill-color: var(--accent);
+  --slider-thumb-color: var(--accent);
+  --slider-direction: to right;
+  --attr-min: attr(min type(<number>), 0);
+  --attr-max: attr(max type(<number>), 100);
+  --control-value: attr(value type(<number>), 50);
+  --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+@supports not (opacity: progress(1, 0, 100)) {
+  input[type="range"] {
+    --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+  }
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 0;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+input[type="range"]::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+input[type="range"]::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+input[type="range"]::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 0;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--slider-fill-color);
+  outline-offset: 4px;
+}
+
+/* Generation inspector */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.6rem 0 0.9rem;
+}
+.pill-btn {
+  appearance: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pill-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.gen-stage {
+  background: #fcfbf8;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1.9;
+  word-break: break-word;
+}
+.gen-prompt {
+  font-weight: 800;
+  color: var(--ink);
+  background: #e9e4d9;
+  padding: 0.1rem 0.25rem;
+  border-radius: 4px;
+}
+.gen-ch {
+  display: inline;
+  padding: 0.08rem 0.02rem;
+  border-radius: 3px;
+  cursor: default;
+}
+.ch-high { background: #dff4e7; color: #0c3d20; }
+.ch-mid { background: #fff4d6; color: #5c3c00; }
+.ch-low { background: #fde2e2; color: #7a1414; text-decoration: underline wavy #c0392b; }
+
+/* Latency bar visualization */
+.bars {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.75rem 0 1.25rem;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 1fr 110px;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+}
+.bar-track {
+  height: 18px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.bar-fill.py { background: #9b4d3f; }
+.bar-fill.ob { background: #1b6b3a; }
+.bar-fill.perc { background: #6b7280; }
+
+/* Case cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+.card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  background: #fdfcfa;
+}
+.card-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
+}
+.tag-ok { background: var(--ok-soft); color: var(--ok); }
+.tag-ep { background: var(--accent-soft); color: var(--accent); }
+.tag-err { background: var(--err-soft); color: var(--err); }
+.tag-warn { background: var(--warn-soft); color: var(--warn); }
+.ctx-line {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin: 0.25rem 0 0.45rem;
+}
+.meta-line {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0.2rem 0;
+}
+.rule-box {
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--surface-alt);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  word-break: break-word;
+}
+.code-pill {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  background: var(--surface-alt);
+  padding: 0.12rem 0.4rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="eyebrow">ALANA 0.4 + 0.5 · Motor Nativo Rust · 0 FLOPs · Verificado en Lean 4.36</div>
+    <h1>De circuitos locales en Python a un motor nativo sin pesos y el primer LM generativo causal</h1>
+    <p class="lead">
+      Un único binario Rust sin dependencias externas (<code>alana.exe</code>) ataca simultáneamente los tres límites honestos de ALANA 0.3:
+      velocidad nativa (<strong>7.2 µs/consulta</strong> en circuitos <em>oblivious</em> sin ramas), contexto multiescala O(L) con caché episódico acotado,
+      y generación causal byte a byte de texto libre en español (<strong>1.80–1.87 BPB</strong>, venciendo a Kneser-Ney-6 y a un mezclador logístico <code>f64</code>).
+    </p>
+    <div class="kpi-grid" id="hero-kpis"></div>
+  </header>
+
+  <section class="tabs-shell" aria-label="Explorador de resultados ALANA 0.4 y 0.5">
+    <div class="tablist" role="tablist" aria-label="Secciones de ALANA 0.4 y 0.5">
+      <button type="button" role="tab" id="tab-lm" aria-selected="true" tabindex="0">ALANA 0.5 · LM Generativo (BPB)</button>
+      <button type="button" role="tab" id="tab-04" aria-selected="false" tabindex="-1">ALANA 0.4 · 6 Corpus y Velocidad</button>
+      <button type="button" role="tab" id="tab-cases" aria-selected="false" tabindex="-1">Inspector de Casos y Límites</button>
+      <button type="button" role="tab" id="tab-formal" aria-selected="false" tabindex="-1">Lean 4 · Oráculo LOBO · Lock</button>
+    </div>
+
+    <div class="panels-grid">
+      <!-- PANEL 1: ALANA 0.5 LM -->
+      <div role="tabpanel" id="panel-lm" aria-labelledby="tab-lm">
+        <div class="panel-inner">
+          <h2>ALANA 0.5: Modelo de lenguaje causal byte a byte (0 FLOPs, cero pesos)</h2>
+          <p class="note">
+            Entrenado exclusivamente sobre los <strong>2.01 MB</strong> de texto UTF-8 limpio de <code>GSD train</code> (29 bloques) con LOBO exacto
+            y evaluado una sola vez tras sellar <code>LOCK.json</code> sobre <strong>506,326 bytes</strong> inéditos de 4 dominios (<code>GSD test</code>,
+            <code>AnCora test</code>, <code>PUD test</code> y español oral rural <code>COSER</code>).
+          </p>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-lm">
+            <table>
+              <caption id="cap-lm">Bits por Byte (BPB, menor es mejor) en los 4 corpus sellados</caption>
+              <thead>
+                <tr>
+                  <th>Corpus (bytes / docs)</th>
+                  <th>ALANA 0.5 (0 FLOPs)</th>
+                  <th>ALANA 0.5 @80%</th>
+                  <th>0.5 Oblivious (sin ramas)</th>
+                  <th>Sin Episódico</th>
+                  <th>Sin LOBO (colapso)</th>
+                  <th>Kneser-Ney-6 (MKN)</th>
+                  <th>Mezclador f64 (SGD)</th>
+                  <th>IC 95% vs f64 Mixer</th>
+                </tr>
+              </thead>
+              <tbody id="lm-tbody"></tbody>
+            </table>
+          </div>
+
+          <h3>Inspector interactivo de generación libre en español (telemetría de entropía por carácter)</h3>
+          <p class="meta-line">
+            Selecciona una continuación generada realmente por ALANA 0.5 (<code>0 FLOPs</code>, 100% UTF-8 válido) y ajusta el umbral de entropía
+            para ver en qué caracteres el modelo está seguro (verde) y en cuáles señala incertidumbre / abstención (rojo subrayado).
+          </p>
+          <div class="pill-row" id="gen-pills" role="group" aria-label="Prompts generados por ALANA 0.5"></div>
+          <div class="slider-box">
+            <div class="slider-head">
+              <label for="entropy-slider">Umbral de alerta de incertidumbre (bits/byte)</label>
+              <span class="slider-val" id="entropy-readout">2.50 bits/byte</span>
+            </div>
+            <input type="range" id="entropy-slider" min="100" max="450" step="10" value="250" aria-valuetext="2.50 bits por byte">
+            <div class="meta-line" id="gen-stats"></div>
+          </div>
+          <div class="gen-stage" id="gen-stage" aria-live="polite"></div>
+          <p class="warn-note">
+            <strong>Límite honesto de ALANA 0.5:</strong> con solo 2 MB de entrenamiento y memoria causal local+episódica, ALANA 0.5 domina la ortografía UTF-8,
+            las tildes, la morfología y la sintaxis local (superando a Kneser-Ney-6 y a un mezclador logístico <code>f64</code>), pero <strong>todavía no mantiene
+            coherencia temática ni factual de párrafo largo</strong> como un LLM entrenado con miles de millones de tokens.
+          </p>
+        </div>
+      </div>
+
+      <!-- PANEL 2: ALANA 0.4 -->
+      <div role="tabpanel" id="panel-04" aria-labelledby="tab-04" hidden="until-found">
+        <div class="panel-inner">
+          <h2>ALANA 0.4: Circuitos multiescala O(L) en Rust nativo frente a 0.3 y Perceptrón-0.4</h2>
+          <div class="slider-box">
+            <div class="slider-head">
+              <label for="cov-slider">Cobertura selectiva simultánea en los 6 corpus (25,847 ejemplos)</label>
+              <span class="slider-val" id="cov-readout">85%</span>
+            </div>
+            <input type="range" id="cov-slider" min="50" max="100" step="5" value="85" aria-valuetext="85 por ciento de cobertura">
+            <div class="meta-line" id="cov-summary"></div>
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-04">
+            <table>
+              <caption id="cap-04">Errores selectivos en los 6 corpus UD r2.15 al nivel de cobertura seleccionado</caption>
+              <thead>
+                <tr>
+                  <th>Corpus</th>
+                  <th>Respondidos k / n</th>
+                  <th>ALANA 0.4 (24+ep)</th>
+                  <th>0.4 Oblivious (sin ramas)</th>
+                  <th>ALANA 0.3-Rust (16)</th>
+                  <th>Perceptrón-0.4 (24+ep)</th>
+                  <th>Latencia 0.4-ob</th>
+                </tr>
+              </thead>
+              <tbody id="s04-tbody"></tbody>
+            </table>
+          </div>
+
+          <h3>Aceleración real de latencia por consulta (Python 0.3 vs Rust nativo 0.4)</h3>
+          <div class="bars" id="latency-bars"></div>
+          <p class="warn-note">
+            <strong>Nota transparente sobre el caché episódico en 0.4:</strong> en el agregado de los 6 corpus en la cuota bloqueada (<code>k=22,296</code>),
+            la ablación puramente intraoracional <code>ALANA 0.4-noep</code> logró <strong>307 errores (1.38%)</strong> frente a <strong>310 (1.39%)</strong>
+            con el caché episódico de 16 oraciones (y 324 en ALANA 0.3-Rust, 540 en Perceptrón-0.4). El caché episódico sí ayudó en <code>AnCora dev</code>
+            (63 vs 66) y en siglas/entidades repetidas (<code>nyse</code>, <code>komercni banka</code>), mientras en ALANA 0.5 sí produjo una mejora
+            estadísticamente significativa (<code>p=1.000</code>) en los 4 corpus.
+          </p>
+        </div>
+      </div>
+
+      <!-- PANEL 3: CASES -->
+      <div role="tabpanel" id="panel-cases" aria-labelledby="tab-cases" hidden="until-found">
+        <div class="panel-inner">
+          <h2>Inspector mecánico de casos: rescates multiescala, memoria episódica y fallos honestos</h2>
+          <div class="pill-row" id="case-filters" role="group" aria-label="Filtrar casos de ALANA 0.4"></div>
+          <div class="cards" id="case-cards"></div>
+        </div>
+      </div>
+
+      <!-- PANEL 4: FORMAL -->
+      <div role="tabpanel" id="panel-formal" aria-labelledby="tab-formal" hidden="until-found">
+        <div class="panel-inner">
+          <h2>Verificación formal en Lean 4.36, Oráculo LOBO 0.4 y Sellado Pre-Examen</h2>
+          <p class="note">
+            Todas las propiedades estructurales críticas están demostradas en <strong>Lean 4 puro sin Mathlib y con cero <code>sorryAx</code></strong>
+            en <code>Alana04.lean</code>, acompañadas de 3 controles negativos explícitamente rechazados por Lean 4.
+          </p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-lean">
+            <table>
+              <caption id="cap-lean">Teoremas certificados en Alana04.lean y controles de integridad</caption>
+              <thead>
+                <tr>
+                  <th>Teorema / Control</th>
+                  <th>Garantía demostrada</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="formal-tbody"></tbody>
+            </table>
+          </div>
+          <div id="lock-summary" class="meta-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = {"m04": {"lock_sha256": "a5541a4f739a43c8c37a48ba5ae4f36e6be0daf27d77f54dba4bf601322a01c2", "topology_04": ["pal.pal", "pal.suf5", "pal.suf4", "pal.suf3", "pal.suf2", "pal.suf1", "izq.pal+pal.suf3", "izq.pal+pal.suf2", "izq.pal+pal.suf1", "pal.suf3+der.suf3", "pal.suf2+der.suf2", "pal.suf1+der.suf1", "der.suf4", "der.pref1+der.suf1", "der.suf3", "izq.suf2+der.suf2", "der.suf2", "izq.pal+der.suf2", "pal.pal+der2.pal", "pal.suf2+der2.suf2", "der.pal+der2.suf2", "claus.der_conc.suf2", "claus.der_conc.suf3", "pal.suf1+claus.der_conc.suf2"], "train_secs": {"alana04": 14.569, "alana04_ob": 31.191, "alana04_noep": 14.072, "alana03_rust": 5.822, "perc04": 0.123}, "totals": {"n": 25847, "k": 22296, "err_04": 310, "err_04_ob": 383, "err_04_noep": 307, "err_03": 324, "err_perc": 540, "full_err_04": 1440, "full_err_04_ob": 1557, "full_err_04_noep": 1431, "full_err_03": 1450, "full_err_perc": 1663, "ep_n": 3831, "ep_err_04": 288, "ep_err_04_noep": 283, "ep_err_03": 287, "ep_err_perc": 345, "avg_us_04": 39.063, "avg_us_04_ob": 7.23, "avg_us_03": 18.233, "avg_us_perc": 0.604}, "splits": {"gsd": {"n": 1215, "k": 1079, "groups": 3, "err_04": 13, "err_04_ob": 22, "err_04_noep": 12, "err_03": 14, "err_perc": 27, "full_err_04": 56, "full_err_04_ob": 57, "full_err_04_noep": 56, "full_err_03": 53, "full_err_perc": 73, "us_04": 81.922, "us_04_ob": 10.182, "us_03": 33.556, "us_perc": 1.113, "ep_n": 57, "ep_err_04": 6, "ep_err_04_noep": 6, "ep_err_03": 5, "ep_err_perc": 7, "boot_vs_perc": {"clusters": 3, "diff_pp": 1.186, "ci_lo": 0.4451, "ci_hi": 1.5677, "p_better": 1.0}, "boot_vs_03": {"clusters": 3, "diff_pp": 0.0863, "ci_lo": -0.0993, "ci_hi": 0.4451, "p_better": 0.6305}, "curve": [{"cov": 50, "k": 608, "err_04": 2, "err_04_ob": 3, "err_03": 2, "err_perc": 2}, {"cov": 55, "k": 668, "err_04": 2, "err_04_ob": 3, "err_03": 2, "err_perc": 4}, {"cov": 60, "k": 729, "err_04": 3, "err_04_ob": 3, "err_03": 2, "err_perc": 6}, {"cov": 65, "k": 790, "err_04": 3, "err_04_ob": 3, "err_03": 3, "err_perc": 8}, {"cov": 70, "k": 851, "err_04": 4, "err_04_ob": 4, "err_03": 4, "err_perc": 8}, {"cov": 75, "k": 911, "err_04": 4, "err_04_ob": 5, "err_03": 5, "err_perc": 13}, {"cov": 80, "k": 972, "err_04": 5, "err_04_ob": 6, "err_03": 5, "err_perc": 17}, {"cov": 85, "k": 1033, "err_04": 8, "err_04_ob": 13, "err_03": 8, "err_perc": 17}, {"cov": 90, "k": 1094, "err_04": 16, "err_04_ob": 23, "err_03": 17, "err_perc": 29}, {"cov": 95, "k": 1154, "err_04": 32, "err_04_ob": 33, "err_03": 33, "err_perc": 40}, {"cov": 100, "k": 1215, "err_04": 56, "err_04_ob": 57, "err_03": 53, "err_perc": 73}]}, "ancora": {"n": 5960, "k": 5110, "groups": 168, "err_04": 70, "err_04_ob": 84, "err_04_noep": 67, "err_03": 71, "err_perc": 125, "full_err_04": 336, "full_err_04_ob": 363, "full_err_04_noep": 335, "full_err_03": 344, "full_err_perc": 388, "us_04": 53.555, "us_04_ob": 11.995, "us_03": 18.77, "us_perc": 0.501, "ep_n": 1073, "ep_err_04": 69, "ep_err_04_noep": 69, "ep_err_03": 70, "ep_err_perc": 92, "boot_vs_perc": {"clusters": 168, "diff_pp": 1.0976, "ci_lo": 0.7393, "ci_hi": 1.4726, "p_better": 1.0}, "boot_vs_03": {"clusters": 168, "diff_pp": 0.015, "ci_lo": -0.0996, "ci_hi": 0.1111, "p_better": 0.574}, "curve": [{"cov": 50, "k": 2980, "err_04": 6, "err_04_ob": 5, "err_03": 6, "err_perc": 27}, {"cov": 55, "k": 3278, "err_04": 6, "err_04_ob": 7, "err_03": 6, "err_perc": 32}, {"cov": 60, "k": 3576, "err_04": 6, "err_04_ob": 10, "err_03": 6, "err_perc": 40}, {"cov": 65, "k": 3874, "err_04": 7, "err_04_ob": 17, "err_03": 7, "err_perc": 49}, {"cov": 70, "k": 4172, "err_04": 15, "err_04_ob": 22, "err_03": 15, "err_perc": 52}, {"cov": 75, "k": 4470, "err_04": 29, "err_04_ob": 35, "err_03": 30, "err_perc": 63}, {"cov": 80, "k": 4768, "err_04": 48, "err_04_ob": 60, "err_03": 51, "err_perc": 86}, {"cov": 85, "k": 5066, "err_04": 66, "err_04_ob": 80, "err_03": 70, "err_perc": 121}, {"cov": 90, "k": 5364, "err_04": 107, "err_04_ob": 123, "err_03": 114, "err_perc": 172}, {"cov": 95, "k": 5662, "err_04": 183, "err_04_ob": 220, "err_03": 193, "err_perc": 256}, {"cov": 100, "k": 5960, "err_04": 336, "err_04_ob": 363, "err_03": 344, "err_perc": 388}]}, "pud": {"n": 2528, "k": 2181, "groups": 397, "err_04": 17, "err_04_ob": 19, "err_04_noep": 16, "err_03": 17, "err_perc": 25, "full_err_04": 97, "full_err_04_ob": 103, "full_err_04_noep": 94, "full_err_03": 93, "full_err_perc": 113, "us_04": 27.663, "us_04_ob": 7.28, "us_03": 19.717, "us_perc": 0.562, "ep_n": 133, "ep_err_04": 3, "ep_err_04_noep": 3, "ep_err_03": 3, "ep_err_perc": 9, "boot_vs_perc": {"clusters": 382, "diff_pp": 0.3969, "ci_lo": 0.091, "ci_hi": 0.7394, "p_better": 0.996}, "boot_vs_03": {"clusters": 382, "diff_pp": 0.0235, "ci_lo": -0.0948, "ci_hi": 0.1437, "p_better": 0.5015}, "curve": [{"cov": 50, "k": 1264, "err_04": 1, "err_04_ob": 3, "err_03": 2, "err_perc": 8}, {"cov": 55, "k": 1390, "err_04": 1, "err_04_ob": 4, "err_03": 2, "err_perc": 8}, {"cov": 60, "k": 1517, "err_04": 1, "err_04_ob": 4, "err_03": 3, "err_perc": 10}, {"cov": 65, "k": 1643, "err_04": 4, "err_04_ob": 5, "err_03": 5, "err_perc": 12}, {"cov": 70, "k": 1770, "err_04": 6, "err_04_ob": 5, "err_03": 5, "err_perc": 13}, {"cov": 75, "k": 1896, "err_04": 6, "err_04_ob": 5, "err_03": 6, "err_perc": 18}, {"cov": 80, "k": 2022, "err_04": 11, "err_04_ob": 10, "err_03": 13, "err_perc": 18}, {"cov": 85, "k": 2149, "err_04": 16, "err_04_ob": 18, "err_03": 16, "err_perc": 23}, {"cov": 90, "k": 2275, "err_04": 18, "err_04_ob": 20, "err_03": 20, "err_perc": 32}, {"cov": 95, "k": 2402, "err_04": 38, "err_04_ob": 45, "err_03": 37, "err_perc": 62}, {"cov": 100, "k": 2528, "err_04": 97, "err_04_ob": 103, "err_03": 93, "err_perc": 113}]}, "ancora_dev": {"n": 5955, "k": 5137, "groups": 155, "err_04": 63, "err_04_ob": 88, "err_04_noep": 66, "err_03": 71, "err_perc": 127, "full_err_04": 326, "full_err_04_ob": 353, "full_err_04_noep": 320, "full_err_03": 330, "full_err_perc": 381, "us_04": 30.843, "us_04_ob": 5.105, "us_03": 12.852, "us_perc": 0.467, "ep_n": 1138, "ep_err_04": 81, "ep_err_04_noep": 76, "ep_err_03": 80, "ep_err_perc": 100, "boot_vs_perc": {"clusters": 155, "diff_pp": 1.1898, "ci_lo": 0.8549, "ci_hi": 1.5398, "p_better": 1.0}, "boot_vs_03": {"clusters": 155, "diff_pp": 0.1292, "ci_lo": -0.019, "ci_hi": 0.2771, "p_better": 0.943}, "curve": [{"cov": 50, "k": 2978, "err_04": 1, "err_04_ob": 1, "err_03": 1, "err_perc": 18}, {"cov": 55, "k": 3275, "err_04": 1, "err_04_ob": 2, "err_03": 1, "err_perc": 28}, {"cov": 60, "k": 3573, "err_04": 3, "err_04_ob": 3, "err_03": 2, "err_perc": 34}, {"cov": 65, "k": 3871, "err_04": 5, "err_04_ob": 4, "err_03": 3, "err_perc": 41}, {"cov": 70, "k": 4169, "err_04": 12, "err_04_ob": 8, "err_03": 5, "err_perc": 50}, {"cov": 75, "k": 4466, "err_04": 18, "err_04_ob": 19, "err_03": 20, "err_perc": 62}, {"cov": 80, "k": 4764, "err_04": 36, "err_04_ob": 45, "err_03": 40, "err_perc": 88}, {"cov": 85, "k": 5062, "err_04": 58, "err_04_ob": 76, "err_03": 62, "err_perc": 121}, {"cov": 90, "k": 5360, "err_04": 94, "err_04_ob": 128, "err_03": 105, "err_perc": 163}, {"cov": 95, "k": 5657, "err_04": 183, "err_04_ob": 212, "err_03": 184, "err_perc": 251}, {"cov": 100, "k": 5955, "err_04": 326, "err_04_ob": 353, "err_03": 330, "err_perc": 381}]}, "coser": {"n": 423, "k": 365, "groups": 52, "err_04": 7, "err_04_ob": 7, "err_04_noep": 7, "err_03": 7, "err_perc": 15, "full_err_04": 36, "full_err_04_ob": 35, "full_err_04_noep": 36, "full_err_03": 36, "full_err_perc": 43, "us_04": 19.634, "us_04_ob": 4.308, "us_03": 12.341, "us_perc": 0.557, "ep_n": 4, "ep_err_04": 2, "ep_err_04_noep": 2, "ep_err_03": 2, "ep_err_perc": 2, "boot_vs_perc": {"clusters": 38, "diff_pp": 2.1929, "ci_lo": 0.7426, "ci_hi": 4.0123, "p_better": 0.999}, "boot_vs_03": {"clusters": 38, "diff_pp": -0.1678, "ci_lo": -1.2469, "ci_hi": 0.2915, "p_better": 0.0365}, "curve": [{"cov": 50, "k": 212, "err_04": 1, "err_04_ob": 2, "err_03": 0, "err_perc": 4}, {"cov": 55, "k": 233, "err_04": 2, "err_04_ob": 2, "err_03": 1, "err_perc": 7}, {"cov": 60, "k": 254, "err_04": 3, "err_04_ob": 3, "err_03": 2, "err_perc": 8}, {"cov": 65, "k": 275, "err_04": 4, "err_04_ob": 3, "err_03": 2, "err_perc": 9}, {"cov": 70, "k": 296, "err_04": 4, "err_04_ob": 3, "err_03": 5, "err_perc": 10}, {"cov": 75, "k": 317, "err_04": 5, "err_04_ob": 3, "err_03": 5, "err_perc": 10}, {"cov": 80, "k": 338, "err_04": 5, "err_04_ob": 5, "err_03": 5, "err_perc": 11}, {"cov": 85, "k": 360, "err_04": 7, "err_04_ob": 6, "err_03": 7, "err_perc": 15}, {"cov": 90, "k": 381, "err_04": 12, "err_04_ob": 16, "err_03": 12, "err_perc": 21}, {"cov": 95, "k": 402, "err_04": 24, "err_04_ob": 26, "err_03": 26, "err_perc": 29}, {"cov": 100, "k": 423, "err_04": 36, "err_04_ob": 35, "err_03": 36, "err_perc": 43}]}, "ancora_train": {"n": 9766, "k": 8424, "groups": 250, "err_04": 140, "err_04_ob": 163, "err_04_noep": 139, "err_03": 144, "err_perc": 221, "full_err_04": 589, "full_err_04_ob": 646, "full_err_04_noep": 590, "full_err_03": 594, "full_err_perc": 665, "us_04": 20.762, "us_04_ob": 4.509, "us_03": 12.159, "us_perc": 0.424, "ep_n": 1426, "ep_err_04": 127, "ep_err_04_noep": 127, "ep_err_03": 127, "ep_err_perc": 135, "boot_vs_perc": {"clusters": 250, "diff_pp": 0.9524, "ci_lo": 0.6452, "ci_hi": 1.2648, "p_better": 1.0}, "boot_vs_03": {"clusters": 250, "diff_pp": 0.0624, "ci_lo": 0.0, "ci_hi": 0.1317, "p_better": 0.9595}, "curve": [{"cov": 50, "k": 4883, "err_04": 5, "err_04_ob": 8, "err_03": 5, "err_perc": 59}, {"cov": 55, "k": 5371, "err_04": 7, "err_04_ob": 8, "err_03": 8, "err_perc": 70}, {"cov": 60, "k": 5860, "err_04": 11, "err_04_ob": 16, "err_03": 8, "err_perc": 77}, {"cov": 65, "k": 6348, "err_04": 16, "err_04_ob": 23, "err_03": 12, "err_perc": 89}, {"cov": 70, "k": 6836, "err_04": 34, "err_04_ob": 45, "err_03": 29, "err_perc": 104}, {"cov": 75, "k": 7325, "err_04": 65, "err_04_ob": 69, "err_03": 70, "err_perc": 127}, {"cov": 80, "k": 7813, "err_04": 103, "err_04_ob": 105, "err_03": 106, "err_perc": 161}, {"cov": 85, "k": 8301, "err_04": 135, "err_04_ob": 155, "err_03": 136, "err_perc": 204}, {"cov": 90, "k": 8789, "err_04": 179, "err_04_ob": 213, "err_03": 197, "err_perc": 282}, {"cov": 95, "k": 9278, "err_04": 327, "err_04_ob": 369, "err_03": 333, "err_perc": 432}, {"cov": 100, "k": 9766, "err_04": 589, "err_04_ob": 646, "err_03": 594, "err_perc": 665}]}}, "cases": [{"split": "gsd", "cat": 3, "item_id": "es-dev-003-s420:11", "ctx": "importancia de _ habilidad de el", "claus_left": "importancia", "claus_right": "piloto", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "la", "pred_03": "la", "pred_perc": "la", "ans_04": true, "margin_04": 993953, "scores_04": [2245, 996198, 1015, 991], "rule0": "pal.suf3.ventaja=199 > 91 & pal.suf3.ventaja=199 > 172 & pal.suf4.género=99 > 89 & pal.pal.frecuencia=1 <= 1"}, {"split": "gsd", "cat": 2, "item_id": "es-dev-003-s466:7", "ctx": "encuentra entre _ 6 y 8", "claus_left": "entre", "claus_right": "grados", "ep_counts": [0, 0, 0, 0], "gold": "los", "pred_04": "el", "pred_03": "el", "pred_perc": "los", "ans_04": false, "margin_04": 420978, "scores_04": [584087, 52010, 163109, 37281], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=72 > 22 & der.suf2.ventaja=0 <= 104 & der.pal+der2.suf2.apoyos=0 <= 0"}, {"split": "gsd", "cat": 3, "item_id": "es-dev-003-s485:19", "ctx": "barça ante _ celta de vigo", "claus_left": "ante", "claus_right": "<eos>", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "la", "pred_03": "la", "pred_perc": "la", "ans_04": true, "margin_04": 650667, "scores_04": [82631, 733298, 5257, 2241], "rule0": "pal.suf3.ventaja=181 > 91 & pal.suf3.ventaja=181 > 172 & pal.suf4.género=81 <= 89 & pal.suf1.género=90 <= 90"}, {"split": "gsd", "cat": 3, "item_id": "es-dev-003-s497:1", "ctx": "<bos> <bos> _ portavoz de el", "claus_left": "<bos>", "claus_right": "castilla", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "el", "pred_03": "el", "pred_perc": "la", "ans_04": true, "margin_04": 658796, "scores_04": [804887, 146091, 1883, 1630], "rule0": "pal.suf3.ventaja=42 <= 91 & pal.pal.fracción=83 > 22 & der.suf2.ventaja=105 > 104 & der.pal+der2.suf2.ventaja=94 <= 119"}, {"split": "gsd", "cat": 0, "item_id": "es-test-001-s103:1", "ctx": "<bos> <bos> _ joven , cuyo", "claus_left": "<bos>", "claus_right": "nombre", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "la", "pred_03": "el", "pred_perc": "el", "ans_04": false, "margin_04": 50385, "scores_04": [398910, 449295, 1849, 986], "rule0": "pal.suf3.ventaja=89 <= 91 & pal.pal.fracción=44 > 22 & der.suf2.ventaja=0 <= 104 & der.pal+der2.suf2.apoyos=1 > 0"}, {"split": "gsd", "cat": 0, "item_id": "es-test-001-s114:53", "ctx": "que finalmente _ 1.035 viviendas incluidas", "claus_left": "finalmente", "claus_right": "viviendas", "ep_counts": [0, 0, 0, 0], "gold": "las", "pred_04": "las", "pred_03": "los", "pred_perc": "las", "ans_04": false, "margin_04": 13976, "scores_04": [117747, 24073, 321475, 335451], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=0 <= 2 & claus.der_conc.suf3.ventaja=144 > 91"}, {"split": "ancora", "cat": 0, "item_id": "3LB-CAST-111_C-4-s9:8", "ctx": "opositor , _ economista alejandro toledo", "claus_left": "opositor", "claus_right": "alejandro", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 258989, "scores_04": [643132, 384143, 1189, 1004], "rule0": "pal.suf3.ventaja=61 <= 91 & pal.pal.fracción=50 > 22 & der.suf2.ventaja=172 > 104 & der.pal+der2.suf2.ventaja=0 <= 119"}, {"split": "ancora", "cat": 3, "item_id": "3LB-CAST-dc10-1-s6:1", "ctx": "<bos> <bos> _ virus son las", "claus_left": "<bos>", "claus_right": "formas", "ep_counts": [0, 0, 0, 0], "gold": "los", "pred_04": "el", "pred_03": "el", "pred_perc": "los", "ans_04": true, "margin_04": 922351, "scores_04": [956749, 12761, 34398, 33411], "rule0": "pal.suf3.ventaja=200 > 91 & pal.suf3.ventaja=200 > 172 & pal.suf4.género=100 > 89 & pal.pal.frecuencia=5 > 1"}, {"split": "ancora", "cat": 3, "item_id": "3LB-CAST-dc10-1-s9:21", "ctx": "actuar de _ virus ? ,", "claus_left": "actuar", "claus_right": "determinado", "ep_counts": [0, 0, 1, 0], "gold": "los", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": true, "margin_04": 868201, "scores_04": [934064, 15537, 65863, 11217], "rule0": "pal.suf3.ventaja=200 > 91 & pal.suf3.ventaja=200 > 172 & pal.suf4.género=100 > 89 & pal.pal.frecuencia=5 > 1"}, {"split": "ancora", "cat": 4, "item_id": "3LB-CAST-dc10-1-s10:4", "ctx": "evidente que _ virus necesitan células", "claus_left": "evidente", "claus_right": "necesitan", "ep_counts": [0, 0, 2, 0], "gold": "los", "pred_04": "el", "pred_03": "el", "pred_perc": "los", "ans_04": true, "margin_04": 870027, "scores_04": [928386, 8889, 58359, 9991], "rule0": "pal.suf3.ventaja=200 > 91 & pal.suf3.ventaja=200 > 172 & pal.suf4.género=100 > 89 & pal.pal.frecuencia=5 > 1"}, {"split": "ancora", "cat": 3, "item_id": "3LB-CAST-dc10-2-s2:13", "ctx": "casual que _ virus estén compuestos", "claus_left": "casual", "claus_right": "compuestos", "ep_counts": [0, 0, 0, 0], "gold": "los", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": true, "margin_04": 888752, "scores_04": [967455, 12166, 43546, 78703], "rule0": "pal.suf3.ventaja=200 > 91 & pal.suf3.ventaja=200 > 172 & pal.suf4.género=100 > 89 & pal.pal.frecuencia=5 > 1"}, {"split": "ancora", "cat": 1, "item_id": "3LB-CAST-t3-5-s4:29", "ctx": "bañista a _ perpendiculares fatídicas .", "claus_left": "bañista", "claus_right": "fatídicas", "ep_counts": [0, 0, 0, 1], "gold": "las", "pred_04": "las", "pred_03": "los", "pred_perc": "las", "ans_04": false, "margin_04": 15264, "scores_04": [8465, 3620, 595591, 610855], "rule0": "pal.suf3.ventaja=33 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=21 > 2 & pal.suf1+der.suf1.fracción=42 > 1"}, {"split": "ancora", "cat": 0, "item_id": "3LB-CAST-t6-4-s9:29", "ctx": "superior a _ que recordaba haber", "claus_left": "superior", "claus_right": "recordaba", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 39186, "scores_04": [416180, 376994, 130157, 92569], "rule0": "pal.suf3.ventaja=123 > 91 & pal.suf3.ventaja=123 <= 172 & pal.pal.apoyos=19 > 0 & pal.suf5.género=0 <= 76"}, {"split": "ancora", "cat": 1, "item_id": "CESS-CAST-A-20000213-10585-s6:40", "ctx": "torneo en _ que participaron las", "claus_left": "torneo", "claus_right": "participaron", "ep_counts": [1, 1, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "las", "ans_04": false, "margin_04": 298, "scores_04": [362226, 361928, 199698, 120449], "rule0": "pal.suf3.ventaja=123 > 91 & pal.suf3.ventaja=123 <= 172 & pal.pal.apoyos=19 > 0 & pal.suf5.género=0 <= 76"}, {"split": "ancora", "cat": 0, "item_id": "CESS-CAST-A-20000217-14234-s3:1", "ctx": "<bos> <bos> _ \" pasaporte europeo", "claus_left": "<bos>", "claus_right": "pasaporte", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "la", "ans_04": false, "margin_04": 227245, "scores_04": [634947, 407702, 14535, 14495], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=50 > 22 & der.suf2.ventaja=103 <= 104 & der.pal+der2.suf2.apoyos=0 <= 0"}, {"split": "ancora", "cat": 0, "item_id": "CESS-CAST-A-20000221-16816-s2:23", "ctx": ", en _ que rehusó opinar", "claus_left": "guerinda", "claus_right": "rehusó", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "la", "pred_03": "el", "pred_perc": "las", "ans_04": false, "margin_04": 9854, "scores_04": [345252, 355106, 134472, 227856], "rule0": "pal.suf3.ventaja=77 <= 91 & pal.pal.fracción=31 > 22 & der.suf2.ventaja=88 <= 104 & der.pal+der2.suf2.apoyos=0 <= 0"}, {"split": "ancora", "cat": 1, "item_id": "CESS-CAST-A-20001114-10376-s4:15", "ctx": "correo sería _ que determinaría finalmente", "claus_left": "sería", "claus_right": "determinaría", "ep_counts": [1, 0, 1, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 75496, "scores_04": [465080, 389584, 59109, 33857], "rule0": "pal.suf3.ventaja=123 > 91 & pal.suf3.ventaja=123 <= 172 & pal.pal.apoyos=19 > 0 & pal.suf5.género=0 <= 76"}, {"split": "ancora", "cat": 1, "item_id": "CESS-CAST-AA-20000109-4361-s9:19", "ctx": "faruk a _ chará , ministro", "claus_left": "faruk", "claus_right": "ministro", "ep_counts": [1, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 52128, "scores_04": [411934, 359806, 34766, 19093], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=0 <= 2 & claus.der_conc.suf3.ventaja=134 > 91"}, {"split": "ancora", "cat": 2, "item_id": "CESS-CAST-AA-20000310-8368-s1:15", "ctx": "de que _ demócrata albert gore", "claus_left": "pesar", "claus_right": "albert", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "la", "pred_03": "la", "pred_perc": "la", "ans_04": false, "margin_04": 648748, "scores_04": [203548, 852296, 2254, 1954], "rule0": "pal.suf3.ventaja=156 > 91 & pal.suf3.ventaja=156 <= 172 & pal.pal.apoyos=1 > 0 & pal.suf5.género=100 > 76"}, {"split": "ancora", "cat": 2, "item_id": "CESS-CAST-AA-20001029-24092-s7:8", "ctx": "alió con _ fortuna en su", "claus_left": "alió", "claus_right": "segunda", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "el", "pred_03": "el", "pred_perc": "la", "ans_04": false, "margin_04": 655678, "scores_04": [831916, 176238, 2121, 1843], "rule0": "pal.suf3.ventaja=15 <= 91 & pal.pal.fracción=100 > 22 & der.suf2.ventaja=111 > 104 & der.pal+der2.suf2.ventaja=121 > 119"}, {"split": "ancora", "cat": 2, "item_id": "CESS-CAST-AA-20001207-4633-s6:14", "ctx": "puntos de _ 15 que consiguieron", "claus_left": "puntos", "claus_right": "consiguieron", "ep_counts": [0, 0, 0, 0], "gold": "los", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": false, "margin_04": 621604, "scores_04": [780531, 40972, 158927, 31844], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=85 > 22 & der.suf2.ventaja=113 > 104 & der.pal+der2.suf2.ventaja=74 <= 119"}, {"split": "pud", "cat": 3, "item_id": "n01004017:21", "ctx": "2º de _ eso . <eos>", "claus_left": "nacional", "claus_right": "<eos>", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": true, "margin_04": 958893, "scores_04": [982644, 23751, 8673, 4495], "rule0": "pal.suf3.ventaja=200 > 91 & pal.suf3.ventaja=200 > 172 & pal.suf4.género=0 <= 89 & pal.suf1.género=98 > 90"}, {"split": "pud", "cat": 3, "item_id": "n01015036:19", "ctx": ", con _ de knightley )", "claus_left": "mejor", "claus_right": "knightley", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": true, "margin_04": 895909, "scores_04": [954111, 58202, 15271, 11825], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=99 > 22 & der.suf2.ventaja=137 > 104 & der.pal+der2.suf2.ventaja=0 <= 119"}, {"split": "pud", "cat": 3, "item_id": "n01043027:25", "ctx": "similar a _ de 2015-2016 .", "claus_left": "similar", "claus_right": "<eos>", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": true, "margin_04": 860156, "scores_04": [935097, 74941, 21323, 13947], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=99 > 22 & der.suf2.ventaja=125 > 104 & der.pal+der2.suf2.ventaja=0 <= 119"}, {"split": "pud", "cat": 2, "item_id": "n01099035:15", "ctx": "6.30 a _ 10 de la", "claus_left": "mañana", "claus_right": "mañana", "ep_counts": [0, 0, 0, 0], "gold": "las", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": false, "margin_04": 713822, "scores_04": [816662, 48363, 70933, 102840], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=75 > 22 & der.suf2.ventaja=105 > 104 & der.pal+der2.suf2.ventaja=108 <= 119"}, {"split": "pud", "cat": 0, "item_id": "w01019014:17", "ctx": "desierto de _ sáhara localizado a", "claus_left": "desierto", "claus_right": "localizado", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 18768, "scores_04": [518507, 499739, 6858, 2278], "rule0": "pal.suf3.ventaja=18 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=17 > 2 & pal.suf1+der.suf1.fracción=37 > 1"}, {"split": "pud", "cat": 0, "item_id": "w01028004:1", "ctx": "<bos> <bos> _ principal era el", "claus_left": "<bos>", "claus_right": "desembocaba", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 70585, "scores_04": [526416, 455831, 821, 665], "rule0": "pal.suf3.ventaja=140 > 91 & pal.suf3.ventaja=140 <= 172 & pal.pal.apoyos=16 > 0 & pal.suf5.género=66 <= 76"}, {"split": "pud", "cat": 0, "item_id": "w01073042:29", "ctx": "( a _ cual trix había", "claus_left": "trix", "claus_right": "había", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 244807, "scores_04": [618404, 373597, 2639, 3183], "rule0": "pal.suf3.ventaja=106 > 91 & pal.suf3.ventaja=106 <= 172 & pal.pal.apoyos=18 > 0 & pal.suf5.género=0 <= 76"}, {"split": "pud", "cat": 0, "item_id": "w04004051:3", "ctx": "se creó _ entonces segunda región", "claus_left": "creó", "claus_right": "segunda", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "la", "pred_03": "el", "pred_perc": "el", "ans_04": false, "margin_04": 32029, "scores_04": [494134, 526163, 104008, 31827], "rule0": "pal.suf3.ventaja=58 <= 91 & pal.pal.fracción=9 <= 22 & pal.suf3.frecuencia=17 > 2 & pal.suf1+der.suf1.fracción=8 > 1"}, {"split": "ancora_dev", "cat": 3, "item_id": "3LB-CAST-2000060111_5-2-s5:1", "ctx": "<bos> <bos> _ cabecilla de el", "claus_left": "<bos>", "claus_right": "movimiento", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "la", "pred_03": "la", "pred_perc": "la", "ans_04": true, "margin_04": 865432, "scores_04": [34861, 900293, 1604, 1420], "rule0": "pal.suf3.ventaja=187 > 91 & pal.suf3.ventaja=187 > 172 & pal.suf4.género=90 > 89 & pal.pal.frecuencia=0 <= 1"}, {"split": "ancora_dev", "cat": 3, "item_id": "3LB-CAST-d1-7-s5:6", "ctx": "visitante hasta _ local ningún jugador", "claus_left": "hasta", "claus_right": "ningún", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": true, "margin_04": 969450, "scores_04": [976818, 7368, 1779, 1064], "rule0": "pal.suf3.ventaja=180 > 91 & pal.suf3.ventaja=180 > 172 & pal.suf4.género=100 > 89 & pal.pal.frecuencia=9 > 1"}, {"split": "ancora_dev", "cat": 3, "item_id": "3LB-CAST-d1-7-s11:17", "ctx": "llegó hasta _ de caminero .", "claus_left": "hasta", "claus_right": "caminero", "ep_counts": [0, 0, 0, 0], "gold": "las", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": true, "margin_04": 957476, "scores_04": [985040, 27564, 6419, 4146], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=99 > 22 & der.suf2.ventaja=172 > 104 & der.pal+der2.suf2.ventaja=0 <= 119"}, {"split": "ancora_dev", "cat": 2, "item_id": "CESS-CAST-A-20000315-12633-s7:34", "ctx": "mitad que _ de latinoamérica ,", "claus_left": "mitad", "claus_right": "latinoamérica", "ep_counts": [0, 0, 0, 0], "gold": "los", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": false, "margin_04": 563659, "scores_04": [938245, 374586, 11789, 10029], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=99 > 22 & der.suf2.ventaja=22 <= 104 & der.pal+der2.suf2.apoyos=0 <= 0"}, {"split": "ancora_dev", "cat": 0, "item_id": "CESS-CAST-A-20000317-13968-s7:51", "ctx": ", cuando _ neogaullista jacques chirac", "claus_left": "cuando", "claus_right": "jacques", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 37072, "scores_04": [323713, 286641, 28442, 3738], "rule0": "pal.suf3.ventaja=61 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=20 > 2 & pal.suf1+der.suf1.fracción=17 > 1"}, {"split": "ancora_dev", "cat": 0, "item_id": "CESS-CAST-A-20000317-14423-s1:24", "ctx": "frente a _ 8,7 por ciento", "claus_left": "frente", "claus_right": "ciento", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "los", "pred_perc": "el", "ans_04": false, "margin_04": 5243, "scores_04": [499040, 51566, 493797, 25301], "rule0": "pal.suf3.ventaja=100 > 91 & pal.suf3.ventaja=100 <= 172 & pal.pal.apoyos=0 <= 0 & pal.suf4.apoyos=0 <= 18"}, {"split": "ancora_dev", "cat": 0, "item_id": "CESS-CAST-A-20000322-17638-s8:20", "ctx": ", finalizó _ mayor de los", "claus_left": "finalizó", "claus_right": "hermanos", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 106150, "scores_04": [443648, 337498, 1795, 1315], "rule0": "pal.suf3.ventaja=57 <= 91 & pal.pal.fracción=28 > 22 & der.suf2.ventaja=105 > 104 & der.pal+der2.suf2.ventaja=97 <= 119"}, {"split": "ancora_dev", "cat": 0, "item_id": "CESS-CAST-A-20000515-11470-s19:9", "ctx": ", de _ pld , y", "claus_left": "medina", "claus_right": "hipólito", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "la", "ans_04": false, "margin_04": 16617, "scores_04": [384316, 367699, 40401, 21126], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=0 <= 2 & claus.der_conc.suf3.ventaja=117 > 91"}, {"split": "ancora_dev", "cat": 1, "item_id": "CESS-CAST-A-20000516-11811-s13:1", "ctx": "<bos> <bos> _ pld ha sido", "claus_left": "<bos>", "claus_right": "sido", "ep_counts": [1, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 1426, "scores_04": [391961, 390535, 19360, 16035], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=0 <= 2 & claus.der_conc.suf3.ventaja=140 > 91"}, {"split": "ancora_dev", "cat": 2, "item_id": "CESS-CAST-A-20000620-15780-s10:1", "ctx": "<bos> <bos> _ quince manifiestan además", "claus_left": "<bos>", "claus_right": "manifiestan", "ep_counts": [0, 0, 3, 0], "gold": "los", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": false, "margin_04": 630533, "scores_04": [749652, 71096, 119119, 32841], "rule0": "pal.suf3.ventaja=182 > 91 & pal.suf3.ventaja=182 > 172 & pal.suf4.género=100 > 89 & pal.pal.frecuencia=0 <= 1"}, {"split": "ancora_dev", "cat": 1, "item_id": "CESS-CAST-AA-20000406-4800-s11:52", "ctx": "paralelo de _ nyse \" .", "claus_left": "paralelo", "claus_right": "<eos>", "ep_counts": [7, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "la", "ans_04": false, "margin_04": 10406, "scores_04": [355562, 345156, 32186, 17285], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=0 <= 2 & claus.der_conc.suf3.ventaja=114 > 91"}, {"split": "ancora_dev", "cat": 2, "item_id": "CESS-CAST-P-19991001-130-s4:7", "ctx": "plazas para _ jjoo de el", "claus_left": "para", "claus_right": "españa", "ep_counts": [0, 0, 0, 0], "gold": "los", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": false, "margin_04": 649477, "scores_04": [741352, 91875, 15901, 15755], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=0 <= 2 & claus.der_conc.suf3.ventaja=90 <= 91"}, {"split": "coser", "cat": 3, "item_id": "rioj-66:13", "ctx": "usted y _ de sus hijos", "claus_left": "usted", "claus_right": "hijos", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": true, "margin_04": 856610, "scores_04": [944854, 76974, 88244, 55134], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=99 > 22 & der.suf2.ventaja=123 > 104 & der.pal+der2.suf2.ventaja=0 <= 119"}, {"split": "coser", "cat": 3, "item_id": "cast-93:20", "ctx": "comprar aquí _ como vienen ahora", "claus_left": "aquí", "claus_right": "vienen", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": true, "margin_04": 901102, "scores_04": [935166, 34064, 24418, 8767], "rule0": "pal.suf3.ventaja=200 > 91 & pal.suf3.ventaja=200 > 172 & pal.suf4.género=0 <= 89 & pal.suf1.género=98 > 90"}, {"split": "coser", "cat": 3, "item_id": "cast-93:30", "ctx": "leche de _ vaca , de", "claus_left": "leche", "claus_right": "ovejas", "ep_counts": [0, 0, 0, 0], "gold": "las", "pred_04": "la", "pred_03": "la", "pred_perc": "la", "ans_04": true, "margin_04": 940167, "scores_04": [34917, 975084, 3316, 7734], "rule0": "pal.suf3.ventaja=200 > 91 & pal.suf3.ventaja=200 > 172 & pal.suf4.género=100 > 89 & pal.pal.frecuencia=1 <= 1"}, {"split": "coser", "cat": 0, "item_id": "murci-559:2", "ctx": "<bos> pero _ verdá es np", "claus_left": "pero", "claus_right": "<eos>", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "la", "pred_03": "el", "pred_perc": "el", "ans_04": false, "margin_04": 28751, "scores_04": [334841, 363592, 46728, 27963], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=0 <= 2 & claus.der_conc.suf3.ventaja=86 <= 91"}, {"split": "coser", "cat": 0, "item_id": "bale-310:4", "ctx": ", porque _ , las bestias", "claus_left": "porque", "claus_right": "bestias", "ep_counts": [0, 0, 0, 0], "gold": "las", "pred_04": "las", "pred_03": "el", "pred_perc": "el", "ans_04": false, "margin_04": 60398, "scores_04": [188299, 60694, 61561, 248697], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=0 <= 2 & claus.der_conc.suf3.ventaja=118 > 91"}, {"split": "ancora_train", "cat": 3, "item_id": "3LB-CAST-104_c-2-s16:2", "ctx": "<bos> en _ editorial señala los", "claus_left": "<bos>", "claus_right": "señala", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "la", "pred_03": "la", "pred_perc": "la", "ans_04": true, "margin_04": 758207, "scores_04": [210653, 968860, 598, 598], "rule0": "pal.suf3.ventaja=55 <= 91 & pal.pal.fracción=100 > 22 & der.suf2.ventaja=99 <= 104 & der.pal+der2.suf2.apoyos=0 <= 0"}, {"split": "ancora_train", "cat": 3, "item_id": "3LB-CAST-104_c-2-s16:8", "ctx": "cambios de _ bolsas española hacia", "claus_left": "cambios", "claus_right": "española", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "las", "pred_03": "las", "pred_perc": "las", "ans_04": true, "margin_04": 841497, "scores_04": [21497, 89995, 25684, 931492], "rule0": "pal.suf3.ventaja=186 > 91 & pal.suf3.ventaja=186 > 172 & pal.suf4.género=100 > 89 & pal.pal.frecuencia=1 <= 1"}, {"split": "ancora_train", "cat": 3, "item_id": "3LB-CAST-104_c-3-s13:35", "ctx": "dijo que _ de el modelo", "claus_left": "dijo", "claus_right": "modelo", "ep_counts": [0, 0, 0, 0], "gold": "las", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": true, "margin_04": 907413, "scores_04": [966288, 58875, 8820, 6853], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=99 > 22 & der.suf2.ventaja=116 > 104 & der.pal+der2.suf2.ventaja=67 <= 119"}, {"split": "ancora_train", "cat": 1, "item_id": "3LB-CAST-104_C-5-s4:13", "ctx": "acciones de _ komercni banka y", "claus_left": "acciones", "claus_right": "gobierno", "ep_counts": [1, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 100087, "scores_04": [454690, 354603, 67143, 19938], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=0 <= 2 & claus.der_conc.suf3.ventaja=128 > 91"}, {"split": "ancora_train", "cat": 1, "item_id": "3LB-CAST-104_C-5-s9:1", "ctx": "<bos> <bos> _ komercni banka tenía", "claus_left": "<bos>", "claus_right": "tenía", "ep_counts": [2, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 19136, "scores_04": [435121, 415985, 82687, 23387], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=0 <= 2 & claus.der_conc.suf3.ventaja=154 > 91"}, {"split": "ancora_train", "cat": 0, "item_id": "3LB-CAST-104_C-6-s9:40", "ctx": ") , _ mayor de el", "claus_left": "rumano", "claus_right": "estado", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 119499, "scores_04": [473236, 353737, 967, 687], "rule0": "pal.suf3.ventaja=57 <= 91 & pal.pal.fracción=28 > 22 & der.suf2.ventaja=105 > 104 & der.pal+der2.suf2.ventaja=94 <= 119"}, {"split": "ancora_train", "cat": 0, "item_id": "3LB-CAST-104_C-6-s12:1", "ctx": "<bos> <bos> _ firme intervención de", "claus_left": "<bos>", "claus_right": "intervención", "ep_counts": [0, 0, 0, 0], "gold": "la", "pred_04": "la", "pred_03": "el", "pred_perc": "la", "ans_04": false, "margin_04": 104849, "scores_04": [469672, 574521, 26038, 13002], "rule0": "pal.suf3.ventaja=77 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=13 > 2 & pal.suf1+der.suf1.fracción=27 > 1"}, {"split": "ancora_train", "cat": 2, "item_id": "3LB-CAST-111_C-3-s4:26", "ctx": "electoral , _ vietnamita nguyen huu", "claus_left": "electoral", "claus_right": "nguyen", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "la", "pred_03": "la", "pred_perc": "la", "ans_04": false, "margin_04": 659865, "scores_04": [82957, 742822, 12236, 5003], "rule0": "pal.suf3.ventaja=192 > 91 & pal.suf3.ventaja=192 > 172 & pal.suf4.género=100 > 89 & pal.pal.frecuencia=0 <= 1"}, {"split": "ancora_train", "cat": 0, "item_id": "3LB-CAST-111_C-5-s13:4", "ctx": "salud de _ 31 personas retenidas", "claus_left": "salud", "claus_right": "personas", "ep_counts": [0, 0, 0, 0], "gold": "las", "pred_04": "las", "pred_03": "el", "pred_perc": "las", "ans_04": false, "margin_04": 32670, "scores_04": [343257, 21427, 210586, 375927], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=0 <= 2 & claus.der_conc.suf3.ventaja=114 > 91"}, {"split": "ancora_train", "cat": 1, "item_id": "3LB-CAST-111_C-7-s15:21", "ctx": "clinton , _ \" bild \"", "claus_left": "clinton", "claus_right": "periódico", "ep_counts": [1, 0, 0, 0], "gold": "el", "pred_04": "el", "pred_03": "la", "pred_perc": "el", "ans_04": false, "margin_04": 203302, "scores_04": [483358, 280056, 141928, 35434], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=50 > 22 & der.suf2.ventaja=133 > 104 & der.pal+der2.suf2.ventaja=0 <= 119"}, {"split": "ancora_train", "cat": 0, "item_id": "3LB-CAST-2000060104_5-1-s3:6", "ctx": "pasaron de _ 12,3 millones de", "claus_left": "pasaron", "claus_right": "millones", "ep_counts": [0, 0, 0, 0], "gold": "los", "pred_04": "los", "pred_03": "el", "pred_perc": "los", "ans_04": false, "margin_04": 201240, "scores_04": [536507, 30056, 737747, 146960], "rule0": "pal.suf3.ventaja=0 <= 91 & pal.pal.fracción=0 <= 22 & pal.suf3.frecuencia=1 <= 2 & claus.der_conc.suf3.ventaja=87 <= 91"}, {"split": "ancora_train", "cat": 2, "item_id": "3LB-CAST-204_c-6-s3:18", "ctx": "que a _ 15.35 gmt se", "claus_left": "euro", "claus_right": "cotizaba", "ep_counts": [0, 0, 0, 0], "gold": "las", "pred_04": "el", "pred_03": "el", "pred_perc": "el", "ans_04": false, "margin_04": 654245, "scores_04": [734289, 80044, 37002, 30287], "rule0": "pal.suf3.ventaja=200 > 91 & pal.suf3.ventaja=200 > 172 & pal.suf4.género=0 <= 89 & pal.suf1.género=95 > 90"}, {"split": "ancora_train", "cat": 2, "item_id": "3LB-CAST-a1-4-s1:20", "ctx": "lingüísticas sobre _ frica negra y", "claus_left": "sobre", "claus_right": "relaciones", "ep_counts": [0, 0, 0, 0], "gold": "el", "pred_04": "la", "pred_03": "la", "pred_perc": "la", "ans_04": false, "margin_04": 626222, "scores_04": [154989, 781211, 3761, 3457], "rule0": "pal.suf3.ventaja=193 > 91 & pal.suf3.ventaja=193 > 172 & pal.suf4.género=82 <= 89 & pal.suf1.género=90 <= 90"}, {"split": "ancora_train", "cat": 1, "item_id": "3LB-CAST-a20-0-s14:8", "ctx": "viudez en _ que derramó muchas", "claus_left": "viudez", "claus_right": "derramó", "ep_counts": [0, 0, 1, 0], "gold": "la", "pred_04": "la", "pred_03": "el", "pred_perc": "el", "ans_04": false, "margin_04": 8970, "scores_04": [412141, 421111, 143075, 100356], "rule0": "pal.suf3.ventaja=77 <= 91 & pal.pal.fracción=31 > 22 & der.suf2.ventaja=142 > 104 & der.pal+der2.suf2.ventaja=0 <= 119"}]}, "m05": {"lock_sha256": "a5541a4f739a43c8c37a48ba5ae4f36e6be0daf27d77f54dba4bf601322a01c2", "memory_entries": 16828374, "train_secs": {"alana05": 71.935, "alana05_ob": 173.852, "alana05_noep": 76.21, "alana05_nolobo": 46.409, "kn6": 0.725, "mixer": 22.319}, "splits": {"gsd": {"bytes": 63050, "docs": 3, "bpb_05": 1.86685, "bpb_05_sel80": 1.25635, "bpb_05_sel90": 1.54278, "hc80_acc_05": 0.98672, "bps_05": 23150.1, "bpb_05_ob": 1.92938, "bps_05_ob": 82599.7, "bpb_05_noep": 1.86883, "bpb_05_nolobo": 5.08287, "bpb_kn6": 2.01529, "bps_kn6": 1794297.5, "bpb_mixer": 1.9424, "bpb_mixer_sel80": 1.33302, "bps_mixer": 58615.2, "boot_vs_kn6": {"diff_bpb": 0.14766, "ci_lo": 0.13814, "ci_hi": 0.15159, "p_better": 1.0}, "boot_vs_mixer": {"diff_bpb": 0.07464, "ci_lo": 0.06937, "ci_hi": 0.07767, "p_better": 1.0}, "boot_vs_noep": {"diff_bpb": 0.00231, "ci_lo": 0.00126, "ci_hi": 0.00488, "p_better": 1.0}}, "ancora": {"bytes": 283857, "docs": 168, "bpb_05": 1.86639, "bpb_05_sel80": 1.25466, "bpb_05_sel90": 1.54275, "hc80_acc_05": 0.98665, "bps_05": 22323.4, "bpb_05_ob": 1.9336, "bps_05_ob": 67396.4, "bpb_05_noep": 1.87199, "bpb_05_nolobo": 5.14642, "bpb_kn6": 2.02052, "bps_kn6": 1381691.9, "bpb_mixer": 1.93415, "bpb_mixer_sel80": 1.3344, "bps_mixer": 75618.6, "boot_vs_kn6": {"diff_bpb": 0.15413, "ci_lo": 0.15098, "ci_hi": 0.15736, "p_better": 1.0}, "boot_vs_mixer": {"diff_bpb": 0.06778, "ci_lo": 0.06484, "ci_hi": 0.07062, "p_better": 1.0}, "boot_vs_noep": {"diff_bpb": 0.0056, "ci_lo": 0.00467, "ci_hi": 0.00664, "p_better": 1.0}}, "pud": {"bytes": 125708, "docs": 397, "bpb_05": 1.80108, "bpb_05_sel80": 1.19397, "bpb_05_sel90": 1.47798, "hc80_acc_05": 0.98828, "bps_05": 24199.8, "bpb_05_ob": 1.86591, "bps_05_ob": 57645.5, "bpb_05_noep": 1.80469, "bpb_05_nolobo": 4.92759, "bpb_kn6": 1.96034, "bps_kn6": 1437622.4, "bpb_mixer": 1.87492, "bpb_mixer_sel80": 1.28193, "bps_mixer": 72008.2, "boot_vs_kn6": {"diff_bpb": 0.15935, "ci_lo": 0.15508, "ci_hi": 0.16366, "p_better": 1.0}, "boot_vs_mixer": {"diff_bpb": 0.07379, "ci_lo": 0.07013, "ci_hi": 0.07731, "p_better": 1.0}, "boot_vs_noep": {"diff_bpb": 0.00361, "ci_lo": 0.0027, "ci_hi": 0.00458, "p_better": 1.0}}, "coser": {"bytes": 33711, "docs": 52, "bpb_05": 2.42763, "bpb_05_sel80": 1.92496, "bpb_05_sel90": 2.18287, "hc80_acc_05": 0.97181, "bps_05": 22004.1, "bpb_05_ob": 2.47971, "bps_05_ob": 72747.0, "bpb_05_noep": 2.43858, "bpb_05_nolobo": 6.67725, "bpb_kn6": 2.57302, "bps_kn6": 1974000.9, "bpb_mixer": 2.54827, "bpb_mixer_sel80": 2.02483, "bps_mixer": 89792.0, "boot_vs_kn6": {"diff_bpb": 0.14544, "ci_lo": 0.13425, "ci_hi": 0.1572, "p_better": 1.0}, "boot_vs_mixer": {"diff_bpb": 0.12057, "ci_lo": 0.10952, "ci_hi": 0.13245, "p_better": 1.0}, "boot_vs_noep": {"diff_bpb": 0.01088, "ci_lo": 0.00758, "ci_hi": 0.01481, "p_better": 1.0}}}}, "oracle": {"lock_sha256": "a5541a4f739a43c8c37a48ba5ae4f36e6be0daf27d77f54dba4bf601322a01c2", "schemas": 24, "blocks": 29, "checks": 215250, "slot_checks": 5166000, "mismatches": 0, "elapsed_secs": 1.832}, "gens": [{"prompt": "El presidente de ", "generated": "la compañía prevista para la presencia de la constitución de los siguientes a la de la ciudad de todos los más conocida en el segundo se", "valid_utf8": true, "bytes": 140, "mean_entropy_bpb": 1.6815, "low_conf_bytes": 36, "elapsed_ms": 108.07, "byte_entropies": [4.42, 0.91, 0.84, 4.96, 2.53, 2.26, 2.08, 2.37, 0.78, 0.02, 0.89, 0.19, 0.05, 0.65, 4.32, 2.44, 1.72, 3.26, 1.63, 1.75, 1.0, 1.02, 1.62, 4.22, 2.28, 1.12, 1.01, 0.2, 4.16, 1.33, 0.87, 4.68, 2.47, 1.98, 2.41, 1.56, 0.19, 1.03, 0.03, 0.25, 0.56, 3.29, 0.22, 0.49, 4.83, 1.02, 0.81, 4.91, 2.5, 2.17, 2.6, 1.89, 1.39, 0.03, 0.03, 1.45, 0.06, 0.29, 0.02, 0.02, 0.6, 3.35, 0.18, 0.96, 4.73, 1.16, 0.43, 0.02, 5.02, 2.59, 2.64, 1.5, 0.39, 0.1, 0.16, 0.24, 0.05, 0.34, 0.42, 3.97, 3.32, 3.8, 1.03, 0.85, 4.75, 1.8, 3.29, 5.13, 1.0, 0.81, 4.9, 2.49, 1.2, 0.11, 0.02, 0.03, 1.34, 3.73, 0.22, 0.47, 4.94, 2.41, 1.78, 0.95, 1.45, 0.33, 2.47, 0.58, 0.13, 0.01, 4.43, 2.54, 1.38, 0.9, 0.27, 4.1, 1.96, 1.61, 2.48, 0.09, 0.41, 0.55, 0.99, 1.31, 3.18, 1.38, 0.13, 4.0, 0.79, 0.22, 4.83, 2.54, 2.83, 0.49, 0.73, 0.02, 0.53, 0.49, 4.22, 1.7], "byte_top_probs": [0.337, 0.799, 0.799, 0.126, 0.314, 0.44, 0.484, 0.388, 0.86, 0.998, 0.841, 0.979, 0.996, 0.9, 0.281, 0.263, 0.529, 0.321, 0.552, 0.486, 0.667, 0.715, 0.652, 0.218, 0.386, 0.837, 0.813, 0.982, 0.19, 0.678, 0.799, 0.133, 0.417, 0.4, 0.575, 0.514, 0.979, 0.572, 0.997, 0.964, 0.928, 0.443, 0.976, 0.927, 0.255, 0.744, 0.81, 0.136, 0.326, 0.442, 0.475, 0.574, 0.656, 0.998, 0.998, 0.72, 0.994, 0.954, 0.999, 0.998, 0.906, 0.468, 0.981, 0.803, 0.261, 0.661, 0.941, 0.998, 0.096, 0.31, 0.426, 0.527, 0.931, 0.99, 0.979, 0.965, 0.996, 0.954, 0.943, 0.184, 0.263, 0.353, 0.683, 0.818, 0.134, 0.541, 0.235, 0.17, 0.752, 0.812, 0.134, 0.333, 0.826, 0.99, 0.998, 0.998, 0.74, 0.381, 0.975, 0.933, 0.188, 0.338, 0.689, 0.65, 0.561, 0.957, 0.601, 0.92, 0.987, 0.999, 0.118, 0.234, 0.692, 0.851, 0.967, 0.163, 0.613, 0.593, 0.449, 0.992, 0.934, 0.919, 0.616, 0.671, 0.385, 0.734, 0.987, 0.258, 0.873, 0.973, 0.106, 0.342, 0.28, 0.931, 0.855, 0.998, 0.886, 0.929, 0.127, 0.652]}, {"prompt": "En la ciudad de ", "generated": "actividades periodistas de derecho con una de la serie de contra el entonces el mes de los estadounidenses sustituciones de posteriormente e", "valid_utf8": true, "bytes": 140, "mean_entropy_bpb": 1.6756, "low_conf_bytes": 39, "elapsed_ms": 112.35, "byte_entropies": [4.98, 3.85, 2.64, 1.71, 0.23, 0.34, 0.74, 0.04, 0.07, 1.4, 0.02, 0.74, 3.76, 2.53, 2.56, 3.02, 1.88, 0.39, 1.42, 0.5, 0.99, 0.29, 1.62, 1.19, 4.09, 0.52, 1.33, 4.56, 2.23, 3.29, 1.45, 0.18, 0.03, 0.86, 1.51, 4.03, 1.6, 1.58, 2.11, 4.14, 0.13, 1.22, 0.32, 4.23, 0.99, 1.64, 4.39, 1.09, 0.84, 4.91, 2.22, 2.92, 0.58, 0.28, 0.91, 3.3, 0.24, 0.2, 4.58, 2.35, 2.25, 2.99, 1.93, 1.32, 3.02, 3.75, 1.45, 0.54, 4.94, 3.12, 2.61, 1.56, 0.85, 0.05, 0.03, 0.04, 0.77, 4.42, 2.28, 0.77, 4.83, 2.53, 2.72, 0.93, 2.65, 0.28, 1.11, 4.49, 1.09, 0.43, 0.02, 5.02, 2.75, 1.87, 1.99, 2.08, 0.28, 1.11, 0.05, 0.08, 0.05, 0.04, 0.05, 0.08, 0.1, 1.23, 1.71, 4.26, 2.07, 2.65, 1.48, 1.75, 0.1, 0.06, 2.32, 0.1, 1.05, 0.14, 1.33, 0.37, 0.92, 4.04, 0.75, 1.18, 4.49, 2.71, 2.68, 1.6, 2.33, 0.2, 0.5, 0.22, 1.15, 2.22, 0.1, 0.11, 0.11, 0.31, 1.08, 4.17], "byte_top_probs": [0.179, 0.207, 0.352, 0.431, 0.969, 0.952, 0.805, 0.997, 0.994, 0.501, 0.998, 0.892, 0.294, 0.338, 0.485, 0.261, 0.574, 0.954, 0.512, 0.926, 0.737, 0.967, 0.512, 0.758, 0.252, 0.929, 0.782, 0.256, 0.361, 0.333, 0.683, 0.985, 0.998, 0.753, 0.47, 0.212, 0.689, 0.574, 0.582, 0.21, 0.988, 0.483, 0.946, 0.126, 0.83, 0.608, 0.335, 0.733, 0.801, 0.132, 0.425, 0.272, 0.931, 0.963, 0.84, 0.521, 0.974, 0.981, 0.149, 0.438, 0.421, 0.256, 0.497, 0.628, 0.334, 0.311, 0.621, 0.917, 0.109, 0.272, 0.429, 0.598, 0.783, 0.996, 0.998, 0.997, 0.863, 0.19, 0.42, 0.875, 0.107, 0.265, 0.207, 0.875, 0.599, 0.968, 0.817, 0.263, 0.718, 0.941, 0.998, 0.096, 0.481, 0.567, 0.505, 0.577, 0.962, 0.656, 0.997, 0.993, 0.996, 0.997, 0.997, 0.993, 0.991, 0.723, 0.593, 0.165, 0.486, 0.484, 0.67, 0.557, 0.991, 0.995, 0.346, 0.992, 0.638, 0.987, 0.657, 0.961, 0.843, 0.242, 0.879, 0.786, 0.265, 0.266, 0.412, 0.605, 0.466, 0.98, 0.939, 0.979, 0.779, 0.402, 0.992, 0.991, 0.991, 0.96, 0.769, 0.17]}, {"prompt": "Los estudios científicos ", "generated": "de la segunda en el ámbito mediante un antiguo en 1927.\n", "valid_utf8": true, "bytes": 57, "mean_entropy_bpb": 1.9274, "low_conf_bytes": 20, "elapsed_ms": 47.96, "byte_entropies": [3.94, 0.48, 1.57, 4.6, 1.15, 0.84, 4.96, 2.22, 2.92, 0.11, 1.19, 0.03, 0.71, 0.39, 4.47, 2.85, 0.68, 4.0, 0.79, 0.22, 4.83, 1.76, 2.35, 0.14, 0.36, 0.1, 0.06, 0.32, 4.4, 2.52, 2.75, 0.52, 1.9, 1.69, 0.58, 0.1, 0.76, 3.81, 0.22, 1.53, 4.48, 3.81, 2.35, 0.89, 2.5, 0.31, 0.37, 0.66, 4.79, 2.31, 2.78, 4.66, 1.48, 3.24, 3.32, 2.12, 0.98], "byte_top_probs": [0.201, 0.937, 0.712, 0.247, 0.71, 0.799, 0.126, 0.425, 0.272, 0.988, 0.709, 0.998, 0.815, 0.954, 0.173, 0.279, 0.908, 0.258, 0.873, 0.973, 0.106, 0.642, 0.331, 0.987, 0.956, 0.992, 0.995, 0.964, 0.175, 0.3, 0.45, 0.922, 0.589, 0.702, 0.918, 0.991, 0.884, 0.238, 0.977, 0.493, 0.112, 0.13, 0.547, 0.829, 0.578, 0.956, 0.934, 0.905, 0.123, 0.425, 0.33, 0.156, 0.748, 0.186, 0.121, 0.456, 0.877]}, {"prompt": "Durante el siglo XIX, ", "generated": "y en concreto con una población de la música de la población de la lucha en la comuna francesa, situada al autoritario de la energía de ", "valid_utf8": true, "bytes": 140, "mean_entropy_bpb": 1.5258, "low_conf_bytes": 28, "elapsed_ms": 112.34, "byte_entropies": [4.83, 0.66, 4.7, 2.2, 1.29, 4.17, 2.24, 1.89, 2.61, 2.07, 0.11, 0.05, 0.82, 1.32, 4.08, 1.57, 1.44, 0.88, 4.14, 0.13, 1.22, 0.32, 4.23, 2.33, 0.92, 0.13, 0.02, 0.2, 0.02, 0.09, 0.02, 0.03, 0.37, 3.29, 0.17, 0.52, 4.82, 1.19, 0.84, 4.96, 2.44, 1.34, 0.37, 0.11, 0.04, 0.34, 1.0, 4.14, 0.39, 1.16, 4.9, 1.02, 0.81, 4.91, 2.47, 2.0, 0.5, 0.02, 0.21, 0.03, 0.21, 0.02, 0.04, 0.62, 3.29, 0.19, 0.55, 4.7, 1.16, 0.81, 4.94, 2.64, 1.57, 0.59, 0.24, 0.98, 3.99, 2.39, 0.65, 3.95, 0.83, 0.77, 4.73, 2.4, 2.18, 2.08, 0.02, 0.87, 0.49, 1.91, 0.62, 0.59, 0.34, 0.39, 0.56, 0.08, 0.58, 1.33, 0.04, 3.25, 0.97, 1.19, 0.18, 0.07, 0.65, 0.46, 0.12, 1.9, 2.24, 0.32, 4.75, 3.85, 2.29, 0.53, 2.07, 2.04, 1.76, 0.56, 0.82, 0.41, 0.91, 1.22, 4.38, 0.44, 1.02, 4.86, 1.17, 0.81, 4.92, 3.14, 2.28, 0.63, 0.82, 0.33, 0.39, 0.04, 0.59, 4.21, 0.55, 1.03], "byte_top_probs": [0.149, 0.913, 0.166, 0.444, 0.765, 0.223, 0.413, 0.591, 0.379, 0.397, 0.99, 0.996, 0.802, 0.673, 0.236, 0.73, 0.655, 0.871, 0.21, 0.988, 0.483, 0.946, 0.126, 0.415, 0.864, 0.984, 0.999, 0.979, 0.999, 0.99, 0.999, 0.997, 0.952, 0.433, 0.983, 0.919, 0.243, 0.665, 0.799, 0.126, 0.329, 0.495, 0.957, 0.988, 0.997, 0.942, 0.808, 0.197, 0.949, 0.745, 0.248, 0.744, 0.81, 0.131, 0.329, 0.491, 0.896, 0.998, 0.977, 0.998, 0.969, 0.999, 0.997, 0.9, 0.438, 0.979, 0.912, 0.268, 0.661, 0.81, 0.129, 0.268, 0.575, 0.921, 0.973, 0.858, 0.167, 0.392, 0.913, 0.277, 0.835, 0.801, 0.142, 0.337, 0.43, 0.484, 0.999, 0.777, 0.94, 0.732, 0.918, 0.916, 0.962, 0.949, 0.923, 0.993, 0.912, 0.63, 0.998, 0.368, 0.838, 0.819, 0.978, 0.994, 0.867, 0.91, 0.99, 0.662, 0.48, 0.967, 0.109, 0.125, 0.501, 0.919, 0.618, 0.47, 0.377, 0.934, 0.872, 0.956, 0.823, 0.779, 0.251, 0.943, 0.807, 0.195, 0.632, 0.812, 0.131, 0.289, 0.572, 0.927, 0.854, 0.965, 0.933, 0.997, 0.914, 0.183, 0.925, 0.818]}, {"prompt": "El equipo español ganó ", "generated": "la comunidad en el extranjero, con una parte de los tres años del grupo por el trigo de la familia San Bartolomé con mandatario, en el pro", "valid_utf8": true, "bytes": 140, "mean_entropy_bpb": 1.8352, "low_conf_bytes": 35, "elapsed_ms": 107.38, "byte_entropies": [3.77, 0.7, 0.35, 4.77, 2.3, 2.26, 2.08, 0.02, 0.87, 1.41, 0.04, 0.05, 0.59, 4.44, 2.28, 0.96, 4.03, 0.96, 0.22, 4.83, 2.67, 2.33, 0.84, 1.02, 2.01, 0.21, 0.1, 0.18, 0.3, 1.35, 0.03, 4.82, 1.61, 1.79, 1.8, 4.08, 0.13, 1.22, 0.32, 4.23, 2.33, 2.14, 1.82, 1.07, 0.52, 2.36, 0.23, 1.16, 4.42, 0.91, 0.43, 0.02, 5.02, 2.38, 1.81, 1.08, 0.25, 4.19, 2.49, 0.44, 0.31, 0.23, 1.3, 4.2, 0.29, 1.93, 0.06, 5.0, 2.28, 1.15, 0.22, 0.02, 0.74, 3.93, 2.25, 2.35, 0.76, 3.97, 1.29, 0.19, 4.87, 2.47, 1.39, 3.03, 1.62, 1.77, 4.68, 0.48, 1.04, 4.66, 1.25, 0.84, 4.91, 2.51, 1.51, 0.48, 0.03, 0.03, 0.06, 0.46, 4.55, 3.29, 3.36, 2.43, 4.14, 1.94, 2.55, 2.27, 1.5, 0.54, 0.26, 0.23, 0.54, 0.15, 1.69, 5.1, 1.74, 1.78, 1.46, 4.34, 2.47, 3.36, 2.88, 1.37, 2.25, 1.23, 0.36, 0.78, 0.93, 1.86, 0.03, 4.31, 2.15, 1.19, 4.06, 0.73, 0.19, 4.8, 2.69, 1.86], "byte_top_probs": [0.308, 0.877, 0.951, 0.12, 0.404, 0.44, 0.484, 0.999, 0.777, 0.469, 0.997, 0.996, 0.911, 0.224, 0.361, 0.847, 0.267, 0.841, 0.973, 0.106, 0.469, 0.461, 0.812, 0.54, 0.668, 0.981, 0.991, 0.984, 0.959, 0.688, 0.998, 0.134, 0.701, 0.616, 0.674, 0.214, 0.988, 0.483, 0.946, 0.126, 0.415, 0.573, 0.47, 0.692, 0.921, 0.668, 0.975, 0.687, 0.337, 0.799, 0.941, 0.998, 0.096, 0.397, 0.491, 0.804, 0.972, 0.149, 0.542, 0.928, 0.951, 0.975, 0.698, 0.243, 0.966, 0.516, 0.995, 0.093, 0.388, 0.751, 0.973, 0.998, 0.869, 0.337, 0.342, 0.529, 0.88, 0.261, 0.774, 0.974, 0.102, 0.322, 0.709, 0.341, 0.741, 0.54, 0.201, 0.94, 0.825, 0.261, 0.612, 0.801, 0.132, 0.425, 0.751, 0.922, 0.998, 0.997, 0.995, 0.94, 0.216, 0.246, 0.314, 0.437, 0.187, 0.565, 0.573, 0.532, 0.755, 0.919, 0.975, 0.978, 0.91, 0.984, 0.653, 0.128, 0.688, 0.663, 0.766, 0.211, 0.282, 0.245, 0.328, 0.618, 0.52, 0.517, 0.966, 0.896, 0.823, 0.529, 0.998, 0.218, 0.345, 0.772, 0.246, 0.872, 0.978, 0.109, 0.356, 0.39]}, {"prompt": "Según el informe publicado ", "generated": "en la compañía que es una población por la de Madrid y la mayor parte de la empresa de este tiempo y se le siguiente y el servicio de Con", "valid_utf8": true, "bytes": 140, "mean_entropy_bpb": 1.7564, "low_conf_bytes": 38, "elapsed_ms": 102.64, "byte_entropies": [3.14, 0.74, 0.12, 4.06, 0.83, 0.77, 4.78, 2.4, 2.26, 2.08, 2.37, 0.78, 0.02, 0.89, 0.19, 0.05, 0.65, 4.32, 0.04, 0.28, 0.35, 4.05, 2.26, 1.59, 4.12, 0.17, 1.27, 0.04, 4.0, 2.33, 0.92, 0.13, 0.02, 0.2, 0.02, 0.09, 0.02, 0.03, 0.37, 3.29, 2.42, 1.71, 0.68, 4.08, 1.2, 0.79, 4.88, 1.67, 3.28, 5.11, 2.43, 3.22, 1.27, 0.21, 0.09, 1.67, 4.28, 0.2, 4.52, 1.76, 0.88, 4.72, 2.41, 3.0, 0.12, 0.19, 1.25, 3.89, 1.31, 0.72, 0.79, 0.54, 0.2, 2.36, 0.23, 1.09, 4.55, 0.91, 0.84, 4.92, 3.14, 1.43, 0.93, 0.03, 0.26, 0.08, 0.77, 4.54, 0.37, 0.99, 4.96, 2.57, 1.78, 2.06, 0.35, 4.2, 2.38, 1.27, 1.01, 0.11, 0.02, 1.18, 4.12, 0.49, 4.31, 2.22, 1.59, 3.92, 2.1, 1.67, 3.98, 2.18, 1.94, 0.7, 1.02, 0.92, 1.03, 0.87, 0.09, 1.65, 4.23, 0.24, 4.37, 2.58, 0.17, 5.08, 2.38, 2.82, 1.51, 0.1, 0.35, 0.09, 0.06, 0.51, 3.73, 0.32, 0.88, 4.85, 2.86, 3.12], "byte_top_probs": [0.468, 0.892, 0.988, 0.251, 0.838, 0.799, 0.139, 0.337, 0.44, 0.484, 0.388, 0.86, 0.998, 0.841, 0.979, 0.996, 0.9, 0.281, 0.997, 0.959, 0.96, 0.169, 0.325, 0.537, 0.188, 0.982, 0.478, 0.997, 0.171, 0.415, 0.864, 0.984, 0.999, 0.979, 0.999, 0.99, 0.999, 0.997, 0.952, 0.433, 0.307, 0.64, 0.897, 0.248, 0.584, 0.804, 0.13, 0.551, 0.244, 0.174, 0.417, 0.292, 0.77, 0.976, 0.993, 0.536, 0.199, 0.978, 0.183, 0.608, 0.816, 0.135, 0.337, 0.333, 0.988, 0.978, 0.505, 0.245, 0.713, 0.906, 0.869, 0.89, 0.977, 0.668, 0.975, 0.719, 0.312, 0.799, 0.801, 0.131, 0.295, 0.714, 0.849, 0.998, 0.963, 0.993, 0.874, 0.171, 0.954, 0.855, 0.21, 0.487, 0.664, 0.455, 0.96, 0.105, 0.413, 0.658, 0.732, 0.988, 0.998, 0.727, 0.209, 0.929, 0.194, 0.392, 0.748, 0.15, 0.322, 0.61, 0.135, 0.336, 0.657, 0.881, 0.637, 0.705, 0.537, 0.779, 0.992, 0.444, 0.201, 0.97, 0.129, 0.356, 0.982, 0.076, 0.369, 0.282, 0.664, 0.99, 0.95, 0.991, 0.995, 0.927, 0.382, 0.961, 0.866, 0.195, 0.324, 0.203]}]};
+
+function fmtPct(num, den) {
+  return ((num / Math.max(den, 1)) * 100).toFixed(2) + "%";
+}
+
+// 1. Hero KPIs
+(function renderHero() {
+  const t04 = DATA.m04.totals;
+  const lm = DATA.m05.splits;
+  const kpis = [
+    { val: `${t04.err_04_noep} / ${t04.err_04}`, lbl: `Errores 0.4-noep / 0.4 en 22,296 resp. (vs ${t04.err_perc} Perceptrón)` },
+    { val: `${t04.avg_us_04_ob.toFixed(2)} µs/q`, lbl: `Latencia 0.4 Oblivious (~${Math.round(700 / t04.avg_us_04_ob)}× más rápido que Python 0.3)` },
+    { val: `${lm.ancora.bpb_05.toFixed(4)} BPB`, lbl: `ALANA 0.5 en AnCora (vs ${lm.ancora.bpb_kn6.toFixed(4)} KN-6 y ${lm.ancora.bpb_mixer.toFixed(4)} Mixer f64)` },
+    { val: `${lm.pud.bpb_05.toFixed(4)} BPB`, lbl: `ALANA 0.5 en PUD (${lm.pud.bpb_05_sel80.toFixed(4)} BPB al 80% selectivo)` },
+    { val: `${DATA.oracle.slot_checks.toLocaleString("es-ES")}`, lbl: `Ranuras verificadas por Oráculo LOBO 0.4 (0 discrepancias)` },
+    { val: "11 teoremas", lbl: "Lean 4.36 puro sin Mathlib ni sorryAx (incl. suma 256 bytes = UNIT⁸)" },
+  ];
+  const host = document.getElementById("hero-kpis");
+  host.innerHTML = kpis.map(k => `<div class="kpi"><div class="val">${k.val}</div><div class="lbl">${k.lbl}</div></div>`).join("");
+})();
+
+// 2. Accessible Tabs (Modern Web Guidance: aria-selected, roving tabindex, hidden="until-found", beforematch)
+(function initTabs() {
+  const tablist = document.querySelector('[role="tablist"]');
+  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map(t => document.querySelector(`[aria-labelledby="${t.id}"]`));
+
+  function selectTab(idx, focusTab = false) {
+    tabs.forEach((tab, i) => {
+      const sel = i === idx;
+      tab.setAttribute("aria-selected", sel ? "true" : "false");
+      tab.tabIndex = sel ? 0 : -1;
+      if (sel) {
+        panels[i].removeAttribute("hidden");
+        tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+      } else {
+        panels[i].setAttribute("hidden", "until-found");
+      }
+    });
+    if (focusTab) tabs[idx].focus();
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => selectTab(idx, false));
+    tab.addEventListener("keydown", e => {
+      let next = null;
+      if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        selectTab(next, true);
+      }
+    });
+  });
+
+  panels.forEach((panel, idx) => {
+    panel.addEventListener("beforematch", () => selectTab(idx, false));
+  });
+})();
+
+// 3. Slider helper syncing --attr-min, --attr-max, --control-value
+function wireSlider(el, onChange) {
+  function sync() {
+    el.style.setProperty("--attr-min", el.min || "0");
+    el.style.setProperty("--attr-max", el.max || "100");
+    el.style.setProperty("--control-value", el.value);
+    onChange(Number(el.value));
+  }
+  el.addEventListener("input", sync);
+  sync();
+}
+
+// 4. ALANA 0.5 LM table + interactive generator telemetry
+(function initLM() {
+  const names = { gsd: "GSD test (web/wiki)", ancora: "AnCora test (prensa)", pud: "PUD test (paralelo)", coser: "COSER (oral rural)" };
+  const tb = document.getElementById("lm-tbody");
+  tb.innerHTML = ["gsd", "ancora", "pud", "coser"].map(k => {
+    const s = DATA.m05.splits[k];
+    const bm = s.boot_vs_mixer;
+    return `<tr>
+      <th>${names[k]}<br><small style="color:var(--muted);font-weight:400">${s.bytes.toLocaleString("es-ES")} B · ${s.docs} docs</small></th>
+      <td data-label="ALANA 0.5" class="best">${s.bpb_05.toFixed(4)}</td>
+      <td data-label="0.5 @80%">${s.bpb_05_sel80.toFixed(4)} (${(s.hc80_acc_05 * 100).toFixed(1)}%)</td>
+      <td data-label="0.5 Oblivious">${s.bpb_05_ob.toFixed(4)}</td>
+      <td data-label="Sin Episódico">${s.bpb_05_noep.toFixed(4)}</td>
+      <td data-label="Sin LOBO" class="bad">${s.bpb_05_nolobo.toFixed(4)}</td>
+      <td data-label="Kneser-Ney-6">${s.bpb_kn6.toFixed(4)}</td>
+      <td data-label="Mezclador f64">${s.bpb_mixer.toFixed(4)}</td>
+      <td data-label="IC 95% vs f64" class="best">+${bm.diff_bpb.toFixed(4)} [${bm.ci_lo.toFixed(4)}, ${bm.ci_hi.toFixed(4)}]</td>
+    </tr>`;
+  }).join("");
+
+  let curGenIdx = 0;
+  let curThresh = 2.5;
+  const pills = document.getElementById("gen-pills");
+  const stage = document.getElementById("gen-stage");
+  const stats = document.getElementById("gen-stats");
+  const readout = document.getElementById("entropy-readout");
+  const slider = document.getElementById("entropy-slider");
+
+  function renderGen() {
+    const g = DATA.gens[curGenIdx];
+    const enc = new TextEncoder();
+    const chars = Array.from(g.generated);
+    let bytePos = 0;
+    let flagged = 0;
+    const spans = chars.map(ch => {
+      const blen = enc.encode(ch).length;
+      let hSum = 0;
+      let pMin = 1;
+      for (let j = 0; j < blen && (bytePos + j) < g.byte_entropies.length; j++) {
+        hSum += g.byte_entropies[bytePos + j];
+        pMin = Math.min(pMin, g.byte_top_probs[bytePos + j]);
+      }
+      bytePos += blen;
+      const cls = hSum >= curThresh ? "ch-low" : (hSum >= curThresh * 0.55 ? "ch-mid" : "ch-high");
+      if (hSum >= curThresh) flagged++;
+      const esc = ch === "&" ? "&amp;" : ch === "<" ? "&lt;" : ch === ">" ? "&gt;" : ch === "\n" ? "↵\n" : ch;
+      return `<span class="gen-ch ${cls}" title="Entropía: ${hSum.toFixed(2)} bits | P(top1): ${(pMin * 100).toFixed(1)}%">${esc}</span>`;
+    }).join("");
+    stage.innerHTML = `<span class="gen-prompt">${g.prompt}</span>${spans}`;
+    stats.textContent = `UTF-8 válido: ${g.valid_utf8 ? "Sí (100%)" : "No"} · ${g.bytes} bytes en ${g.elapsed_ms.toFixed(1)} ms · Entropía media: ${g.mean_entropy_bpb.toFixed(2)} bits/byte · Caracteres marcados por encima de ${curThresh.toFixed(2)} b/B: ${flagged}/${chars.length}`;
+  }
+
+  pills.innerHTML = DATA.gens.map((g, i) =>
+    `<button type="button" class="pill-btn" aria-pressed="${i === 0 ? "true" : "false"}" data-idx="${i}">${g.prompt.trim()}</button>`
+  ).join("");
+  pills.addEventListener("click", e => {
+    const btn = e.target.closest("button[data-idx]");
+    if (!btn) return;
+    curGenIdx = Number(btn.dataset.idx);
+    pills.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === curGenIdx ? "true" : "false"));
+    renderGen();
+  });
+
+  wireSlider(slider, val => {
+    curThresh = val / 100;
+    readout.textContent = `${curThresh.toFixed(2)} bits/byte`;
+    slider.setAttribute("aria-valuetext", `${curThresh.toFixed(2)} bits por byte`);
+    renderGen();
+  });
+})();
+
+// 5. ALANA 0.4 interactive coverage table + latency bars
+(function init04() {
+  const splitOrder = ["gsd", "ancora", "pud", "ancora_dev", "coser", "ancora_train"];
+  const splitLabels = {
+    gsd: "GSD test",
+    ancora: "AnCora test",
+    pud: "PUD test",
+    ancora_dev: "AnCora dev",
+    coser: "COSER (oral rural)",
+    ancora_train: "AnCora train (250 docs)"
+  };
+  const tbody = document.getElementById("s04-tbody");
+  const readout = document.getElementById("cov-readout");
+  const summary = document.getElementById("cov-summary");
+  const slider = document.getElementById("cov-slider");
+
+  wireSlider(slider, cov => {
+    readout.textContent = `${cov}%`;
+    slider.setAttribute("aria-valuetext", `${cov} por ciento de cobertura`);
+    let totK = 0, totN = 0, e04 = 0, e04o = 0, e03 = 0, ep = 0;
+    const rows = splitOrder.map(k => {
+      const sp = DATA.m04.splits[k];
+      const pt = sp.curve.find(c => c.cov === cov);
+      totK += pt.k; totN += sp.n;
+      e04 += pt.err_04; e04o += pt.err_04_ob; e03 += pt.err_03; ep += pt.err_perc;
+      return `<tr>
+        <th>${splitLabels[k]}</th>
+        <td data-label="k / n">${pt.k.toLocaleString("es-ES")} / ${sp.n.toLocaleString("es-ES")}</td>
+        <td data-label="ALANA 0.4" class="best">${pt.err_04} (${fmtPct(pt.err_04, pt.k)})</td>
+        <td data-label="0.4 Oblivious">${pt.err_04_ob} (${fmtPct(pt.err_04_ob, pt.k)})</td>
+        <td data-label="ALANA 0.3-Rust">${pt.err_03} (${fmtPct(pt.err_03, pt.k)})</td>
+        <td data-label="Perceptrón-0.4" class="bad">${pt.err_perc} (${fmtPct(pt.err_perc, pt.k)})</td>
+        <td data-label="Latencia 0.4-ob">${sp.us_04_ob.toFixed(2)} µs/q</td>
+      </tr>`;
+    });
+    rows.push(`<tr style="background:var(--surface-alt)">
+      <th>TOTAL 6 CORPUS</th>
+      <td data-label="k / n"><strong>${totK.toLocaleString("es-ES")} / ${totN.toLocaleString("es-ES")}</strong></td>
+      <td data-label="ALANA 0.4" class="best">${e04} (${fmtPct(e04, totK)})</td>
+      <td data-label="0.4 Oblivious"><strong>${e04o} (${fmtPct(e04o, totK)})</strong></td>
+      <td data-label="ALANA 0.3-Rust"><strong>${e03} (${fmtPct(e03, totK)})</strong></td>
+      <td data-label="Perceptrón-0.4" class="bad">${ep} (${fmtPct(ep, totK)})</td>
+      <td data-label="Latencia 0.4-ob"><strong>${DATA.m04.totals.avg_us_04_ob.toFixed(2)} µs/q</strong></td>
+    </tr>`);
+    tbody.innerHTML = rows.join("");
+    const red = (((ep - e04) / Math.max(ep, 1)) * 100).toFixed(1);
+    summary.textContent = `Al ${cov}% de cobertura global (${totK.toLocaleString("es-ES")} respuestas): ALANA 0.4 comete ${e04} errores (${fmtPct(e04, totK)}) vs ${ep} del Perceptrón-0.4 (−${red}% errores) y ${e03} de ALANA 0.3-Rust.`;
+  });
+
+  const t = DATA.m04.totals;
+  const latItems = [
+    { label: "ALANA 0.3 en Python puro (ref.)", us: 700, cls: "py" },
+    { label: "ALANA 0.4 Classic 128×d11 (Rust)", us: t.avg_us_04, cls: "" },
+    { label: "ALANA 0.3 Classic 96×d10 (Rust)", us: t.avg_us_03, cls: "" },
+    { label: "ALANA 0.4 Oblivious 96×d10 (sin ramas)", us: t.avg_us_04_ob, cls: "ob" },
+    { label: "Perceptrón-0.4 nativo (Rust)", us: t.avg_us_perc, cls: "perc" }
+  ];
+  document.getElementById("latency-bars").innerHTML = latItems.map(it => {
+    const pct = Math.max(1.5, Math.min(100, (it.us / 700) * 100));
+    const sp = (700 / Math.max(it.us, 0.01)).toFixed(0);
+    return `<div class="bar-row">
+      <div><strong>${it.label}</strong></div>
+      <div class="bar-track"><div class="bar-fill ${it.cls}" style="width:${pct}%"></div></div>
+      <div style="text-align:right;font-family:var(--mono)">${it.us.toFixed(2)} µs (${sp}×)</div>
+    </div>`;
+  }).join("");
+})();
+
+// 6. Case Inspector
+(function initCases() {
+  const cats = [
+    { id: "all", label: "Todos" },
+    { id: "0", label: "Rescates multiescala (0.4✓ vs 0.3✗)" },
+    { id: "1", label: "Rescates episódicos" },
+    { id: "2", label: "Abstención salvadora" },
+    { id: "4", label: "Caso emblemático (virus)" },
+    { id: "3", label: "Fallos honestos de 0.4" }
+  ];
+  let active = "all";
+  const fhost = document.getElementById("case-filters");
+  const chost = document.getElementById("case-cards");
+
+  function render() {
+    const list = DATA.m04.cases.filter(c => active === "all" || String(c.cat) === active);
+    const tagMap = {
+      0: ["Rescate multiescala", "tag-ok"],
+      1: ["Rescate episódico", "tag-ep"],
+      2: ["Abstención oportuna", "tag-warn"],
+      3: ["Fallo honesto 0.4", "tag-err"],
+      4: ["Límite emblemático", "tag-err"]
+    };
+    chost.innerHTML = list.map(c => {
+      const [tLbl, tCls] = tagMap[c.cat] || ["Caso", "tag-warn"];
+      const epSum = c.ep_counts.reduce((a, b) => a + b, 0);
+      return `<article class="card">
+        <span class="card-tag ${tCls}">${tLbl} · ${c.split}</span>
+        <div class="ctx-line">${c.ctx}</div>
+        <div class="meta-line">
+          <strong>Oro:</strong> <code>${c.gold}</code> ·
+          <strong>0.4:</strong> <code>${c.pred_04}</code> (${c.ans_04 ? "responde" : "se abstiene"}) ·
+          <strong>0.3:</strong> <code>${c.pred_03}</code> ·
+          <strong>Perc:</strong> <code>${c.pred_perc}</code>
+        </div>
+        <div class="meta-line">
+          Reg. clausal izq/der: <code>${c.claus_left}</code> / <code>${c.claus_right}</code> ·
+          Episódico doc: <code>[${c.ep_counts.join(",")}]</code>${epSum > 0 ? " (activo)" : ""}
+        </div>
+        <div class="rule-box">Regla circuito #0: ${c.rule0}</div>
+      </article>`;
+    }).join("");
+  }
+
+  fhost.innerHTML = cats.map(c =>
+    `<button type="button" class="pill-btn" aria-pressed="${c.id === "all" ? "true" : "false"}" data-cat="${c.id}">${c.label}</button>`
+  ).join("");
+  fhost.addEventListener("click", e => {
+    const btn = e.target.closest("button[data-cat]");
+    if (!btn) return;
+    active = btn.dataset.cat;
+    fhost.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === active ? "true" : "false"));
+    render();
+  });
+  render();
+})();
+
+// 7. Lean 4 & Formal Verification panel
+(function initFormal() {
+  const rows = [
+    ["Alana04.bitCellLoboExact", "Equivalencia exacta del contador binario LOBO con omisión de bloque respecto a reconstrucción desde cero.", "OK · 0 sorryAx"],
+    ["Alana04.episodicBoundedCap", "La memoria episódica FIFO por documento nunca excede CAP entradas en streams de longitud arbitraria.", "OK · 0 sorryAx"],
+    ["Alana04.causalPrefixNonLeakage", "Invarianza estricta al prefijo causal: el estado en t no depende de ningún byte en posiciones ≥ t.", "OK · 0 sorryAx"],
+    ["Alana04.clampProbBounds / obliviousStrictBounds", "Salida entera estrictamente en [1, UNIT−1] para toda hoja y circuito oblivious (0 FLOPs).", "OK · 0 sorryAx"],
+    ["Alana04.obliviousExactSteps", "Todo circuito oblivious ejecuta exactamente `depth` comparaciones enteras (cero divergencia de ramas).", "OK · 0 sorryAx"],
+    ["Alana04.forestAvgStrictBounds", "El promedio entero de un bosque no vacío preserva 1 ≤ p < UNIT sin desbordar ni anularse.", "OK · 0 sorryAx"],
+    ["Alana04.linearDocumentWork", "Procesar un documento de longitud L cuesta como máximo L·C operaciones (estrictamente O(L), sin O(L²)).", "OK · 0 sorryAx"],
+    ["Alana04.alana05ByteNorm", "Teorema de validez del LM 0.5: los 256 bytes UTF-8 tienen peso entero > 0 y suman exactamente UNIT⁸.", "OK · 0 sorryAx"],
+    ["3 Controles Negativos Lean 4", "Pruebas rotas (LOBO roto, desbordamiento episódico, suma ≠ UNIT²) rechazadas por Lean 4.", "3/3 rechazados"],
+    ["Oráculo LOBO 0.4 independiente", `${DATA.oracle.slot_checks.toLocaleString("es-ES")} comprobaciones de ranura (30 omisiones × 24 esquemas) en ${DATA.oracle.elapsed_secs.toFixed(2)} s.`, "0 discrepancias"],
+    ["Pruebas unitarias Rust (cargo test)", "SHA-256 NIST, keep estable, suma 256 bytes = 1, Kneser-Ney suma = 1, LOBO exacto y cap episódico.", "7/7 OK"]
+  ];
+  document.getElementById("formal-tbody").innerHTML = rows.map(r =>
+    `<tr><th>${r[0]}</th><td data-label="Garantía">${r[1]}</td><td data-label="Estado" class="best">${r[2]}</td></tr>`
+  ).join("");
+  document.getElementById("lock-summary").innerHTML =
+    `<strong>LOCK.json SHA-256 (sellado antes de abrir los exámenes):</strong> <span class="code-pill">${DATA.m04.lock_sha256}</span>`;
+})();
+</script>
+</body>
+</html>

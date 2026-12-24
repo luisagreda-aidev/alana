@@ -1,0 +1,15 @@
+C:\Users\luisa\Documents\ALANA\Alana06.lean:28:55: warning: Variable name `hb1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Alana06.packUnpackExact' depends on axioms: [propext, Quot.sound]
+'Alana06.pack32FitsU32' depends on axioms: [propext, Quot.sound]
+'Alana06.halvePreservesPos' depends on axioms: [propext, Quot.sound]
+'Alana06.halveStrictDecrease' depends on axioms: [propext, Quot.sound]
+'Alana06.scaleCountsPreservesPos0' depends on axioms: [propext, Quot.sound]
+'Alana06.scaleCountsPreservesPos1' depends on axioms: [propext, Quot.sound]
+'Alana06.singletonLoboZero' depends on axioms: [propext, Quot.sound]
+'Alana06.singleBlockLoboZero' depends on axioms: [propext]
+'Alana06.twoBitSketchZeroFalseNegatives' depends on axioms: [propext, Quot.sound]

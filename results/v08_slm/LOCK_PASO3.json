@@ -1,0 +1,51 @@
+{
+  "protocol": "PASO3_SLM_MULTI_AXIS",
+  "timestamp_utc": "2026-12-23T20:33:11Z",
+  "disjoint_pools_verified": true,
+  "locked_files": {
+    "PROTOCOLO_SLM_PASO3.md": {
+      "bytes": 9748,
+      "sha256": "7c1713088096a9b6359c12015513aa0617a7219742cf41be8b8ae5c628188ede"
+    },
+    "bench_slm_v08.py": {
+      "bytes": 123254,
+      "sha256": "7521b99968c3d814db931de9a85b4e9e5aa027e8c6b42c1f796e1c9b3aee7de4"
+    },
+    "datos_v07/DATASETS_SHA256.json": {
+      "bytes": 1504,
+      "sha256": "b4dcc09cf1b3e74d694b6f061cb4584440f8de569af18c788a0a964e0112854b"
+    },
+    "datos_v07/astra_48.tsv": {
+      "bytes": 24758,
+      "sha256": "83a5871c5f2ecdb4f6e0a907fe8573709974cdf3b66c2d79febb93b7c9735a78"
+    },
+    "datos_v07/es_train.tsv": {
+      "bytes": 102520,
+      "sha256": "67e7359b93b212c31c8c96af0aaf4981e0dbcaee31b2a17a60a7a4f97f718d72"
+    },
+    "datos_v07/es_dev.tsv": {
+      "bytes": 46816,
+      "sha256": "a72cf453853394ab0e048ff6c27ca65f2e21cb1f1c8210a4bceb6761605e9cf9"
+    },
+    "datos_v07/es_test_600.tsv": {
+      "bytes": 251641,
+      "sha256": "2b205bc5f9cc2fd2f83343cc27ee06b8a6a01ed9503e650929153dea4d949bfe"
+    },
+    "datos_v07/es_active_doubt.tsv": {
+      "bytes": 17630,
+      "sha256": "7a8ca3a2f4184e1f7d51fde3b763d17be0f2c6738874d78f23079b3d2d8db173"
+    },
+    "datos_v06/es_gsd_train.txt": {
+      "bytes": 2024059,
+      "sha256": "47db2313d1a57b6f24071d61230c644e2924f297a8ce4ddff49a5b9f7440ed2b"
+    },
+    "datos_v06/es_ancora_test.txt": {
+      "bytes": 285782,
+      "sha256": "19ff1c18abd54731b0ee30a50f5523d489b4a281a66463e377df2b9af8c36de9"
+    },
+    "datos_v06/es_coser_test.txt": {
+      "bytes": 33832,
+      "sha256": "5c38e22880b30ba8585f9a657a8e07ae9226ffdeecbd4276933383e691a73361"
+    }
+  }
+}

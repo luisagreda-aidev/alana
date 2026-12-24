@@ -1,0 +1,41 @@
+=== neg_oov_frame_silent_confirmed (EXPECTED REJECTION, rc=1) ===
+'Alana09.epistemicFrameGateBlocksOov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana09.epistemicFrame1TurnCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana09.mphBijectionFullOccupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana09.pack4ByteExact' depends on axioms: [propext, Quot.sound]
+'Alana09.infoGainPruneBoundedShift' depends on axioms: [propext, Quot.sound]
+'Alana09.infoGainThresholdImpliesDelta' does not depend on any axioms
+'Alana09.frameGateBoundedO1Work' depends on axioms: [propext, Quot.sound]
+C:\Users\luisa\AppData\Local\Temp\tmp01if1o1v.lean:369:136: error: Tactic `decide` proved that the proposition
+  Alana09.frameGateStep none true = Alana09.FrameGateStepResult.deterministicMode Alana09.EpistemicMode.confirmed
+is false
+
+
+
+=== neg_pack4byte_overflow_corrupt (EXPECTED REJECTION, rc=1) ===
+'Alana09.epistemicFrameGateBlocksOov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana09.epistemicFrame1TurnCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana09.mphBijectionFullOccupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana09.pack4ByteExact' depends on axioms: [propext, Quot.sound]
+'Alana09.infoGainPruneBoundedShift' depends on axioms: [propext, Quot.sound]
+'Alana09.infoGainThresholdImpliesDelta' does not depend on any axioms
+'Alana09.frameGateBoundedO1Work' depends on axioms: [propext, Quot.sound]
+C:\Users\luisa\AppData\Local\Temp\tmpnajcehuz.lean:369:99: error: Tactic `decide` proved that the proposition
+  Alana09.unpack4Byte (Alana09.pack4Byte 100 65 0 0 0) = (100, 65, 0, 0, 0)
+is false
+
+
+
+=== neg_ig_prune_exceeds_delta (EXPECTED REJECTION, rc=1) ===
+'Alana09.epistemicFrameGateBlocksOov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana09.epistemicFrame1TurnCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana09.mphBijectionFullOccupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana09.pack4ByteExact' depends on axioms: [propext, Quot.sound]
+'Alana09.infoGainPruneBoundedShift' depends on axioms: [propext, Quot.sound]
+'Alana09.infoGainThresholdImpliesDelta' does not depend on any axioms
+'Alana09.frameGateBoundedO1Work' depends on axioms: [propext, Quot.sound]
+C:\Users\luisa\AppData\Local\Temp\tmpbjz2nlw2.lean:369:68: error: Tactic `decide` proved that the proposition
+  Alana09.igPrunedLogit 100 150 2 200 10 = 150
+is false
+
+

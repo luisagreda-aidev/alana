@@ -1,0 +1,202 @@
+{
+  "version": "0.3",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "forest_cfg": {
+    "n_trees": 96,
+    "max_depth": 12,
+    "min_leaf": 20,
+    "criterion": "entropy",
+    "seed_base": 303600,
+    "bag": "example"
+  },
+  "discovery_mode": "seeded_v02",
+  "topology_names": [
+    "pal.pal",
+    "pal.suf5",
+    "pal.suf4",
+    "pal.suf3",
+    "pal.suf2",
+    "pal.suf1",
+    "izq.pal+pal.suf3",
+    "izq.pal+pal.suf2",
+    "izq.pal+pal.suf1",
+    "pal.suf3+der.suf3",
+    "pal.suf2+der.suf2",
+    "pal.suf1+der.suf1",
+    "der.suf4",
+    "der.pref1+der.suf1",
+    "der.suf3",
+    "izq.suf2+der.suf2"
+  ],
+  "tabula_names": [
+    "pal.pref1+pal.suf3",
+    "pal.suf1+der.suf1",
+    "der.suf4",
+    "pal.pal",
+    "der.suf1",
+    "pal.clase+der.suf3",
+    "izq.clase",
+    "der.pref1+der.suf2",
+    "pal.suf2+der.suf2",
+    "izq.pal+der.suf1"
+  ],
+  "tabula_grown_names": [
+    "pal.pref1+pal.suf3",
+    "pal.suf1+der.suf1",
+    "der.suf4",
+    "pal.pal",
+    "der.suf2",
+    "der.suf1",
+    "pal.clase+der.suf3",
+    "izq.suf2",
+    "izq.clase",
+    "der.pref1+der.suf2",
+    "pal.suf2+der.suf2",
+    "izq.pal+der.suf1"
+  ],
+  "random_names": [
+    "izq.pref2",
+    "pal.pal+der.suf2",
+    "der.suf5",
+    "izq.suf2+pal.pal",
+    "pal.pref2",
+    "izq.suf1",
+    "pal.suf1",
+    "der.pal",
+    "pal.pref1+pal.suf1",
+    "pal.pref1+pal.clase",
+    "der.pref2",
+    "pal.pref1",
+    "der.pref1+der.suf2",
+    "der.suf2",
+    "der.suf1",
+    "pal.suf3+der.pal"
+  ],
+  "fields_count": 129,
+  "train_meta": {
+    "tokens": 382444,
+    "used_tokens": 380399,
+    "sentences": 14187,
+    "repeated": 93,
+    "excluded_overlap": 0,
+    "groups": 29,
+    "samples": 38347
+  },
+  "train_sha256": "81af0ef69a5ec0f9a8b37352057d06fd27a66f1e13f7d926562ea1ff5c335fdb",
+  "timings": {
+    "alana03": {
+      "memory_s": 0.704331100001582,
+      "lobo_features_s": 3.0899398000037763,
+      "forest_s": 29.591995199996745,
+      "total_s": 33.3862661000021,
+      "max_features": 23,
+      "addresses": 70657,
+      "total_nodes": 105088
+    },
+    "alana03_tabula": {
+      "memory_s": 0.46790790000522975,
+      "lobo_features_s": 2.10578890000761,
+      "forest_s": 28.928861200009123,
+      "total_s": 31.502558000021963,
+      "max_features": 18,
+      "addresses": 33820,
+      "total_nodes": 108720
+    },
+    "alana03_tabula_grown": {
+      "memory_s": 0.6296546999947168,
+      "lobo_features_s": 2.331110400002217,
+      "forest_s": 38.94371269999829,
+      "total_s": 41.90447779999522,
+      "max_features": 20,
+      "addresses": 34595,
+      "total_nodes": 108044
+    },
+    "alana03_random": {
+      "memory_s": 1.0305345000087982,
+      "lobo_features_s": 4.608374499992351,
+      "forest_s": 40.71083549999457,
+      "total_s": 46.34974449999572,
+      "max_features": 23,
+      "addresses": 69191,
+      "total_nodes": 98808
+    },
+    "alana03_nolobo": {
+      "memory_s": 1.1443489999946905,
+      "lobo_features_s": 3.512653899990255,
+      "forest_s": 16.200785399996676,
+      "total_s": 20.85778829998162,
+      "max_features": 23,
+      "addresses": 70657,
+      "total_nodes": 22980
+    },
+    "alana03_shuffled": {
+      "memory_s": 0.8828822999930708,
+      "lobo_features_s": 4.778670600004261,
+      "forest_s": 50.98451110000315,
+      "total_s": 56.64606400000048,
+      "max_features": 23,
+      "addresses": 70657,
+      "total_nodes": 118864
+    },
+    "perc_matched_s": 2.274503699998604,
+    "perc_all76_s": 10.142315199991572,
+    "perc_legacy_s": 1.5430694999959087
+  },
+  "code_sha256": {
+    "alana.py": "a9662bbd801bea6afa130f32d035d73e9528e52d50edd813de464eea994b8c16",
+    "alana03.py": "5d1c7d6069823efc2ac9ea4124e61b6877341f6a679517e5a689975090150d63",
+    "corpus03.py": "f008e54065e0f78b02206e7cea9f1a2d902ed4205e0d38873807b39229a64c5f",
+    "descubrir03.py": "a48fe2ac7836f10c0981011c8dab28eb2c83d9440871da19aa293b4885833c85",
+    "entrenar03.py": "4b7d54893f757e1cb443dd2d4c8b0a2af6ae9a87d276a9d79abb5c2dbf2756ef",
+    "evaluar03.py": "80d70ed18cfa20b4d11934efe3ef1695981474fdd3fb7a33f84ebb481278ff0e",
+    "Alana03.lean": "075584d7b00c47ffcbdbb4f6481569b787ff30801fac23b85a0de56754bf0dac"
+  },
+  "artifacts": {
+    "alana03.json.gz": {
+      "bytes": 825777,
+      "sha256": "96c133b7768d7ca68dc9534b17e303371c959bfce12349848be39b2cfd8c2ac5"
+    },
+    "alana03_tabula.json.gz": {
+      "bytes": 658832,
+      "sha256": "9eb85487fc96680dfcce874a71aaef8114ca8e385f1b178e3bc65b8ae5a7eb49"
+    },
+    "alana03_grown.json.gz": {
+      "bytes": 663411,
+      "sha256": "1d08ec2949b2099043b69176d996c3ea5a89182aa780afcb88cea1affd717d20"
+    },
+    "alana03_random.json.gz": {
+      "bytes": 818806,
+      "sha256": "05363731d5e7b0a083ebbf2044019c66a6734e3ca602596744b4bc863d57dec7"
+    },
+    "alana03_nolobo.json.gz": {
+      "bytes": 449258,
+      "sha256": "cb5691dbedf08b5f1a792369e75d43b4b2ece94ff43dac176bfdabf5dc9ba27b"
+    },
+    "alana03_shuffled.json.gz": {
+      "bytes": 946847,
+      "sha256": "628f95cdd6ca0f3c3cca685619b044116483dd4cdefb3733e0d7fe372a231b7e"
+    },
+    "perceptron_matched.json.gz": {
+      "bytes": 283185,
+      "sha256": "3a9c76955774c95ee58e38572162d8c3c8cba75c391d621c8ee6a336fb6b7212"
+    },
+    "perceptron_all76.json.gz": {
+      "bytes": 1439228,
+      "sha256": "e94de90707fcf9e1e000b6ef0b8a16cc0900ca8d30e34a50decb8737696b63a8"
+    },
+    "perceptron_legacy02.json.gz": {
+      "bytes": 241286,
+      "sha256": "5e6c6ab8f98c6296bb105aa516b1c635ed9f96f0a7260e80cec8cd8b48306600"
+    },
+    "topology.json": {
+      "bytes": 7095,
+      "sha256": "dabffb810e565c1a28a745b3aecea8368fbae2fd37957d5c888085de6ac449c3"
+    },
+    "discovery_dev.json": {
+      "bytes": 33374,
+      "sha256": "1dcf42474750b517f6de8a252cfa3ba7bb4a40eb16a58d3abdcaade822f2bb25"
+    }
+  }
+}

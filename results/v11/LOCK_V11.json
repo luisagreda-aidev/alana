@@ -1,0 +1,25 @@
+{
+  "protocol": "ALANA_0.11_CAMINO_A_LOCK",
+  "constants": {"MAX_QUERY_TERMS": 12, "MAX_POSTINGS": 64, "MAX_CLAUSES": 4},
+  "gate_config_dev_calibrated": {"min_score": 260, "min_weighted_coverage_pct": 48, "min_coverage_pct": 42, "max_oov_terms": 1, "max_unmatched_mid_caps": 0},
+  "files": {
+    "alana11/Cargo.toml": {"sha256": "75cc93db8baca39d47cd7728988923bd8510b719b678ea92b2d326260d5132ec", "bytes": 315},
+    "alana11/src/lib.rs": {"sha256": "c7b5d741373b450c3dbf0cd777a23cc61899a926cab07675a1c122a2207a7796", "bytes": 283},
+    "alana11/src/main.rs": {"sha256": "6eeb68875d9414c318ccd3da9b2cada3eefb69055804eb077e91f702d24d6a71", "bytes": 42910},
+    "alana11/src/hash_sha.rs": {"sha256": "bd429244f1c7152136d2ba0851d9371f0096e6ce8323697ef8178efce862404a", "bytes": 4730},
+    "alana11/src/text.rs": {"sha256": "cbeca1f30cb20eb935774f0e4b267b2496b8f5c7b4abbee782fdd2f8b0b3a538", "bytes": 12046},
+    "alana11/src/kb_index.rs": {"sha256": "322f61d32440f68c15daeb39671055c858274733801a566e118c5f4a2e62bcfc", "bytes": 27654},
+    "alana11/src/planner.rs": {"sha256": "7a5a1c5ea2aa22f5753de46dde52eda97c69d78a84c2d44658fdce57a65c718b", "bytes": 45544},
+    "datos_v11/kb_es.tsv": {"sha256": "f12cfcfc9391d4861debe98f5569c5b3cdb4b1c4d9fa8c3d64b25d755475e591", "bytes": 377563},
+    "datos_v11/kb.alana11": {"sha256": "8966bd266f836b45400d4c704782a1d813bbf938cf3f853d9e36fd970ff495a2", "bytes": 1298931},
+    "datos_v11/dev_calibration.tsv": {"sha256": "6df5ac19d8420262c4a779156981170eebb15ccc601a4d24271253f1d2118367", "bytes": 3520},
+    "datos_v11/eval_encyclopedic_60.tsv": {"sha256": "fa47db6b5933b269a3e83c24b9651f31a46ec356fb9aef96aa4d8e1ab9a34478", "bytes": 9168},
+    "datos_v11/eval_summarize_20.tsv": {"sha256": "7b8952dd250f4a427c50c518698aecb7214915adfd8e39b35f2d706ce2a7f6a7", "bytes": 41068},
+    "datos_v11/eval_unanswerable_30.tsv": {"sha256": "2a51405210d30f1f62c60becf80274c5620c108c1b041cdc3e3cf62df4118a65", "bytes": 2683},
+    "datos_v11/eval_creative_10.tsv": {"sha256": "110d992742ed1d745f36633a350d220e20ded9b8c47bac3212595424f4512fe0", "bytes": 808},
+    "datos_v11/DATASETS_SHA256.json": {"sha256": "c9235299ad5e97a98b1c6579347bcf54052666437377c3c062f90f4066b7286a", "bytes": 1005},
+    "PROTOCOLO_11.md": {"sha256": "4eef8c20ff9ba3aab871e0ebdf9377420f8cf9fe586f7a2bd6916367043b3795", "bytes": 8039},
+    "Alana11.lean": {"sha256": "b0d25ca74dd9ed4e9ef72f7baa28888142da1b8113cdbd9beb48f78ae893261e", "bytes": 13194},
+    "verificar_lean11.py": {"sha256": "04737b428377b3b3326050b1c508e66ea08a65df5c3a6ee943ebc4f3ef0a1c4c", "bytes": 3856}
+  }
+}

@@ -1,0 +1,71 @@
+=== neg_pack_overflow (EXPECTED REJECTION, rc=1) ===
+C:\Users\luisa\AppData\Local\Temp\tmpj5hcwpg_.lean:28:55: warning: Variable name `hb1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Alana06.packUnpackExact' depends on axioms: [propext, Quot.sound]
+'Alana06.pack32FitsU32' depends on axioms: [propext, Quot.sound]
+'Alana06.halvePreservesPos' depends on axioms: [propext, Quot.sound]
+'Alana06.halveStrictDecrease' depends on axioms: [propext, Quot.sound]
+'Alana06.scaleCountsPreservesPos0' depends on axioms: [propext, Quot.sound]
+'Alana06.scaleCountsPreservesPos1' depends on axioms: [propext, Quot.sound]
+'Alana06.singletonLoboZero' depends on axioms: [propext, Quot.sound]
+'Alana06.singleBlockLoboZero' depends on axioms: [propext]
+'Alana06.twoBitSketchZeroFalseNegatives' depends on axioms: [propext, Quot.sound]
+'Alana06.ancestralIntPathProbExact' depends on axioms: [propext, Quot.sound]
+'Alana06.preMarginTargetInvariant' depends on axioms: [propext]
+C:\Users\luisa\AppData\Local\Temp\tmpj5hcwpg_.lean:388:88: error: Tactic `decide` proved that the proposition
+  Alana06.unpack32 (Alana06.pack32 5000 0 0 0) = (5000, 0, 0, 0)
+is false
+
+
+
+=== neg_singleton_nonempty (EXPECTED REJECTION, rc=1) ===
+C:\Users\luisa\AppData\Local\Temp\tmpm5atpeh0.lean:28:55: warning: Variable name `hb1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Alana06.packUnpackExact' depends on axioms: [propext, Quot.sound]
+'Alana06.pack32FitsU32' depends on axioms: [propext, Quot.sound]
+'Alana06.halvePreservesPos' depends on axioms: [propext, Quot.sound]
+'Alana06.halveStrictDecrease' depends on axioms: [propext, Quot.sound]
+'Alana06.scaleCountsPreservesPos0' depends on axioms: [propext, Quot.sound]
+'Alana06.scaleCountsPreservesPos1' depends on axioms: [propext, Quot.sound]
+'Alana06.singletonLoboZero' depends on axioms: [propext, Quot.sound]
+'Alana06.singleBlockLoboZero' depends on axioms: [propext]
+'Alana06.twoBitSketchZeroFalseNegatives' depends on axioms: [propext, Quot.sound]
+'Alana06.ancestralIntPathProbExact' depends on axioms: [propext, Quot.sound]
+'Alana06.preMarginTargetInvariant' depends on axioms: [propext]
+C:\Users\luisa\AppData\Local\Temp\tmpm5atpeh0.lean:388:70: error: Tactic `decide` proved that the proposition
+  Alana06.loboKeep [(true, 4)] 4 = [(true, 4)]
+is false
+
+
+
+=== neg_sketch_false_neg (EXPECTED REJECTION, rc=1) ===
+C:\Users\luisa\AppData\Local\Temp\tmpypjqzds_.lean:28:55: warning: Variable name `hb1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Alana06.packUnpackExact' depends on axioms: [propext, Quot.sound]
+'Alana06.pack32FitsU32' depends on axioms: [propext, Quot.sound]
+'Alana06.halvePreservesPos' depends on axioms: [propext, Quot.sound]
+'Alana06.halveStrictDecrease' depends on axioms: [propext, Quot.sound]
+'Alana06.scaleCountsPreservesPos0' depends on axioms: [propext, Quot.sound]
+'Alana06.scaleCountsPreservesPos1' depends on axioms: [propext, Quot.sound]
+'Alana06.singletonLoboZero' depends on axioms: [propext, Quot.sound]
+'Alana06.singleBlockLoboZero' depends on axioms: [propext]
+'Alana06.twoBitSketchZeroFalseNegatives' depends on axioms: [propext, Quot.sound]
+'Alana06.ancestralIntPathProbExact' depends on axioms: [propext, Quot.sound]
+'Alana06.preMarginTargetInvariant' depends on axioms: [propext]
+C:\Users\luisa\AppData\Local\Temp\tmpypjqzds_.lean:388:71: error: Tactic `decide` proved that the proposition
+  Alana06.sketchRun (fun x => x % 8) [2, 2] 2 = 1
+is false
+
+

@@ -1,0 +1,1584 @@
+ROLE	0	Carlos tiene el cuaderno.
+ROLE	0	El cuaderno lo tiene Carlos.
+ROLE	0	Carlos fue a la cocina.
+ROLE	0	Carlos recogió el cuaderno.
+ROLE	0	Carlos soltó el cuaderno.
+ROLE	0	Carlos entregó el cuaderno a Javier.
+ROLE	0	Carlos vive en Sevilla.
+ROLE	0	El cuaderno es de color blanco.
+ROLE	0	Carlos ya no tiene el cuaderno.
+ROLE	0	Corrección: en realidad Carlos vive en Sevilla.
+ROLE	0	Quizá Carlos tiene el cuaderno.
+ROLE	0	El tiempo cambió durante la tarde.
+ROLE	0	Nadie llamó por teléfono en toda la mañana.
+ROLE	1	En este momento, Elena posee la carpeta.
+ROLE	1	Actualización: La carpeta la conserva Elena en este momento.
+ROLE	1	Elena se desplazó hacia la oficina.
+ROLE	1	Elena tomó la carpeta consigo.
+ROLE	1	Elena dejó la carpeta allí.
+ROLE	1	Elena le dio la carpeta a Carmen.
+ROLE	1	Actualización: Elena vive en Valencia en este momento.
+ROLE	1	Actualización: La carpeta es de color gris en este momento.
+ROLE	1	Elena ya no tiene la carpeta.
+ROLE	1	Corrección: en realidad Elena vive en Valencia.
+ROLE	1	Quizá Elena tiene la carpeta.
+ROLE	1	Nadie llamó por teléfono en toda la mañana.
+ROLE	1	El viento sopló fuerte en la calle.
+ROLE	2	Registro: Mateo guarda la llave ahora.
+ROLE	2	La llave quedó en manos de Mateo.
+ROLE	2	Más tarde, Mateo entró en el jardín.
+ROLE	2	Mateo agarró la llave.
+ROLE	2	Mateo depositó la llave.
+ROLE	2	Mateo pasó la llave a Sergio.
+ROLE	2	Mateo reside en Bilbao.
+ROLE	2	Pintaron la llave de color amarillo.
+ROLE	2	Mateo ya no tiene la llave.
+ROLE	2	Corrección: en realidad Mateo vive en Bilbao.
+ROLE	2	Quizá Mateo tiene la llave.
+ROLE	2	El viento sopló fuerte en la calle.
+ROLE	2	El día estuvo tranquilo desde temprano.
+ROLE	3	Aunque llovía en Murcia, Lucía tiene el bolígrafo ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo lo tiene Lucía.
+ROLE	3	Aunque llovía en Murcia, Lucía fue al pasillo ahora.
+ROLE	3	Aunque llovía en Murcia, Lucía recogió el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Lucía soltó el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Lucía entregó el bolígrafo a Irene.
+ROLE	3	Aunque llovía en Murcia, Lucía vive en Granada ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo es de color marrón ahora.
+ROLE	3	Aunque llovía en Murcia, Lucía ya no tiene el bolígrafo.
+ROLE	3	Corrección: en realidad Lucía vive en Granada.
+ROLE	3	Quizá Lucía tiene el bolígrafo.
+ROLE	3	El día estuvo tranquilo desde temprano.
+ROLE	3	Sonaron las campanas en la plaza.
+ROLE	4	Mientras Diego hablaba en el almacén, En este momento, Diego posee el reloj.
+ROLE	4	Actualización: El reloj lo conserva Diego en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego se desplazó hacia el almacén.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego tomó el reloj consigo.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego dejó el reloj allí.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego le dio el reloj a Pablo.
+ROLE	4	Actualización: Diego vive en Murcia en este momento.
+ROLE	4	Actualización: El reloj es de color violeta en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego ya no tiene el reloj.
+ROLE	4	Corrección: en realidad Diego vive en Murcia.
+ROLE	4	Quizá Diego tiene el reloj.
+ROLE	4	Sonaron las campanas en la plaza.
+ROLE	4	El tiempo cambió durante la tarde.
+ROLE	5	Porque llovía en el taller, Registro: Paula guarda la maleta ahora.
+ROLE	5	Porque llovía en el taller, La maleta quedó en manos de Paula.
+ROLE	5	Porque llovía en el taller, Más tarde, Paula entró en el taller.
+ROLE	5	Porque llovía en el taller, Paula agarró la maleta.
+ROLE	5	Porque llovía en el taller, Paula depositó la maleta.
+ROLE	5	Porque llovía en el taller, Paula pasó la maleta a Rosa.
+ROLE	5	Porque llovía en el taller, Paula reside en Burgos ahora.
+ROLE	5	Porque llovía en el taller, Pintaron la maleta de color naranja.
+ROLE	5	Porque llovía en el taller, Paula ya no tiene la maleta.
+ROLE	5	Corrección: en realidad Paula vive en Burgos.
+ROLE	5	Quizá Paula tiene la maleta.
+ROLE	5	El tiempo cambió durante la tarde.
+ROLE	5	Nadie llamó por teléfono en toda la mañana.
+ROLE	0	Por la tarde, Javier tiene el paraguas hoy.
+ROLE	0	Por la tarde, El paraguas lo tiene Javier.
+ROLE	0	Por la tarde, Javier fue hacia el patio hoy.
+ROLE	0	Por la tarde, Javier recogió el paraguas.
+ROLE	0	Por la tarde, Javier soltó el paraguas.
+ROLE	0	Por la tarde, Javier entregó el paraguas a Andrés.
+ROLE	0	Por la tarde, Javier vive en Sevilla hoy.
+ROLE	0	Por la tarde, El paraguas es de color blanco hoy.
+ROLE	0	Por la tarde, Javier ya no vive en Sevilla.
+ROLE	0	Perdón, en realidad al principio Javier tenía el paraguas.
+ROLE	0	Tal vez Javier fue al patio.
+ROLE	0	Nadie llamó por teléfono en toda la mañana.
+ROLE	0	El viento sopló fuerte en la calle.
+ROLE	1	Por la tarde, En este momento, Carmen posee la moneda.
+ROLE	1	Actualización: La moneda la conserva Carmen en este momento.
+ROLE	1	Por la tarde, Carmen se desplazó hacia el archivo.
+ROLE	1	Por la tarde, Carmen tomó la moneda consigo.
+ROLE	1	Por la tarde, Carmen dejó la moneda allí.
+ROLE	1	Por la tarde, Carmen le dio la moneda a Clara.
+ROLE	1	Actualización: Carmen vive en Valencia en este momento.
+ROLE	1	Actualización: La moneda es de color gris en este momento.
+ROLE	1	Por la tarde, Carmen ya no vive en Valencia.
+ROLE	1	Perdón, en realidad al principio Carmen tenía la moneda.
+ROLE	1	Tal vez Carmen fue al archivo.
+ROLE	1	El viento sopló fuerte en la calle.
+ROLE	1	El día estuvo tranquilo desde temprano.
+ROLE	2	Por la tarde, Registro: Sergio guarda el sobre ahora.
+ROLE	2	Por la tarde, El sobre quedó en manos de Sergio.
+ROLE	2	Por la tarde, Más tarde, Sergio entró en el jardín.
+ROLE	2	Por la tarde, Sergio agarró el sobre.
+ROLE	2	Por la tarde, Sergio depositó el sobre.
+ROLE	2	Por la tarde, Sergio pasó el sobre a Hugo.
+ROLE	2	Por la tarde, Sergio reside en Bilbao hoy.
+ROLE	2	Por la tarde, Pintaron el sobre de color amarillo.
+ROLE	2	Por la tarde, Sergio ya no vive en Bilbao.
+ROLE	2	Perdón, en realidad al principio Sergio tenía el sobre.
+ROLE	2	Tal vez Sergio fue al jardín.
+ROLE	2	El día estuvo tranquilo desde temprano.
+ROLE	2	Sonaron las campanas en la plaza.
+ROLE	3	Aunque llovía en Murcia, Irene tiene el teléfono desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono lo tiene Irene.
+ROLE	3	Aunque llovía en Murcia, Irene fue hacia el pasillo desde ayer.
+ROLE	3	Aunque llovía en Murcia, Irene recogió el teléfono.
+ROLE	3	Aunque llovía en Murcia, Irene soltó el teléfono.
+ROLE	3	Aunque llovía en Murcia, Irene entregó el teléfono a Nora.
+ROLE	3	Aunque llovía en Murcia, Irene vive en Granada desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono es de color marrón desde ayer.
+ROLE	3	Aunque llovía en Murcia, Irene ya no vive en Granada.
+ROLE	3	Perdón, en realidad al principio Irene tenía el teléfono.
+ROLE	3	Tal vez Irene fue al pasillo.
+ROLE	3	Sonaron las campanas en la plaza.
+ROLE	3	El tiempo cambió durante la tarde.
+ROLE	4	Mientras Pablo hablaba en el almacén, En este momento, Pablo posee la linterna.
+ROLE	4	Actualización: La linterna la conserva Pablo en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo se desplazó hacia el almacén.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo tomó la linterna consigo.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo dejó la linterna allí.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo le dio la linterna a Diego.
+ROLE	4	Actualización: Pablo vive en Murcia en este momento.
+ROLE	4	Actualización: La linterna es de color violeta en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo ya no vive en Murcia.
+ROLE	4	Perdón, en realidad al principio Pablo tenía la linterna.
+ROLE	4	Tal vez Pablo fue al almacén.
+ROLE	4	El tiempo cambió durante la tarde.
+ROLE	4	Nadie llamó por teléfono en toda la mañana.
+ROLE	5	Porque llovía en el taller, Registro: Rosa guarda la tarjeta ahora.
+ROLE	5	Porque llovía en el taller, La tarjeta quedó en manos de Rosa.
+ROLE	5	Porque llovía en el taller, Más tarde, Rosa entró en el taller.
+ROLE	5	Porque llovía en el taller, Rosa agarró la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa depositó la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa pasó la tarjeta a Paula.
+ROLE	5	Porque llovía en el taller, Rosa reside en Burgos desde ayer.
+ROLE	5	Porque llovía en el taller, Pintaron la tarjeta de color naranja.
+ROLE	5	Porque llovía en el taller, Rosa ya no vive en Burgos.
+ROLE	5	Perdón, en realidad al principio Rosa tenía la tarjeta.
+ROLE	5	Tal vez Rosa fue al taller.
+ROLE	5	Nadie llamó por teléfono en toda la mañana.
+ROLE	5	El viento sopló fuerte en la calle.
+ROLE	0	De pronto, Andrés tiene el cuaderno.
+ROLE	0	De pronto, El cuaderno lo tiene Andrés.
+ROLE	0	De pronto, Andrés fue a la cocina.
+ROLE	0	De pronto, Andrés recogió el cuaderno.
+ROLE	0	De pronto, Andrés soltó el cuaderno.
+ROLE	0	De pronto, Andrés entregó el cuaderno a Carlos.
+ROLE	0	De pronto, Andrés vive en Sevilla.
+ROLE	0	De pronto, El cuaderno es de color blanco.
+ROLE	0	De pronto, El cuaderno ya no es de color blanco.
+ROLE	0	Rectificación: en realidad el cuaderno es de color blanco.
+ROLE	0	Posiblemente Andrés vive en Sevilla.
+ROLE	0	El viento sopló fuerte en la calle.
+ROLE	0	El día estuvo tranquilo desde temprano.
+ROLE	1	De pronto, En este momento, Clara posee la carpeta.
+ROLE	1	Actualización: La carpeta la conserva Clara en este momento.
+ROLE	1	De pronto, Clara se desplazó hacia la oficina.
+ROLE	1	De pronto, Clara tomó la carpeta consigo.
+ROLE	1	De pronto, Clara dejó la carpeta allí.
+ROLE	1	De pronto, Clara le dio la carpeta a Elena.
+ROLE	1	Actualización: Clara vive en Valencia en este momento.
+ROLE	1	Actualización: La carpeta es de color gris en este momento.
+ROLE	1	De pronto, La carpeta ya no es de color gris.
+ROLE	1	Rectificación: en realidad la carpeta es de color gris.
+ROLE	1	Posiblemente Clara vive en Valencia.
+ROLE	1	El día estuvo tranquilo desde temprano.
+ROLE	1	Sonaron las campanas en la plaza.
+ROLE	2	De pronto, Registro: Hugo guarda la llave ahora.
+ROLE	2	De pronto, La llave quedó en manos de Hugo.
+ROLE	2	De pronto, Más tarde, Hugo entró en el jardín.
+ROLE	2	De pronto, Hugo agarró la llave.
+ROLE	2	De pronto, Hugo depositó la llave.
+ROLE	2	De pronto, Hugo pasó la llave a Mateo.
+ROLE	2	De pronto, Hugo reside en Bilbao.
+ROLE	2	De pronto, Pintaron la llave de color amarillo.
+ROLE	2	De pronto, La llave ya no es de color amarillo.
+ROLE	2	Rectificación: en realidad la llave es de color amarillo.
+ROLE	2	Posiblemente Hugo vive en Bilbao.
+ROLE	2	Sonaron las campanas en la plaza.
+ROLE	2	El tiempo cambió durante la tarde.
+ROLE	3	Aunque llovía en Murcia, Nora tiene el bolígrafo ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo lo tiene Nora.
+ROLE	3	Aunque llovía en Murcia, Nora fue al pasillo ahora.
+ROLE	3	Aunque llovía en Murcia, Nora recogió el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Nora soltó el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Nora entregó el bolígrafo a Lucía.
+ROLE	3	Aunque llovía en Murcia, Nora vive en Granada ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo es de color marrón ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo ya no es de color marrón.
+ROLE	3	Rectificación: en realidad el bolígrafo es de color marrón.
+ROLE	3	Posiblemente Nora vive en Granada.
+ROLE	3	El tiempo cambió durante la tarde.
+ROLE	3	Nadie llamó por teléfono en toda la mañana.
+ROLE	4	Mientras Diego hablaba en el almacén, En este momento, Diego posee el reloj.
+ROLE	4	Actualización: El reloj lo conserva Diego en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego se desplazó hacia el almacén.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego tomó el reloj consigo.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego dejó el reloj allí.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego le dio el reloj a Pablo.
+ROLE	4	Actualización: Diego vive en Murcia en este momento.
+ROLE	4	Actualización: El reloj es de color violeta en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, El reloj ya no es de color violeta.
+ROLE	4	Rectificación: en realidad el reloj es de color violeta.
+ROLE	4	Posiblemente Diego vive en Murcia.
+ROLE	4	Nadie llamó por teléfono en toda la mañana.
+ROLE	4	El viento sopló fuerte en la calle.
+ROLE	5	Porque llovía en el taller, Registro: Paula guarda la maleta ahora.
+ROLE	5	Porque llovía en el taller, La maleta quedó en manos de Paula.
+ROLE	5	Porque llovía en el taller, Más tarde, Paula entró en el taller.
+ROLE	5	Porque llovía en el taller, Paula agarró la maleta.
+ROLE	5	Porque llovía en el taller, Paula depositó la maleta.
+ROLE	5	Porque llovía en el taller, Paula pasó la maleta a Rosa.
+ROLE	5	Porque llovía en el taller, Paula reside en Burgos ahora.
+ROLE	5	Porque llovía en el taller, Pintaron la maleta de color naranja.
+ROLE	5	Porque llovía en el taller, La maleta ya no es de color naranja.
+ROLE	5	Rectificación: en realidad la maleta es de color naranja.
+ROLE	5	Posiblemente Paula vive en Burgos.
+ROLE	5	El viento sopló fuerte en la calle.
+ROLE	5	El día estuvo tranquilo desde temprano.
+ROLE	0	Carlos tiene el paraguas hoy.
+ROLE	0	El paraguas lo tiene Carlos.
+ROLE	0	Carlos fue hacia el patio hoy.
+ROLE	0	Carlos recogió el paraguas.
+ROLE	0	Carlos soltó el paraguas.
+ROLE	0	Carlos entregó el paraguas a Javier.
+ROLE	0	Carlos vive en Sevilla hoy.
+ROLE	0	El paraguas es de color blanco hoy.
+ROLE	0	Carlos ya no tiene el paraguas.
+ROLE	0	Corrección: en realidad Carlos vive en Sevilla.
+ROLE	0	Quizá Carlos tiene el paraguas.
+ROLE	0	El día estuvo tranquilo desde temprano.
+ROLE	0	Sonaron las campanas en la plaza.
+ROLE	1	En este momento, Elena posee la moneda.
+ROLE	1	Actualización: La moneda la conserva Elena en este momento.
+ROLE	1	Elena se desplazó hacia el archivo.
+ROLE	1	Elena tomó la moneda consigo.
+ROLE	1	Elena dejó la moneda allí.
+ROLE	1	Elena le dio la moneda a Carmen.
+ROLE	1	Actualización: Elena vive en Valencia en este momento.
+ROLE	1	Actualización: La moneda es de color gris en este momento.
+ROLE	1	Elena ya no tiene la moneda.
+ROLE	1	Corrección: en realidad Elena vive en Valencia.
+ROLE	1	Quizá Elena tiene la moneda.
+ROLE	1	Sonaron las campanas en la plaza.
+ROLE	1	El tiempo cambió durante la tarde.
+ROLE	2	Registro: Mateo guarda el sobre ahora.
+ROLE	2	El sobre quedó en manos de Mateo.
+ROLE	2	Más tarde, Mateo entró en el jardín.
+ROLE	2	Mateo agarró el sobre.
+ROLE	2	Mateo depositó el sobre.
+ROLE	2	Mateo pasó el sobre a Sergio.
+ROLE	2	Mateo reside en Bilbao hoy.
+ROLE	2	Pintaron el sobre de color amarillo.
+ROLE	2	Mateo ya no tiene el sobre.
+ROLE	2	Corrección: en realidad Mateo vive en Bilbao.
+ROLE	2	Quizá Mateo tiene el sobre.
+ROLE	2	El tiempo cambió durante la tarde.
+ROLE	2	Nadie llamó por teléfono en toda la mañana.
+ROLE	3	Aunque llovía en Murcia, Lucía tiene el teléfono desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono lo tiene Lucía.
+ROLE	3	Aunque llovía en Murcia, Lucía fue hacia el pasillo desde ayer.
+ROLE	3	Aunque llovía en Murcia, Lucía recogió el teléfono.
+ROLE	3	Aunque llovía en Murcia, Lucía soltó el teléfono.
+ROLE	3	Aunque llovía en Murcia, Lucía entregó el teléfono a Irene.
+ROLE	3	Aunque llovía en Murcia, Lucía vive en Granada desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono es de color marrón desde ayer.
+ROLE	3	Aunque llovía en Murcia, Lucía ya no tiene el teléfono.
+ROLE	3	Corrección: en realidad Lucía vive en Granada.
+ROLE	3	Quizá Lucía tiene el teléfono.
+ROLE	3	Nadie llamó por teléfono en toda la mañana.
+ROLE	3	El viento sopló fuerte en la calle.
+ROLE	4	Mientras Pablo hablaba en el almacén, En este momento, Pablo posee la linterna.
+ROLE	4	Actualización: La linterna la conserva Pablo en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo se desplazó hacia el almacén.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo tomó la linterna consigo.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo dejó la linterna allí.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo le dio la linterna a Diego.
+ROLE	4	Actualización: Pablo vive en Murcia en este momento.
+ROLE	4	Actualización: La linterna es de color violeta en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo ya no tiene la linterna.
+ROLE	4	Corrección: en realidad Pablo vive en Murcia.
+ROLE	4	Quizá Pablo tiene la linterna.
+ROLE	4	El viento sopló fuerte en la calle.
+ROLE	4	El día estuvo tranquilo desde temprano.
+ROLE	5	Porque llovía en el taller, Registro: Rosa guarda la tarjeta ahora.
+ROLE	5	Porque llovía en el taller, La tarjeta quedó en manos de Rosa.
+ROLE	5	Porque llovía en el taller, Más tarde, Rosa entró en el taller.
+ROLE	5	Porque llovía en el taller, Rosa agarró la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa depositó la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa pasó la tarjeta a Paula.
+ROLE	5	Porque llovía en el taller, Rosa reside en Burgos desde ayer.
+ROLE	5	Porque llovía en el taller, Pintaron la tarjeta de color naranja.
+ROLE	5	Porque llovía en el taller, Rosa ya no tiene la tarjeta.
+ROLE	5	Corrección: en realidad Rosa vive en Burgos.
+ROLE	5	Quizá Rosa tiene la tarjeta.
+ROLE	5	El día estuvo tranquilo desde temprano.
+ROLE	5	Sonaron las campanas en la plaza.
+ROLE	0	Por la tarde, Javier tiene el cuaderno.
+ROLE	0	Por la tarde, El cuaderno lo tiene Javier.
+ROLE	0	Por la tarde, Javier fue a la cocina.
+ROLE	0	Por la tarde, Javier recogió el cuaderno.
+ROLE	0	Por la tarde, Javier soltó el cuaderno.
+ROLE	0	Por la tarde, Javier entregó el cuaderno a Andrés.
+ROLE	0	Por la tarde, Javier vive en Sevilla.
+ROLE	0	Por la tarde, El cuaderno es de color blanco.
+ROLE	0	Por la tarde, Javier ya no vive en Sevilla.
+ROLE	0	Perdón, en realidad al principio Javier tenía el cuaderno.
+ROLE	0	Tal vez Javier fue a la cocina.
+ROLE	0	Sonaron las campanas en la plaza.
+ROLE	0	El tiempo cambió durante la tarde.
+ROLE	1	Por la tarde, En este momento, Carmen posee la carpeta.
+ROLE	1	Actualización: La carpeta la conserva Carmen en este momento.
+ROLE	1	Por la tarde, Carmen se desplazó hacia la oficina.
+ROLE	1	Por la tarde, Carmen tomó la carpeta consigo.
+ROLE	1	Por la tarde, Carmen dejó la carpeta allí.
+ROLE	1	Por la tarde, Carmen le dio la carpeta a Clara.
+ROLE	1	Actualización: Carmen vive en Valencia en este momento.
+ROLE	1	Actualización: La carpeta es de color gris en este momento.
+ROLE	1	Por la tarde, Carmen ya no vive en Valencia.
+ROLE	1	Perdón, en realidad al principio Carmen tenía la carpeta.
+ROLE	1	Tal vez Carmen fue a la oficina.
+ROLE	1	El tiempo cambió durante la tarde.
+ROLE	1	Nadie llamó por teléfono en toda la mañana.
+ROLE	2	Por la tarde, Registro: Sergio guarda la llave ahora.
+ROLE	2	Por la tarde, La llave quedó en manos de Sergio.
+ROLE	2	Por la tarde, Más tarde, Sergio entró en el jardín.
+ROLE	2	Por la tarde, Sergio agarró la llave.
+ROLE	2	Por la tarde, Sergio depositó la llave.
+ROLE	2	Por la tarde, Sergio pasó la llave a Hugo.
+ROLE	2	Por la tarde, Sergio reside en Bilbao.
+ROLE	2	Por la tarde, Pintaron la llave de color amarillo.
+ROLE	2	Por la tarde, Sergio ya no vive en Bilbao.
+ROLE	2	Perdón, en realidad al principio Sergio tenía la llave.
+ROLE	2	Tal vez Sergio fue al jardín.
+ROLE	2	Nadie llamó por teléfono en toda la mañana.
+ROLE	2	El viento sopló fuerte en la calle.
+ROLE	3	Aunque llovía en Murcia, Irene tiene el bolígrafo ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo lo tiene Irene.
+ROLE	3	Aunque llovía en Murcia, Irene fue al pasillo ahora.
+ROLE	3	Aunque llovía en Murcia, Irene recogió el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Irene soltó el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Irene entregó el bolígrafo a Nora.
+ROLE	3	Aunque llovía en Murcia, Irene vive en Granada ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo es de color marrón ahora.
+ROLE	3	Aunque llovía en Murcia, Irene ya no vive en Granada.
+ROLE	3	Perdón, en realidad al principio Irene tenía el bolígrafo.
+ROLE	3	Tal vez Irene fue al pasillo.
+ROLE	3	El viento sopló fuerte en la calle.
+ROLE	3	El día estuvo tranquilo desde temprano.
+ROLE	4	Mientras Diego hablaba en el almacén, En este momento, Diego posee el reloj.
+ROLE	4	Actualización: El reloj lo conserva Diego en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego se desplazó hacia el almacén.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego tomó el reloj consigo.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego dejó el reloj allí.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego le dio el reloj a Pablo.
+ROLE	4	Actualización: Diego vive en Murcia en este momento.
+ROLE	4	Actualización: El reloj es de color violeta en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego ya no vive en Murcia.
+ROLE	4	Perdón, en realidad al principio Diego tenía el reloj.
+ROLE	4	Tal vez Diego fue al almacén.
+ROLE	4	El día estuvo tranquilo desde temprano.
+ROLE	4	Sonaron las campanas en la plaza.
+ROLE	5	Porque llovía en el taller, Registro: Paula guarda la maleta ahora.
+ROLE	5	Porque llovía en el taller, La maleta quedó en manos de Paula.
+ROLE	5	Porque llovía en el taller, Más tarde, Paula entró en el taller.
+ROLE	5	Porque llovía en el taller, Paula agarró la maleta.
+ROLE	5	Porque llovía en el taller, Paula depositó la maleta.
+ROLE	5	Porque llovía en el taller, Paula pasó la maleta a Rosa.
+ROLE	5	Porque llovía en el taller, Paula reside en Burgos ahora.
+ROLE	5	Porque llovía en el taller, Pintaron la maleta de color naranja.
+ROLE	5	Porque llovía en el taller, Paula ya no vive en Burgos.
+ROLE	5	Perdón, en realidad al principio Paula tenía la maleta.
+ROLE	5	Tal vez Paula fue al taller.
+ROLE	5	Sonaron las campanas en la plaza.
+ROLE	5	El tiempo cambió durante la tarde.
+ROLE	0	De pronto, Andrés tiene el paraguas hoy.
+ROLE	0	De pronto, El paraguas lo tiene Andrés.
+ROLE	0	De pronto, Andrés fue hacia el patio hoy.
+ROLE	0	De pronto, Andrés recogió el paraguas.
+ROLE	0	De pronto, Andrés soltó el paraguas.
+ROLE	0	De pronto, Andrés entregó el paraguas a Carlos.
+ROLE	0	De pronto, Andrés vive en Sevilla hoy.
+ROLE	0	De pronto, El paraguas es de color blanco hoy.
+ROLE	0	De pronto, El paraguas ya no es de color blanco.
+ROLE	0	Rectificación: en realidad el paraguas es de color blanco.
+ROLE	0	Posiblemente Andrés vive en Sevilla.
+ROLE	0	El tiempo cambió durante la tarde.
+ROLE	0	Nadie llamó por teléfono en toda la mañana.
+ROLE	1	De pronto, En este momento, Clara posee la moneda.
+ROLE	1	Actualización: La moneda la conserva Clara en este momento.
+ROLE	1	De pronto, Clara se desplazó hacia el archivo.
+ROLE	1	De pronto, Clara tomó la moneda consigo.
+ROLE	1	De pronto, Clara dejó la moneda allí.
+ROLE	1	De pronto, Clara le dio la moneda a Elena.
+ROLE	1	Actualización: Clara vive en Valencia en este momento.
+ROLE	1	Actualización: La moneda es de color gris en este momento.
+ROLE	1	De pronto, La moneda ya no es de color gris.
+ROLE	1	Rectificación: en realidad la moneda es de color gris.
+ROLE	1	Posiblemente Clara vive en Valencia.
+ROLE	1	Nadie llamó por teléfono en toda la mañana.
+ROLE	1	El viento sopló fuerte en la calle.
+ROLE	2	De pronto, Registro: Hugo guarda el sobre ahora.
+ROLE	2	De pronto, El sobre quedó en manos de Hugo.
+ROLE	2	De pronto, Más tarde, Hugo entró en el jardín.
+ROLE	2	De pronto, Hugo agarró el sobre.
+ROLE	2	De pronto, Hugo depositó el sobre.
+ROLE	2	De pronto, Hugo pasó el sobre a Mateo.
+ROLE	2	De pronto, Hugo reside en Bilbao hoy.
+ROLE	2	De pronto, Pintaron el sobre de color amarillo.
+ROLE	2	De pronto, El sobre ya no es de color amarillo.
+ROLE	2	Rectificación: en realidad el sobre es de color amarillo.
+ROLE	2	Posiblemente Hugo vive en Bilbao.
+ROLE	2	El viento sopló fuerte en la calle.
+ROLE	2	El día estuvo tranquilo desde temprano.
+ROLE	3	Aunque llovía en Murcia, Nora tiene el teléfono desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono lo tiene Nora.
+ROLE	3	Aunque llovía en Murcia, Nora fue hacia el pasillo desde ayer.
+ROLE	3	Aunque llovía en Murcia, Nora recogió el teléfono.
+ROLE	3	Aunque llovía en Murcia, Nora soltó el teléfono.
+ROLE	3	Aunque llovía en Murcia, Nora entregó el teléfono a Lucía.
+ROLE	3	Aunque llovía en Murcia, Nora vive en Granada desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono es de color marrón desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono ya no es de color marrón.
+ROLE	3	Rectificación: en realidad el teléfono es de color marrón.
+ROLE	3	Posiblemente Nora vive en Granada.
+ROLE	3	El día estuvo tranquilo desde temprano.
+ROLE	3	Sonaron las campanas en la plaza.
+ROLE	4	Mientras Pablo hablaba en el almacén, En este momento, Pablo posee la linterna.
+ROLE	4	Actualización: La linterna la conserva Pablo en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo se desplazó hacia el almacén.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo tomó la linterna consigo.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo dejó la linterna allí.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo le dio la linterna a Diego.
+ROLE	4	Actualización: Pablo vive en Murcia en este momento.
+ROLE	4	Actualización: La linterna es de color violeta en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, La linterna ya no es de color violeta.
+ROLE	4	Rectificación: en realidad la linterna es de color violeta.
+ROLE	4	Posiblemente Pablo vive en Murcia.
+ROLE	4	Sonaron las campanas en la plaza.
+ROLE	4	El tiempo cambió durante la tarde.
+ROLE	5	Porque llovía en el taller, Registro: Rosa guarda la tarjeta ahora.
+ROLE	5	Porque llovía en el taller, La tarjeta quedó en manos de Rosa.
+ROLE	5	Porque llovía en el taller, Más tarde, Rosa entró en el taller.
+ROLE	5	Porque llovía en el taller, Rosa agarró la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa depositó la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa pasó la tarjeta a Paula.
+ROLE	5	Porque llovía en el taller, Rosa reside en Burgos desde ayer.
+ROLE	5	Porque llovía en el taller, Pintaron la tarjeta de color naranja.
+ROLE	5	Porque llovía en el taller, La tarjeta ya no es de color naranja.
+ROLE	5	Rectificación: en realidad la tarjeta es de color naranja.
+ROLE	5	Posiblemente Rosa vive en Burgos.
+ROLE	5	El tiempo cambió durante la tarde.
+ROLE	5	Nadie llamó por teléfono en toda la mañana.
+ROLE	0	Carlos tiene el cuaderno.
+ROLE	0	El cuaderno lo tiene Carlos.
+ROLE	0	Carlos fue a la cocina.
+ROLE	0	Carlos recogió el cuaderno.
+ROLE	0	Carlos soltó el cuaderno.
+ROLE	0	Carlos entregó el cuaderno a Javier.
+ROLE	0	Carlos vive en Sevilla.
+ROLE	0	El cuaderno es de color blanco.
+ROLE	0	Carlos ya no tiene el cuaderno.
+ROLE	0	Corrección: en realidad Carlos vive en Sevilla.
+ROLE	0	Quizá Carlos tiene el cuaderno.
+ROLE	0	Nadie llamó por teléfono en toda la mañana.
+ROLE	0	El viento sopló fuerte en la calle.
+ROLE	1	En este momento, Elena posee la carpeta.
+ROLE	1	Actualización: La carpeta la conserva Elena en este momento.
+ROLE	1	Elena se desplazó hacia la oficina.
+ROLE	1	Elena tomó la carpeta consigo.
+ROLE	1	Elena dejó la carpeta allí.
+ROLE	1	Elena le dio la carpeta a Carmen.
+ROLE	1	Actualización: Elena vive en Valencia en este momento.
+ROLE	1	Actualización: La carpeta es de color gris en este momento.
+ROLE	1	Elena ya no tiene la carpeta.
+ROLE	1	Corrección: en realidad Elena vive en Valencia.
+ROLE	1	Quizá Elena tiene la carpeta.
+ROLE	1	El viento sopló fuerte en la calle.
+ROLE	1	El día estuvo tranquilo desde temprano.
+ROLE	2	Registro: Mateo guarda la llave ahora.
+ROLE	2	La llave quedó en manos de Mateo.
+ROLE	2	Más tarde, Mateo entró en el jardín.
+ROLE	2	Mateo agarró la llave.
+ROLE	2	Mateo depositó la llave.
+ROLE	2	Mateo pasó la llave a Sergio.
+ROLE	2	Mateo reside en Bilbao.
+ROLE	2	Pintaron la llave de color amarillo.
+ROLE	2	Mateo ya no tiene la llave.
+ROLE	2	Corrección: en realidad Mateo vive en Bilbao.
+ROLE	2	Quizá Mateo tiene la llave.
+ROLE	2	El día estuvo tranquilo desde temprano.
+ROLE	2	Sonaron las campanas en la plaza.
+ROLE	3	Aunque llovía en Murcia, Lucía tiene el bolígrafo ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo lo tiene Lucía.
+ROLE	3	Aunque llovía en Murcia, Lucía fue al pasillo ahora.
+ROLE	3	Aunque llovía en Murcia, Lucía recogió el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Lucía soltó el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Lucía entregó el bolígrafo a Irene.
+ROLE	3	Aunque llovía en Murcia, Lucía vive en Granada ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo es de color marrón ahora.
+ROLE	3	Aunque llovía en Murcia, Lucía ya no tiene el bolígrafo.
+ROLE	3	Corrección: en realidad Lucía vive en Granada.
+ROLE	3	Quizá Lucía tiene el bolígrafo.
+ROLE	3	Sonaron las campanas en la plaza.
+ROLE	3	El tiempo cambió durante la tarde.
+ROLE	4	Mientras Diego hablaba en el almacén, En este momento, Diego posee el reloj.
+ROLE	4	Actualización: El reloj lo conserva Diego en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego se desplazó hacia el almacén.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego tomó el reloj consigo.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego dejó el reloj allí.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego le dio el reloj a Pablo.
+ROLE	4	Actualización: Diego vive en Murcia en este momento.
+ROLE	4	Actualización: El reloj es de color violeta en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego ya no tiene el reloj.
+ROLE	4	Corrección: en realidad Diego vive en Murcia.
+ROLE	4	Quizá Diego tiene el reloj.
+ROLE	4	El tiempo cambió durante la tarde.
+ROLE	4	Nadie llamó por teléfono en toda la mañana.
+ROLE	5	Porque llovía en el taller, Registro: Paula guarda la maleta ahora.
+ROLE	5	Porque llovía en el taller, La maleta quedó en manos de Paula.
+ROLE	5	Porque llovía en el taller, Más tarde, Paula entró en el taller.
+ROLE	5	Porque llovía en el taller, Paula agarró la maleta.
+ROLE	5	Porque llovía en el taller, Paula depositó la maleta.
+ROLE	5	Porque llovía en el taller, Paula pasó la maleta a Rosa.
+ROLE	5	Porque llovía en el taller, Paula reside en Burgos ahora.
+ROLE	5	Porque llovía en el taller, Pintaron la maleta de color naranja.
+ROLE	5	Porque llovía en el taller, Paula ya no tiene la maleta.
+ROLE	5	Corrección: en realidad Paula vive en Burgos.
+ROLE	5	Quizá Paula tiene la maleta.
+ROLE	5	Nadie llamó por teléfono en toda la mañana.
+ROLE	5	El viento sopló fuerte en la calle.
+ROLE	0	Por la tarde, Javier tiene el paraguas hoy.
+ROLE	0	Por la tarde, El paraguas lo tiene Javier.
+ROLE	0	Por la tarde, Javier fue hacia el patio hoy.
+ROLE	0	Por la tarde, Javier recogió el paraguas.
+ROLE	0	Por la tarde, Javier soltó el paraguas.
+ROLE	0	Por la tarde, Javier entregó el paraguas a Andrés.
+ROLE	0	Por la tarde, Javier vive en Sevilla hoy.
+ROLE	0	Por la tarde, El paraguas es de color blanco hoy.
+ROLE	0	Por la tarde, Javier ya no vive en Sevilla.
+ROLE	0	Perdón, en realidad al principio Javier tenía el paraguas.
+ROLE	0	Tal vez Javier fue al patio.
+ROLE	0	El viento sopló fuerte en la calle.
+ROLE	0	El día estuvo tranquilo desde temprano.
+ROLE	1	Por la tarde, En este momento, Carmen posee la moneda.
+ROLE	1	Actualización: La moneda la conserva Carmen en este momento.
+ROLE	1	Por la tarde, Carmen se desplazó hacia el archivo.
+ROLE	1	Por la tarde, Carmen tomó la moneda consigo.
+ROLE	1	Por la tarde, Carmen dejó la moneda allí.
+ROLE	1	Por la tarde, Carmen le dio la moneda a Clara.
+ROLE	1	Actualización: Carmen vive en Valencia en este momento.
+ROLE	1	Actualización: La moneda es de color gris en este momento.
+ROLE	1	Por la tarde, Carmen ya no vive en Valencia.
+ROLE	1	Perdón, en realidad al principio Carmen tenía la moneda.
+ROLE	1	Tal vez Carmen fue al archivo.
+ROLE	1	El día estuvo tranquilo desde temprano.
+ROLE	1	Sonaron las campanas en la plaza.
+ROLE	2	Por la tarde, Registro: Sergio guarda el sobre ahora.
+ROLE	2	Por la tarde, El sobre quedó en manos de Sergio.
+ROLE	2	Por la tarde, Más tarde, Sergio entró en el jardín.
+ROLE	2	Por la tarde, Sergio agarró el sobre.
+ROLE	2	Por la tarde, Sergio depositó el sobre.
+ROLE	2	Por la tarde, Sergio pasó el sobre a Hugo.
+ROLE	2	Por la tarde, Sergio reside en Bilbao hoy.
+ROLE	2	Por la tarde, Pintaron el sobre de color amarillo.
+ROLE	2	Por la tarde, Sergio ya no vive en Bilbao.
+ROLE	2	Perdón, en realidad al principio Sergio tenía el sobre.
+ROLE	2	Tal vez Sergio fue al jardín.
+ROLE	2	Sonaron las campanas en la plaza.
+ROLE	2	El tiempo cambió durante la tarde.
+ROLE	3	Aunque llovía en Murcia, Irene tiene el teléfono desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono lo tiene Irene.
+ROLE	3	Aunque llovía en Murcia, Irene fue hacia el pasillo desde ayer.
+ROLE	3	Aunque llovía en Murcia, Irene recogió el teléfono.
+ROLE	3	Aunque llovía en Murcia, Irene soltó el teléfono.
+ROLE	3	Aunque llovía en Murcia, Irene entregó el teléfono a Nora.
+ROLE	3	Aunque llovía en Murcia, Irene vive en Granada desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono es de color marrón desde ayer.
+ROLE	3	Aunque llovía en Murcia, Irene ya no vive en Granada.
+ROLE	3	Perdón, en realidad al principio Irene tenía el teléfono.
+ROLE	3	Tal vez Irene fue al pasillo.
+ROLE	3	El tiempo cambió durante la tarde.
+ROLE	3	Nadie llamó por teléfono en toda la mañana.
+ROLE	4	Mientras Pablo hablaba en el almacén, En este momento, Pablo posee la linterna.
+ROLE	4	Actualización: La linterna la conserva Pablo en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo se desplazó hacia el almacén.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo tomó la linterna consigo.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo dejó la linterna allí.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo le dio la linterna a Diego.
+ROLE	4	Actualización: Pablo vive en Murcia en este momento.
+ROLE	4	Actualización: La linterna es de color violeta en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo ya no vive en Murcia.
+ROLE	4	Perdón, en realidad al principio Pablo tenía la linterna.
+ROLE	4	Tal vez Pablo fue al almacén.
+ROLE	4	Nadie llamó por teléfono en toda la mañana.
+ROLE	4	El viento sopló fuerte en la calle.
+ROLE	5	Porque llovía en el taller, Registro: Rosa guarda la tarjeta ahora.
+ROLE	5	Porque llovía en el taller, La tarjeta quedó en manos de Rosa.
+ROLE	5	Porque llovía en el taller, Más tarde, Rosa entró en el taller.
+ROLE	5	Porque llovía en el taller, Rosa agarró la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa depositó la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa pasó la tarjeta a Paula.
+ROLE	5	Porque llovía en el taller, Rosa reside en Burgos desde ayer.
+ROLE	5	Porque llovía en el taller, Pintaron la tarjeta de color naranja.
+ROLE	5	Porque llovía en el taller, Rosa ya no vive en Burgos.
+ROLE	5	Perdón, en realidad al principio Rosa tenía la tarjeta.
+ROLE	5	Tal vez Rosa fue al taller.
+ROLE	5	El viento sopló fuerte en la calle.
+ROLE	5	El día estuvo tranquilo desde temprano.
+ROLE	0	De pronto, Andrés tiene el cuaderno.
+ROLE	0	De pronto, El cuaderno lo tiene Andrés.
+ROLE	0	De pronto, Andrés fue a la cocina.
+ROLE	0	De pronto, Andrés recogió el cuaderno.
+ROLE	0	De pronto, Andrés soltó el cuaderno.
+ROLE	0	De pronto, Andrés entregó el cuaderno a Carlos.
+ROLE	0	De pronto, Andrés vive en Sevilla.
+ROLE	0	De pronto, El cuaderno es de color blanco.
+ROLE	0	De pronto, El cuaderno ya no es de color blanco.
+ROLE	0	Rectificación: en realidad el cuaderno es de color blanco.
+ROLE	0	Posiblemente Andrés vive en Sevilla.
+ROLE	0	El día estuvo tranquilo desde temprano.
+ROLE	0	Sonaron las campanas en la plaza.
+ROLE	1	De pronto, En este momento, Clara posee la carpeta.
+ROLE	1	Actualización: La carpeta la conserva Clara en este momento.
+ROLE	1	De pronto, Clara se desplazó hacia la oficina.
+ROLE	1	De pronto, Clara tomó la carpeta consigo.
+ROLE	1	De pronto, Clara dejó la carpeta allí.
+ROLE	1	De pronto, Clara le dio la carpeta a Elena.
+ROLE	1	Actualización: Clara vive en Valencia en este momento.
+ROLE	1	Actualización: La carpeta es de color gris en este momento.
+ROLE	1	De pronto, La carpeta ya no es de color gris.
+ROLE	1	Rectificación: en realidad la carpeta es de color gris.
+ROLE	1	Posiblemente Clara vive en Valencia.
+ROLE	1	Sonaron las campanas en la plaza.
+ROLE	1	El tiempo cambió durante la tarde.
+ROLE	2	De pronto, Registro: Hugo guarda la llave ahora.
+ROLE	2	De pronto, La llave quedó en manos de Hugo.
+ROLE	2	De pronto, Más tarde, Hugo entró en el jardín.
+ROLE	2	De pronto, Hugo agarró la llave.
+ROLE	2	De pronto, Hugo depositó la llave.
+ROLE	2	De pronto, Hugo pasó la llave a Mateo.
+ROLE	2	De pronto, Hugo reside en Bilbao.
+ROLE	2	De pronto, Pintaron la llave de color amarillo.
+ROLE	2	De pronto, La llave ya no es de color amarillo.
+ROLE	2	Rectificación: en realidad la llave es de color amarillo.
+ROLE	2	Posiblemente Hugo vive en Bilbao.
+ROLE	2	El tiempo cambió durante la tarde.
+ROLE	2	Nadie llamó por teléfono en toda la mañana.
+ROLE	3	Aunque llovía en Murcia, Nora tiene el bolígrafo ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo lo tiene Nora.
+ROLE	3	Aunque llovía en Murcia, Nora fue al pasillo ahora.
+ROLE	3	Aunque llovía en Murcia, Nora recogió el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Nora soltó el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Nora entregó el bolígrafo a Lucía.
+ROLE	3	Aunque llovía en Murcia, Nora vive en Granada ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo es de color marrón ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo ya no es de color marrón.
+ROLE	3	Rectificación: en realidad el bolígrafo es de color marrón.
+ROLE	3	Posiblemente Nora vive en Granada.
+ROLE	3	Nadie llamó por teléfono en toda la mañana.
+ROLE	3	El viento sopló fuerte en la calle.
+ROLE	4	Mientras Diego hablaba en el almacén, En este momento, Diego posee el reloj.
+ROLE	4	Actualización: El reloj lo conserva Diego en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego se desplazó hacia el almacén.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego tomó el reloj consigo.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego dejó el reloj allí.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego le dio el reloj a Pablo.
+ROLE	4	Actualización: Diego vive en Murcia en este momento.
+ROLE	4	Actualización: El reloj es de color violeta en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, El reloj ya no es de color violeta.
+ROLE	4	Rectificación: en realidad el reloj es de color violeta.
+ROLE	4	Posiblemente Diego vive en Murcia.
+ROLE	4	El viento sopló fuerte en la calle.
+ROLE	4	El día estuvo tranquilo desde temprano.
+ROLE	5	Porque llovía en el taller, Registro: Paula guarda la maleta ahora.
+ROLE	5	Porque llovía en el taller, La maleta quedó en manos de Paula.
+ROLE	5	Porque llovía en el taller, Más tarde, Paula entró en el taller.
+ROLE	5	Porque llovía en el taller, Paula agarró la maleta.
+ROLE	5	Porque llovía en el taller, Paula depositó la maleta.
+ROLE	5	Porque llovía en el taller, Paula pasó la maleta a Rosa.
+ROLE	5	Porque llovía en el taller, Paula reside en Burgos ahora.
+ROLE	5	Porque llovía en el taller, Pintaron la maleta de color naranja.
+ROLE	5	Porque llovía en el taller, La maleta ya no es de color naranja.
+ROLE	5	Rectificación: en realidad la maleta es de color naranja.
+ROLE	5	Posiblemente Paula vive en Burgos.
+ROLE	5	El día estuvo tranquilo desde temprano.
+ROLE	5	Sonaron las campanas en la plaza.
+ROLE	0	Carlos tiene el paraguas hoy.
+ROLE	0	El paraguas lo tiene Carlos.
+ROLE	0	Carlos fue hacia el patio hoy.
+ROLE	0	Carlos recogió el paraguas.
+ROLE	0	Carlos soltó el paraguas.
+ROLE	0	Carlos entregó el paraguas a Javier.
+ROLE	0	Carlos vive en Sevilla hoy.
+ROLE	0	El paraguas es de color blanco hoy.
+ROLE	0	Carlos ya no tiene el paraguas.
+ROLE	0	Corrección: en realidad Carlos vive en Sevilla.
+ROLE	0	Quizá Carlos tiene el paraguas.
+ROLE	0	Sonaron las campanas en la plaza.
+ROLE	0	El tiempo cambió durante la tarde.
+ROLE	1	En este momento, Elena posee la moneda.
+ROLE	1	Actualización: La moneda la conserva Elena en este momento.
+ROLE	1	Elena se desplazó hacia el archivo.
+ROLE	1	Elena tomó la moneda consigo.
+ROLE	1	Elena dejó la moneda allí.
+ROLE	1	Elena le dio la moneda a Carmen.
+ROLE	1	Actualización: Elena vive en Valencia en este momento.
+ROLE	1	Actualización: La moneda es de color gris en este momento.
+ROLE	1	Elena ya no tiene la moneda.
+ROLE	1	Corrección: en realidad Elena vive en Valencia.
+ROLE	1	Quizá Elena tiene la moneda.
+ROLE	1	El tiempo cambió durante la tarde.
+ROLE	1	Nadie llamó por teléfono en toda la mañana.
+ROLE	2	Registro: Mateo guarda el sobre ahora.
+ROLE	2	El sobre quedó en manos de Mateo.
+ROLE	2	Más tarde, Mateo entró en el jardín.
+ROLE	2	Mateo agarró el sobre.
+ROLE	2	Mateo depositó el sobre.
+ROLE	2	Mateo pasó el sobre a Sergio.
+ROLE	2	Mateo reside en Bilbao hoy.
+ROLE	2	Pintaron el sobre de color amarillo.
+ROLE	2	Mateo ya no tiene el sobre.
+ROLE	2	Corrección: en realidad Mateo vive en Bilbao.
+ROLE	2	Quizá Mateo tiene el sobre.
+ROLE	2	Nadie llamó por teléfono en toda la mañana.
+ROLE	2	El viento sopló fuerte en la calle.
+ROLE	3	Aunque llovía en Murcia, Lucía tiene el teléfono desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono lo tiene Lucía.
+ROLE	3	Aunque llovía en Murcia, Lucía fue hacia el pasillo desde ayer.
+ROLE	3	Aunque llovía en Murcia, Lucía recogió el teléfono.
+ROLE	3	Aunque llovía en Murcia, Lucía soltó el teléfono.
+ROLE	3	Aunque llovía en Murcia, Lucía entregó el teléfono a Irene.
+ROLE	3	Aunque llovía en Murcia, Lucía vive en Granada desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono es de color marrón desde ayer.
+ROLE	3	Aunque llovía en Murcia, Lucía ya no tiene el teléfono.
+ROLE	3	Corrección: en realidad Lucía vive en Granada.
+ROLE	3	Quizá Lucía tiene el teléfono.
+ROLE	3	El viento sopló fuerte en la calle.
+ROLE	3	El día estuvo tranquilo desde temprano.
+ROLE	4	Mientras Pablo hablaba en el almacén, En este momento, Pablo posee la linterna.
+ROLE	4	Actualización: La linterna la conserva Pablo en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo se desplazó hacia el almacén.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo tomó la linterna consigo.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo dejó la linterna allí.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo le dio la linterna a Diego.
+ROLE	4	Actualización: Pablo vive en Murcia en este momento.
+ROLE	4	Actualización: La linterna es de color violeta en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo ya no tiene la linterna.
+ROLE	4	Corrección: en realidad Pablo vive en Murcia.
+ROLE	4	Quizá Pablo tiene la linterna.
+ROLE	4	El día estuvo tranquilo desde temprano.
+ROLE	4	Sonaron las campanas en la plaza.
+ROLE	5	Porque llovía en el taller, Registro: Rosa guarda la tarjeta ahora.
+ROLE	5	Porque llovía en el taller, La tarjeta quedó en manos de Rosa.
+ROLE	5	Porque llovía en el taller, Más tarde, Rosa entró en el taller.
+ROLE	5	Porque llovía en el taller, Rosa agarró la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa depositó la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa pasó la tarjeta a Paula.
+ROLE	5	Porque llovía en el taller, Rosa reside en Burgos desde ayer.
+ROLE	5	Porque llovía en el taller, Pintaron la tarjeta de color naranja.
+ROLE	5	Porque llovía en el taller, Rosa ya no tiene la tarjeta.
+ROLE	5	Corrección: en realidad Rosa vive en Burgos.
+ROLE	5	Quizá Rosa tiene la tarjeta.
+ROLE	5	Sonaron las campanas en la plaza.
+ROLE	5	El tiempo cambió durante la tarde.
+ROLE	0	Por la tarde, Javier tiene el cuaderno.
+ROLE	0	Por la tarde, El cuaderno lo tiene Javier.
+ROLE	0	Por la tarde, Javier fue a la cocina.
+ROLE	0	Por la tarde, Javier recogió el cuaderno.
+ROLE	0	Por la tarde, Javier soltó el cuaderno.
+ROLE	0	Por la tarde, Javier entregó el cuaderno a Andrés.
+ROLE	0	Por la tarde, Javier vive en Sevilla.
+ROLE	0	Por la tarde, El cuaderno es de color blanco.
+ROLE	0	Por la tarde, Javier ya no vive en Sevilla.
+ROLE	0	Perdón, en realidad al principio Javier tenía el cuaderno.
+ROLE	0	Tal vez Javier fue a la cocina.
+ROLE	0	El tiempo cambió durante la tarde.
+ROLE	0	Nadie llamó por teléfono en toda la mañana.
+ROLE	1	Por la tarde, En este momento, Carmen posee la carpeta.
+ROLE	1	Actualización: La carpeta la conserva Carmen en este momento.
+ROLE	1	Por la tarde, Carmen se desplazó hacia la oficina.
+ROLE	1	Por la tarde, Carmen tomó la carpeta consigo.
+ROLE	1	Por la tarde, Carmen dejó la carpeta allí.
+ROLE	1	Por la tarde, Carmen le dio la carpeta a Clara.
+ROLE	1	Actualización: Carmen vive en Valencia en este momento.
+ROLE	1	Actualización: La carpeta es de color gris en este momento.
+ROLE	1	Por la tarde, Carmen ya no vive en Valencia.
+ROLE	1	Perdón, en realidad al principio Carmen tenía la carpeta.
+ROLE	1	Tal vez Carmen fue a la oficina.
+ROLE	1	Nadie llamó por teléfono en toda la mañana.
+ROLE	1	El viento sopló fuerte en la calle.
+ROLE	2	Por la tarde, Registro: Sergio guarda la llave ahora.
+ROLE	2	Por la tarde, La llave quedó en manos de Sergio.
+ROLE	2	Por la tarde, Más tarde, Sergio entró en el jardín.
+ROLE	2	Por la tarde, Sergio agarró la llave.
+ROLE	2	Por la tarde, Sergio depositó la llave.
+ROLE	2	Por la tarde, Sergio pasó la llave a Hugo.
+ROLE	2	Por la tarde, Sergio reside en Bilbao.
+ROLE	2	Por la tarde, Pintaron la llave de color amarillo.
+ROLE	2	Por la tarde, Sergio ya no vive en Bilbao.
+ROLE	2	Perdón, en realidad al principio Sergio tenía la llave.
+ROLE	2	Tal vez Sergio fue al jardín.
+ROLE	2	El viento sopló fuerte en la calle.
+ROLE	2	El día estuvo tranquilo desde temprano.
+ROLE	3	Aunque llovía en Murcia, Irene tiene el bolígrafo ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo lo tiene Irene.
+ROLE	3	Aunque llovía en Murcia, Irene fue al pasillo ahora.
+ROLE	3	Aunque llovía en Murcia, Irene recogió el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Irene soltó el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Irene entregó el bolígrafo a Nora.
+ROLE	3	Aunque llovía en Murcia, Irene vive en Granada ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo es de color marrón ahora.
+ROLE	3	Aunque llovía en Murcia, Irene ya no vive en Granada.
+ROLE	3	Perdón, en realidad al principio Irene tenía el bolígrafo.
+ROLE	3	Tal vez Irene fue al pasillo.
+ROLE	3	El día estuvo tranquilo desde temprano.
+ROLE	3	Sonaron las campanas en la plaza.
+ROLE	4	Mientras Diego hablaba en el almacén, En este momento, Diego posee el reloj.
+ROLE	4	Actualización: El reloj lo conserva Diego en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego se desplazó hacia el almacén.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego tomó el reloj consigo.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego dejó el reloj allí.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego le dio el reloj a Pablo.
+ROLE	4	Actualización: Diego vive en Murcia en este momento.
+ROLE	4	Actualización: El reloj es de color violeta en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego ya no vive en Murcia.
+ROLE	4	Perdón, en realidad al principio Diego tenía el reloj.
+ROLE	4	Tal vez Diego fue al almacén.
+ROLE	4	Sonaron las campanas en la plaza.
+ROLE	4	El tiempo cambió durante la tarde.
+ROLE	5	Porque llovía en el taller, Registro: Paula guarda la maleta ahora.
+ROLE	5	Porque llovía en el taller, La maleta quedó en manos de Paula.
+ROLE	5	Porque llovía en el taller, Más tarde, Paula entró en el taller.
+ROLE	5	Porque llovía en el taller, Paula agarró la maleta.
+ROLE	5	Porque llovía en el taller, Paula depositó la maleta.
+ROLE	5	Porque llovía en el taller, Paula pasó la maleta a Rosa.
+ROLE	5	Porque llovía en el taller, Paula reside en Burgos ahora.
+ROLE	5	Porque llovía en el taller, Pintaron la maleta de color naranja.
+ROLE	5	Porque llovía en el taller, Paula ya no vive en Burgos.
+ROLE	5	Perdón, en realidad al principio Paula tenía la maleta.
+ROLE	5	Tal vez Paula fue al taller.
+ROLE	5	El tiempo cambió durante la tarde.
+ROLE	5	Nadie llamó por teléfono en toda la mañana.
+ROLE	0	De pronto, Andrés tiene el paraguas hoy.
+ROLE	0	De pronto, El paraguas lo tiene Andrés.
+ROLE	0	De pronto, Andrés fue hacia el patio hoy.
+ROLE	0	De pronto, Andrés recogió el paraguas.
+ROLE	0	De pronto, Andrés soltó el paraguas.
+ROLE	0	De pronto, Andrés entregó el paraguas a Carlos.
+ROLE	0	De pronto, Andrés vive en Sevilla hoy.
+ROLE	0	De pronto, El paraguas es de color blanco hoy.
+ROLE	0	De pronto, El paraguas ya no es de color blanco.
+ROLE	0	Rectificación: en realidad el paraguas es de color blanco.
+ROLE	0	Posiblemente Andrés vive en Sevilla.
+ROLE	0	Nadie llamó por teléfono en toda la mañana.
+ROLE	0	El viento sopló fuerte en la calle.
+ROLE	1	De pronto, En este momento, Clara posee la moneda.
+ROLE	1	Actualización: La moneda la conserva Clara en este momento.
+ROLE	1	De pronto, Clara se desplazó hacia el archivo.
+ROLE	1	De pronto, Clara tomó la moneda consigo.
+ROLE	1	De pronto, Clara dejó la moneda allí.
+ROLE	1	De pronto, Clara le dio la moneda a Elena.
+ROLE	1	Actualización: Clara vive en Valencia en este momento.
+ROLE	1	Actualización: La moneda es de color gris en este momento.
+ROLE	1	De pronto, La moneda ya no es de color gris.
+ROLE	1	Rectificación: en realidad la moneda es de color gris.
+ROLE	1	Posiblemente Clara vive en Valencia.
+ROLE	1	El viento sopló fuerte en la calle.
+ROLE	1	El día estuvo tranquilo desde temprano.
+ROLE	2	De pronto, Registro: Hugo guarda el sobre ahora.
+ROLE	2	De pronto, El sobre quedó en manos de Hugo.
+ROLE	2	De pronto, Más tarde, Hugo entró en el jardín.
+ROLE	2	De pronto, Hugo agarró el sobre.
+ROLE	2	De pronto, Hugo depositó el sobre.
+ROLE	2	De pronto, Hugo pasó el sobre a Mateo.
+ROLE	2	De pronto, Hugo reside en Bilbao hoy.
+ROLE	2	De pronto, Pintaron el sobre de color amarillo.
+ROLE	2	De pronto, El sobre ya no es de color amarillo.
+ROLE	2	Rectificación: en realidad el sobre es de color amarillo.
+ROLE	2	Posiblemente Hugo vive en Bilbao.
+ROLE	2	El día estuvo tranquilo desde temprano.
+ROLE	2	Sonaron las campanas en la plaza.
+ROLE	3	Aunque llovía en Murcia, Nora tiene el teléfono desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono lo tiene Nora.
+ROLE	3	Aunque llovía en Murcia, Nora fue hacia el pasillo desde ayer.
+ROLE	3	Aunque llovía en Murcia, Nora recogió el teléfono.
+ROLE	3	Aunque llovía en Murcia, Nora soltó el teléfono.
+ROLE	3	Aunque llovía en Murcia, Nora entregó el teléfono a Lucía.
+ROLE	3	Aunque llovía en Murcia, Nora vive en Granada desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono es de color marrón desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono ya no es de color marrón.
+ROLE	3	Rectificación: en realidad el teléfono es de color marrón.
+ROLE	3	Posiblemente Nora vive en Granada.
+ROLE	3	Sonaron las campanas en la plaza.
+ROLE	3	El tiempo cambió durante la tarde.
+ROLE	4	Mientras Pablo hablaba en el almacén, En este momento, Pablo posee la linterna.
+ROLE	4	Actualización: La linterna la conserva Pablo en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo se desplazó hacia el almacén.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo tomó la linterna consigo.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo dejó la linterna allí.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo le dio la linterna a Diego.
+ROLE	4	Actualización: Pablo vive en Murcia en este momento.
+ROLE	4	Actualización: La linterna es de color violeta en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, La linterna ya no es de color violeta.
+ROLE	4	Rectificación: en realidad la linterna es de color violeta.
+ROLE	4	Posiblemente Pablo vive en Murcia.
+ROLE	4	El tiempo cambió durante la tarde.
+ROLE	4	Nadie llamó por teléfono en toda la mañana.
+ROLE	5	Porque llovía en el taller, Registro: Rosa guarda la tarjeta ahora.
+ROLE	5	Porque llovía en el taller, La tarjeta quedó en manos de Rosa.
+ROLE	5	Porque llovía en el taller, Más tarde, Rosa entró en el taller.
+ROLE	5	Porque llovía en el taller, Rosa agarró la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa depositó la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa pasó la tarjeta a Paula.
+ROLE	5	Porque llovía en el taller, Rosa reside en Burgos desde ayer.
+ROLE	5	Porque llovía en el taller, Pintaron la tarjeta de color naranja.
+ROLE	5	Porque llovía en el taller, La tarjeta ya no es de color naranja.
+ROLE	5	Rectificación: en realidad la tarjeta es de color naranja.
+ROLE	5	Posiblemente Rosa vive en Burgos.
+ROLE	5	Nadie llamó por teléfono en toda la mañana.
+ROLE	5	El viento sopló fuerte en la calle.
+ROLE	0	Carlos tiene el cuaderno.
+ROLE	0	El cuaderno lo tiene Carlos.
+ROLE	0	Carlos fue a la cocina.
+ROLE	0	Carlos recogió el cuaderno.
+ROLE	0	Carlos soltó el cuaderno.
+ROLE	0	Carlos entregó el cuaderno a Javier.
+ROLE	0	Carlos vive en Sevilla.
+ROLE	0	El cuaderno es de color blanco.
+ROLE	0	Carlos ya no tiene el cuaderno.
+ROLE	0	Corrección: en realidad Carlos vive en Sevilla.
+ROLE	0	Quizá Carlos tiene el cuaderno.
+ROLE	0	El viento sopló fuerte en la calle.
+ROLE	0	El día estuvo tranquilo desde temprano.
+ROLE	1	En este momento, Elena posee la carpeta.
+ROLE	1	Actualización: La carpeta la conserva Elena en este momento.
+ROLE	1	Elena se desplazó hacia la oficina.
+ROLE	1	Elena tomó la carpeta consigo.
+ROLE	1	Elena dejó la carpeta allí.
+ROLE	1	Elena le dio la carpeta a Carmen.
+ROLE	1	Actualización: Elena vive en Valencia en este momento.
+ROLE	1	Actualización: La carpeta es de color gris en este momento.
+ROLE	1	Elena ya no tiene la carpeta.
+ROLE	1	Corrección: en realidad Elena vive en Valencia.
+ROLE	1	Quizá Elena tiene la carpeta.
+ROLE	1	El día estuvo tranquilo desde temprano.
+ROLE	1	Sonaron las campanas en la plaza.
+ROLE	2	Registro: Mateo guarda la llave ahora.
+ROLE	2	La llave quedó en manos de Mateo.
+ROLE	2	Más tarde, Mateo entró en el jardín.
+ROLE	2	Mateo agarró la llave.
+ROLE	2	Mateo depositó la llave.
+ROLE	2	Mateo pasó la llave a Sergio.
+ROLE	2	Mateo reside en Bilbao.
+ROLE	2	Pintaron la llave de color amarillo.
+ROLE	2	Mateo ya no tiene la llave.
+ROLE	2	Corrección: en realidad Mateo vive en Bilbao.
+ROLE	2	Quizá Mateo tiene la llave.
+ROLE	2	Sonaron las campanas en la plaza.
+ROLE	2	El tiempo cambió durante la tarde.
+ROLE	3	Aunque llovía en Murcia, Lucía tiene el bolígrafo ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo lo tiene Lucía.
+ROLE	3	Aunque llovía en Murcia, Lucía fue al pasillo ahora.
+ROLE	3	Aunque llovía en Murcia, Lucía recogió el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Lucía soltó el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Lucía entregó el bolígrafo a Irene.
+ROLE	3	Aunque llovía en Murcia, Lucía vive en Granada ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo es de color marrón ahora.
+ROLE	3	Aunque llovía en Murcia, Lucía ya no tiene el bolígrafo.
+ROLE	3	Corrección: en realidad Lucía vive en Granada.
+ROLE	3	Quizá Lucía tiene el bolígrafo.
+ROLE	3	El tiempo cambió durante la tarde.
+ROLE	3	Nadie llamó por teléfono en toda la mañana.
+ROLE	4	Mientras Diego hablaba en el almacén, En este momento, Diego posee el reloj.
+ROLE	4	Actualización: El reloj lo conserva Diego en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego se desplazó hacia el almacén.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego tomó el reloj consigo.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego dejó el reloj allí.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego le dio el reloj a Pablo.
+ROLE	4	Actualización: Diego vive en Murcia en este momento.
+ROLE	4	Actualización: El reloj es de color violeta en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego ya no tiene el reloj.
+ROLE	4	Corrección: en realidad Diego vive en Murcia.
+ROLE	4	Quizá Diego tiene el reloj.
+ROLE	4	Nadie llamó por teléfono en toda la mañana.
+ROLE	4	El viento sopló fuerte en la calle.
+ROLE	5	Porque llovía en el taller, Registro: Paula guarda la maleta ahora.
+ROLE	5	Porque llovía en el taller, La maleta quedó en manos de Paula.
+ROLE	5	Porque llovía en el taller, Más tarde, Paula entró en el taller.
+ROLE	5	Porque llovía en el taller, Paula agarró la maleta.
+ROLE	5	Porque llovía en el taller, Paula depositó la maleta.
+ROLE	5	Porque llovía en el taller, Paula pasó la maleta a Rosa.
+ROLE	5	Porque llovía en el taller, Paula reside en Burgos ahora.
+ROLE	5	Porque llovía en el taller, Pintaron la maleta de color naranja.
+ROLE	5	Porque llovía en el taller, Paula ya no tiene la maleta.
+ROLE	5	Corrección: en realidad Paula vive en Burgos.
+ROLE	5	Quizá Paula tiene la maleta.
+ROLE	5	El viento sopló fuerte en la calle.
+ROLE	5	El día estuvo tranquilo desde temprano.
+ROLE	0	Por la tarde, Javier tiene el paraguas hoy.
+ROLE	0	Por la tarde, El paraguas lo tiene Javier.
+ROLE	0	Por la tarde, Javier fue hacia el patio hoy.
+ROLE	0	Por la tarde, Javier recogió el paraguas.
+ROLE	0	Por la tarde, Javier soltó el paraguas.
+ROLE	0	Por la tarde, Javier entregó el paraguas a Andrés.
+ROLE	0	Por la tarde, Javier vive en Sevilla hoy.
+ROLE	0	Por la tarde, El paraguas es de color blanco hoy.
+ROLE	0	Por la tarde, Javier ya no vive en Sevilla.
+ROLE	0	Perdón, en realidad al principio Javier tenía el paraguas.
+ROLE	0	Tal vez Javier fue al patio.
+ROLE	0	El día estuvo tranquilo desde temprano.
+ROLE	0	Sonaron las campanas en la plaza.
+ROLE	1	Por la tarde, En este momento, Carmen posee la moneda.
+ROLE	1	Actualización: La moneda la conserva Carmen en este momento.
+ROLE	1	Por la tarde, Carmen se desplazó hacia el archivo.
+ROLE	1	Por la tarde, Carmen tomó la moneda consigo.
+ROLE	1	Por la tarde, Carmen dejó la moneda allí.
+ROLE	1	Por la tarde, Carmen le dio la moneda a Clara.
+ROLE	1	Actualización: Carmen vive en Valencia en este momento.
+ROLE	1	Actualización: La moneda es de color gris en este momento.
+ROLE	1	Por la tarde, Carmen ya no vive en Valencia.
+ROLE	1	Perdón, en realidad al principio Carmen tenía la moneda.
+ROLE	1	Tal vez Carmen fue al archivo.
+ROLE	1	Sonaron las campanas en la plaza.
+ROLE	1	El tiempo cambió durante la tarde.
+ROLE	2	Por la tarde, Registro: Sergio guarda el sobre ahora.
+ROLE	2	Por la tarde, El sobre quedó en manos de Sergio.
+ROLE	2	Por la tarde, Más tarde, Sergio entró en el jardín.
+ROLE	2	Por la tarde, Sergio agarró el sobre.
+ROLE	2	Por la tarde, Sergio depositó el sobre.
+ROLE	2	Por la tarde, Sergio pasó el sobre a Hugo.
+ROLE	2	Por la tarde, Sergio reside en Bilbao hoy.
+ROLE	2	Por la tarde, Pintaron el sobre de color amarillo.
+ROLE	2	Por la tarde, Sergio ya no vive en Bilbao.
+ROLE	2	Perdón, en realidad al principio Sergio tenía el sobre.
+ROLE	2	Tal vez Sergio fue al jardín.
+ROLE	2	El tiempo cambió durante la tarde.
+ROLE	2	Nadie llamó por teléfono en toda la mañana.
+ROLE	3	Aunque llovía en Murcia, Irene tiene el teléfono desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono lo tiene Irene.
+ROLE	3	Aunque llovía en Murcia, Irene fue hacia el pasillo desde ayer.
+ROLE	3	Aunque llovía en Murcia, Irene recogió el teléfono.
+ROLE	3	Aunque llovía en Murcia, Irene soltó el teléfono.
+ROLE	3	Aunque llovía en Murcia, Irene entregó el teléfono a Nora.
+ROLE	3	Aunque llovía en Murcia, Irene vive en Granada desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono es de color marrón desde ayer.
+ROLE	3	Aunque llovía en Murcia, Irene ya no vive en Granada.
+ROLE	3	Perdón, en realidad al principio Irene tenía el teléfono.
+ROLE	3	Tal vez Irene fue al pasillo.
+ROLE	3	Nadie llamó por teléfono en toda la mañana.
+ROLE	3	El viento sopló fuerte en la calle.
+ROLE	4	Mientras Pablo hablaba en el almacén, En este momento, Pablo posee la linterna.
+ROLE	4	Actualización: La linterna la conserva Pablo en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo se desplazó hacia el almacén.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo tomó la linterna consigo.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo dejó la linterna allí.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo le dio la linterna a Diego.
+ROLE	4	Actualización: Pablo vive en Murcia en este momento.
+ROLE	4	Actualización: La linterna es de color violeta en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo ya no vive en Murcia.
+ROLE	4	Perdón, en realidad al principio Pablo tenía la linterna.
+ROLE	4	Tal vez Pablo fue al almacén.
+ROLE	4	El viento sopló fuerte en la calle.
+ROLE	4	El día estuvo tranquilo desde temprano.
+ROLE	5	Porque llovía en el taller, Registro: Rosa guarda la tarjeta ahora.
+ROLE	5	Porque llovía en el taller, La tarjeta quedó en manos de Rosa.
+ROLE	5	Porque llovía en el taller, Más tarde, Rosa entró en el taller.
+ROLE	5	Porque llovía en el taller, Rosa agarró la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa depositó la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa pasó la tarjeta a Paula.
+ROLE	5	Porque llovía en el taller, Rosa reside en Burgos desde ayer.
+ROLE	5	Porque llovía en el taller, Pintaron la tarjeta de color naranja.
+ROLE	5	Porque llovía en el taller, Rosa ya no vive en Burgos.
+ROLE	5	Perdón, en realidad al principio Rosa tenía la tarjeta.
+ROLE	5	Tal vez Rosa fue al taller.
+ROLE	5	El día estuvo tranquilo desde temprano.
+ROLE	5	Sonaron las campanas en la plaza.
+ROLE	0	De pronto, Andrés tiene el cuaderno.
+ROLE	0	De pronto, El cuaderno lo tiene Andrés.
+ROLE	0	De pronto, Andrés fue a la cocina.
+ROLE	0	De pronto, Andrés recogió el cuaderno.
+ROLE	0	De pronto, Andrés soltó el cuaderno.
+ROLE	0	De pronto, Andrés entregó el cuaderno a Carlos.
+ROLE	0	De pronto, Andrés vive en Sevilla.
+ROLE	0	De pronto, El cuaderno es de color blanco.
+ROLE	0	De pronto, El cuaderno ya no es de color blanco.
+ROLE	0	Rectificación: en realidad el cuaderno es de color blanco.
+ROLE	0	Posiblemente Andrés vive en Sevilla.
+ROLE	0	Sonaron las campanas en la plaza.
+ROLE	0	El tiempo cambió durante la tarde.
+ROLE	1	De pronto, En este momento, Clara posee la carpeta.
+ROLE	1	Actualización: La carpeta la conserva Clara en este momento.
+ROLE	1	De pronto, Clara se desplazó hacia la oficina.
+ROLE	1	De pronto, Clara tomó la carpeta consigo.
+ROLE	1	De pronto, Clara dejó la carpeta allí.
+ROLE	1	De pronto, Clara le dio la carpeta a Elena.
+ROLE	1	Actualización: Clara vive en Valencia en este momento.
+ROLE	1	Actualización: La carpeta es de color gris en este momento.
+ROLE	1	De pronto, La carpeta ya no es de color gris.
+ROLE	1	Rectificación: en realidad la carpeta es de color gris.
+ROLE	1	Posiblemente Clara vive en Valencia.
+ROLE	1	El tiempo cambió durante la tarde.
+ROLE	1	Nadie llamó por teléfono en toda la mañana.
+ROLE	2	De pronto, Registro: Hugo guarda la llave ahora.
+ROLE	2	De pronto, La llave quedó en manos de Hugo.
+ROLE	2	De pronto, Más tarde, Hugo entró en el jardín.
+ROLE	2	De pronto, Hugo agarró la llave.
+ROLE	2	De pronto, Hugo depositó la llave.
+ROLE	2	De pronto, Hugo pasó la llave a Mateo.
+ROLE	2	De pronto, Hugo reside en Bilbao.
+ROLE	2	De pronto, Pintaron la llave de color amarillo.
+ROLE	2	De pronto, La llave ya no es de color amarillo.
+ROLE	2	Rectificación: en realidad la llave es de color amarillo.
+ROLE	2	Posiblemente Hugo vive en Bilbao.
+ROLE	2	Nadie llamó por teléfono en toda la mañana.
+ROLE	2	El viento sopló fuerte en la calle.
+ROLE	3	Aunque llovía en Murcia, Nora tiene el bolígrafo ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo lo tiene Nora.
+ROLE	3	Aunque llovía en Murcia, Nora fue al pasillo ahora.
+ROLE	3	Aunque llovía en Murcia, Nora recogió el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Nora soltó el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Nora entregó el bolígrafo a Lucía.
+ROLE	3	Aunque llovía en Murcia, Nora vive en Granada ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo es de color marrón ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo ya no es de color marrón.
+ROLE	3	Rectificación: en realidad el bolígrafo es de color marrón.
+ROLE	3	Posiblemente Nora vive en Granada.
+ROLE	3	El viento sopló fuerte en la calle.
+ROLE	3	El día estuvo tranquilo desde temprano.
+ROLE	4	Mientras Diego hablaba en el almacén, En este momento, Diego posee el reloj.
+ROLE	4	Actualización: El reloj lo conserva Diego en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego se desplazó hacia el almacén.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego tomó el reloj consigo.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego dejó el reloj allí.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego le dio el reloj a Pablo.
+ROLE	4	Actualización: Diego vive en Murcia en este momento.
+ROLE	4	Actualización: El reloj es de color violeta en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, El reloj ya no es de color violeta.
+ROLE	4	Rectificación: en realidad el reloj es de color violeta.
+ROLE	4	Posiblemente Diego vive en Murcia.
+ROLE	4	El día estuvo tranquilo desde temprano.
+ROLE	4	Sonaron las campanas en la plaza.
+ROLE	5	Porque llovía en el taller, Registro: Paula guarda la maleta ahora.
+ROLE	5	Porque llovía en el taller, La maleta quedó en manos de Paula.
+ROLE	5	Porque llovía en el taller, Más tarde, Paula entró en el taller.
+ROLE	5	Porque llovía en el taller, Paula agarró la maleta.
+ROLE	5	Porque llovía en el taller, Paula depositó la maleta.
+ROLE	5	Porque llovía en el taller, Paula pasó la maleta a Rosa.
+ROLE	5	Porque llovía en el taller, Paula reside en Burgos ahora.
+ROLE	5	Porque llovía en el taller, Pintaron la maleta de color naranja.
+ROLE	5	Porque llovía en el taller, La maleta ya no es de color naranja.
+ROLE	5	Rectificación: en realidad la maleta es de color naranja.
+ROLE	5	Posiblemente Paula vive en Burgos.
+ROLE	5	Sonaron las campanas en la plaza.
+ROLE	5	El tiempo cambió durante la tarde.
+ROLE	0	Carlos tiene el paraguas hoy.
+ROLE	0	El paraguas lo tiene Carlos.
+ROLE	0	Carlos fue hacia el patio hoy.
+ROLE	0	Carlos recogió el paraguas.
+ROLE	0	Carlos soltó el paraguas.
+ROLE	0	Carlos entregó el paraguas a Javier.
+ROLE	0	Carlos vive en Sevilla hoy.
+ROLE	0	El paraguas es de color blanco hoy.
+ROLE	0	Carlos ya no tiene el paraguas.
+ROLE	0	Corrección: en realidad Carlos vive en Sevilla.
+ROLE	0	Quizá Carlos tiene el paraguas.
+ROLE	0	El tiempo cambió durante la tarde.
+ROLE	0	Nadie llamó por teléfono en toda la mañana.
+ROLE	1	En este momento, Elena posee la moneda.
+ROLE	1	Actualización: La moneda la conserva Elena en este momento.
+ROLE	1	Elena se desplazó hacia el archivo.
+ROLE	1	Elena tomó la moneda consigo.
+ROLE	1	Elena dejó la moneda allí.
+ROLE	1	Elena le dio la moneda a Carmen.
+ROLE	1	Actualización: Elena vive en Valencia en este momento.
+ROLE	1	Actualización: La moneda es de color gris en este momento.
+ROLE	1	Elena ya no tiene la moneda.
+ROLE	1	Corrección: en realidad Elena vive en Valencia.
+ROLE	1	Quizá Elena tiene la moneda.
+ROLE	1	Nadie llamó por teléfono en toda la mañana.
+ROLE	1	El viento sopló fuerte en la calle.
+ROLE	2	Registro: Mateo guarda el sobre ahora.
+ROLE	2	El sobre quedó en manos de Mateo.
+ROLE	2	Más tarde, Mateo entró en el jardín.
+ROLE	2	Mateo agarró el sobre.
+ROLE	2	Mateo depositó el sobre.
+ROLE	2	Mateo pasó el sobre a Sergio.
+ROLE	2	Mateo reside en Bilbao hoy.
+ROLE	2	Pintaron el sobre de color amarillo.
+ROLE	2	Mateo ya no tiene el sobre.
+ROLE	2	Corrección: en realidad Mateo vive en Bilbao.
+ROLE	2	Quizá Mateo tiene el sobre.
+ROLE	2	El viento sopló fuerte en la calle.
+ROLE	2	El día estuvo tranquilo desde temprano.
+ROLE	3	Aunque llovía en Murcia, Lucía tiene el teléfono desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono lo tiene Lucía.
+ROLE	3	Aunque llovía en Murcia, Lucía fue hacia el pasillo desde ayer.
+ROLE	3	Aunque llovía en Murcia, Lucía recogió el teléfono.
+ROLE	3	Aunque llovía en Murcia, Lucía soltó el teléfono.
+ROLE	3	Aunque llovía en Murcia, Lucía entregó el teléfono a Irene.
+ROLE	3	Aunque llovía en Murcia, Lucía vive en Granada desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono es de color marrón desde ayer.
+ROLE	3	Aunque llovía en Murcia, Lucía ya no tiene el teléfono.
+ROLE	3	Corrección: en realidad Lucía vive en Granada.
+ROLE	3	Quizá Lucía tiene el teléfono.
+ROLE	3	El día estuvo tranquilo desde temprano.
+ROLE	3	Sonaron las campanas en la plaza.
+ROLE	4	Mientras Pablo hablaba en el almacén, En este momento, Pablo posee la linterna.
+ROLE	4	Actualización: La linterna la conserva Pablo en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo se desplazó hacia el almacén.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo tomó la linterna consigo.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo dejó la linterna allí.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo le dio la linterna a Diego.
+ROLE	4	Actualización: Pablo vive en Murcia en este momento.
+ROLE	4	Actualización: La linterna es de color violeta en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo ya no tiene la linterna.
+ROLE	4	Corrección: en realidad Pablo vive en Murcia.
+ROLE	4	Quizá Pablo tiene la linterna.
+ROLE	4	Sonaron las campanas en la plaza.
+ROLE	4	El tiempo cambió durante la tarde.
+ROLE	5	Porque llovía en el taller, Registro: Rosa guarda la tarjeta ahora.
+ROLE	5	Porque llovía en el taller, La tarjeta quedó en manos de Rosa.
+ROLE	5	Porque llovía en el taller, Más tarde, Rosa entró en el taller.
+ROLE	5	Porque llovía en el taller, Rosa agarró la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa depositó la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa pasó la tarjeta a Paula.
+ROLE	5	Porque llovía en el taller, Rosa reside en Burgos desde ayer.
+ROLE	5	Porque llovía en el taller, Pintaron la tarjeta de color naranja.
+ROLE	5	Porque llovía en el taller, Rosa ya no tiene la tarjeta.
+ROLE	5	Corrección: en realidad Rosa vive en Burgos.
+ROLE	5	Quizá Rosa tiene la tarjeta.
+ROLE	5	El tiempo cambió durante la tarde.
+ROLE	5	Nadie llamó por teléfono en toda la mañana.
+ROLE	0	Por la tarde, Javier tiene el cuaderno.
+ROLE	0	Por la tarde, El cuaderno lo tiene Javier.
+ROLE	0	Por la tarde, Javier fue a la cocina.
+ROLE	0	Por la tarde, Javier recogió el cuaderno.
+ROLE	0	Por la tarde, Javier soltó el cuaderno.
+ROLE	0	Por la tarde, Javier entregó el cuaderno a Andrés.
+ROLE	0	Por la tarde, Javier vive en Sevilla.
+ROLE	0	Por la tarde, El cuaderno es de color blanco.
+ROLE	0	Por la tarde, Javier ya no vive en Sevilla.
+ROLE	0	Perdón, en realidad al principio Javier tenía el cuaderno.
+ROLE	0	Tal vez Javier fue a la cocina.
+ROLE	0	Nadie llamó por teléfono en toda la mañana.
+ROLE	0	El viento sopló fuerte en la calle.
+ROLE	1	Por la tarde, En este momento, Carmen posee la carpeta.
+ROLE	1	Actualización: La carpeta la conserva Carmen en este momento.
+ROLE	1	Por la tarde, Carmen se desplazó hacia la oficina.
+ROLE	1	Por la tarde, Carmen tomó la carpeta consigo.
+ROLE	1	Por la tarde, Carmen dejó la carpeta allí.
+ROLE	1	Por la tarde, Carmen le dio la carpeta a Clara.
+ROLE	1	Actualización: Carmen vive en Valencia en este momento.
+ROLE	1	Actualización: La carpeta es de color gris en este momento.
+ROLE	1	Por la tarde, Carmen ya no vive en Valencia.
+ROLE	1	Perdón, en realidad al principio Carmen tenía la carpeta.
+ROLE	1	Tal vez Carmen fue a la oficina.
+ROLE	1	El viento sopló fuerte en la calle.
+ROLE	1	El día estuvo tranquilo desde temprano.
+ROLE	2	Por la tarde, Registro: Sergio guarda la llave ahora.
+ROLE	2	Por la tarde, La llave quedó en manos de Sergio.
+ROLE	2	Por la tarde, Más tarde, Sergio entró en el jardín.
+ROLE	2	Por la tarde, Sergio agarró la llave.
+ROLE	2	Por la tarde, Sergio depositó la llave.
+ROLE	2	Por la tarde, Sergio pasó la llave a Hugo.
+ROLE	2	Por la tarde, Sergio reside en Bilbao.
+ROLE	2	Por la tarde, Pintaron la llave de color amarillo.
+ROLE	2	Por la tarde, Sergio ya no vive en Bilbao.
+ROLE	2	Perdón, en realidad al principio Sergio tenía la llave.
+ROLE	2	Tal vez Sergio fue al jardín.
+ROLE	2	El día estuvo tranquilo desde temprano.
+ROLE	2	Sonaron las campanas en la plaza.
+ROLE	3	Aunque llovía en Murcia, Irene tiene el bolígrafo ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo lo tiene Irene.
+ROLE	3	Aunque llovía en Murcia, Irene fue al pasillo ahora.
+ROLE	3	Aunque llovía en Murcia, Irene recogió el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Irene soltó el bolígrafo.
+ROLE	3	Aunque llovía en Murcia, Irene entregó el bolígrafo a Nora.
+ROLE	3	Aunque llovía en Murcia, Irene vive en Granada ahora.
+ROLE	3	Aunque llovía en Murcia, El bolígrafo es de color marrón ahora.
+ROLE	3	Aunque llovía en Murcia, Irene ya no vive en Granada.
+ROLE	3	Perdón, en realidad al principio Irene tenía el bolígrafo.
+ROLE	3	Tal vez Irene fue al pasillo.
+ROLE	3	Sonaron las campanas en la plaza.
+ROLE	3	El tiempo cambió durante la tarde.
+ROLE	4	Mientras Diego hablaba en el almacén, En este momento, Diego posee el reloj.
+ROLE	4	Actualización: El reloj lo conserva Diego en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego se desplazó hacia el almacén.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego tomó el reloj consigo.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego dejó el reloj allí.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego le dio el reloj a Pablo.
+ROLE	4	Actualización: Diego vive en Murcia en este momento.
+ROLE	4	Actualización: El reloj es de color violeta en este momento.
+ROLE	4	Mientras Diego hablaba en el almacén, Diego ya no vive en Murcia.
+ROLE	4	Perdón, en realidad al principio Diego tenía el reloj.
+ROLE	4	Tal vez Diego fue al almacén.
+ROLE	4	El tiempo cambió durante la tarde.
+ROLE	4	Nadie llamó por teléfono en toda la mañana.
+ROLE	5	Porque llovía en el taller, Registro: Paula guarda la maleta ahora.
+ROLE	5	Porque llovía en el taller, La maleta quedó en manos de Paula.
+ROLE	5	Porque llovía en el taller, Más tarde, Paula entró en el taller.
+ROLE	5	Porque llovía en el taller, Paula agarró la maleta.
+ROLE	5	Porque llovía en el taller, Paula depositó la maleta.
+ROLE	5	Porque llovía en el taller, Paula pasó la maleta a Rosa.
+ROLE	5	Porque llovía en el taller, Paula reside en Burgos ahora.
+ROLE	5	Porque llovía en el taller, Pintaron la maleta de color naranja.
+ROLE	5	Porque llovía en el taller, Paula ya no vive en Burgos.
+ROLE	5	Perdón, en realidad al principio Paula tenía la maleta.
+ROLE	5	Tal vez Paula fue al taller.
+ROLE	5	Nadie llamó por teléfono en toda la mañana.
+ROLE	5	El viento sopló fuerte en la calle.
+ROLE	0	De pronto, Andrés tiene el paraguas hoy.
+ROLE	0	De pronto, El paraguas lo tiene Andrés.
+ROLE	0	De pronto, Andrés fue hacia el patio hoy.
+ROLE	0	De pronto, Andrés recogió el paraguas.
+ROLE	0	De pronto, Andrés soltó el paraguas.
+ROLE	0	De pronto, Andrés entregó el paraguas a Carlos.
+ROLE	0	De pronto, Andrés vive en Sevilla hoy.
+ROLE	0	De pronto, El paraguas es de color blanco hoy.
+ROLE	0	De pronto, El paraguas ya no es de color blanco.
+ROLE	0	Rectificación: en realidad el paraguas es de color blanco.
+ROLE	0	Posiblemente Andrés vive en Sevilla.
+ROLE	0	El viento sopló fuerte en la calle.
+ROLE	0	El día estuvo tranquilo desde temprano.
+ROLE	1	De pronto, En este momento, Clara posee la moneda.
+ROLE	1	Actualización: La moneda la conserva Clara en este momento.
+ROLE	1	De pronto, Clara se desplazó hacia el archivo.
+ROLE	1	De pronto, Clara tomó la moneda consigo.
+ROLE	1	De pronto, Clara dejó la moneda allí.
+ROLE	1	De pronto, Clara le dio la moneda a Elena.
+ROLE	1	Actualización: Clara vive en Valencia en este momento.
+ROLE	1	Actualización: La moneda es de color gris en este momento.
+ROLE	1	De pronto, La moneda ya no es de color gris.
+ROLE	1	Rectificación: en realidad la moneda es de color gris.
+ROLE	1	Posiblemente Clara vive en Valencia.
+ROLE	1	El día estuvo tranquilo desde temprano.
+ROLE	1	Sonaron las campanas en la plaza.
+ROLE	2	De pronto, Registro: Hugo guarda el sobre ahora.
+ROLE	2	De pronto, El sobre quedó en manos de Hugo.
+ROLE	2	De pronto, Más tarde, Hugo entró en el jardín.
+ROLE	2	De pronto, Hugo agarró el sobre.
+ROLE	2	De pronto, Hugo depositó el sobre.
+ROLE	2	De pronto, Hugo pasó el sobre a Mateo.
+ROLE	2	De pronto, Hugo reside en Bilbao hoy.
+ROLE	2	De pronto, Pintaron el sobre de color amarillo.
+ROLE	2	De pronto, El sobre ya no es de color amarillo.
+ROLE	2	Rectificación: en realidad el sobre es de color amarillo.
+ROLE	2	Posiblemente Hugo vive en Bilbao.
+ROLE	2	Sonaron las campanas en la plaza.
+ROLE	2	El tiempo cambió durante la tarde.
+ROLE	3	Aunque llovía en Murcia, Nora tiene el teléfono desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono lo tiene Nora.
+ROLE	3	Aunque llovía en Murcia, Nora fue hacia el pasillo desde ayer.
+ROLE	3	Aunque llovía en Murcia, Nora recogió el teléfono.
+ROLE	3	Aunque llovía en Murcia, Nora soltó el teléfono.
+ROLE	3	Aunque llovía en Murcia, Nora entregó el teléfono a Lucía.
+ROLE	3	Aunque llovía en Murcia, Nora vive en Granada desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono es de color marrón desde ayer.
+ROLE	3	Aunque llovía en Murcia, El teléfono ya no es de color marrón.
+ROLE	3	Rectificación: en realidad el teléfono es de color marrón.
+ROLE	3	Posiblemente Nora vive en Granada.
+ROLE	3	El tiempo cambió durante la tarde.
+ROLE	3	Nadie llamó por teléfono en toda la mañana.
+ROLE	4	Mientras Pablo hablaba en el almacén, En este momento, Pablo posee la linterna.
+ROLE	4	Actualización: La linterna la conserva Pablo en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo se desplazó hacia el almacén.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo tomó la linterna consigo.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo dejó la linterna allí.
+ROLE	4	Mientras Pablo hablaba en el almacén, Pablo le dio la linterna a Diego.
+ROLE	4	Actualización: Pablo vive en Murcia en este momento.
+ROLE	4	Actualización: La linterna es de color violeta en este momento.
+ROLE	4	Mientras Pablo hablaba en el almacén, La linterna ya no es de color violeta.
+ROLE	4	Rectificación: en realidad la linterna es de color violeta.
+ROLE	4	Posiblemente Pablo vive en Murcia.
+ROLE	4	Nadie llamó por teléfono en toda la mañana.
+ROLE	4	El viento sopló fuerte en la calle.
+ROLE	5	Porque llovía en el taller, Registro: Rosa guarda la tarjeta ahora.
+ROLE	5	Porque llovía en el taller, La tarjeta quedó en manos de Rosa.
+ROLE	5	Porque llovía en el taller, Más tarde, Rosa entró en el taller.
+ROLE	5	Porque llovía en el taller, Rosa agarró la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa depositó la tarjeta.
+ROLE	5	Porque llovía en el taller, Rosa pasó la tarjeta a Paula.
+ROLE	5	Porque llovía en el taller, Rosa reside en Burgos desde ayer.
+ROLE	5	Porque llovía en el taller, Pintaron la tarjeta de color naranja.
+ROLE	5	Porque llovía en el taller, La tarjeta ya no es de color naranja.
+ROLE	5	Rectificación: en realidad la tarjeta es de color naranja.
+ROLE	5	Posiblemente Rosa vive en Burgos.
+ROLE	5	El viento sopló fuerte en la calle.
+ROLE	5	El día estuvo tranquilo desde temprano.
+STORY	0	Carlos tiene el cuaderno. || El tiempo cambió durante la tarde. || El cuaderno lo tiene Lucía.
+STORY	1	Nadie llamó por teléfono en toda la mañana. || Elena fue al pasillo.
+STORY	2	Mateo fue al jardín. || Mateo recogió la llave. || El viento sopló fuerte en la calle. || Mateo se desplazó hacia el almacén. || Mateo soltó la llave. || Más tarde, Mateo entró en el archivo.
+STORY	3	Lucía tiene el bolígrafo. || El día estuvo tranquilo desde temprano. || Lucía entregó el bolígrafo a Javier.
+STORY	4	Diego vive en Murcia. || Sonaron las campanas en la plaza. || Diego reside en Burgos hoy.
+STORY	5	La maleta es de color naranja. || El tiempo cambió durante la tarde. || Pintaron la maleta de color gris.
+STORY	6	En este momento, Javier posee el paraguas. || Nadie llamó por teléfono en toda la mañana. || Actualización: El paraguas lo conserva Irene en este momento.
+STORY	7	El viento sopló fuerte en la calle. || Carmen se desplazó hacia la oficina.
+STORY	8	Sergio se desplazó hacia la cocina. || Sergio tomó el sobre consigo. || El día estuvo tranquilo desde temprano. || Más tarde, Sergio entró en el jardín. || Sergio dejó el sobre allí. || Sergio fue al taller.
+STORY	9	Irene tiene el teléfono. || Sonaron las campanas en la plaza. || Irene le dio el teléfono a Andrés.
+STORY	10	Pablo vive en Murcia. || El tiempo cambió durante la tarde. || Pablo reside en Burgos hoy.
+STORY	11	La tarjeta es de color naranja. || Nadie llamó por teléfono en toda la mañana. || Pintaron la tarjeta de color gris.
+STORY	12	Registro: Andrés guarda el cuaderno ahora. || El viento sopló fuerte en la calle. || El cuaderno quedó en manos de Nora.
+STORY	13	El día estuvo tranquilo desde temprano. || Más tarde, Clara entró en el archivo.
+STORY	14	Más tarde, Hugo entró en el patio. || Hugo agarró la llave. || Sonaron las campanas en la plaza. || Hugo fue a la cocina. || Hugo depositó la llave. || Hugo se desplazó hacia el pasillo.
+STORY	15	Nora tiene el bolígrafo. || El tiempo cambió durante la tarde. || Nora pasó el bolígrafo a Mateo.
+STORY	16	Carlos vive en Murcia. || Nadie llamó por teléfono en toda la mañana. || Carlos reside en Burgos hoy.
+STORY	17	La maleta es de color naranja. || El viento sopló fuerte en la calle. || Pintaron la maleta de color gris.
+STORY	18	Mateo tiene el paraguas. || El día estuvo tranquilo desde temprano. || El paraguas lo tiene Paula.
+STORY	19	Sonaron las campanas en la plaza. || Lucía fue al taller.
+STORY	20	Diego fue al almacén. || Diego recogió el sobre. || El tiempo cambió durante la tarde. || Diego se desplazó hacia el patio. || Diego soltó el sobre. || Más tarde, Diego entró en la oficina.
+STORY	21	Paula tiene el teléfono. || Nadie llamó por teléfono en toda la mañana. || Paula entregó el teléfono a Sergio.
+STORY	22	Javier vive en Murcia. || El viento sopló fuerte en la calle. || Javier reside en Burgos hoy.
+STORY	23	La tarjeta es de color naranja. || El día estuvo tranquilo desde temprano. || Pintaron la tarjeta de color gris.
+STORY	24	En este momento, Sergio posee el cuaderno. || Sonaron las campanas en la plaza. || Actualización: El cuaderno lo conserva Rosa en este momento.
+STORY	25	El tiempo cambió durante la tarde. || Irene se desplazó hacia el pasillo.
+STORY	26	Pablo se desplazó hacia el jardín. || Pablo tomó la llave consigo. || Nadie llamó por teléfono en toda la mañana. || Más tarde, Pablo entró en el almacén. || Pablo dejó la llave allí. || Pablo fue al archivo.
+STORY	27	Rosa tiene el bolígrafo. || El viento sopló fuerte en la calle. || Rosa le dio el bolígrafo a Hugo.
+STORY	28	Andrés vive en Murcia. || El día estuvo tranquilo desde temprano. || Andrés reside en Burgos hoy.
+STORY	29	La maleta es de color naranja. || Sonaron las campanas en la plaza. || Pintaron la maleta de color gris.
+STORY	30	Registro: Hugo guarda el paraguas ahora. || El tiempo cambió durante la tarde. || El paraguas quedó en manos de Elena.
+STORY	31	Nadie llamó por teléfono en toda la mañana. || Más tarde, Nora entró en la oficina.
+STORY	32	Más tarde, Carlos entró en la cocina. || Carlos agarró el sobre. || El viento sopló fuerte en la calle. || Carlos fue al jardín. || Carlos depositó el sobre. || Carlos se desplazó hacia el taller.
+STORY	33	Elena tiene el teléfono. || El día estuvo tranquilo desde temprano. || Elena pasó el teléfono a Diego.
+STORY	34	Mateo vive en Murcia. || Sonaron las campanas en la plaza. || Mateo reside en Burgos hoy.
+STORY	35	La tarjeta es de color naranja. || El tiempo cambió durante la tarde. || Pintaron la tarjeta de color gris.
+STORY	36	Diego tiene el cuaderno. || Nadie llamó por teléfono en toda la mañana. || El cuaderno lo tiene Carmen.
+STORY	37	El viento sopló fuerte en la calle. || Paula fue al archivo.
+STORY	38	Javier fue al patio. || Javier recogió la llave. || El día estuvo tranquilo desde temprano. || Javier se desplazó hacia la cocina. || Javier soltó la llave. || Más tarde, Javier entró en el pasillo.
+STORY	39	Carmen tiene el bolígrafo. || Sonaron las campanas en la plaza. || Carmen entregó el bolígrafo a Pablo.
+STORY	40	Sergio vive en Murcia. || El tiempo cambió durante la tarde. || Sergio reside en Burgos hoy.
+STORY	41	La maleta es de color naranja. || Nadie llamó por teléfono en toda la mañana. || Pintaron la maleta de color gris.
+STORY	42	En este momento, Pablo posee el paraguas. || El viento sopló fuerte en la calle. || Actualización: El paraguas lo conserva Clara en este momento.
+STORY	43	El día estuvo tranquilo desde temprano. || Rosa se desplazó hacia el taller.
+STORY	44	Andrés se desplazó hacia el almacén. || Andrés tomó el sobre consigo. || Sonaron las campanas en la plaza. || Más tarde, Andrés entró en el patio. || Andrés dejó el sobre allí. || Andrés fue a la oficina.
+STORY	45	Clara tiene el teléfono. || El tiempo cambió durante la tarde. || Clara le dio el teléfono a Carlos.
+STORY	46	Hugo vive en Murcia. || Nadie llamó por teléfono en toda la mañana. || Hugo reside en Burgos hoy.
+STORY	47	La tarjeta es de color naranja. || El viento sopló fuerte en la calle. || Pintaron la tarjeta de color gris.
+STORY	48	Registro: Carlos guarda el cuaderno ahora. || El día estuvo tranquilo desde temprano. || El cuaderno quedó en manos de Lucía.
+STORY	49	Sonaron las campanas en la plaza. || Más tarde, Elena entró en el pasillo.
+STORY	50	Más tarde, Mateo entró en el jardín. || Mateo agarró la llave. || El tiempo cambió durante la tarde. || Mateo fue al almacén. || Mateo depositó la llave. || Mateo se desplazó hacia el archivo.
+STORY	51	Lucía tiene el bolígrafo. || Nadie llamó por teléfono en toda la mañana. || Lucía pasó el bolígrafo a Javier.
+STORY	52	Diego vive en Murcia. || El viento sopló fuerte en la calle. || Diego reside en Burgos hoy.
+STORY	53	La maleta es de color naranja. || El día estuvo tranquilo desde temprano. || Pintaron la maleta de color gris.
+STORY	54	Javier tiene el paraguas. || Sonaron las campanas en la plaza. || El paraguas lo tiene Irene.
+STORY	55	El tiempo cambió durante la tarde. || Carmen fue a la oficina.
+STORY	56	Sergio fue a la cocina. || Sergio recogió el sobre. || Nadie llamó por teléfono en toda la mañana. || Sergio se desplazó hacia el jardín. || Sergio soltó el sobre. || Más tarde, Sergio entró en el taller.
+STORY	57	Irene tiene el teléfono. || El viento sopló fuerte en la calle. || Irene entregó el teléfono a Andrés.
+STORY	58	Pablo vive en Murcia. || El día estuvo tranquilo desde temprano. || Pablo reside en Burgos hoy.
+STORY	59	La tarjeta es de color naranja. || Sonaron las campanas en la plaza. || Pintaron la tarjeta de color gris.
+STORY	60	En este momento, Andrés posee el cuaderno. || El tiempo cambió durante la tarde. || Actualización: El cuaderno lo conserva Nora en este momento.
+STORY	61	Nadie llamó por teléfono en toda la mañana. || Clara se desplazó hacia el archivo.
+STORY	62	Hugo se desplazó hacia el patio. || Hugo tomó la llave consigo. || El viento sopló fuerte en la calle. || Más tarde, Hugo entró en la cocina. || Hugo dejó la llave allí. || Hugo fue al pasillo.
+STORY	63	Nora tiene el bolígrafo. || El día estuvo tranquilo desde temprano. || Nora le dio el bolígrafo a Mateo.
+STORY	64	Carlos vive en Murcia. || Sonaron las campanas en la plaza. || Carlos reside en Burgos hoy.
+STORY	65	La maleta es de color naranja. || El tiempo cambió durante la tarde. || Pintaron la maleta de color gris.
+STORY	66	Registro: Mateo guarda el paraguas ahora. || Nadie llamó por teléfono en toda la mañana. || El paraguas quedó en manos de Paula.
+STORY	67	El viento sopló fuerte en la calle. || Más tarde, Lucía entró en el taller.
+STORY	68	Más tarde, Diego entró en el almacén. || Diego agarró el sobre. || El día estuvo tranquilo desde temprano. || Diego fue al patio. || Diego depositó el sobre. || Diego se desplazó hacia la oficina.
+STORY	69	Paula tiene el teléfono. || Sonaron las campanas en la plaza. || Paula pasó el teléfono a Sergio.
+STORY	70	Javier vive en Murcia. || El tiempo cambió durante la tarde. || Javier reside en Burgos hoy.
+STORY	71	La tarjeta es de color naranja. || Nadie llamó por teléfono en toda la mañana. || Pintaron la tarjeta de color gris.
+STORY	72	Sergio tiene el cuaderno. || El viento sopló fuerte en la calle. || El cuaderno lo tiene Rosa.
+STORY	73	El día estuvo tranquilo desde temprano. || Irene fue al pasillo.
+STORY	74	Pablo fue al jardín. || Pablo recogió la llave. || Sonaron las campanas en la plaza. || Pablo se desplazó hacia el almacén. || Pablo soltó la llave. || Más tarde, Pablo entró en el archivo.
+STORY	75	Rosa tiene el bolígrafo. || El tiempo cambió durante la tarde. || Rosa entregó el bolígrafo a Hugo.
+STORY	76	Andrés vive en Murcia. || Nadie llamó por teléfono en toda la mañana. || Andrés reside en Burgos hoy.
+STORY	77	La maleta es de color naranja. || El viento sopló fuerte en la calle. || Pintaron la maleta de color gris.
+STORY	78	En este momento, Hugo posee el paraguas. || El día estuvo tranquilo desde temprano. || Actualización: El paraguas lo conserva Elena en este momento.
+STORY	79	Sonaron las campanas en la plaza. || Nora se desplazó hacia la oficina.
+STORY	80	Carlos se desplazó hacia la cocina. || Carlos tomó el sobre consigo. || El tiempo cambió durante la tarde. || Más tarde, Carlos entró en el jardín. || Carlos dejó el sobre allí. || Carlos fue al taller.
+STORY	81	Elena tiene el teléfono. || Nadie llamó por teléfono en toda la mañana. || Elena le dio el teléfono a Diego.
+STORY	82	Mateo vive en Murcia. || El viento sopló fuerte en la calle. || Mateo reside en Burgos hoy.
+STORY	83	La tarjeta es de color naranja. || El día estuvo tranquilo desde temprano. || Pintaron la tarjeta de color gris.
+STORY	84	Registro: Diego guarda el cuaderno ahora. || Sonaron las campanas en la plaza. || El cuaderno quedó en manos de Carmen.
+STORY	85	El tiempo cambió durante la tarde. || Más tarde, Paula entró en el archivo.
+STORY	86	Más tarde, Javier entró en el patio. || Javier agarró la llave. || Nadie llamó por teléfono en toda la mañana. || Javier fue a la cocina. || Javier depositó la llave. || Javier se desplazó hacia el pasillo.
+STORY	87	Carmen tiene el bolígrafo. || El viento sopló fuerte en la calle. || Carmen pasó el bolígrafo a Pablo.
+STORY	88	Sergio vive en Murcia. || El día estuvo tranquilo desde temprano. || Sergio reside en Burgos hoy.
+STORY	89	La maleta es de color naranja. || Sonaron las campanas en la plaza. || Pintaron la maleta de color gris.
+STORY	90	Pablo tiene el paraguas. || El tiempo cambió durante la tarde. || El paraguas lo tiene Clara.
+STORY	91	Nadie llamó por teléfono en toda la mañana. || Rosa fue al taller.
+STORY	92	Andrés fue al almacén. || Andrés recogió el sobre. || El viento sopló fuerte en la calle. || Andrés se desplazó hacia el patio. || Andrés soltó el sobre. || Más tarde, Andrés entró en la oficina.
+STORY	93	Clara tiene el teléfono. || El día estuvo tranquilo desde temprano. || Clara entregó el teléfono a Carlos.
+STORY	94	Hugo vive en Murcia. || Sonaron las campanas en la plaza. || Hugo reside en Burgos hoy.
+STORY	95	La tarjeta es de color naranja. || El tiempo cambió durante la tarde. || Pintaron la tarjeta de color gris.
+STORY	96	En este momento, Carlos posee el cuaderno. || Nadie llamó por teléfono en toda la mañana. || Actualización: El cuaderno lo conserva Lucía en este momento.
+STORY	97	El viento sopló fuerte en la calle. || Elena se desplazó hacia el pasillo.
+STORY	98	Mateo se desplazó hacia el jardín. || Mateo tomó la llave consigo. || El día estuvo tranquilo desde temprano. || Más tarde, Mateo entró en el almacén. || Mateo dejó la llave allí. || Mateo fue al archivo.
+STORY	99	Lucía tiene el bolígrafo. || Sonaron las campanas en la plaza. || Lucía le dio el bolígrafo a Javier.
+STORY	100	Diego vive en Murcia. || El tiempo cambió durante la tarde. || Diego reside en Burgos hoy.
+STORY	101	La maleta es de color naranja. || Nadie llamó por teléfono en toda la mañana. || Pintaron la maleta de color gris.
+STORY	102	Registro: Javier guarda el paraguas ahora. || El viento sopló fuerte en la calle. || El paraguas quedó en manos de Irene.
+STORY	103	El día estuvo tranquilo desde temprano. || Más tarde, Carmen entró en la oficina.
+STORY	104	Más tarde, Sergio entró en la cocina. || Sergio agarró el sobre. || Sonaron las campanas en la plaza. || Sergio fue al jardín. || Sergio depositó el sobre. || Sergio se desplazó hacia el taller.
+STORY	105	Irene tiene el teléfono. || El tiempo cambió durante la tarde. || Irene pasó el teléfono a Andrés.
+STORY	106	Pablo vive en Murcia. || Nadie llamó por teléfono en toda la mañana. || Pablo reside en Burgos hoy.
+STORY	107	La tarjeta es de color naranja. || El viento sopló fuerte en la calle. || Pintaron la tarjeta de color gris.
+STORY	108	Andrés tiene el cuaderno. || El día estuvo tranquilo desde temprano. || El cuaderno lo tiene Nora.
+STORY	109	Sonaron las campanas en la plaza. || Clara fue al archivo.
+STORY	110	Hugo fue al patio. || Hugo recogió la llave. || El tiempo cambió durante la tarde. || Hugo se desplazó hacia la cocina. || Hugo soltó la llave. || Más tarde, Hugo entró en el pasillo.
+STORY	111	Nora tiene el bolígrafo. || Nadie llamó por teléfono en toda la mañana. || Nora entregó el bolígrafo a Mateo.
+STORY	112	Carlos vive en Murcia. || El viento sopló fuerte en la calle. || Carlos reside en Burgos hoy.
+STORY	113	La maleta es de color naranja. || El día estuvo tranquilo desde temprano. || Pintaron la maleta de color gris.
+STORY	114	En este momento, Mateo posee el paraguas. || Sonaron las campanas en la plaza. || Actualización: El paraguas lo conserva Paula en este momento.
+STORY	115	El tiempo cambió durante la tarde. || Lucía se desplazó hacia el taller.
+STORY	116	Diego se desplazó hacia el almacén. || Diego tomó el sobre consigo. || Nadie llamó por teléfono en toda la mañana. || Más tarde, Diego entró en el patio. || Diego dejó el sobre allí. || Diego fue a la oficina.
+STORY	117	Paula tiene el teléfono. || El viento sopló fuerte en la calle. || Paula le dio el teléfono a Sergio.
+STORY	118	Javier vive en Murcia. || El día estuvo tranquilo desde temprano. || Javier reside en Burgos hoy.
+STORY	119	La tarjeta es de color naranja. || Sonaron las campanas en la plaza. || Pintaron la tarjeta de color gris.
+STORY	120	Registro: Sergio guarda el cuaderno ahora. || El tiempo cambió durante la tarde. || El cuaderno quedó en manos de Rosa.
+STORY	121	Nadie llamó por teléfono en toda la mañana. || Más tarde, Irene entró en el pasillo.
+STORY	122	Más tarde, Pablo entró en el jardín. || Pablo agarró la llave. || El viento sopló fuerte en la calle. || Pablo fue al almacén. || Pablo depositó la llave. || Pablo se desplazó hacia el archivo.
+STORY	123	Rosa tiene el bolígrafo. || El día estuvo tranquilo desde temprano. || Rosa pasó el bolígrafo a Hugo.
+STORY	124	Andrés vive en Murcia. || Sonaron las campanas en la plaza. || Andrés reside en Burgos hoy.
+STORY	125	La maleta es de color naranja. || El tiempo cambió durante la tarde. || Pintaron la maleta de color gris.
+STORY	126	Hugo tiene el paraguas. || Nadie llamó por teléfono en toda la mañana. || El paraguas lo tiene Elena.
+STORY	127	El viento sopló fuerte en la calle. || Nora fue a la oficina.
+STORY	128	Carlos fue a la cocina. || Carlos recogió el sobre. || El día estuvo tranquilo desde temprano. || Carlos se desplazó hacia el jardín. || Carlos soltó el sobre. || Más tarde, Carlos entró en el taller.
+STORY	129	Elena tiene el teléfono. || Sonaron las campanas en la plaza. || Elena entregó el teléfono a Diego.
+STORY	130	Mateo vive en Murcia. || El tiempo cambió durante la tarde. || Mateo reside en Burgos hoy.
+STORY	131	La tarjeta es de color naranja. || Nadie llamó por teléfono en toda la mañana. || Pintaron la tarjeta de color gris.
+STORY	132	En este momento, Diego posee el cuaderno. || El viento sopló fuerte en la calle. || Actualización: El cuaderno lo conserva Carmen en este momento.
+STORY	133	El día estuvo tranquilo desde temprano. || Paula se desplazó hacia el archivo.
+STORY	134	Javier se desplazó hacia el patio. || Javier tomó la llave consigo. || Sonaron las campanas en la plaza. || Más tarde, Javier entró en la cocina. || Javier dejó la llave allí. || Javier fue al pasillo.
+STORY	135	Carmen tiene el bolígrafo. || El tiempo cambió durante la tarde. || Carmen le dio el bolígrafo a Pablo.
+STORY	136	Sergio vive en Murcia. || Nadie llamó por teléfono en toda la mañana. || Sergio reside en Burgos hoy.
+STORY	137	La maleta es de color naranja. || El viento sopló fuerte en la calle. || Pintaron la maleta de color gris.
+STORY	138	Registro: Pablo guarda el paraguas ahora. || El día estuvo tranquilo desde temprano. || El paraguas quedó en manos de Clara.
+STORY	139	Sonaron las campanas en la plaza. || Más tarde, Rosa entró en el taller.
+STORY	140	Más tarde, Andrés entró en el almacén. || Andrés agarró el sobre. || El tiempo cambió durante la tarde. || Andrés fue al patio. || Andrés depositó el sobre. || Andrés se desplazó hacia la oficina.
+STORY	141	Clara tiene el teléfono. || Nadie llamó por teléfono en toda la mañana. || Clara pasó el teléfono a Carlos.
+STORY	142	Hugo vive en Murcia. || El viento sopló fuerte en la calle. || Hugo reside en Burgos hoy.
+STORY	143	La tarjeta es de color naranja. || El día estuvo tranquilo desde temprano. || Pintaron la tarjeta de color gris.
+STORY	144	Carlos tiene el cuaderno. || Sonaron las campanas en la plaza. || El cuaderno lo tiene Lucía.
+STORY	145	El tiempo cambió durante la tarde. || Elena fue al pasillo.
+STORY	146	Mateo fue al jardín. || Mateo recogió la llave. || Nadie llamó por teléfono en toda la mañana. || Mateo se desplazó hacia el almacén. || Mateo soltó la llave. || Más tarde, Mateo entró en el archivo.
+STORY	147	Lucía tiene el bolígrafo. || El viento sopló fuerte en la calle. || Lucía entregó el bolígrafo a Javier.
+STORY	148	Diego vive en Murcia. || El día estuvo tranquilo desde temprano. || Diego reside en Burgos hoy.
+STORY	149	La maleta es de color naranja. || Sonaron las campanas en la plaza. || Pintaron la maleta de color gris.
+STORY	150	En este momento, Javier posee el paraguas. || El tiempo cambió durante la tarde. || Actualización: El paraguas lo conserva Irene en este momento.
+STORY	151	Nadie llamó por teléfono en toda la mañana. || Carmen se desplazó hacia la oficina.
+STORY	152	Sergio se desplazó hacia la cocina. || Sergio tomó el sobre consigo. || El viento sopló fuerte en la calle. || Más tarde, Sergio entró en el jardín. || Sergio dejó el sobre allí. || Sergio fue al taller.
+STORY	153	Irene tiene el teléfono. || El día estuvo tranquilo desde temprano. || Irene le dio el teléfono a Andrés.
+STORY	154	Pablo vive en Murcia. || Sonaron las campanas en la plaza. || Pablo reside en Burgos hoy.
+STORY	155	La tarjeta es de color naranja. || El tiempo cambió durante la tarde. || Pintaron la tarjeta de color gris.
+STORY	156	Registro: Andrés guarda el cuaderno ahora. || Nadie llamó por teléfono en toda la mañana. || El cuaderno quedó en manos de Nora.
+STORY	157	El viento sopló fuerte en la calle. || Más tarde, Clara entró en el archivo.
+STORY	158	Más tarde, Hugo entró en el patio. || Hugo agarró la llave. || El día estuvo tranquilo desde temprano. || Hugo fue a la cocina. || Hugo depositó la llave. || Hugo se desplazó hacia el pasillo.
+STORY	159	Nora tiene el bolígrafo. || Sonaron las campanas en la plaza. || Nora pasó el bolígrafo a Mateo.
+STORY	160	Carlos vive en Murcia. || El tiempo cambió durante la tarde. || Carlos reside en Burgos hoy.
+STORY	161	La maleta es de color naranja. || Nadie llamó por teléfono en toda la mañana. || Pintaron la maleta de color gris.
+STORY	162	Mateo tiene el paraguas. || El viento sopló fuerte en la calle. || El paraguas lo tiene Paula.
+STORY	163	El día estuvo tranquilo desde temprano. || Lucía fue al taller.
+STORY	164	Diego fue al almacén. || Diego recogió el sobre. || Sonaron las campanas en la plaza. || Diego se desplazó hacia el patio. || Diego soltó el sobre. || Más tarde, Diego entró en la oficina.
+STORY	165	Paula tiene el teléfono. || El tiempo cambió durante la tarde. || Paula entregó el teléfono a Sergio.
+STORY	166	Javier vive en Murcia. || Nadie llamó por teléfono en toda la mañana. || Javier reside en Burgos hoy.
+STORY	167	La tarjeta es de color naranja. || El viento sopló fuerte en la calle. || Pintaron la tarjeta de color gris.
+STORY	168	En este momento, Sergio posee el cuaderno. || El día estuvo tranquilo desde temprano. || Actualización: El cuaderno lo conserva Rosa en este momento.
+STORY	169	Sonaron las campanas en la plaza. || Irene se desplazó hacia el pasillo.
+STORY	170	Pablo se desplazó hacia el jardín. || Pablo tomó la llave consigo. || El tiempo cambió durante la tarde. || Más tarde, Pablo entró en el almacén. || Pablo dejó la llave allí. || Pablo fue al archivo.
+STORY	171	Rosa tiene el bolígrafo. || Nadie llamó por teléfono en toda la mañana. || Rosa le dio el bolígrafo a Hugo.
+STORY	172	Andrés vive en Murcia. || El viento sopló fuerte en la calle. || Andrés reside en Burgos hoy.
+STORY	173	La maleta es de color naranja. || El día estuvo tranquilo desde temprano. || Pintaron la maleta de color gris.
+STORY	174	Registro: Hugo guarda el paraguas ahora. || Sonaron las campanas en la plaza. || El paraguas quedó en manos de Elena.
+STORY	175	El tiempo cambió durante la tarde. || Más tarde, Nora entró en la oficina.
+STORY	176	Más tarde, Carlos entró en la cocina. || Carlos agarró el sobre. || Nadie llamó por teléfono en toda la mañana. || Carlos fue al jardín. || Carlos depositó el sobre. || Carlos se desplazó hacia el taller.
+STORY	177	Elena tiene el teléfono. || El viento sopló fuerte en la calle. || Elena pasó el teléfono a Diego.
+STORY	178	Mateo vive en Murcia. || El día estuvo tranquilo desde temprano. || Mateo reside en Burgos hoy.
+STORY	179	La tarjeta es de color naranja. || Sonaron las campanas en la plaza. || Pintaron la tarjeta de color gris.

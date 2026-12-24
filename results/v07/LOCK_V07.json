@@ -1,0 +1,21 @@
+{
+  "version": "ALANA 0.7",
+  "zero_flops_core": true,
+  "locked_files": {
+    "alana07/Cargo.toml": "65dfd7652459b842b342af69a74d3b338e1a17cfc89af5dc69d335197315e052",
+    "alana07/src/main.rs": "e301017934b0f33918beb43935c1ad0473a1d4364ddd98bdcc05f2b79cb303d1",
+    "alana07/src/hash_sha.rs": "5c3e476b018a9ad95daec3870343a8f78da9211f8b546806764658b1f0ecfa47",
+    "alana07/src/circuits.rs": "95e9577bd4f5c77c457835872f131c0c798c3b66a3d0bbaceab3f515775864f5",
+    "alana07/src/state.rs": "58b8601bc6542693f6986b36bd1aa98a10d4605192f783c237f00f241770425c",
+    "alana07/src/extractor.rs": "16c18ad621a7538be987b14b4fb3c002e28a12416f7c8a8952fbe60b771c7b02",
+    "alana07/src/baselines.rs": "886f8a9101eaab5cc9e7289c4f24082afc41d3b92b39a26c9214d1d6e9937aff",
+    "alana07/src/corpus_gen.rs": "15894b0091ce725783520eb419893ebb6551725b0953822468bdbba2c9401ca5",
+    "alana07/src/babi.rs": "6081f1c9ef9c0b1a6c9983a58a68fca8a95b7223c491d2b2af06c0a1b1f207bc",
+    "alana07/src/bench.rs": "fe9677cdcd2077d0b522d5ee831c33e99d515280ba5dba8ce7c5645f8de757c7",
+    "PROTOCOLO_07.md": "3983e4a8526e7776b0ab2f596f6cc648d266596544faba9df7f599340254bb9c",
+    "Alana07.lean": "1f6e9050a290874cca63c3013bdf42aa28956da5ff68aee1aa64e56e65c14a83",
+    "verificar_lean07.py": "70f30084e118c3b4fbdfa6e10255c19d0df03aae87558a1b36769df1ee072b68",
+    "datos_v07/DATASETS_SHA256.json": "b4dcc09cf1b3e74d694b6f061cb4584440f8de569af18c788a0a964e0112854b",
+    "datos_v07/babi/babi_manifest.json": "19305efcec07cd0fb14333effc5c452cc96f1ea3092831fe9b929c79b08d8a46"
+  }
+}

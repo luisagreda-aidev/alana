@@ -1,0 +1,17 @@
+{
+  "corpus": "es_coser",
+  "train_bytes": 2024059, "test_bytes": 33832, "train_blocks": 24, "test_docs": 59,
+  "train_sha256": "47db2313d1a57b6f24071d61230c644e2924f297a8ce4ddff49a5b9f7440ed2b", "test_sha256": "5c38e22880b30ba8585f9a657a8e07ae9226ffdeecbd4276933383e691a73361",
+  "compact_entries": 6315496, "compact_mem_mb": 83.251, "alana_file_mb": 83.251,
+  "alana06": {"bpb": 2.42938, "bpb_sel80": 1.92282, "hc80_acc": 0.97143, "bps": 17171.7, "us_per_byte": 58.235, "avg_comps_per_byte": 3906.0, "flops_per_byte": 0, "train_secs": 82.76},
+  "alana06_ob": {"bpb": 2.49443, "bps": 101673.2, "train_secs": 139.16},
+  "alana06_noep": {"bpb": 2.43989},
+  "alana06_nolobo": {"bpb": 7.30252},
+  "kn6": {"bpb": 2.57656, "bps": 2271122.3, "train_secs": 0.71},
+  "mixer_offline": {"bpb": 2.53181, "bpb_sel80": 1.99756, "bps": 83621.6, "train_secs": 9.81},
+  "paq_online": {"bpb": 2.47853, "bpb_sel80": 1.94728, "bps": 95275.9},
+  "boot_vs_kn6": {"diff": 0.14702, "lo": 0.13631, "hi": 0.15926, "p": 1.0000},
+  "boot_vs_mixer_off": {"diff": 0.10251, "lo": 0.09397, "hi": 0.11205, "p": 1.0000},
+  "boot_vs_paq_online": {"diff": 0.04908, "lo": 0.03976, "hi": 0.05837, "p": 1.0000},
+  "boot_vs_noep": {"diff": 0.01056, "lo": 0.00842, "hi": 0.01292, "p": 1.0000}
+}

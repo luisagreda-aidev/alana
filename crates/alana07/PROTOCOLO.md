@@ -1,0 +1,10 @@
+# ALANA 0.7 · Ensayos separados
+
+Preservar 0.6 y su registro de integridad. Probar cuatro capacidades sin mezclar métricas.
+
+1. **Estado y aprendizaje de consecuencias.** Aprender expresiones de español por observación de mundos antes y después. No suministrar el nombre de una operación al resolver una expresión nueva. Probar los 48 pares originales de orden, la memoria vigente e histórica, seguimiento de objetos, traspasos, corrección, conflicto, revocación, negación, preguntas, escenarios y persistencia. Se conoce la familia de pruebas sintéticas. No son un examen ciego.
+2. **Lenguaje abierto.** Entrenar únicamente sobre SQAC train. Medir en SQAC test excluyendo textos normalizados idénticos de train y dev. Separar extracción literal de la inferencia con entidades. Reportar coincidencia normalizada, F1 de tokens y cobertura total, un control de coincidencia léxica y el 50 % de propuestas de mayor confianza. Elegir el umbral operativo en dev antes de abrir test. Como control negativo, emparejar preguntas con un pasaje de otro ejemplo sin la respuesta textual original, medir cuántas propuestas acepta. Esta perturbación no garantiza ausencia semántica de respuesta.
+3. **Transferencia de operaciones.** Conservar el ensayo bAbI 1–3 anterior. Separarlo del entrenamiento español, informar las ayudas manuales y los límites de representaciones desconocidas. Probar expresiones nuevas con ejemplos ajenos a las frases de consulta y registrar cuándo el aprendizaje es insuficiente.
+4. **Coste y corrección.** Medir acceso a registros y número de hipótesis al crecer la distancia. Prohibir el barrido completo de la conversación al consultar el estado actual. Documentar costes de preparación, carga, escenarios y almacenamiento. Lean verificará propiedades abstractas acotadas. Pruebas de integración cubrirán Python y la aplicación interactiva.
+
+La extracción documental será una sugerencia respaldada por una cita. No podrá cambiar automáticamente los hechos aceptados de una sesión. El programa no debe presentar una regla desconocida como un hecho confirmado.

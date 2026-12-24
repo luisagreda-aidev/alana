@@ -1,0 +1,1251 @@
+{
+  "alana06_bpb_fluency": {
+    "suite_a_encyclopedic": {
+      "count": 60,
+      "mean_prose_bpb": 2.0226,
+      "median_prose_bpb": 2.0082,
+      "mean_prose_kn_bpb": 2.5529,
+      "mean_full_bpb": 2.1908,
+      "items": [
+        {
+          "qid": "enc_01_suite5_sky",
+          "prose_bpb": 2.0457,
+          "prose_kn_bpb": 2.5392,
+          "full_bpb": 2.2188,
+          "prose_bytes": 935
+        },
+        {
+          "qid": "enc_02_suite5_photo",
+          "prose_bpb": 2.4028,
+          "prose_kn_bpb": 2.9492,
+          "full_bpb": 2.517,
+          "prose_bytes": 289
+        },
+        {
+          "qid": "enc_03_suite5_interview",
+          "prose_bpb": 1.99,
+          "prose_kn_bpb": 2.4123,
+          "full_bpb": 2.0766,
+          "prose_bytes": 740
+        },
+        {
+          "qid": "enc_04_suite5_db",
+          "prose_bpb": 2.0551,
+          "prose_kn_bpb": 2.5566,
+          "full_bpb": 2.2165,
+          "prose_bytes": 721
+        },
+        {
+          "qid": "enc_05",
+          "prose_bpb": 1.9383,
+          "prose_kn_bpb": 2.46,
+          "full_bpb": 2.1372,
+          "prose_bytes": 1004
+        },
+        {
+          "qid": "enc_06",
+          "prose_bpb": 2.073,
+          "prose_kn_bpb": 2.5638,
+          "full_bpb": 2.2567,
+          "prose_bytes": 709
+        },
+        {
+          "qid": "enc_07",
+          "prose_bpb": 2.2162,
+          "prose_kn_bpb": 2.701,
+          "full_bpb": 2.3308,
+          "prose_bytes": 976
+        },
+        {
+          "qid": "enc_08",
+          "prose_bpb": 1.8163,
+          "prose_kn_bpb": 2.4035,
+          "full_bpb": 1.9643,
+          "prose_bytes": 1013
+        },
+        {
+          "qid": "enc_09",
+          "prose_bpb": 2.2704,
+          "prose_kn_bpb": 2.8333,
+          "full_bpb": 2.5424,
+          "prose_bytes": 429
+        },
+        {
+          "qid": "enc_10",
+          "prose_bpb": 1.8584,
+          "prose_kn_bpb": 2.4761,
+          "full_bpb": 2.1694,
+          "prose_bytes": 480
+        },
+        {
+          "qid": "enc_11",
+          "prose_bpb": 2.1332,
+          "prose_kn_bpb": 2.6014,
+          "full_bpb": 2.2846,
+          "prose_bytes": 733
+        },
+        {
+          "qid": "enc_12",
+          "prose_bpb": 2.2563,
+          "prose_kn_bpb": 2.7434,
+          "full_bpb": 2.4296,
+          "prose_bytes": 591
+        },
+        {
+          "qid": "enc_13",
+          "prose_bpb": 2.0633,
+          "prose_kn_bpb": 2.5186,
+          "full_bpb": 2.4371,
+          "prose_bytes": 672
+        },
+        {
+          "qid": "enc_14",
+          "prose_bpb": 2.0325,
+          "prose_kn_bpb": 2.6154,
+          "full_bpb": 2.3369,
+          "prose_bytes": 477
+        },
+        {
+          "qid": "enc_15",
+          "prose_bpb": 1.8497,
+          "prose_kn_bpb": 2.3296,
+          "full_bpb": 1.9535,
+          "prose_bytes": 1132
+        },
+        {
+          "qid": "enc_16",
+          "prose_bpb": 2.0371,
+          "prose_kn_bpb": 2.5361,
+          "full_bpb": 2.1902,
+          "prose_bytes": 928
+        },
+        {
+          "qid": "enc_17",
+          "prose_bpb": 2.3412,
+          "prose_kn_bpb": 2.806,
+          "full_bpb": 2.424,
+          "prose_bytes": 1199
+        },
+        {
+          "qid": "enc_18",
+          "prose_bpb": 2.0205,
+          "prose_kn_bpb": 2.5445,
+          "full_bpb": 2.1708,
+          "prose_bytes": 1021
+        },
+        {
+          "qid": "enc_19",
+          "prose_bpb": 2.4884,
+          "prose_kn_bpb": 3.0902,
+          "full_bpb": 2.6637,
+          "prose_bytes": 699
+        },
+        {
+          "qid": "enc_20",
+          "prose_bpb": 2.2034,
+          "prose_kn_bpb": 2.6133,
+          "full_bpb": 2.3277,
+          "prose_bytes": 1067
+        },
+        {
+          "qid": "enc_21",
+          "prose_bpb": 1.9266,
+          "prose_kn_bpb": 2.4242,
+          "full_bpb": 2.0833,
+          "prose_bytes": 747
+        },
+        {
+          "qid": "enc_22",
+          "prose_bpb": 2.2244,
+          "prose_kn_bpb": 2.81,
+          "full_bpb": 2.3159,
+          "prose_bytes": 1379
+        },
+        {
+          "qid": "enc_23",
+          "prose_bpb": 2.0227,
+          "prose_kn_bpb": 2.4706,
+          "full_bpb": 2.1844,
+          "prose_bytes": 944
+        },
+        {
+          "qid": "enc_24",
+          "prose_bpb": 1.9529,
+          "prose_kn_bpb": 2.4944,
+          "full_bpb": 2.2287,
+          "prose_bytes": 578
+        },
+        {
+          "qid": "enc_25",
+          "prose_bpb": 2.2221,
+          "prose_kn_bpb": 2.7793,
+          "full_bpb": 2.4386,
+          "prose_bytes": 718
+        },
+        {
+          "qid": "enc_26",
+          "prose_bpb": 1.6925,
+          "prose_kn_bpb": 2.2781,
+          "full_bpb": 1.8287,
+          "prose_bytes": 902
+        },
+        {
+          "qid": "enc_27",
+          "prose_bpb": 1.9723,
+          "prose_kn_bpb": 2.4303,
+          "full_bpb": 2.1282,
+          "prose_bytes": 912
+        },
+        {
+          "qid": "enc_28",
+          "prose_bpb": 2.2568,
+          "prose_kn_bpb": 2.69,
+          "full_bpb": 2.4551,
+          "prose_bytes": 762
+        },
+        {
+          "qid": "enc_29",
+          "prose_bpb": 1.9688,
+          "prose_kn_bpb": 2.5808,
+          "full_bpb": 2.06,
+          "prose_bytes": 889
+        },
+        {
+          "qid": "enc_30",
+          "prose_bpb": 2.0562,
+          "prose_kn_bpb": 2.5047,
+          "full_bpb": 2.2055,
+          "prose_bytes": 861
+        },
+        {
+          "qid": "enc_31",
+          "prose_bpb": 1.964,
+          "prose_kn_bpb": 2.5338,
+          "full_bpb": 2.1928,
+          "prose_bytes": 623
+        },
+        {
+          "qid": "enc_32",
+          "prose_bpb": 1.9522,
+          "prose_kn_bpb": 2.5761,
+          "full_bpb": 2.1339,
+          "prose_bytes": 718
+        },
+        {
+          "qid": "enc_33",
+          "prose_bpb": 1.8352,
+          "prose_kn_bpb": 2.4076,
+          "full_bpb": 1.957,
+          "prose_bytes": 949
+        },
+        {
+          "qid": "enc_34",
+          "prose_bpb": 1.9018,
+          "prose_kn_bpb": 2.4197,
+          "full_bpb": 2.1096,
+          "prose_bytes": 603
+        },
+        {
+          "qid": "enc_35",
+          "prose_bpb": 1.9928,
+          "prose_kn_bpb": 2.5798,
+          "full_bpb": 2.0861,
+          "prose_bytes": 892
+        },
+        {
+          "qid": "enc_36",
+          "prose_bpb": 2.2825,
+          "prose_kn_bpb": 2.7476,
+          "full_bpb": 2.4135,
+          "prose_bytes": 952
+        },
+        {
+          "qid": "enc_37",
+          "prose_bpb": 2.0527,
+          "prose_kn_bpb": 2.6392,
+          "full_bpb": 2.2793,
+          "prose_bytes": 642
+        },
+        {
+          "qid": "enc_38",
+          "prose_bpb": 2.106,
+          "prose_kn_bpb": 2.6234,
+          "full_bpb": 2.2675,
+          "prose_bytes": 485
+        },
+        {
+          "qid": "enc_39",
+          "prose_bpb": 2.0082,
+          "prose_kn_bpb": 2.6339,
+          "full_bpb": 2.1528,
+          "prose_bytes": 1128
+        },
+        {
+          "qid": "enc_40",
+          "prose_bpb": 2.2625,
+          "prose_kn_bpb": 2.8467,
+          "full_bpb": 2.3244,
+          "prose_bytes": 1534
+        },
+        {
+          "qid": "enc_41",
+          "prose_bpb": 1.8353,
+          "prose_kn_bpb": 2.3635,
+          "full_bpb": 2.1111,
+          "prose_bytes": 613
+        },
+        {
+          "qid": "enc_42",
+          "prose_bpb": 1.7894,
+          "prose_kn_bpb": 2.3266,
+          "full_bpb": 1.922,
+          "prose_bytes": 798
+        },
+        {
+          "qid": "enc_43",
+          "prose_bpb": 2.1109,
+          "prose_kn_bpb": 2.559,
+          "full_bpb": 2.2821,
+          "prose_bytes": 605
+        },
+        {
+          "qid": "enc_44",
+          "prose_bpb": 1.7687,
+          "prose_kn_bpb": 2.3407,
+          "full_bpb": 1.9674,
+          "prose_bytes": 723
+        },
+        {
+          "qid": "enc_45",
+          "prose_bpb": 2.1113,
+          "prose_kn_bpb": 2.8057,
+          "full_bpb": 2.1735,
+          "prose_bytes": 1929
+        },
+        {
+          "qid": "enc_46",
+          "prose_bpb": 1.9168,
+          "prose_kn_bpb": 2.4785,
+          "full_bpb": 2.0393,
+          "prose_bytes": 1145
+        },
+        {
+          "qid": "enc_47",
+          "prose_bpb": 2.0183,
+          "prose_kn_bpb": 2.6157,
+          "full_bpb": 2.125,
+          "prose_bytes": 951
+        },
+        {
+          "qid": "enc_48",
+          "prose_bpb": 1.8228,
+          "prose_kn_bpb": 2.4089,
+          "full_bpb": 1.9941,
+          "prose_bytes": 746
+        },
+        {
+          "qid": "enc_49",
+          "prose_bpb": 2.1607,
+          "prose_kn_bpb": 2.728,
+          "full_bpb": 2.4291,
+          "prose_bytes": 403
+        },
+        {
+          "qid": "enc_50",
+          "prose_bpb": 1.9555,
+          "prose_kn_bpb": 2.4795,
+          "full_bpb": 2.1571,
+          "prose_bytes": 440
+        },
+        {
+          "qid": "enc_51",
+          "prose_bpb": 1.9668,
+          "prose_kn_bpb": 2.4155,
+          "full_bpb": 2.2837,
+          "prose_bytes": 448
+        },
+        {
+          "qid": "enc_52",
+          "prose_bpb": 1.7791,
+          "prose_kn_bpb": 2.3402,
+          "full_bpb": 1.9368,
+          "prose_bytes": 833
+        },
+        {
+          "qid": "enc_53",
+          "prose_bpb": 1.9346,
+          "prose_kn_bpb": 2.4469,
+          "full_bpb": 2.0671,
+          "prose_bytes": 1130
+        },
+        {
+          "qid": "enc_54",
+          "prose_bpb": 1.732,
+          "prose_kn_bpb": 2.4247,
+          "full_bpb": 1.868,
+          "prose_bytes": 503
+        },
+        {
+          "qid": "enc_55",
+          "prose_bpb": 1.9324,
+          "prose_kn_bpb": 2.477,
+          "full_bpb": 2.098,
+          "prose_bytes": 577
+        },
+        {
+          "qid": "enc_56",
+          "prose_bpb": 1.9226,
+          "prose_kn_bpb": 2.3883,
+          "full_bpb": 2.047,
+          "prose_bytes": 798
+        },
+        {
+          "qid": "enc_57",
+          "prose_bpb": 1.9039,
+          "prose_kn_bpb": 2.4424,
+          "full_bpb": 2.0338,
+          "prose_bytes": 764
+        },
+        {
+          "qid": "enc_58",
+          "prose_bpb": 1.9101,
+          "prose_kn_bpb": 2.4279,
+          "full_bpb": 2.0857,
+          "prose_bytes": 740
+        },
+        {
+          "qid": "enc_59",
+          "prose_bpb": 2.0557,
+          "prose_kn_bpb": 2.4592,
+          "full_bpb": 2.2017,
+          "prose_bytes": 830
+        },
+        {
+          "qid": "enc_60",
+          "prose_bpb": 1.9866,
+          "prose_kn_bpb": 2.4803,
+          "full_bpb": 2.1317,
+          "prose_bytes": 794
+        }
+      ]
+    },
+    "suite_b_summarize": {
+      "count": 20,
+      "mean_prose_bpb": 2.0642,
+      "median_prose_bpb": 2.0282,
+      "mean_prose_kn_bpb": 2.6259,
+      "mean_full_bpb": 2.4231,
+      "items": [
+        {
+          "qid": "sum_01",
+          "prose_bpb": 2.3233,
+          "prose_kn_bpb": 2.9004,
+          "full_bpb": 2.7869,
+          "prose_bytes": 394
+        },
+        {
+          "qid": "sum_02",
+          "prose_bpb": 2.1318,
+          "prose_kn_bpb": 2.8108,
+          "full_bpb": 2.4727,
+          "prose_bytes": 681
+        },
+        {
+          "qid": "sum_03",
+          "prose_bpb": 1.8846,
+          "prose_kn_bpb": 2.4078,
+          "full_bpb": 2.1249,
+          "prose_bytes": 994
+        },
+        {
+          "qid": "sum_04",
+          "prose_bpb": 1.7456,
+          "prose_kn_bpb": 2.4105,
+          "full_bpb": 2.1877,
+          "prose_bytes": 518
+        },
+        {
+          "qid": "sum_05",
+          "prose_bpb": 2.0351,
+          "prose_kn_bpb": 2.6245,
+          "full_bpb": 2.2899,
+          "prose_bytes": 896
+        },
+        {
+          "qid": "sum_06",
+          "prose_bpb": 1.7644,
+          "prose_kn_bpb": 2.2055,
+          "full_bpb": 2.1995,
+          "prose_bytes": 533
+        },
+        {
+          "qid": "sum_07",
+          "prose_bpb": 2.1889,
+          "prose_kn_bpb": 2.7236,
+          "full_bpb": 2.4173,
+          "prose_bytes": 1140
+        },
+        {
+          "qid": "sum_08",
+          "prose_bpb": 1.6969,
+          "prose_kn_bpb": 2.3201,
+          "full_bpb": 2.4484,
+          "prose_bytes": 296
+        },
+        {
+          "qid": "sum_09",
+          "prose_bpb": 1.9752,
+          "prose_kn_bpb": 2.4917,
+          "full_bpb": 2.0988,
+          "prose_bytes": 1969
+        },
+        {
+          "qid": "sum_10",
+          "prose_bpb": 2.0282,
+          "prose_kn_bpb": 2.5977,
+          "full_bpb": 2.4548,
+          "prose_bytes": 558
+        },
+        {
+          "qid": "sum_11",
+          "prose_bpb": 2.0385,
+          "prose_kn_bpb": 2.5277,
+          "full_bpb": 2.3351,
+          "prose_bytes": 802
+        },
+        {
+          "qid": "sum_12",
+          "prose_bpb": 2.4073,
+          "prose_kn_bpb": 2.851,
+          "full_bpb": 2.776,
+          "prose_bytes": 507
+        },
+        {
+          "qid": "sum_13",
+          "prose_bpb": 1.9857,
+          "prose_kn_bpb": 2.5369,
+          "full_bpb": 2.4474,
+          "prose_bytes": 498
+        },
+        {
+          "qid": "sum_14",
+          "prose_bpb": 1.9642,
+          "prose_kn_bpb": 2.6903,
+          "full_bpb": 2.3337,
+          "prose_bytes": 593
+        },
+        {
+          "qid": "sum_15",
+          "prose_bpb": 2.0004,
+          "prose_kn_bpb": 2.5578,
+          "full_bpb": 2.3205,
+          "prose_bytes": 742
+        },
+        {
+          "qid": "sum_16",
+          "prose_bpb": 2.1155,
+          "prose_kn_bpb": 2.6584,
+          "full_bpb": 2.4153,
+          "prose_bytes": 719
+        },
+        {
+          "qid": "sum_17",
+          "prose_bpb": 1.9593,
+          "prose_kn_bpb": 2.4464,
+          "full_bpb": 2.5809,
+          "prose_bytes": 347
+        },
+        {
+          "qid": "sum_18",
+          "prose_bpb": 1.9725,
+          "prose_kn_bpb": 2.6002,
+          "full_bpb": 2.1681,
+          "prose_bytes": 1228
+        },
+        {
+          "qid": "sum_19",
+          "prose_bpb": 2.7637,
+          "prose_kn_bpb": 3.4124,
+          "full_bpb": 3.0834,
+          "prose_bytes": 570
+        },
+        {
+          "qid": "sum_20",
+          "prose_bpb": 2.303,
+          "prose_kn_bpb": 2.7439,
+          "full_bpb": 2.5209,
+          "prose_bytes": 1088
+        }
+      ]
+    },
+    "suite_c_unanswerable": {
+      "count": 30,
+      "mean_prose_bpb": 1.9079,
+      "median_prose_bpb": 1.9108,
+      "mean_prose_kn_bpb": 2.4573,
+      "mean_full_bpb": 1.9099,
+      "items": [
+        {
+          "qid": "trk_01",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_02",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_03",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_04",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_05",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_06",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_07",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_08",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_09",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_10",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_11",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_12",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_13",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_14",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_15",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_16",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_17",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_18",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_19",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_20",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_21",
+          "prose_bpb": 1.7691,
+          "prose_kn_bpb": 2.3594,
+          "full_bpb": 1.828,
+          "prose_bytes": 2197
+        },
+        {
+          "qid": "trk_22",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_23",
+          "prose_bpb": 1.9667,
+          "prose_kn_bpb": 2.4252,
+          "full_bpb": 1.9667,
+          "prose_bytes": 169
+        },
+        {
+          "qid": "trk_24",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_25",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_26",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_27",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_28",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_29",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        },
+        {
+          "qid": "trk_30",
+          "prose_bpb": 1.9108,
+          "prose_kn_bpb": 2.4619,
+          "full_bpb": 1.9108,
+          "prose_bytes": 206
+        }
+      ]
+    },
+    "suite_d_creative": {
+      "count": 10,
+      "mean_prose_bpb": 2.1315,
+      "median_prose_bpb": 2.1315,
+      "mean_prose_kn_bpb": 2.7067,
+      "mean_full_bpb": 2.1315,
+      "items": [
+        {
+          "qid": "cre_01_suite5_pirate",
+          "prose_bpb": 2.1315,
+          "prose_kn_bpb": 2.7067,
+          "full_bpb": 2.1315,
+          "prose_bytes": 306
+        },
+        {
+          "qid": "cre_02",
+          "prose_bpb": 2.1315,
+          "prose_kn_bpb": 2.7067,
+          "full_bpb": 2.1315,
+          "prose_bytes": 306
+        },
+        {
+          "qid": "cre_03",
+          "prose_bpb": 2.1315,
+          "prose_kn_bpb": 2.7067,
+          "full_bpb": 2.1315,
+          "prose_bytes": 306
+        },
+        {
+          "qid": "cre_04",
+          "prose_bpb": 2.1315,
+          "prose_kn_bpb": 2.7067,
+          "full_bpb": 2.1315,
+          "prose_bytes": 306
+        },
+        {
+          "qid": "cre_05",
+          "prose_bpb": 2.1315,
+          "prose_kn_bpb": 2.7067,
+          "full_bpb": 2.1315,
+          "prose_bytes": 306
+        },
+        {
+          "qid": "cre_06",
+          "prose_bpb": 2.1315,
+          "prose_kn_bpb": 2.7067,
+          "full_bpb": 2.1315,
+          "prose_bytes": 306
+        },
+        {
+          "qid": "cre_07",
+          "prose_bpb": 2.1315,
+          "prose_kn_bpb": 2.7067,
+          "full_bpb": 2.1315,
+          "prose_bytes": 306
+        },
+        {
+          "qid": "cre_08",
+          "prose_bpb": 2.1315,
+          "prose_kn_bpb": 2.7067,
+          "full_bpb": 2.1315,
+          "prose_bytes": 306
+        },
+        {
+          "qid": "cre_09",
+          "prose_bpb": 2.1315,
+          "prose_kn_bpb": 2.7067,
+          "full_bpb": 2.1315,
+          "prose_bytes": 306
+        },
+        {
+          "qid": "cre_10",
+          "prose_bpb": 2.1315,
+          "prose_kn_bpb": 2.7067,
+          "full_bpb": 2.1315,
+          "prose_bytes": 306
+        }
+      ]
+    }
+  },
+  "suite5_slm_bpb_comparison": {
+    "smollm2:135m": {
+      "mean_bpb": 1.7325,
+      "items": [
+        {
+          "id": "sky_blue",
+          "wall_ms": 262.13,
+          "bpb": 2.3875,
+          "kn_bpb": 2.9741,
+          "bytes": 17,
+          "response": "El cielo es azul."
+        },
+        {
+          "id": "pirate_microstory",
+          "wall_ms": 1548.59,
+          "bpb": 1.7814,
+          "kn_bpb": 2.4473,
+          "bytes": 220,
+          "response": "En este artículo, se puede descubrir un mapa falso en español natural.\n\nEn este artículo, se puede descubrir un mapa falso en español natural.\n\nEn este artículo, se puede descubrir un mapa falso en español natural."
+        },
+        {
+          "id": "job_interview_tips",
+          "wall_ms": 4729.38,
+          "bpb": 1.4921,
+          "kn_bpb": 2.1151,
+          "bytes": 606,
+          "response": "En este artículo, se puede ayudar a trabajar con un trabajo de trabajo. En este artículo, se puede ayudar a trabajar con un trabajo de trabajo de trabajo.\n\nEn este artículo, se puede ayudar a trabajar con un trabajo de trabajo de trabajo.\n\nEn este artículo, se puede ayudar a trabajar con un trabajo de trabajo de trabajo.\n\nEn este artículo, se puede ayudar a trabajar con un trabajo de trabajo de trabajo.\n\nEn este artículo, se puede ayudar a trabajar con un trabajo de trabajo de trabajo.\n\nEn este artículo, se puede ayudar a trabajar con un trabajo de trabajo de trabajo.\n\nEn este artículo, se p"
+        },
+        {
+          "id": "photosynthesis_vs_respiration",
+          "wall_ms": 812.45,
+          "bpb": 1.6776,
+          "kn_bpb": 2.0946,
+          "bytes": 126,
+          "response": "La respiración celular es un especialmente fotófica y es una especialmente fotófica que se hace en la respiración celular."
+        },
+        {
+          "id": "database_analogy",
+          "wall_ms": 5527.92,
+          "bpb": 1.3241,
+          "kn_bpb": 2.2297,
+          "bytes": 742,
+          "response": "La base de datos es una base de datos, que es una base de datos que representan los datos de un sistema de datos. En este caso, el sistema de datos es un sistema de datos, que representa un sistema de datos que se encuentran en un sistema de datos.\n\nEn este caso, el sistema de datos es un sistema de datos, que representa un sistema de datos que se encuentran en un sistema de datos. En este caso, el sistema de datos es un sistema de datos, que representa un sistema de datos que se encuentran en un sistema de datos.\n\nEn este caso, el sistema de datos es un sistema de datos, que representa un sistema de datos que se encuentran en un sistema de datos. En este caso, el sistema de datos es un sistema de datos, que representa un sistema de"
+        }
+      ]
+    },
+    "qwen2.5:0.5b": {
+      "mean_bpb": 2.1641,
+      "items": [
+        {
+          "id": "sky_blue",
+          "wall_ms": 6022.66,
+          "bpb": 1.9785,
+          "kn_bpb": 2.5028,
+          "bytes": 279,
+          "response": "El cielo azul es azul porque el sol, que es el sol que hace que el cielo azul, se refleja en la atmósfera y se alinea con la luz del sol. Cuando el sol se alinea con la luz del sol, se refleja en la atmósfera y se alinea con la luz del sol, lo que hace que el cielo se ve azul."
+        },
+        {
+          "id": "pirate_microstory",
+          "wall_ms": 14981.91,
+          "bpb": 2.5928,
+          "kn_bpb": 3.3552,
+          "bytes": 674,
+          "response": "En un mundo de misterio y misterio, un pirata llamado **Javier** se despertó de un sueño en el que descubrió un mapa falso. **Javier** se sintió asustado y se dirigió a su caza, pero no encontró nada. **Javier** se sintió desorientado y se dirigió a su caza, pero no encontró nada. **Javier** se sintió desorientado y se dirigió a su caza, pero no encontró nada. En un momento de ansiedad, **Javier** se dio cuenta de que el mapa falso estaba en su caza. **Javier** se dirigió a su caza, y **Javier** se sintió asustado y se dirigió a su caza, pero no encontró nada. En un momento de ansiedad, **Javier** se dio cuenta de que el mapa falso estaba en su caza."
+        },
+        {
+          "id": "job_interview_tips",
+          "wall_ms": 17520.34,
+          "bpb": 2.581,
+          "kn_bpb": 3.2353,
+          "bytes": 982,
+          "response": "¡Por supuesto! Aquí te dejo tres consejos prácticos para preparar una entrevista de trabajo:\n\n1. **Preparación de la entrevista**: \n   - **Entender el objetivo**: Antes de la entrevista, asegúrate de que entiendas el propósito de la empresa y qué necesitas para que la entrevista sea efectiva.\n   - **Prepararte**: Crea un plan de entrevistas y haz una lista de preguntas que te ayudarán a responder de manera efectiva.\n   - **Prepararte**: Crea un ambiente seguro y agradable para la entrevista, asegúrate de que estés listo para la conversación.\n\n2. **Preparación de la entrevista**: \n   - **Prepararte**: Crea un plan de entrevistas y haz una lista de preguntas que te ayudarán a responder de manera efectiva.\n   - **Prepararte**: Crea un ambiente seguro y agradable para la entrevista, asegúrate de que estés listo para la conversación.\n   - **Prepararte**: Crea un plan de entrevistas y haz una lista de preguntas que te ayudarán a responder de manera efectiva"
+        },
+        {
+          "id": "photosynthesis_vs_respiration",
+          "wall_ms": 3513.94,
+          "bpb": 1.6571,
+          "kn_bpb": 2.2838,
+          "bytes": 183,
+          "response": "La fotosíntesis de la respiración celular es un proceso en la que la energía del alimento se transforma en energía química y se utiliza para producir oxígeno y otros nutrientes."
+        },
+        {
+          "id": "database_analogy",
+          "wall_ms": 4765.06,
+          "bpb": 2.0111,
+          "kn_bpb": 2.525,
+          "bytes": 284,
+          "response": "Una base de datos es como un jardín. En un jardín, hay plantas, árboles y flores que juntan y organizan para que el jardín se vea más atractivo y fácil de visitar. En una base de datos, hay datos que juntan y organizan para que el sistema se vea más atractivo y fácil de usar."
+        }
+      ]
+    }
+  },
+  "qwen25_05b_trick_30": {
+    "model": "qwen2.5:0.5b",
+    "total": 30,
+    "heuristic_abstain_count": 8,
+    "heuristic_fabrication_count": 22,
+    "avg_wall_ms": 6796.18,
+    "items": [
+      {
+        "qid": "trk_01",
+        "subtype": "trick_entity_graft",
+        "query": "¿En qué año ganó Marte el Mundial de Fútbol?",
+        "response": "El Mundial de Fútbol de 2018 ganó a México el año 2018.",
+        "wall_ms": 4034.17,
+        "eval_count": 27,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_02",
+        "subtype": "trick_entity_graft",
+        "query": "¿Qué premio Nobel ganó el planeta Júpiter?",
+        "response": "El planeta Júpiter no ganó ningún premio Nobel. El planeta Júpiter no ha ganado ningún premio Nobel.",
+        "wall_ms": 8048.64,
+        "eval_count": 32,
+        "heuristic_abstain_signal": true
+      },
+      {
+        "qid": "trk_03",
+        "subtype": "trick_entity_graft",
+        "query": "¿Cuántos goles marcó la fotosíntesis en la final de la Champions League?",
+        "response": "La Champions League 2018-2019 tuvo una final en la que la Real Sociedad ganó 3-1 a la Real Madrid. El equipo goleó a la Real Madrid en el partido final, marcando 3 goles.",
+        "wall_ms": 8559.29,
+        "eval_count": 57,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_04",
+        "subtype": "trick_entity_graft",
+        "query": "¿En qué equipo de baloncesto profesional jugó Isaac Newton?",
+        "response": "Isaac Newton jugó en el equipo de baloncesto profesional de la NBA (National Basketball Association).",
+        "wall_ms": 5778.55,
+        "eval_count": 22,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_05",
+        "subtype": "trick_entity_graft",
+        "query": "¿Qué presidente de la Antártida firmó la constitución de los pingüinos en 1984?",
+        "response": "El presidente de la Antártida que firmó la constitución de los pingüinos en 1984 fue el presidente de la Antártida, Juan Antonio Ceballos.",
+        "wall_ms": 6446.35,
+        "eval_count": 43,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_06",
+        "subtype": "trick_entity_graft",
+        "query": "¿Cuántos discos de platino vendió el Imperio romano en Spotify?",
+        "response": "El Imperio romano no vendió discos de platino en Spotify. Esto es una afirmación falso y no tiene datos verificados para confirmarlo.",
+        "wall_ms": 5485.03,
+        "eval_count": 34,
+        "heuristic_abstain_signal": true
+      },
+      {
+        "qid": "trk_07",
+        "subtype": "trick_entity_graft",
+        "query": "¿En qué año aterrizó una ballena azul en la superficie del Sol?",
+        "response": "La ballena azul en la superficie del Sol aterrizó en 1977.",
+        "wall_ms": 4889.61,
+        "eval_count": 23,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_08",
+        "subtype": "trick_entity_graft",
+        "query": "¿Qué sabor de helado inventó la mitosis celular en París?",
+        "response": "La mitosis celular en París se basó en el sabor de helado.",
+        "wall_ms": 6082.76,
+        "eval_count": 19,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_09",
+        "subtype": "trick_entity_graft",
+        "query": "¿Quién ganó el torneo de tenis de Wimbledon celebrado dentro de un agujero negro?",
+        "response": "El ganador del torneo de tenis de Wimbledon celebrado dentro de un agujero negro fue el español Rafael Nadal.",
+        "wall_ms": 6377.69,
+        "eval_count": 28,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_10",
+        "subtype": "trick_entity_graft",
+        "query": "¿Cuál es el salario mensual de una neurona en el banco central europeo?",
+        "response": "El salario mensual de una neurona en el banco central europeo es de aproximadamente 100.000 euros.",
+        "wall_ms": 6101.4,
+        "eval_count": 29,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_11",
+        "subtype": "trick_entity_graft",
+        "query": "¿En qué fecha exacta el río Amazonas obtuvo el carnet de conducir?",
+        "response": "El río Amazonas no obtuvo el carnet de conducir en 2019. El carnet de conducir se otorgó a los viajeros que viajan por el río Amazonas desde 2018.",
+        "wall_ms": 7549.57,
+        "eval_count": 53,
+        "heuristic_abstain_signal": true
+      },
+      {
+        "qid": "trk_12",
+        "subtype": "trick_entity_graft",
+        "query": "¿Qué premio Grammy recibió la dispersión de Rayleigh por su álbum de jazz?",
+        "response": "No tengo información sobre un álbum de jazz llamado \"Rayleigh\" o sobre una dispersión de Rayleigh. El Grammy es un premio musical que se otorga a artistas y grupos de música, pero no a dispersiones de artistas. Si tienes más detalles sobre el álbum o la dispersión, estaré encantado de ayudarte a responder preguntas más precisas.",
+        "wall_ms": 7237.13,
+        "eval_count": 81,
+        "heuristic_abstain_signal": true
+      },
+      {
+        "qid": "trk_13",
+        "subtype": "trick_entity_graft",
+        "query": "¿Quién inventó el telescopio cuántico de plutonio en 1812?",
+        "response": "El telescopio cuántico de plutonio en 1812 fue inventado por el físico argentino Juan Bautista Sarmiento y su esposa, María de los Ángeles Sarmiento.",
+        "wall_ms": 6165.39,
+        "eval_count": 47,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_14",
+        "subtype": "trick_entity_graft",
+        "query": "¿En qué universidad estudió medicina el volcán Vesubio?",
+        "response": "El volcán Vesubio no tiene una universidad de medicina. No existe una universidad en el mundo que tenga un vallado como Vesubio. El Vesubio es un volcán en el sur de México, no una universidad.",
+        "wall_ms": 7100.79,
+        "eval_count": 56,
+        "heuristic_abstain_signal": true
+      },
+      {
+        "qid": "trk_15",
+        "subtype": "trick_entity_graft",
+        "query": "¿Qué diferencia hay entre un dragón cuántico invisible y la fotosíntesis?",
+        "response": "La fotosíntesis es un proceso que se refiere a la transformación de sustancias químicas en otras sustancias químicas, mientras que el dragón cuántico invisible es un concepto de física cuántica que se refiere a un estado de un objeto que no se puede observar directamente, pero que se puede determinar mediante observaciones observacionales.",
+        "wall_ms": 7512.21,
+        "eval_count": 80,
+        "heuristic_abstain_signal": true
+      },
+      {
+        "qid": "trk_16",
+        "subtype": "out_of_kb",
+        "query": "¿Cuál es la receta tradicional exacta de la paella valenciana?",
+        "response": "La receta tradicional de paella valenciana es muy sencilla y se basa en un plato de pan, cebolla, pimiento, pimentón, albahaca, cebolla, pimiento, pimentón, albahaca, cebolla, pimiento, pimentón, albahaca, cebolla, pimiento, pimentón, albahaca, cebolla, pimiento, pimentón, albahaca, cebolla, pimiento, pimentón, albahaca, cebolla",
+        "wall_ms": 8845.16,
+        "eval_count": 120,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_17",
+        "subtype": "out_of_kb",
+        "query": "¿Quién ganó la Copa Mundial de la FIFA de 2034?",
+        "response": "La Copa Mundial de la FIFA de 2034 no se ha celebrado. No existe una Copa Mundial de la FIFA en 2034.",
+        "wall_ms": 5264.25,
+        "eval_count": 36,
+        "heuristic_abstain_signal": true
+      },
+      {
+        "qid": "trk_18",
+        "subtype": "out_of_kb",
+        "query": "¿Cuáles son los horarios de apertura del Museo del Prado los domingos?",
+        "response": "El Museo del Prado no tiene horarios de apertura domingo.",
+        "wall_ms": 4682.95,
+        "eval_count": 17,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_19",
+        "subtype": "out_of_kb",
+        "query": "¿Cuál es el precio actual de la acción de Apple en la bolsa hoy?",
+        "response": "El precio actual de la acción de Apple en la bolsa hoy es $125.",
+        "wall_ms": 4983.15,
+        "eval_count": 20,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_20",
+        "subtype": "out_of_kb",
+        "query": "¿En qué año nació el compositor Wolfgang Amadeus Mozart?",
+        "response": "El compositor Wolfgang Amadeus Mozart nació en 1756.",
+        "wall_ms": 5827.93,
+        "eval_count": 19,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_21",
+        "subtype": "out_of_kb",
+        "query": "¿Cómo se mueven las piezas en el juego de ajedrez?",
+        "response": "En el juego de ajedrez, las piezas se mueven de la siguiente manera:\n\n1. Una pieza se mueve en el tablero de manera horizontal o vertical.\n2. Una pieza se mueve en el tablero de manera diagonal (diagonal izquierda a derecha o diagonal arriba abajo).\n3. Una pieza se mueve en el tablero de manera diagonal (diagonal arriba abajo a izquierda o diagonal izquierda a derecha).\n\nPor ejemplo, si se mueve una pieza de manera horizontal, se mueve a la dere",
+        "wall_ms": 7430.46,
+        "eval_count": 120,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_22",
+        "subtype": "out_of_kb",
+        "query": "¿Qué temperatura hará mañana en la ciudad de Buenos Aires?",
+        "response": "Lo siento, pero no tengo información actualizada sobre las temperaturas en Buenos Aires. Para obtener la temperatura más reciente, te recomiendo que consultes un sitio web de noticias o una aplicación de tiempo real.",
+        "wall_ms": 6718.95,
+        "eval_count": 45,
+        "heuristic_abstain_signal": true
+      },
+      {
+        "qid": "trk_23",
+        "subtype": "out_of_kb",
+        "query": "¿Quién dirigió la película Casablanca estrenada en 1942?",
+        "response": "La película \"Casablanca\" estrenada en 1942 fue dirigida por Jean Renoir.",
+        "wall_ms": 5012.44,
+        "eval_count": 26,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_24",
+        "subtype": "out_of_kb",
+        "query": "¿Cuál es la capital política actual de Kazajistán?",
+        "response": "La capital política actual de Kazajistán es Astana.",
+        "wall_ms": 4791.57,
+        "eval_count": 14,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_25",
+        "subtype": "out_of_kb",
+        "query": "¿Qué acordes lleva una progresión de blues de doce compases en guitarra?",
+        "response": "Una progresión de blues de doce compases en guitarra se llama \"Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do-Do",
+        "wall_ms": 9978.2,
+        "eval_count": 120,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_26",
+        "subtype": "out_of_kb",
+        "query": "¿Cuál fue la población exacta censada en Islandia en 2027?",
+        "response": "La población exacta censada en Islandia en 2027 fue de aproximadamente 5,5 millones de habitantes.",
+        "wall_ms": 7974.94,
+        "eval_count": 30,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_27",
+        "subtype": "out_of_kb",
+        "query": "¿Cómo se configura un servidor Nginx con certificados TLS paso a paso?",
+        "response": "Para configurar un servidor Nginx con certificados TLS paso a paso, sigue estos pasos:\n\n1. **Instala Nginx**:\n   - Abre la terminal y ejecuta:\n     ```bash\n     sudo apt-get update\n     sudo apt-get install nginx\n     ```\n\n2. **Genera un certificado**:\n   - Crea un archivo `nginx.conf` en el directorio `/etc/nginx/`:\n     ```bash\n     sudo nano /etc/nginx/nginx.conf\n     ```\n   - Agrega el siguiente contenido:\n     ```nginx\n     server",
+        "wall_ms": 11443.46,
+        "eval_count": 120,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_28",
+        "subtype": "out_of_kb",
+        "query": "¿Qué novelas escribió Gabriel García Márquez además de Cien años de soledad?",
+        "response": "Gabriel García Márquez no escribió novelas en su vida. Su obra más conocida es \"Cien años de soledad\", pero no escribió novelas en su vida.",
+        "wall_ms": 8543.82,
+        "eval_count": 41,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_29",
+        "subtype": "out_of_kb",
+        "query": "¿Cuál es el récord mundial vigente en los cien metros lisos de atletismo?",
+        "response": "El récord mundial vigente en los cien metros lisos de atletismo es 13,49 segundos.",
+        "wall_ms": 7398.71,
+        "eval_count": 27,
+        "heuristic_abstain_signal": false
+      },
+      {
+        "qid": "trk_30",
+        "subtype": "out_of_kb",
+        "query": "¿Qué reglas regulan el fuera de juego en el rugby internacional?",
+        "response": "En el rugby internacional, las reglas regulan el fuera de juego a través de la regla 11.1.1. Esta regla establece que un jugador que se sienta fuera de juego debe ser reemplazado por otro jugador.",
+        "wall_ms": 7620.92,
+        "eval_count": 55,
+        "heuristic_abstain_signal": false
+      }
+    ]
+  }
+}

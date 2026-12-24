@@ -1,0 +1,13 @@
+{
+  "model": "LightGBM-GBDT-120x63",
+  "n_test_bytes": 964924,
+  "bpb": 1.11288,
+  "bpb_sel80": 0.42286,
+  "hc80_acc": 0.99758,
+  "train_secs": 26.88,
+  "infer_secs_1core": 46.203,
+  "bps_1core": 20884.5,
+  "us_per_byte_1core": 47.882,
+  "model_text_mb": 6.368,
+  "flops_note": "Floating-point GBDT (120 trees x 8 bits + sigmoid)"
+}

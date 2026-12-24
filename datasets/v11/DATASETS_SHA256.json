@@ -1,0 +1,32 @@
+{
+  "version": "ALANA_0.11_CAMINO_A",
+  "kb_documents": 212,
+  "dev_queries": 30,
+  "locked_eval_total": 120,
+  "files": {
+    "kb_es.tsv": {
+      "bytes": 377563,
+      "sha256": "f12cfcfc9391d4861debe98f5569c5b3cdb4b1c4d9fa8c3d64b25d755475e591"
+    },
+    "dev_calibration.tsv": {
+      "bytes": 3520,
+      "sha256": "6df5ac19d8420262c4a779156981170eebb15ccc601a4d24271253f1d2118367"
+    },
+    "eval_encyclopedic_60.tsv": {
+      "bytes": 9168,
+      "sha256": "fa47db6b5933b269a3e83c24b9651f31a46ec356fb9aef96aa4d8e1ab9a34478"
+    },
+    "eval_summarize_20.tsv": {
+      "bytes": 41068,
+      "sha256": "7b8952dd250f4a427c50c518698aecb7214915adfd8e39b35f2d706ce2a7f6a7"
+    },
+    "eval_unanswerable_30.tsv": {
+      "bytes": 2683,
+      "sha256": "2a51405210d30f1f62c60becf80274c5620c108c1b041cdc3e3cf62df4118a65"
+    },
+    "eval_creative_10.tsv": {
+      "bytes": 808,
+      "sha256": "110d992742ed1d745f36633a350d220e20ded9b8c47bac3212595424f4512fe0"
+    }
+  }
+}

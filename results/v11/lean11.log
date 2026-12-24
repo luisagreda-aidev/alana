@@ -1,0 +1,6 @@
+'Alana11.lowEvidenceForcesAbstain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.copyRealizerZeroFabrication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.controllerZeroFabrication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.planLengthBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.creativeOutsideKbDeclined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.encyclopedicRetrievalBoundedO1' depends on axioms: [propext, Quot.sound]

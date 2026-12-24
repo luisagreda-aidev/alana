@@ -1,0 +1,31 @@
+{
+  "corpus": "es_gsd",
+  "model": "ByteGPT-4L-192d-fp32",
+  "params": 1850496,
+  "model_fp32_mb": 7.059,
+  "flops_per_byte": 4094208,
+  "train_bytes": 2024059,
+  "train_steps": 1000,
+  "tokens_seen": 4096000,
+  "train_secs": 639.04,
+  "splits": {
+    "es_ancora": {
+      "eval_bytes": 250014,
+      "bpb": 2.88209,
+      "bpb_sel80": 2.46971,
+      "us_per_byte_1core_ar": 10563.09,
+      "us_per_byte_1core_chunk": 82.52,
+      "bps_1core_ar": 94.7,
+      "bps_1core_chunk": 12117.7
+    },
+    "es_coser": {
+      "eval_bytes": 33870,
+      "bpb": 3.15276,
+      "bpb_sel80": 2.78447,
+      "us_per_byte_1core_ar": 11130.42,
+      "us_per_byte_1core_chunk": 86.96,
+      "bps_1core_ar": 89.8,
+      "bps_1core_chunk": 11500.0
+    }
+  }
+}

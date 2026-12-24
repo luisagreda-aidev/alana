@@ -1,0 +1,39 @@
+=== neg_low_evidence_grounds (EXPECTED REJECTION, rc=1) ===
+'Alana11.lowEvidenceForcesAbstain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.copyRealizerZeroFabrication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.controllerZeroFabrication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.planLengthBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.creativeOutsideKbDeclined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.encyclopedicRetrievalBoundedO1' depends on axioms: [propext, Quot.sound]
+C:\Users\luisa\AppData\Local\Temp\tmpc9ak8r6e.lean:301:142: error: Tactic `decide` proved that the proposition
+  Alana11.planController Alana11.QueryIntent.explainWhy evNeg1 kbNeg1 [cNeg1] = Alana11.PlanOutcome.grounded [cNeg1]
+is false
+
+
+
+=== neg_fabricated_span_passes_copy_gate (EXPECTED REJECTION, rc=1) ===
+'Alana11.lowEvidenceForcesAbstain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.copyRealizerZeroFabrication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.controllerZeroFabrication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.planLengthBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.creativeOutsideKbDeclined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.encyclopedicRetrievalBoundedO1' depends on axioms: [propext, Quot.sound]
+C:\Users\luisa\AppData\Local\Temp\tmpqt6qisp5.lean:300:62: error: Tactic `decide` proved that the proposition
+  Alana11.copyGateOk kbNeg2 cFab = true
+is false
+
+
+
+=== neg_creative_returns_grounded (EXPECTED REJECTION, rc=1) ===
+'Alana11.lowEvidenceForcesAbstain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.copyRealizerZeroFabrication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.controllerZeroFabrication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.planLengthBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.creativeOutsideKbDeclined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana11.encyclopedicRetrievalBoundedO1' depends on axioms: [propext, Quot.sound]
+C:\Users\luisa\AppData\Local\Temp\tmp4dkbwyj5.lean:301:149: error: Tactic `decide` proved that the proposition
+  Alana11.planController Alana11.QueryIntent.outOfScopeCreative evCre kbNeg3 [cCre] =
+    Alana11.PlanOutcome.grounded [cCre]
+is false
+
+

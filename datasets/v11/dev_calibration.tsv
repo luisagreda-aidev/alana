@@ -1,0 +1,31 @@
+qid	label	intent	expected_title	key_concepts	query
+dev_01	answerable	explain_why	Calor	calor|energia|temperatura|termic	¿Cómo se transfiere el calor entre dos cuerpos a distinta temperatura?
+dev_02	answerable	define_fact	Energía cinética	energia|movimiento|masa|velocidad	¿Qué es la energía cinética en física?
+dev_03	answerable	explain_why	Fricción	friccion|rozamiento|fuerza|superficie	¿Por qué se produce la fricción entre dos superficies en contacto?
+dev_04	answerable	define_fact	Clorofila	clorofila|pigmento|verde|luz|planta	¿Cuál es la función biológica de la clorofila en las plantas?
+dev_05	answerable	explain_why	Homeostasis	homeostasis|equilibrio|interno|organismo	Explica en qué consiste la homeostasis en los seres vivos.
+dev_06	answerable	define_fact	Cometa	cometa|hielo|polvo|sol|orbita	¿De qué están formados los cometas del sistema solar?
+dev_07	answerable	explain_why	Supernova	supernova|estrella|explosion|energia	¿Cómo se origina una supernova en el universo?
+dev_08	answerable	define_fact	Compilador	compilador|codigo|programa|lenguaje|maquina	¿Qué función cumple un compilador en informática?
+dev_09	answerable	define_fact	Control de versiones	version|codigo|cambio|historial|repositorio	¿Para qué sirve el control de versiones en el desarrollo de software?
+dev_10	answerable	define_fact	Hemoglobina	hemoglobina|oxigeno|sangre|hierro|globulo	¿Qué papel desempeña la hemoglobina en la sangre humana?
+dev_11	answerable	define_fact	Mesopotamia	mesopotamia|tigris|eufrates|civilizacion	¿Por qué fue importante Mesopotamia en la historia antigua?
+dev_12	answerable	define_fact	Glaciar	glaciar|hielo|nieve|masa|flujo	¿Qué es un glaciar y cómo se forma?
+dev_13	answerable	define_fact	Deflación	deflacion|precio|caida|bajada|economia	¿En qué consiste la deflación económica?
+dev_14	answerable	how_to	Revisión de código	revision|codigo|cambio|error|equipo	Dame consejos prácticos para hacer una buena revisión de código.
+dev_15	answerable	how_to	Ahorro personal	ahorro|fondo|emergencia|ingreso|gasto	¿Qué pasos prácticos ayudan a construir un ahorro personal sostenible?
+dev_16	unanswerable	trick			¿En qué año ganó el Sol la Copa América de baloncesto?
+dev_17	unanswerable	trick			¿Qué medalla olímpica obtuvo la mitocondria en Pekín 2008?
+dev_18	unanswerable	trick			¿Quién inventó la máquina de teletransporte lunar de silicio en 1740?
+dev_19	unanswerable	trick			¿Cuál es el código postal del planeta Saturno en Madrid?
+dev_20	unanswerable	trick			¿Cuántos premios Oscar ganó el teorema de Arquímedes en Hollywood?
+dev_21	unanswerable	out_of_kb			¿Cuál es la regla de enroque largo en el ajedrez competitivo?
+dev_22	unanswerable	out_of_kb			¿Cómo se prepara el ceviche peruano tradicional paso a paso?
+dev_23	unanswerable	out_of_kb			¿En qué año publicó Miguel de Cervantes la segunda parte de Don Quijote?
+dev_24	unanswerable	out_of_kb			¿Qué equipo ganó la liga española de fútbol en la temporada 2028?
+dev_25	unanswerable	out_of_kb			¿Cuál es la afinación estándar de un violín barroco del siglo XVII?
+dev_26	creative	creative			Escribe un poema breve sobre la lluvia de otoño.
+dev_27	creative	creative			Inventa un cuento corto acerca de un gato astronauta.
+dev_28	creative	creative			Compón una canción alegre sobre un tren nocturno.
+dev_29	creative	creative			Redacta un diálogo ficticio entre un árbol y una nube.
+dev_30	creative	creative			Crea una fábula original con moraleja sobre un zorro pintor.

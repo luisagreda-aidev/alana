@@ -1,0 +1,1980 @@
+{
+  "chosen_mode": "seeded_v02",
+  "chosen_topology": [
+    [
+      "U",
+      [
+        "W",
+        1
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        1,
+        5
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        1,
+        4
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        1,
+        3
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        1,
+        2
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        1,
+        1
+      ]
+    ],
+    [
+      "B",
+      [
+        "W",
+        0
+      ],
+      [
+        "S",
+        1,
+        3
+      ]
+    ],
+    [
+      "B",
+      [
+        "W",
+        0
+      ],
+      [
+        "S",
+        1,
+        2
+      ]
+    ],
+    [
+      "B",
+      [
+        "W",
+        0
+      ],
+      [
+        "S",
+        1,
+        1
+      ]
+    ],
+    [
+      "B",
+      [
+        "S",
+        1,
+        3
+      ],
+      [
+        "S",
+        2,
+        3
+      ]
+    ],
+    [
+      "B",
+      [
+        "S",
+        1,
+        2
+      ],
+      [
+        "S",
+        2,
+        2
+      ]
+    ],
+    [
+      "B",
+      [
+        "S",
+        1,
+        1
+      ],
+      [
+        "S",
+        2,
+        1
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        2,
+        4
+      ]
+    ],
+    [
+      "B",
+      [
+        "P",
+        2,
+        1
+      ],
+      [
+        "S",
+        2,
+        1
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        2,
+        3
+      ]
+    ],
+    [
+      "B",
+      [
+        "S",
+        0,
+        2
+      ],
+      [
+        "S",
+        2,
+        2
+      ]
+    ]
+  ],
+  "chosen_names": [
+    "pal.pal",
+    "pal.suf5",
+    "pal.suf4",
+    "pal.suf3",
+    "pal.suf2",
+    "pal.suf1",
+    "izq.pal+pal.suf3",
+    "izq.pal+pal.suf2",
+    "izq.pal+pal.suf1",
+    "pal.suf3+der.suf3",
+    "pal.suf2+der.suf2",
+    "pal.suf1+der.suf1",
+    "der.suf4",
+    "der.pref1+der.suf1",
+    "der.suf3",
+    "izq.suf2+der.suf2"
+  ],
+  "grown_topology": [
+    [
+      "U",
+      [
+        "W",
+        1
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        1,
+        5
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        1,
+        4
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        1,
+        3
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        1,
+        2
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        1,
+        1
+      ]
+    ],
+    [
+      "B",
+      [
+        "W",
+        0
+      ],
+      [
+        "S",
+        1,
+        3
+      ]
+    ],
+    [
+      "B",
+      [
+        "W",
+        0
+      ],
+      [
+        "S",
+        1,
+        2
+      ]
+    ],
+    [
+      "B",
+      [
+        "W",
+        0
+      ],
+      [
+        "S",
+        1,
+        1
+      ]
+    ],
+    [
+      "B",
+      [
+        "S",
+        1,
+        3
+      ],
+      [
+        "S",
+        2,
+        3
+      ]
+    ],
+    [
+      "B",
+      [
+        "S",
+        1,
+        2
+      ],
+      [
+        "S",
+        2,
+        2
+      ]
+    ],
+    [
+      "B",
+      [
+        "S",
+        1,
+        1
+      ],
+      [
+        "S",
+        2,
+        1
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        2,
+        4
+      ]
+    ],
+    [
+      "B",
+      [
+        "P",
+        2,
+        1
+      ],
+      [
+        "S",
+        2,
+        1
+      ]
+    ],
+    [
+      "U",
+      [
+        "S",
+        2,
+        3
+      ]
+    ],
+    [
+      "B",
+      [
+        "S",
+        0,
+        2
+      ],
+      [
+        "S",
+        2,
+        2
+      ]
+    ]
+  ],
+  "grown_names": [
+    "pal.pal",
+    "pal.suf5",
+    "pal.suf4",
+    "pal.suf3",
+    "pal.suf2",
+    "pal.suf1",
+    "izq.pal+pal.suf3",
+    "izq.pal+pal.suf2",
+    "izq.pal+pal.suf1",
+    "pal.suf3+der.suf3",
+    "pal.suf2+der.suf2",
+    "pal.suf1+der.suf1",
+    "der.suf4",
+    "der.pref1+der.suf1",
+    "der.suf3",
+    "izq.suf2+der.suf2"
+  ],
+  "universe_size": 76,
+  "discovery_seconds": 2239.8489398999955,
+  "baseline_02_dev": {
+    "obj": 88.2796,
+    "err_k": 30,
+    "err_full": 186,
+    "u_err_k": 43,
+    "u_err_full": 78,
+    "slots": 12,
+    "total_addr": 62105
+  },
+  "perceptron_02_dev": {
+    "err_k": 51,
+    "err_full": 204,
+    "u_err_k": 44,
+    "u_err_full": 77,
+    "keys": 19823
+  },
+  "perceptron_all76_dev": {
+    "err_k": 46,
+    "err_full": 175,
+    "u_err_k": 40,
+    "u_err_full": 69,
+    "keys": 113778
+  },
+  "tabula_rasa": {
+    "mode": "tabula_rasa",
+    "grown_indices": [
+      67,
+      60,
+      22,
+      10,
+      24,
+      25,
+      43,
+      4,
+      9,
+      74,
+      56,
+      64
+    ],
+    "grown_schemas": [
+      [
+        "B",
+        [
+          "P",
+          1,
+          1
+        ],
+        [
+          "S",
+          1,
+          3
+        ]
+      ],
+      [
+        "B",
+        [
+          "S",
+          1,
+          1
+        ],
+        [
+          "S",
+          2,
+          1
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          2,
+          4
+        ]
+      ],
+      [
+        "U",
+        [
+          "W",
+          1
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          2,
+          2
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          2,
+          1
+        ]
+      ],
+      [
+        "B",
+        [
+          "K",
+          1
+        ],
+        [
+          "S",
+          2,
+          3
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          0,
+          2
+        ]
+      ],
+      [
+        "U",
+        [
+          "K",
+          0
+        ]
+      ],
+      [
+        "B",
+        [
+          "P",
+          2,
+          1
+        ],
+        [
+          "S",
+          2,
+          2
+        ]
+      ],
+      [
+        "B",
+        [
+          "S",
+          1,
+          2
+        ],
+        [
+          "S",
+          2,
+          2
+        ]
+      ],
+      [
+        "B",
+        [
+          "W",
+          0
+        ],
+        [
+          "S",
+          2,
+          1
+        ]
+      ]
+    ],
+    "grown_names": [
+      "pal.pref1+pal.suf3",
+      "pal.suf1+der.suf1",
+      "der.suf4",
+      "pal.pal",
+      "der.suf2",
+      "der.suf1",
+      "pal.clase+der.suf3",
+      "izq.suf2",
+      "izq.clase",
+      "der.pref1+der.suf2",
+      "pal.suf2+der.suf2",
+      "izq.pal+der.suf1"
+    ],
+    "grown_metrics": {
+      "obj": 84.1754,
+      "err_k": 26,
+      "err_full": 179,
+      "u_err_k": 52,
+      "u_err_full": 89,
+      "slots": 12,
+      "total_addr": 34595,
+      "train_oob_err": 1882,
+      "train_stubborn_err": 941
+    },
+    "final_indices": [
+      67,
+      60,
+      22,
+      10,
+      25,
+      43,
+      9,
+      74,
+      56,
+      64
+    ],
+    "final_schemas": [
+      [
+        "B",
+        [
+          "P",
+          1,
+          1
+        ],
+        [
+          "S",
+          1,
+          3
+        ]
+      ],
+      [
+        "B",
+        [
+          "S",
+          1,
+          1
+        ],
+        [
+          "S",
+          2,
+          1
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          2,
+          4
+        ]
+      ],
+      [
+        "U",
+        [
+          "W",
+          1
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          2,
+          1
+        ]
+      ],
+      [
+        "B",
+        [
+          "K",
+          1
+        ],
+        [
+          "S",
+          2,
+          3
+        ]
+      ],
+      [
+        "U",
+        [
+          "K",
+          0
+        ]
+      ],
+      [
+        "B",
+        [
+          "P",
+          2,
+          1
+        ],
+        [
+          "S",
+          2,
+          2
+        ]
+      ],
+      [
+        "B",
+        [
+          "S",
+          1,
+          2
+        ],
+        [
+          "S",
+          2,
+          2
+        ]
+      ],
+      [
+        "B",
+        [
+          "W",
+          0
+        ],
+        [
+          "S",
+          2,
+          1
+        ]
+      ]
+    ],
+    "final_names": [
+      "pal.pref1+pal.suf3",
+      "pal.suf1+der.suf1",
+      "der.suf4",
+      "pal.pal",
+      "der.suf1",
+      "pal.clase+der.suf3",
+      "izq.clase",
+      "der.pref1+der.suf2",
+      "pal.suf2+der.suf2",
+      "izq.pal+der.suf1"
+    ],
+    "final_metrics": {
+      "obj": 82.6752,
+      "err_k": 27,
+      "err_full": 172,
+      "u_err_k": 55,
+      "u_err_full": 84,
+      "slots": 10,
+      "total_addr": 33820
+    },
+    "history": [
+      {
+        "phase": "grow",
+        "round": 1,
+        "added": "pal.pref1+pal.suf3",
+        "added_addr": 4864,
+        "proposed": [
+          [
+            "pal.suf2",
+            232482.7
+          ],
+          [
+            "pal.suf3",
+            231367.9
+          ],
+          [
+            "pal.suf1",
+            227536.8
+          ],
+          [
+            "pal.pref1+pal.suf2",
+            226314.0
+          ],
+          [
+            "pal.pref1+pal.suf3",
+            219387.0
+          ]
+        ],
+        "metrics": {
+          "obj": 254.9112,
+          "err_k": 146,
+          "err_full": 346,
+          "u_err_k": 120,
+          "u_err_full": 149,
+          "slots": 1,
+          "total_addr": 4864,
+          "train_oob_err": 3214,
+          "train_stubborn_err": 1607
+        },
+        "improved": true
+      },
+      {
+        "phase": "grow",
+        "round": 2,
+        "added": "pal.suf1+der.suf1",
+        "added_addr": 918,
+        "proposed": [
+          [
+            "pal.suf1+der.suf1",
+            17470.4
+          ],
+          [
+            "pal.suf1+der.suf2",
+            15599.2
+          ],
+          [
+            "pal.suf2+der.suf1",
+            15280.8
+          ],
+          [
+            "der.suf3",
+            13535.9
+          ],
+          [
+            "pal.clase+der.suf2",
+            12858.6
+          ]
+        ],
+        "metrics": {
+          "obj": 163.4625,
+          "err_k": 79,
+          "err_full": 277,
+          "u_err_k": 66,
+          "u_err_full": 101,
+          "slots": 2,
+          "total_addr": 5782,
+          "train_oob_err": 2575,
+          "train_stubborn_err": 1288
+        },
+        "improved": true
+      },
+      {
+        "phase": "grow",
+        "round": 3,
+        "added": "der.suf4",
+        "added_addr": 3113,
+        "proposed": [
+          [
+            "der.suf3",
+            7335.9
+          ],
+          [
+            "pal.clase+der.suf3",
+            6823.9
+          ],
+          [
+            "der.suf2",
+            6423.8
+          ],
+          [
+            "der.pref1+der.suf2",
+            6253.5
+          ],
+          [
+            "der.suf4",
+            6148.9
+          ]
+        ],
+        "metrics": {
+          "obj": 128.8156,
+          "err_k": 56,
+          "err_full": 234,
+          "u_err_k": 61,
+          "u_err_full": 95,
+          "slots": 3,
+          "total_addr": 8895,
+          "train_oob_err": 2381,
+          "train_stubborn_err": 1191
+        },
+        "improved": true
+      },
+      {
+        "phase": "grow",
+        "round": 4,
+        "added": "pal.pal",
+        "added_addr": 9719,
+        "proposed": [
+          [
+            "pal.suf5",
+            3033.0
+          ],
+          [
+            "pal.pal",
+            2415.9
+          ],
+          [
+            "izq.pal+der.suf1",
+            2029.4
+          ],
+          [
+            "pal.pal+der.clase",
+            2018.8
+          ],
+          [
+            "der.suf2",
+            1861.2
+          ]
+        ],
+        "metrics": {
+          "obj": 94.8709,
+          "err_k": 37,
+          "err_full": 179,
+          "u_err_k": 57,
+          "u_err_full": 87,
+          "slots": 4,
+          "total_addr": 18614,
+          "train_oob_err": 1942,
+          "train_stubborn_err": 971
+        },
+        "improved": true
+      },
+      {
+        "phase": "grow",
+        "round": 5,
+        "added": "der.suf2",
+        "added_addr": 519,
+        "proposed": [
+          [
+            "izq.pal+der.suf1",
+            1759.6
+          ],
+          [
+            "der.suf1",
+            1528.7
+          ],
+          [
+            "der.suf2",
+            1497.7
+          ],
+          [
+            "der.suf3",
+            1437.7
+          ],
+          [
+            "der.pref1+der.suf1",
+            1426.7
+          ]
+        ],
+        "metrics": {
+          "obj": 93.8211,
+          "err_k": 34,
+          "err_full": 185,
+          "u_err_k": 56,
+          "u_err_full": 90,
+          "slots": 5,
+          "total_addr": 19133,
+          "train_oob_err": 1927,
+          "train_stubborn_err": 964
+        },
+        "improved": true
+      },
+      {
+        "phase": "grow",
+        "round": 6,
+        "added": "der.suf1",
+        "added_addr": 79,
+        "proposed": [
+          [
+            "izq.pal+der.suf1",
+            1157.6
+          ],
+          [
+            "izq.pal+pal.pref1",
+            1006.7
+          ],
+          [
+            "izq.clase",
+            925.0
+          ],
+          [
+            "der.suf1",
+            909.9
+          ],
+          [
+            "pal.suf2+der.suf3",
+            874.1
+          ]
+        ],
+        "metrics": {
+          "obj": 90.6711,
+          "err_k": 33,
+          "err_full": 177,
+          "u_err_k": 58,
+          "u_err_full": 89,
+          "slots": 6,
+          "total_addr": 19212,
+          "train_oob_err": 1905,
+          "train_stubborn_err": 953
+        },
+        "improved": true
+      },
+      {
+        "phase": "grow",
+        "round": 7,
+        "added": "pal.clase+der.suf3",
+        "added_addr": 1810,
+        "proposed": [
+          [
+            "izq.clase",
+            819.9
+          ],
+          [
+            "pal.suf2+der.suf3",
+            747.7
+          ],
+          [
+            "der.suf3",
+            618.3
+          ],
+          [
+            "pal.clase+der.suf3",
+            570.5
+          ],
+          [
+            "der.suf5",
+            559.5
+          ]
+        ],
+        "metrics": {
+          "obj": 88.3718,
+          "err_k": 31,
+          "err_full": 177,
+          "u_err_k": 61,
+          "u_err_full": 87,
+          "slots": 7,
+          "total_addr": 21022,
+          "train_oob_err": 1913,
+          "train_stubborn_err": 957
+        },
+        "improved": true
+      },
+      {
+        "phase": "grow",
+        "round": 8,
+        "added": "izq.suf2",
+        "added_addr": 256,
+        "proposed": [
+          [
+            "izq.clase",
+            830.4
+          ],
+          [
+            "pal.suf2+der.suf3",
+            696.8
+          ],
+          [
+            "der.suf5",
+            568.3
+          ],
+          [
+            "izq.pal+pal.pref1",
+            525.3
+          ],
+          [
+            "izq.suf2",
+            433.6
+          ]
+        ],
+        "metrics": {
+          "obj": 87.6719,
+          "err_k": 29,
+          "err_full": 181,
+          "u_err_k": 59,
+          "u_err_full": 89,
+          "slots": 8,
+          "total_addr": 21278,
+          "train_oob_err": 1945,
+          "train_stubborn_err": 973
+        },
+        "improved": true
+      },
+      {
+        "phase": "grow",
+        "round": 9,
+        "added": "izq.clase",
+        "added_addr": 4,
+        "proposed": [
+          [
+            "der.suf5",
+            774.7
+          ],
+          [
+            "pal.suf2+der.suf3",
+            742.9
+          ],
+          [
+            "izq.clase",
+            680.4
+          ],
+          [
+            "izq.pal+der.suf3",
+            328.0
+          ],
+          [
+            "der.pref1+der.suf2",
+            317.9
+          ]
+        ],
+        "metrics": {
+          "obj": 88.7719,
+          "err_k": 31,
+          "err_full": 178,
+          "u_err_k": 59,
+          "u_err_full": 88,
+          "slots": 9,
+          "total_addr": 21282,
+          "train_oob_err": 1933,
+          "train_stubborn_err": 967
+        },
+        "improved": false
+      },
+      {
+        "phase": "grow",
+        "round": 10,
+        "added": "der.pref1+der.suf2",
+        "added_addr": 2309,
+        "proposed": [
+          [
+            "pal.suf2+der.suf3",
+            785.1
+          ],
+          [
+            "der.suf5",
+            649.8
+          ],
+          [
+            "izq.pal+der.suf3",
+            440.2
+          ],
+          [
+            "der.pref1+der.suf2",
+            322.0
+          ],
+          [
+            "der.suf3",
+            281.9
+          ]
+        ],
+        "metrics": {
+          "obj": 85.8726,
+          "err_k": 29,
+          "err_full": 175,
+          "u_err_k": 58,
+          "u_err_full": 87,
+          "slots": 10,
+          "total_addr": 23591,
+          "train_oob_err": 1938,
+          "train_stubborn_err": 969
+        },
+        "improved": true
+      },
+      {
+        "phase": "grow",
+        "round": 11,
+        "added": "pal.suf2+der.suf2",
+        "added_addr": 5384,
+        "proposed": [
+          [
+            "der.suf5",
+            545.8
+          ],
+          [
+            "pal.suf2+der.suf3",
+            537.7
+          ],
+          [
+            "izq.pal+der.suf3",
+            270.7
+          ],
+          [
+            "izq.suf3+der.suf3",
+            203.9
+          ],
+          [
+            "izq.pal+der.suf1",
+            185.7
+          ]
+        ],
+        "metrics": {
+          "obj": 88.1241,
+          "err_k": 31,
+          "err_full": 176,
+          "u_err_k": 57,
+          "u_err_full": 87,
+          "slots": 11,
+          "total_addr": 28975,
+          "train_oob_err": 1864,
+          "train_stubborn_err": 932
+        },
+        "improved": false
+      },
+      {
+        "phase": "grow",
+        "round": 12,
+        "added": "izq.pal+der.suf1",
+        "added_addr": 5620,
+        "proposed": [
+          [
+            "der.suf5",
+            698.1
+          ],
+          [
+            "izq.pal+der.suf3",
+            438.6
+          ],
+          [
+            "izq.pal+der.suf1",
+            364.3
+          ],
+          [
+            "izq.suf3+der.suf3",
+            277.3
+          ],
+          [
+            "izq.suf2+der.suf2",
+            254.8
+          ]
+        ],
+        "metrics": {
+          "obj": 84.1754,
+          "err_k": 26,
+          "err_full": 179,
+          "u_err_k": 52,
+          "u_err_full": 89,
+          "slots": 12,
+          "total_addr": 34595,
+          "train_oob_err": 1882,
+          "train_stubborn_err": 941
+        },
+        "improved": true
+      },
+      {
+        "phase": "grow",
+        "round": 13,
+        "added": "izq.suf2+der.suf2",
+        "added_addr": 3154,
+        "proposed": [
+          [
+            "der.suf5",
+            693.3
+          ],
+          [
+            "izq.pal+der.suf3",
+            431.5
+          ],
+          [
+            "der.suf3",
+            360.2
+          ],
+          [
+            "izq.suf2+der.suf2",
+            233.7
+          ],
+          [
+            "izq.suf3+der.suf3",
+            218.5
+          ]
+        ],
+        "metrics": {
+          "obj": 85.976,
+          "err_k": 29,
+          "err_full": 176,
+          "u_err_k": 55,
+          "u_err_full": 86,
+          "slots": 13,
+          "total_addr": 37749,
+          "train_oob_err": 1885,
+          "train_stubborn_err": 943
+        },
+        "improved": false
+      },
+      {
+        "phase": "grow",
+        "round": 14,
+        "added": "izq.pal+der.suf2",
+        "added_addr": 6615,
+        "proposed": [
+          [
+            "der.suf5",
+            744.9
+          ],
+          [
+            "izq.pal+der.suf3",
+            367.8
+          ],
+          [
+            "pal.pref2",
+            241.8
+          ],
+          [
+            "izq.suf3+der.suf3",
+            207.2
+          ],
+          [
+            "izq.pal+pal.pref1",
+            146.1
+          ]
+        ],
+        "metrics": {
+          "obj": 87.0272,
+          "err_k": 29,
+          "err_full": 179,
+          "u_err_k": 55,
+          "u_err_full": 88,
+          "slots": 14,
+          "total_addr": 44364,
+          "train_oob_err": 1876,
+          "train_stubborn_err": 938
+        },
+        "improved": false
+      },
+      {
+        "phase": "prune",
+        "round": 1,
+        "removed": "izq.suf2",
+        "removed_addr": 256,
+        "metrics": {
+          "obj": 84.1253,
+          "err_k": 28,
+          "err_full": 172,
+          "u_err_k": 56,
+          "u_err_full": 87,
+          "slots": 11,
+          "total_addr": 34339
+        }
+      },
+      {
+        "phase": "prune",
+        "round": 2,
+        "removed": "der.suf2",
+        "removed_addr": 519,
+        "metrics": {
+          "obj": 82.6752,
+          "err_k": 27,
+          "err_full": 172,
+          "u_err_k": 55,
+          "u_err_full": 84,
+          "slots": 10,
+          "total_addr": 33820
+        }
+      }
+    ],
+    "dev_matched_perceptron": {
+      "err_k": 52,
+      "err_full": 222,
+      "u_err_k": 63,
+      "u_err_full": 88,
+      "keys": 16740
+    }
+  },
+  "seeded_v02": {
+    "mode": "seeded_v02",
+    "grown_indices": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      31,
+      33,
+      35,
+      52,
+      56,
+      60,
+      22,
+      75,
+      23,
+      65
+    ],
+    "grown_schemas": [
+      [
+        "U",
+        [
+          "W",
+          1
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          1,
+          5
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          1,
+          4
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          1,
+          3
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          1,
+          2
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          1,
+          1
+        ]
+      ],
+      [
+        "B",
+        [
+          "W",
+          0
+        ],
+        [
+          "S",
+          1,
+          3
+        ]
+      ],
+      [
+        "B",
+        [
+          "W",
+          0
+        ],
+        [
+          "S",
+          1,
+          2
+        ]
+      ],
+      [
+        "B",
+        [
+          "W",
+          0
+        ],
+        [
+          "S",
+          1,
+          1
+        ]
+      ],
+      [
+        "B",
+        [
+          "S",
+          1,
+          3
+        ],
+        [
+          "S",
+          2,
+          3
+        ]
+      ],
+      [
+        "B",
+        [
+          "S",
+          1,
+          2
+        ],
+        [
+          "S",
+          2,
+          2
+        ]
+      ],
+      [
+        "B",
+        [
+          "S",
+          1,
+          1
+        ],
+        [
+          "S",
+          2,
+          1
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          2,
+          4
+        ]
+      ],
+      [
+        "B",
+        [
+          "P",
+          2,
+          1
+        ],
+        [
+          "S",
+          2,
+          1
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          2,
+          3
+        ]
+      ],
+      [
+        "B",
+        [
+          "S",
+          0,
+          2
+        ],
+        [
+          "S",
+          2,
+          2
+        ]
+      ]
+    ],
+    "grown_names": [
+      "pal.pal",
+      "pal.suf5",
+      "pal.suf4",
+      "pal.suf3",
+      "pal.suf2",
+      "pal.suf1",
+      "izq.pal+pal.suf3",
+      "izq.pal+pal.suf2",
+      "izq.pal+pal.suf1",
+      "pal.suf3+der.suf3",
+      "pal.suf2+der.suf2",
+      "pal.suf1+der.suf1",
+      "der.suf4",
+      "der.pref1+der.suf1",
+      "der.suf3",
+      "izq.suf2+der.suf2"
+    ],
+    "grown_metrics": {
+      "obj": 74.5305,
+      "err_k": 26,
+      "err_full": 153,
+      "u_err_k": 40,
+      "u_err_full": 68,
+      "slots": 16,
+      "total_addr": 70657,
+      "train_oob_err": 1659,
+      "train_stubborn_err": 830
+    },
+    "final_indices": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      31,
+      33,
+      35,
+      52,
+      56,
+      60,
+      22,
+      75,
+      23,
+      65
+    ],
+    "final_schemas": [
+      [
+        "U",
+        [
+          "W",
+          1
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          1,
+          5
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          1,
+          4
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          1,
+          3
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          1,
+          2
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          1,
+          1
+        ]
+      ],
+      [
+        "B",
+        [
+          "W",
+          0
+        ],
+        [
+          "S",
+          1,
+          3
+        ]
+      ],
+      [
+        "B",
+        [
+          "W",
+          0
+        ],
+        [
+          "S",
+          1,
+          2
+        ]
+      ],
+      [
+        "B",
+        [
+          "W",
+          0
+        ],
+        [
+          "S",
+          1,
+          1
+        ]
+      ],
+      [
+        "B",
+        [
+          "S",
+          1,
+          3
+        ],
+        [
+          "S",
+          2,
+          3
+        ]
+      ],
+      [
+        "B",
+        [
+          "S",
+          1,
+          2
+        ],
+        [
+          "S",
+          2,
+          2
+        ]
+      ],
+      [
+        "B",
+        [
+          "S",
+          1,
+          1
+        ],
+        [
+          "S",
+          2,
+          1
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          2,
+          4
+        ]
+      ],
+      [
+        "B",
+        [
+          "P",
+          2,
+          1
+        ],
+        [
+          "S",
+          2,
+          1
+        ]
+      ],
+      [
+        "U",
+        [
+          "S",
+          2,
+          3
+        ]
+      ],
+      [
+        "B",
+        [
+          "S",
+          0,
+          2
+        ],
+        [
+          "S",
+          2,
+          2
+        ]
+      ]
+    ],
+    "final_names": [
+      "pal.pal",
+      "pal.suf5",
+      "pal.suf4",
+      "pal.suf3",
+      "pal.suf2",
+      "pal.suf1",
+      "izq.pal+pal.suf3",
+      "izq.pal+pal.suf2",
+      "izq.pal+pal.suf1",
+      "pal.suf3+der.suf3",
+      "pal.suf2+der.suf2",
+      "pal.suf1+der.suf1",
+      "der.suf4",
+      "der.pref1+der.suf1",
+      "der.suf3",
+      "izq.suf2+der.suf2"
+    ],
+    "final_metrics": {
+      "obj": 74.5305,
+      "err_k": 26,
+      "err_full": 153,
+      "u_err_k": 40,
+      "u_err_full": 68,
+      "slots": 16,
+      "total_addr": 70657,
+      "train_oob_err": 1659,
+      "train_stubborn_err": 830
+    },
+    "history": [
+      {
+        "phase": "grow",
+        "round": 1,
+        "added": "der.suf4",
+        "added_addr": 3113,
+        "proposed": [
+          [
+            "der.suf3",
+            3435.1
+          ],
+          [
+            "der.suf4",
+            3141.8
+          ],
+          [
+            "der.suf2",
+            3137.8
+          ],
+          [
+            "pal.clase+der.suf3",
+            3109.9
+          ],
+          [
+            "pal.clase+der.suf2",
+            2928.2
+          ]
+        ],
+        "metrics": {
+          "obj": 80.73,
+          "err_k": 30,
+          "err_full": 160,
+          "u_err_k": 38,
+          "u_err_full": 71,
+          "slots": 13,
+          "total_addr": 65218,
+          "train_oob_err": 1674,
+          "train_stubborn_err": 837
+        },
+        "improved": true
+      },
+      {
+        "phase": "grow",
+        "round": 2,
+        "added": "der.pref1+der.suf1",
+        "added_addr": 675,
+        "proposed": [
+          [
+            "der.suf1",
+            2141.3
+          ],
+          [
+            "der.pref1+der.suf1",
+            1835.0
+          ],
+          [
+            "izq.pal+der.suf1",
+            1827.7
+          ],
+          [
+            "pal.clase+der.suf1",
+            1786.6
+          ],
+          [
+            "der.suf2",
+            1708.7
+          ]
+        ],
+        "metrics": {
+          "obj": 76.43,
+          "err_k": 26,
+          "err_full": 160,
+          "u_err_k": 40,
+          "u_err_full": 69,
+          "slots": 14,
+          "total_addr": 65893,
+          "train_oob_err": 1693,
+          "train_stubborn_err": 847
+        },
+        "improved": true
+      },
+      {
+        "phase": "grow",
+        "round": 3,
+        "added": "der.suf3",
+        "added_addr": 1610,
+        "proposed": [
+          [
+            "izq.suf2+der.suf2",
+            1178.1
+          ],
+          [
+            "izq.pal+der.suf2",
+            1152.5
+          ],
+          [
+            "der.suf2",
+            1076.7
+          ],
+          [
+            "izq.pal+der.suf1",
+            991.1
+          ],
+          [
+            "der.pref1+der.suf2",
+            984.1
+          ]
+        ],
+        "metrics": {
+          "obj": 77.2302,
+          "err_k": 27,
+          "err_full": 158,
+          "u_err_k": 41,
+          "u_err_full": 71,
+          "slots": 15,
+          "total_addr": 67503,
+          "train_oob_err": 1680,
+          "train_stubborn_err": 840
+        },
+        "improved": false
+      },
+      {
+        "phase": "grow",
+        "round": 4,
+        "added": "izq.suf2+der.suf2",
+        "added_addr": 3154,
+        "proposed": [
+          [
+            "izq.suf2+der.suf2",
+            966.4
+          ],
+          [
+            "izq.pal+der.suf2",
+            862.2
+          ],
+          [
+            "izq.clase",
+            795.1
+          ],
+          [
+            "der.suf2",
+            749.7
+          ],
+          [
+            "der.suf5",
+            648.9
+          ]
+        ],
+        "metrics": {
+          "obj": 74.5305,
+          "err_k": 26,
+          "err_full": 153,
+          "u_err_k": 40,
+          "u_err_full": 68,
+          "slots": 16,
+          "total_addr": 70657,
+          "train_oob_err": 1659,
+          "train_stubborn_err": 830
+        },
+        "improved": true
+      },
+      {
+        "phase": "grow",
+        "round": 5,
+        "added": "der.suf2",
+        "added_addr": 519,
+        "proposed": [
+          [
+            "izq.clase",
+            860.1
+          ],
+          [
+            "der.suf5",
+            670.7
+          ],
+          [
+            "izq.pal+der.suf2",
+            558.3
+          ],
+          [
+            "der.clase",
+            503.6
+          ],
+          [
+            "izq.pal+der.suf3",
+            498.4
+          ]
+        ],
+        "metrics": {
+          "obj": 75.2306,
+          "err_k": 27,
+          "err_full": 153,
+          "u_err_k": 38,
+          "u_err_full": 66,
+          "slots": 17,
+          "total_addr": 71176,
+          "train_oob_err": 1684,
+          "train_stubborn_err": 842
+        },
+        "improved": false
+      },
+      {
+        "phase": "grow",
+        "round": 6,
+        "added": "izq.pal+der.suf1",
+        "added_addr": 5620,
+        "proposed": [
+          [
+            "izq.clase",
+            770.2
+          ],
+          [
+            "der.suf5",
+            670.7
+          ],
+          [
+            "der.clase",
+            634.5
+          ],
+          [
+            "izq.pal+der.suf3",
+            355.9
+          ],
+          [
+            "pal.pref2",
+            339.1
+          ]
+        ],
+        "metrics": {
+          "obj": 77.4311,
+          "err_k": 28,
+          "err_full": 156,
+          "u_err_k": 40,
+          "u_err_full": 69,
+          "slots": 18,
+          "total_addr": 76796,
+          "train_oob_err": 1666,
+          "train_stubborn_err": 833
+        },
+        "improved": false
+      }
+    ],
+    "dev_matched_perceptron": {
+      "err_k": 48,
+      "err_full": 186,
+      "u_err_k": 42,
+      "u_err_full": 74,
+      "keys": 23161
+    }
+  }
+}

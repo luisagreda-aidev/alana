@@ -1,0 +1,9 @@
+'Alana.exactCell' depends on axioms: [propext, Quot.sound]
+'Alana.distinguish' depends on axioms: [propext]
+'Alana.exactGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana.exactNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Negative.lean:167:54: error: Tactic `decide` proved that the proposition
+  live (compress [7, 7]) (some 7) = true
+is false

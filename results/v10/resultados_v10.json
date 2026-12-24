@@ -1,0 +1,132 @@
+{
+  "version": "ALANA 0.10",
+  "zero_flops_inference": true,
+  "zero_external_crates": true,
+  "train_wall_secs": 6.293,
+  "bounds": { "max_prog_len": 4, "max_links": 16, "max_history": 16, "max_hypotheses": 8, "max_sim_depth": 4, "max_contradictions": 16 },
+  "autonomous_synthesis": {
+    "num_signatures": 34,
+    "oracle_train_correct": 766, "oracle_train_total": 766,
+    "freetext_train_correct": 766, "freetext_train_total": 766,
+    "indexed_story_evals": 26848, "naive_story_evals": 454080, "speedup_x": 16.91,
+    "discovered_programs_freetext": {
+      "cobra|a11a20i10i20l0n1|euros": "[AddInt(actor1, saldo, +amt)]",
+      "cobro|a11a20i10i20l0n1|euros": "[AddInt(actor1, saldo, +amt)]",
+      "coge|a11a20i11i20l0n0": "[Bind(item1, owner, actor1); Link(actor1, item1)]",
+      "cogio|a11a20i11i20l0n0": "[Bind(item1, owner, actor1); Link(actor1, item1)]",
+      "compra|a11a21i11i20l0n1|euros": "[Guard(saldo(actor1)>=amt && owner(item1)==actor2); Bind(item1, owner, actor1); AddInt(actor1, saldo, -amt); AddInt(actor2, saldo, +amt)]",
+      "compro|a11a21i11i20l0n1|euros": "[Guard(saldo(actor1)>=amt && owner(item1)==actor2); Bind(item1, owner, actor1); AddInt(actor1, saldo, -amt); AddInt(actor2, saldo, +amt)]",
+      "consume|a11a20i10i20l0n1|unidades": "[Guard(stock(actor1)>=amt); AddInt(actor1, stock, -amt)]",
+      "consumio|a11a20i10i20l0n1|unidades": "[Guard(stock(actor1)>=amt); AddInt(actor1, stock, -amt)]",
+      "devolvio|a11a21i11i20l0n0": "[Guard(holder(item1)==actor1); Bind(item1, holder, actor2); Unbind(item1, lender)]",
+      "devuelve|a11a21i11i20l0n0": "[Guard(holder(item1)==actor1); Bind(item1, holder, actor2); Unbind(item1, lender)]",
+      "entrega|a11a21i11i20l0n0": "[Guard(owner(item1)==actor1); Bind(item1, owner, actor2); Link(actor2, item1)]",
+      "entrego|a11a21i11i20l0n0": "[Guard(owner(item1)==actor1); Bind(item1, owner, actor2); Link(actor2, item1)]",
+      "esta|a11a20i10i20l1n0": "[Bind(actor1, location, location)]",
+      "fue|a11a20i10i20l1n0": "[Bind(actor1, location, location)]",
+      "gasta|a11a20i10i20l0n1|euros": "[Guard(saldo(actor1)>=amt); AddInt(actor1, saldo, -amt)]",
+      "gasto|a11a20i10i20l0n1|euros": "[Guard(saldo(actor1)>=amt); AddInt(actor1, saldo, -amt)]",
+      "ingresa|a11a20i10i20l0n1|euros": "[AddInt(actor1, saldo, +amt)]",
+      "ingreso|a11a20i10i20l0n1|euros": "[AddInt(actor1, saldo, +amt)]",
+      "intercambia|a11a21i11i21l0n0": "[Guard(owner(item1)==actor1 && owner(item2)==actor2); Bind(item1, owner, pre_owner(item2)); Bind(item2, owner, pre_owner(item1))]",
+      "intercambio|a11a21i11i21l0n0": "[Guard(owner(item1)==actor1 && owner(item2)==actor2); Bind(item1, owner, pre_owner(item2)); Bind(item2, owner, pre_owner(item1))]",
+      "paga|a11a20i10i20l0n1|euros": "[Guard(saldo(actor1)>=amt); AddInt(actor1, saldo, -amt)]",
+      "pago|a11a20i10i20l0n1|euros": "[Guard(saldo(actor1)>=amt); AddInt(actor1, saldo, -amt)]",
+      "presta|a11a21i11i20l0n0": "[Guard(owner(item1)==actor1); Bind(item1, holder, actor2); Bind(item1, lender, actor1)]",
+      "presto|a11a21i11i20l0n0": "[Guard(owner(item1)==actor1); Bind(item1, holder, actor2); Bind(item1, lender, actor1)]",
+      "reabastece|a11a20i10i20l0n1|unidades": "[AddInt(actor1, stock, +amt)]",
+      "reabastecio|a11a20i10i20l0n1|unidades": "[AddInt(actor1, stock, +amt)]",
+      "solto|a11a20i11i20l0n0": "[Unlink(actor1, item1); Unbind(item1, owner)]",
+      "suelta|a11a20i11i20l0n0": "[Unlink(actor1, item1); Unbind(item1, owner)]",
+      "tiene|a11a20i10i20l0n1|euros": "[AddInt(actor1, saldo, +amt)]",
+      "tiene|a11a20i10i20l0n1|unidades": "[AddInt(actor1, stock, +amt)]",
+      "tiene|a11a20i11i20l0n0": "[Bind(item1, owner, actor1)]",
+      "transfiere|a11a21i10i20l0n1|euros": "[Guard(saldo(actor1)>=amt); AddInt(actor1, saldo, -amt); AddInt(actor2, saldo, +amt)]",
+      "transfirio|a11a21i10i20l0n1|euros": "[Guard(saldo(actor1)>=amt); AddInt(actor1, saldo, -amt); AddInt(actor2, saldo, +amt)]",
+      "va|a11a20i10i20l1n0": "[Bind(actor1, location, location)]"
+    }
+  },
+  "suite1_compound_reasoning": {
+    "systems": {
+      "Recency-Entity": { "pairs_ok": 80, "pairs_total": 400, "pair_pct": 20.00, "ci95_lo": 16.00, "ci95_hi": 24.00, "queries_ok": 240, "queries_total": 800, "query_pct": 30.00, "by_category_ok": { "comprar": 40, "intercambiar": 80, "prestar_devolver": 120, "arithmetic": 0, "transport_drop": 0 }, "by_category_total": { "comprar": 160, "intercambiar": 160, "prestar_devolver": 160, "arithmetic": 160, "transport_drop": 160 } },
+      "Lexical-Search": { "pairs_ok": 80, "pairs_total": 400, "pair_pct": 20.00, "ci95_lo": 16.25, "ci95_hi": 24.00, "queries_ok": 241, "queries_total": 800, "query_pct": 30.12, "by_category_ok": { "comprar": 40, "intercambiar": 80, "prestar_devolver": 120, "arithmetic": 1, "transport_drop": 0 }, "by_category_total": { "comprar": 160, "intercambiar": 160, "prestar_devolver": 160, "arithmetic": 160, "transport_drop": 160 } },
+      "ALANA-0.8-FixedOps": { "pairs_ok": 120, "pairs_total": 400, "pair_pct": 30.00, "ci95_lo": 25.25, "ci95_hi": 34.50, "queries_ok": 387, "queries_total": 800, "query_pct": 48.38, "by_category_ok": { "comprar": 40, "intercambiar": 100, "prestar_devolver": 80, "arithmetic": 7, "transport_drop": 160 }, "by_category_total": { "comprar": 160, "intercambiar": 160, "prestar_devolver": 160, "arithmetic": 160, "transport_drop": 160 } },
+      "ALANA-0.10-OracleEvents": { "pairs_ok": 400, "pairs_total": 400, "pair_pct": 100.00, "ci95_lo": 100.00, "ci95_hi": 100.00, "queries_ok": 800, "queries_total": 800, "query_pct": 100.00, "by_category_ok": { "comprar": 160, "intercambiar": 160, "prestar_devolver": 160, "arithmetic": 160, "transport_drop": 160 }, "by_category_total": { "comprar": 160, "intercambiar": 160, "prestar_devolver": 160, "arithmetic": 160, "transport_drop": 160 } },
+      "ALANA-0.10-FreeText": { "pairs_ok": 356, "pairs_total": 400, "pair_pct": 89.00, "ci95_lo": 86.00, "ci95_hi": 91.75, "queries_ok": 712, "queries_total": 800, "query_pct": 89.00, "by_category_ok": { "comprar": 132, "intercambiar": 160, "prestar_devolver": 160, "arithmetic": 100, "transport_drop": 160 }, "by_category_total": { "comprar": 160, "intercambiar": 160, "prestar_devolver": 160, "arithmetic": 160, "transport_drop": 160 } }
+    },
+    "paired_bootstraps_2000": {
+      "FreeText10_minus_FixedOps08": { "diff_pp": 59.00, "ci95_lo": 54.25, "ci95_hi": 63.75, "p_better": 1.0000 },
+      "FreeText10_minus_Recency": { "diff_pp": 69.00, "ci95_lo": 64.75, "ci95_hi": 73.50, "p_better": 1.0000 },
+      "FreeText10_minus_Lexical": { "diff_pp": 69.00, "ci95_lo": 64.50, "ci95_hi": 73.25, "p_better": 1.0000 },
+      "Oracle10_minus_FreeText10": { "diff_pp": 11.00, "ci95_lo": 8.00, "ci95_hi": 14.00, "p_better": 1.0000 }
+    },
+    "freetext_failure_samples": [
+      "pair=0(A) cat=comprar q='¿De cuánto efectivo dispone Irene actualmente?' got='no' gold='23'",
+      "pair=0(B) cat=comprar q='¿De cuánto efectivo dispone Irene actualmente?' got='no' gold='11'",
+      "pair=3(A) cat=arithmetic q='¿De cuánto efectivo dispone Marcos actualmente?' got='no' gold='23'",
+      "pair=3(B) cat=arithmetic q='¿De cuánto efectivo dispone Marcos actualmente?' got='no' gold='18'",
+      "pair=18(A) cat=arithmetic q='¿De cuánto efectivo dispone Mateo actualmente?' got='no' gold='22'",
+      "pair=18(B) cat=arithmetic q='¿De cuánto efectivo dispone Mateo actualmente?' got='no' gold='18'",
+      "pair=23(A) cat=arithmetic q='¿Qué saldo de euros mantiene Nicolás ahora?' got='ninguno/desconocido' gold='28'",
+      "pair=23(B) cat=arithmetic q='¿Qué saldo de euros mantiene Nicolás ahora?' got='ninguno/desconocido' gold='21'",
+      "pair=30(A) cat=comprar q='¿De cuánto efectivo dispone Beatriz actualmente?' got='no' gold='52'",
+      "pair=30(B) cat=comprar q='¿De cuánto efectivo dispone Beatriz actualmente?' got='no' gold='60'",
+      "pair=33(A) cat=arithmetic q='¿De cuánto efectivo dispone Víctor actualmente?' got='no' gold='30'",
+      "pair=33(B) cat=arithmetic q='¿De cuánto efectivo dispone Víctor actualmente?' got='no' gold='26'"
+    ]
+  },
+  "suite2_simulation_and_contradictions": {
+    "ALANA-0.10-OracleEvents": {
+      "feasibility": { "total": 80, "bool_ok": 80, "margin_ok": 80, "non_mutating": 80 },
+      "whatif_2step": { "total": 60, "bool_ok": 60, "margin_ok": 60, "non_mutating": 60 },
+      "contradictions": { "true_total": 30, "detected": 30, "kind_exact": 30, "state_preserved": 30, "control_total": 30, "false_alarms": 0, "control_commit_ok": 30 },
+      "sample_explanations": [
+        { "input": "¿Tiene suficiente saldo Óscar para comprar el sombrero por 27 euros?", "output": "No: Óscar tiene 25 euros y faltan 2 euros [fuente: turnos #1, #2]." },
+        { "input": "¿Le alcanza a Natalia para comprar el contrato por 46 euros?", "output": "No: Natalia tiene 38 euros y faltan 8 euros [fuente: turnos #1, #2]." },
+        { "input": "¿Le alcanza a Beatriz para pagar 40 euros?", "output": "No: Beatriz tiene 34 euros y faltan 6 euros [fuente: turnos #1, #2]." },
+        { "input": "Si Óscar transfiere 10 euros a Beatriz, ¿le alcanzará a Beatriz para comprar el collar por 26 euros?", "output": "Sí: tras recibir 10 euros Beatriz tendría 27 euros y le sobrarían 1 euros [simulación 2 pasos]." },
+        { "input": "Si Nicolás ingresa 11 euros, ¿podrá Nicolás comprar el contrato por 25 euros?", "output": "Sí: tras recibir 11 euros Nicolás tendría 30 euros y le sobrarían 5 euros [simulación 2 pasos]." },
+        { "input": "Si Mateo transfiere 3 euros a Valeria, ¿le alcanzará a Valeria para comprar la mochila por 15 euros?", "output": "No: tras el paso previo Valeria tendría 13 euros y le faltarían 2 euros [simulación 2 pasos]." },
+        { "input": "Posteriormente, Óscar compra a Irene el anillo por 59 euros.", "output": "Contradicción (InsufficientFunds): Óscar tiene 31 euros y faltan 28 euros para cubrir 59." },
+        { "input": "Posteriormente, Papelería consume 29 unidades.", "output": "Contradicción (InsufficientStock): Papelería tiene 19 unidades y faltan 10 unidades para cubrir 29." },
+        { "input": "En el acto, Bruno le entrega la medalla a Valeria.", "output": "Contradicción (OwnershipMismatch): owner de 'medalla' es 'Silvia' (turno #1), no 'Bruno'." }
+      ]
+    },
+    "ALANA-0.10-FreeText": {
+      "feasibility": { "total": 80, "bool_ok": 80, "margin_ok": 80, "non_mutating": 80 },
+      "whatif_2step": { "total": 60, "bool_ok": 60, "margin_ok": 60, "non_mutating": 60 },
+      "contradictions": { "true_total": 30, "detected": 30, "kind_exact": 30, "state_preserved": 30, "control_total": 30, "false_alarms": 0, "control_commit_ok": 30 },
+      "sample_explanations": [
+        { "input": "¿Tiene suficiente saldo Óscar para comprar el sombrero por 27 euros?", "output": "No: Óscar tiene 25 euros y faltan 2 euros [fuente: turnos #1, #2]." },
+        { "input": "¿Le alcanza a Natalia para comprar el contrato por 46 euros?", "output": "No: Natalia tiene 38 euros y faltan 8 euros [fuente: turnos #1, #2]." },
+        { "input": "¿Le alcanza a Beatriz para pagar 40 euros?", "output": "No: Beatriz tiene 34 euros y faltan 6 euros [fuente: turnos #1, #2]." },
+        { "input": "Si Óscar transfiere 10 euros a Beatriz, ¿le alcanzará a Beatriz para comprar el collar por 26 euros?", "output": "Sí: tras recibir 10 euros Beatriz tendría 27 euros y le sobrarían 1 euros [simulación 2 pasos]." },
+        { "input": "Si Nicolás ingresa 11 euros, ¿podrá Nicolás comprar el contrato por 25 euros?", "output": "Sí: tras recibir 11 euros Nicolás tendría 30 euros y le sobrarían 5 euros [simulación 2 pasos]." },
+        { "input": "Si Mateo transfiere 3 euros a Valeria, ¿le alcanzará a Valeria para comprar la mochila por 15 euros?", "output": "No: tras el paso previo Valeria tendría 13 euros y le faltarían 2 euros [simulación 2 pasos]." },
+        { "input": "Posteriormente, Óscar compra a Irene el anillo por 59 euros.", "output": "Contradicción (InsufficientFunds): Óscar tiene 31 euros y faltan 28 euros para cubrir 59." },
+        { "input": "Posteriormente, Papelería consume 29 unidades.", "output": "Contradicción (InsufficientStock): Papelería tiene 19 unidades y faltan 10 unidades para cubrir 29." },
+        { "input": "En el acto, Bruno le entrega la medalla a Valeria.", "output": "Contradicción (OwnershipMismatch): owner de 'medalla' es 'Silvia' (turno #1), no 'Bruno'." }
+      ]
+    }
+  },
+  "suite3_unseen_compound_active_doubt": {
+    "ALANA-0.10-OracleEvents": [
+      { "verb": "adquirió", "total": 20, "ignore_correct": 10, "ignore_errors": 10, "committee_correct": 10, "committee_errors": 0, "committee_clarify": 10, "gated_false_ignores": 0, "clarify_turns_needed": 2, "recovered_program": "[Guard(saldo(actor1)>=amt && owner(item1)==actor2); Bind(item1, owner, actor1); AddInt(actor1, saldo, -amt); AddInt(actor2, saldo, +amt)]", "sample_question": "El verbo inédito 'adquirio|a11a21i11i20l0n1' admite programas incompatibles para Silvia (saldo): [40 | 30 | 50]. ¿Cuál es el valor correcto?", "after_correct": 20, "after_errors": 0 },
+      { "verb": "permutó", "total": 20, "ignore_correct": 10, "ignore_errors": 10, "committee_correct": 10, "committee_errors": 0, "committee_clarify": 10, "gated_false_ignores": 0, "clarify_turns_needed": 2, "recovered_program": "[Guard(owner(item1)==actor1 && owner(item2)==actor2); Bind(item1, owner, pre_owner(item2)); Bind(item2, owner, pre_owner(item1))]", "sample_question": "El verbo inédito 'permuto|a11a21i11i21l0n0' admite programas incompatibles para maleta (owner): [Raúl | Óscar]. ¿Cuál es el valor correcto?", "after_correct": 20, "after_errors": 0 },
+      { "verb": "desembolsó", "total": 20, "ignore_correct": 10, "ignore_errors": 10, "committee_correct": 10, "committee_errors": 0, "committee_clarify": 10, "gated_false_ignores": 0, "clarify_turns_needed": 1, "recovered_program": "[Guard(saldo(actor1)>=amt); AddInt(actor1, saldo, -amt)]", "sample_question": "El verbo inédito 'desembolso|a11a20i10i20l0n1' admite programas incompatibles para Beatriz (saldo): [58 | 43 | 73 | 59]. ¿Cuál es el valor correcto?", "after_correct": 20, "after_errors": 0 },
+      { "verb": "reembolsó", "total": 20, "ignore_correct": 10, "ignore_errors": 10, "committee_correct": 10, "committee_errors": 0, "committee_clarify": 10, "gated_false_ignores": 0, "clarify_turns_needed": 2, "recovered_program": "[Guard(saldo(actor1)>=amt); AddInt(actor1, saldo, -amt); AddInt(actor2, saldo, +amt)]", "sample_question": "El verbo inédito 'reembolso|a11a21i10i20l0n1' admite programas incompatibles para Valeria (saldo): [53 | 37 | 69]. ¿Cuál es el valor correcto?", "after_correct": 20, "after_errors": 0 }
+    ],
+    "ALANA-0.10-FreeText": [
+      { "verb": "adquirió", "total": 20, "ignore_correct": 10, "ignore_errors": 10, "committee_correct": 10, "committee_errors": 0, "committee_clarify": 10, "gated_false_ignores": 0, "clarify_turns_needed": 2, "recovered_program": "[Guard(saldo(actor1)>=amt && owner(item1)==actor2); Bind(item1, owner, actor1); AddInt(actor1, saldo, -amt); AddInt(actor2, saldo, +amt)]", "sample_question": "El verbo inédito 'adquirio|a11a21i11i20l0n1' admite programas incompatibles para contradicción: [no | sí]. ¿Cuál es el valor correcto?", "after_correct": 18, "after_errors": 2 },
+      { "verb": "permutó", "total": 20, "ignore_correct": 10, "ignore_errors": 10, "committee_correct": 10, "committee_errors": 0, "committee_clarify": 10, "gated_false_ignores": 0, "clarify_turns_needed": 2, "recovered_program": "[Guard(owner(item1)==actor1 && owner(item2)==actor2); Bind(item1, owner, pre_owner(item2)); Bind(item2, owner, pre_owner(item1))]", "sample_question": "El verbo inédito 'permuto|a11a21i11i21l0n0' admite programas incompatibles para maleta (owner): [Raúl | Óscar]. ¿Cuál es el valor correcto?", "after_correct": 20, "after_errors": 0 },
+      { "verb": "desembolsó", "total": 20, "ignore_correct": 6, "ignore_errors": 14, "committee_correct": 6, "committee_errors": 1, "committee_clarify": 13, "gated_false_ignores": 0, "clarify_turns_needed": 1, "recovered_program": "[Guard(saldo(actor1)>=amt); AddInt(actor1, saldo, -amt)]", "sample_question": "El verbo inédito 'desembolso|a11a20i10i20l0n1' admite programas incompatibles para contradicción: [no | sí]. ¿Cuál es el valor correcto?", "after_correct": 12, "after_errors": 8 },
+      { "verb": "reembolsó", "total": 20, "ignore_correct": 6, "ignore_errors": 14, "committee_correct": 6, "committee_errors": 8, "committee_clarify": 6, "gated_false_ignores": 0, "clarify_turns_needed": 2, "recovered_program": "[Guard(saldo(actor1)>=amt); AddInt(actor1, saldo, -amt); AddInt(actor2, saldo, +amt)]", "sample_question": "El verbo inédito 'reembolso|a11a21i10i20l0n1' admite programas incompatibles para Lorena (saldo): [25 | 36 | 14]. ¿Cuál es el valor correcto?", "after_correct": 12, "after_errors": 8 }
+    ]
+  },
+  "suite4_o1_scaling": [
+    { "target_tokens": 128, "avg_turns": 19.1, "oracle_pairs_ok": 24, "oracle_pairs_total": 24, "oracle_us_per_turn": 10.670, "oracle_sim_us": 48.171, "oracle_max_ops": 8, "oracle_gated": 730, "oracle_incomplete": 0, "freetext_pairs_ok": 21, "freetext_pairs_total": 24, "freetext_us_per_turn": 100.104, "freetext_sim_us": 31.967, "freetext_max_ops": 8, "freetext_gated": 219, "freetext_incomplete": 0, "sim_non_mutating_ok": 48, "sim_total": 48 },
+    { "target_tokens": 512, "avg_turns": 73.9, "oracle_pairs_ok": 24, "oracle_pairs_total": 24, "oracle_us_per_turn": 5.869, "oracle_sim_us": 59.756, "oracle_max_ops": 8, "oracle_gated": 3360, "oracle_incomplete": 0, "freetext_pairs_ok": 21, "freetext_pairs_total": 24, "freetext_us_per_turn": 89.400, "freetext_sim_us": 41.890, "freetext_max_ops": 8, "freetext_gated": 1015, "freetext_incomplete": 0, "sim_non_mutating_ok": 48, "sim_total": 48 },
+    { "target_tokens": 2048, "avg_turns": 293.3, "oracle_pairs_ok": 24, "oracle_pairs_total": 24, "oracle_us_per_turn": 5.954, "oracle_sim_us": 46.133, "oracle_max_ops": 8, "oracle_gated": 13892, "oracle_incomplete": 0, "freetext_pairs_ok": 21, "freetext_pairs_total": 24, "freetext_us_per_turn": 95.730, "freetext_sim_us": 48.177, "freetext_max_ops": 8, "freetext_gated": 4163, "freetext_incomplete": 0, "sim_non_mutating_ok": 48, "sim_total": 48 },
+    { "target_tokens": 4096, "avg_turns": 585.9, "oracle_pairs_ok": 24, "oracle_pairs_total": 24, "oracle_us_per_turn": 4.986, "oracle_sim_us": 41.433, "oracle_max_ops": 8, "oracle_gated": 27938, "oracle_incomplete": 0, "freetext_pairs_ok": 21, "freetext_pairs_total": 24, "freetext_us_per_turn": 92.826, "freetext_sim_us": 45.740, "freetext_max_ops": 8, "freetext_gated": 8378, "freetext_incomplete": 0, "sim_non_mutating_ok": 48, "sim_total": 48 }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "version": "0.2",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "config": {
+    "n_trees": 96,
+    "max_depth": 12,
+    "min_leaf": 20,
+    "max_features": 20,
+    "criterion": "entropy",
+    "seed_base": 202600,
+    "bag": "example"
+  },
+  "fields_count": 97,
+  "train_meta": {
+    "tokens": 382444,
+    "used_tokens": 380399,
+    "sentences": 14187,
+    "repeated": 93,
+    "excluded_overlap": 0,
+    "groups": 29,
+    "samples": 38347
+  },
+  "train_sha256": "81af0ef69a5ec0f9a8b37352057d06fd27a66f1e13f7d926562ea1ff5c335fdb",
+  "addresses": 68010,
+  "total_nodes": 113130,
+  "avg_nodes_per_tree": 1178.4375,
+  "timings": {
+    "memory_s": 1.194894000000204,
+    "lobo_features_s": 4.71223469999677,
+    "forest_s": 80.81477529999393,
+    "alana02_total_s": 86.7219039999909,
+    "nolobo_s": 33.00667489999614,
+    "shuffled_s": 77.28127220000897,
+    "perceptron_s": 2.2108297999948263
+  },
+  "code_sha256": {
+    "alana.py": "a9662bbd801bea6afa130f32d035d73e9528e52d50edd813de464eea994b8c16",
+    "alana02.py": "a4c7d5b6429345bd58fb060398bf71507edcf106e95de13835d2b4e51dd24254",
+    "corpus.py": "310105d0e757e92701cce4c07320c85e67bde5d411494fcbc325716f02bb89a5",
+    "corpus02.py": "71391ad89190fa1ba02815615dfffac87d7a498f905661df21d924a5dc4532de",
+    "evaluar.py": "669003596fb9148bc78fc0db16734cab6acadaab13377dec4d375837f368fbc5",
+    "entrenar02.py": "aa61af5a03adcfd9cf7783dc582fe9036092773ae56fa9598f0b7f16c97e4c8a",
+    "evaluar02.py": "2c821634bae05bda84a57c8c6974f59a32e1986b6449a5d25336b2de4ff0fe65",
+    "Alana02.lean": "1036f0f64a1eb04dc21cdabd58ab685c237811b316aeaaec1870b4018a841682"
+  },
+  "artifacts": {
+    "alana02.json.gz": {
+      "bytes": 838089,
+      "sha256": "fbc1e0411faec82c30784d3e8d0c6439f15d0903548f0575e294a46670572689"
+    },
+    "alana02_nolobo.json.gz": {
+      "bytes": 409161,
+      "sha256": "fe6596d0b6d1d2f5ba5c702b496b4e789295109623c8246d3c2acfe192bc8db8"
+    },
+    "alana02_shuffled.json.gz": {
+      "bytes": 953219,
+      "sha256": "45eb6f9c7ed422487e0d68ef3b45ddcb7683ca08b7f4e9db75c6125ee7df69e1"
+    },
+    "perceptron_ref.json.gz": {
+      "bytes": 259668,
+      "sha256": "06cfb9794a42134d9d9ac6144851387af92579125cc9662bb94d2d5bdecd683a"
+    }
+  }
+}

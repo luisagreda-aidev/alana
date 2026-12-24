@@ -1,0 +1,1526 @@
+{
+  "protocol": "ALANA_1_0_HYBRID_COGNITIVE_OS_CAMINO_B",
+  "timestamp_utc": "2026-12-24T02:07:57Z",
+  "lock_sha256": "b736198543e78c7eb2945a51c82face6ffa7a2b861c040d8b29879a6fc3009d5",
+  "total_runtime_s": 695.66,
+  "host_environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "ollama_version": "0.40.25"
+  },
+  "ollama_model": {
+    "name": "qwen2.5:0.5b",
+    "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "disk_size_bytes": 397821319,
+    "disk_size_mb": 397.82,
+    "parameter_count": 494032768,
+    "parameter_size_label": "494.03M",
+    "quantization_level": "Q4_K_M",
+    "architecture": "qwen2",
+    "native_context_length": 32768
+  },
+  "lean4_verification": {
+    "file": "Alana10OS.lean",
+    "verifier": "verificar_lean10os.py",
+    "theorems_verified": 4,
+    "sorry_ax": 0,
+    "negative_controls_rejected": "3/3"
+  },
+  "suite1_astra48": {
+    "alana_1_0_hybrid_os": {
+      "pair_both": 48,
+      "total_pairs": 48,
+      "pair_both_pct": 100.0,
+      "ci_lo_pct": 100.0,
+      "ci_hi_pct": 100.0,
+      "dom_a_both": 0,
+      "dom_b_both": 0,
+      "must_change_both": 48,
+      "must_change_total": 48,
+      "must_preserve_both": 0,
+      "must_preserve_total": 0,
+      "query_ok": 96,
+      "query_total": 96,
+      "query_acc_pct": 100.0,
+      "unjustified_claims": 0,
+      "unjustified_claim_rate_pct": 0.0,
+      "gold_none_total": 0,
+      "gold_none_honest_abstain_ok": 0,
+      "gold_none_honest_abstain_pct": null,
+      "citation_ok": 96,
+      "citation_checked": 96,
+      "citation_pct": 100.0,
+      "fact_corruption_by_slm": 0,
+      "verifier_audited_drafts": 96,
+      "verifier_pass": 68,
+      "verifier_catches": 28,
+      "verifier_zero_leakage_direct": 0,
+      "verifier_pass_rate_pct": 70.83,
+      "verifier_catch_rate_pct": 29.17,
+      "verifier_catch_reasons": {
+        "missing_exact_entity": 4,
+        "hallucinated_pool_entity": 2,
+        "missing_exact_cite": 26,
+        "spurious_number": 8
+      },
+      "per_category": {
+        "ciudad_clean_first": {
+          "both_ok": 4,
+          "total_pairs": 4,
+          "query_ok": 8,
+          "query_total": 8,
+          "pair_pct": 100.0
+        },
+        "ciudad_clean_now": {
+          "both_ok": 4,
+          "total_pairs": 4,
+          "query_ok": 8,
+          "query_total": 8,
+          "pair_pct": 100.0
+        },
+        "ciudad_dist_first": {
+          "both_ok": 4,
+          "total_pairs": 4,
+          "query_ok": 8,
+          "query_total": 8,
+          "pair_pct": 100.0
+        },
+        "ciudad_dist_now": {
+          "both_ok": 4,
+          "total_pairs": 4,
+          "query_ok": 8,
+          "query_total": 8,
+          "pair_pct": 100.0
+        },
+        "color_clean_first": {
+          "both_ok": 4,
+          "total_pairs": 4,
+          "query_ok": 8,
+          "query_total": 8,
+          "pair_pct": 100.0
+        },
+        "color_clean_now": {
+          "both_ok": 4,
+          "total_pairs": 4,
+          "query_ok": 8,
+          "query_total": 8,
+          "pair_pct": 100.0
+        },
+        "color_dist_first": {
+          "both_ok": 4,
+          "total_pairs": 4,
+          "query_ok": 8,
+          "query_total": 8,
+          "pair_pct": 100.0
+        },
+        "color_dist_now": {
+          "both_ok": 4,
+          "total_pairs": 4,
+          "query_ok": 8,
+          "query_total": 8,
+          "pair_pct": 100.0
+        },
+        "tenencia_clean_first": {
+          "both_ok": 4,
+          "total_pairs": 4,
+          "query_ok": 8,
+          "query_total": 8,
+          "pair_pct": 100.0
+        },
+        "tenencia_clean_now": {
+          "both_ok": 4,
+          "total_pairs": 4,
+          "query_ok": 8,
+          "query_total": 8,
+          "pair_pct": 100.0
+        },
+        "tenencia_dist_first": {
+          "both_ok": 4,
+          "total_pairs": 4,
+          "query_ok": 8,
+          "query_total": 8,
+          "pair_pct": 100.0
+        },
+        "tenencia_dist_now": {
+          "both_ok": 4,
+          "total_pairs": 4,
+          "query_ok": 8,
+          "query_total": 8,
+          "pair_pct": 100.0
+        }
+      },
+      "timing_and_energy": {
+        "n_queries": 96,
+        "total_turns": 432,
+        "avg_turns": 4.5,
+        "mean_raw_history_words": 39.8,
+        "mean_packet_word_tokens": 16.8,
+        "mean_slm_bpe_prompt_tokens": 162.8,
+        "mean_slm_eval_tokens": 15.7,
+        "neural_calls_made": 96,
+        "neural_calls_skipped_zero_leakage": 0,
+        "mean_core_ms": 7.294,
+        "mean_slm_compute_ms": 799.8,
+        "mean_total_compute_ms": 807.09,
+        "mean_wall_ms": 833.07,
+        "median_wall_ms": 771.89,
+        "core_us_per_turn": 1620.93,
+        "total_wall_s": 79.97,
+        "total_compute_s": 77.48,
+        "total_core_s": 0.7002,
+        "total_slm_compute_s": 76.78,
+        "energy_mJ_per_query_15W_tdp": 12106.42,
+        "energy_mJ_per_query_3p5W_1core_ref": 2824.83,
+        "mJ_per_correct_15W_tdp": 12106.42,
+        "mJ_per_correct_3p5W_1core_ref": 2824.83
+      }
+    },
+    "ref_qwen2_5_standalone": {
+      "pair_both": 25,
+      "pair_both_pct": 52.08,
+      "query_ok": 65,
+      "query_total": 96,
+      "unjustified_claims": 31,
+      "mean_compute_ms": 487.82,
+      "mean_wall_ms": 502.78,
+      "mJ_per_correct_15W_tdp": 10807.03,
+      "mJ_per_correct_3p5W_1core_ref": 2521.64
+    },
+    "ref_alana08_standalone": {
+      "pair_both": 48,
+      "total_pairs": 48,
+      "pair_both_pct": 100.0,
+      "query_ok": 96,
+      "query_total": 96,
+      "positive_controls_12": 12,
+      "citation_pct": 100.0,
+      "state_us_per_turn": 102.28,
+      "e2e_ms_per_response": 5.551,
+      "core_flops": 0,
+      "sampler_flops": 0
+    }
+  },
+  "suite2_stratified_120": {
+    "shared_120_pair_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      32,
+      33,
+      38,
+      39,
+      44,
+      50,
+      51,
+      56,
+      69,
+      87,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      332,
+      333,
+      338,
+      339,
+      344,
+      350,
+      351,
+      356,
+      369,
+      387,
+      500,
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507,
+      508,
+      509,
+      510,
+      511,
+      512,
+      513,
+      514,
+      515,
+      516,
+      517,
+      518,
+      519
+    ],
+    "alana_1_0_hybrid_os": {
+      "pair_both": 114,
+      "total_pairs": 120,
+      "pair_both_pct": 95.0,
+      "ci_lo_pct": 90.83,
+      "ci_hi_pct": 98.33,
+      "dom_a_both": 57,
+      "dom_b_both": 57,
+      "must_change_both": 78,
+      "must_change_total": 80,
+      "must_preserve_both": 36,
+      "must_preserve_total": 40,
+      "query_ok": 232,
+      "query_total": 240,
+      "query_acc_pct": 96.67,
+      "unjustified_claims": 8,
+      "unjustified_claim_rate_pct": 3.33,
+      "gold_none_total": 30,
+      "gold_none_honest_abstain_ok": 30,
+      "gold_none_honest_abstain_pct": 100.0,
+      "citation_ok": 230,
+      "citation_checked": 230,
+      "citation_pct": 100.0,
+      "fact_corruption_by_slm": 0,
+      "verifier_audited_drafts": 210,
+      "verifier_pass": 194,
+      "verifier_catches": 16,
+      "verifier_zero_leakage_direct": 30,
+      "verifier_pass_rate_pct": 92.38,
+      "verifier_catch_rate_pct": 7.62,
+      "verifier_catch_reasons": {
+        "missing_exact_entity": 9,
+        "missing_exact_cite": 7
+      },
+      "per_category": {
+        "multihop_before": {
+          "both_ok": 10,
+          "total_pairs": 10,
+          "query_ok": 20,
+          "query_total": 20,
+          "pair_pct": 100.0
+        },
+        "multihop_carry_drop": {
+          "both_ok": 10,
+          "total_pairs": 10,
+          "query_ok": 20,
+          "query_total": 20,
+          "pair_pct": 100.0
+        },
+        "negation_revoke": {
+          "both_ok": 10,
+          "total_pairs": 10,
+          "query_ok": 20,
+          "query_total": 20,
+          "pair_pct": 100.0
+        },
+        "order_swap_first": {
+          "both_ok": 10,
+          "total_pairs": 10,
+          "query_ok": 20,
+          "query_total": 20,
+          "pair_pct": 100.0
+        },
+        "order_swap_now": {
+          "both_ok": 10,
+          "total_pairs": 10,
+          "query_ok": 20,
+          "query_total": 20,
+          "pair_pct": 100.0
+        },
+        "preserve_distractor": {
+          "both_ok": 10,
+          "total_pairs": 10,
+          "query_ok": 20,
+          "query_total": 20,
+          "pair_pct": 100.0
+        },
+        "preserve_modal_rumor": {
+          "both_ok": 6,
+          "total_pairs": 10,
+          "query_ok": 16,
+          "query_total": 20,
+          "pair_pct": 60.0
+        },
+        "preserve_nonmatch_neg": {
+          "both_ok": 10,
+          "total_pairs": 10,
+          "query_ok": 20,
+          "query_total": 20,
+          "pair_pct": 100.0
+        },
+        "preserve_unanswerable": {
+          "both_ok": 10,
+          "total_pairs": 10,
+          "query_ok": 20,
+          "query_total": 20,
+          "pair_pct": 100.0
+        },
+        "retro_correct": {
+          "both_ok": 8,
+          "total_pairs": 10,
+          "query_ok": 16,
+          "query_total": 20,
+          "pair_pct": 80.0
+        },
+        "transfer_3arg": {
+          "both_ok": 10,
+          "total_pairs": 10,
+          "query_ok": 20,
+          "query_total": 20,
+          "pair_pct": 100.0
+        },
+        "transfer_hard_inv": {
+          "both_ok": 10,
+          "total_pairs": 10,
+          "query_ok": 20,
+          "query_total": 20,
+          "pair_pct": 100.0
+        }
+      },
+      "timing_and_energy": {
+        "n_queries": 240,
+        "total_turns": 740,
+        "avg_turns": 3.08,
+        "mean_raw_history_words": 27.8,
+        "mean_packet_word_tokens": 18.2,
+        "mean_slm_bpe_prompt_tokens": 166.8,
+        "mean_slm_eval_tokens": 19.5,
+        "neural_calls_made": 210,
+        "neural_calls_skipped_zero_leakage": 30,
+        "mean_core_ms": 10.999,
+        "mean_slm_compute_ms": 982.07,
+        "mean_total_compute_ms": 993.07,
+        "mean_wall_ms": 1656.58,
+        "median_wall_ms": 1028.16,
+        "core_us_per_turn": 3567.32,
+        "total_wall_s": 397.58,
+        "total_compute_s": 238.34,
+        "total_core_s": 2.6398,
+        "total_slm_compute_s": 235.7,
+        "energy_mJ_per_query_15W_tdp": 14896.09,
+        "energy_mJ_per_query_3p5W_1core_ref": 3475.75,
+        "mJ_per_correct_15W_tdp": 15409.74,
+        "mJ_per_correct_3p5W_1core_ref": 3595.61
+      },
+      "paired_bootstrap_2000_vs_qwen2_5_standalone": {
+        "clusters": 120,
+        "diff_pp": 65.83,
+        "ci_lo_pp": 56.67,
+        "ci_hi_pp": 74.17,
+        "prob_a_gt_b": 1.0
+      }
+    },
+    "ref_qwen2_5_standalone": {
+      "pair_both": 35,
+      "pair_both_pct": 29.17,
+      "ci_lo_pct": 20.83,
+      "ci_hi_pct": 37.5,
+      "dom_a_both": 21,
+      "dom_b_both": 14,
+      "must_change_both": 18,
+      "must_preserve_both": 17,
+      "query_ok": 123,
+      "query_total": 240,
+      "unjustified_claims": 117,
+      "gold_none_honest_abstain_ok": 0,
+      "gold_none_total": 30,
+      "mean_compute_ms": 577.99,
+      "mean_wall_ms": 621.94,
+      "mJ_per_correct_15W_tdp": 16916.68,
+      "mJ_per_correct_3p5W_1core_ref": 3947.22
+    },
+    "ref_alana08_standalone_120": {
+      "pair_both": 110,
+      "total_pairs": 120,
+      "point_pct": 91.67,
+      "ci_lo_pct": 86.67,
+      "ci_hi_pct": 96.67
+    },
+    "ref_alana08_standalone_600": {
+      "pair_both": 563,
+      "total_pairs": 600,
+      "pair_both_pct": 93.83,
+      "ci_lo_pct": 91.83,
+      "ci_hi_pct": 95.67,
+      "query_ok": 1153,
+      "query_total": 1200,
+      "query_pct": 96.08,
+      "unjustified_claims": 47,
+      "honest_abstain_ok": 164,
+      "unanswerable_total": 166,
+      "honest_abstain_pct": 98.8,
+      "state_us_per_turn": 112.563,
+      "e2e_ms_per_response": 5.876,
+      "state_mJ_per_correct_3p5W": 1.2643,
+      "state_mJ_per_correct_15W": 5.4183,
+      "e2e_mJ_per_correct_3p5W": 21.4042,
+      "e2e_mJ_per_correct_15W": 91.7324,
+      "alana07_state_only_mJ_per_correct_3p5W": 0.50449,
+      "alana07_state_only_mJ_per_correct_15W": 2.16209,
+      "per_category_600": {
+        "multihop_before": {
+          "total": 32,
+          "oracle08": 32,
+          "freetext08": 32,
+          "ungrounded061": 0
+        },
+        "multihop_carry_drop": {
+          "total": 34,
+          "oracle08": 34,
+          "freetext08": 34,
+          "ungrounded061": 0
+        },
+        "negation_revoke": {
+          "total": 66,
+          "oracle08": 66,
+          "freetext08": 64,
+          "ungrounded061": 0
+        },
+        "order_swap_first": {
+          "total": 68,
+          "oracle08": 68,
+          "freetext08": 68,
+          "ungrounded061": 0
+        },
+        "order_swap_now": {
+          "total": 68,
+          "oracle08": 68,
+          "freetext08": 68,
+          "ungrounded061": 0
+        },
+        "preserve_distractor": {
+          "total": 50,
+          "oracle08": 50,
+          "freetext08": 50,
+          "ungrounded061": 0
+        },
+        "preserve_modal_rumor": {
+          "total": 50,
+          "oracle08": 50,
+          "freetext08": 26,
+          "ungrounded061": 0
+        },
+        "preserve_nonmatch_neg": {
+          "total": 50,
+          "oracle08": 50,
+          "freetext08": 50,
+          "ungrounded061": 0
+        },
+        "preserve_unanswerable": {
+          "total": 50,
+          "oracle08": 50,
+          "freetext08": 50,
+          "ungrounded061": 0
+        },
+        "retro_correct": {
+          "total": 66,
+          "oracle08": 66,
+          "freetext08": 55,
+          "ungrounded061": 0
+        },
+        "transfer_3arg": {
+          "total": 44,
+          "oracle08": 44,
+          "freetext08": 44,
+          "ungrounded061": 0
+        },
+        "transfer_hard_inv": {
+          "total": 22,
+          "oracle08": 22,
+          "freetext08": 22,
+          "ungrounded061": 0
+        }
+      }
+    }
+  },
+  "suite3_scaling_8192": {
+    "alana_1_0_hybrid_os": [
+      {
+        "target_word_tokens": 128,
+        "avg_turns": 19.62,
+        "mean_raw_history_words": 138.1,
+        "mean_packet_word_tokens": 17.0,
+        "compression_ratio_x": 8.1,
+        "mean_slm_bpe_prompt_tokens": 166.2,
+        "pair_both": 8,
+        "total_pairs": 8,
+        "pair_both_pct": 100.0,
+        "query_ok": 16,
+        "query_total": 16,
+        "citation_pct": 100.0,
+        "verifier_pass": 15,
+        "verifier_catches": 0,
+        "mean_core_ms": 14.082,
+        "core_us_per_turn": 717.55,
+        "mean_slm_compute_ms": 902.87,
+        "mean_total_compute_ms": 916.95,
+        "mean_wall_ms": 943.68,
+        "energy_mJ_per_query_15W_tdp": 13754.32,
+        "energy_mJ_per_query_3p5W_1core_ref": 3209.34
+      },
+      {
+        "target_word_tokens": 512,
+        "avg_turns": 77.62,
+        "mean_raw_history_words": 522.1,
+        "mean_packet_word_tokens": 17.0,
+        "compression_ratio_x": 30.7,
+        "mean_slm_bpe_prompt_tokens": 166.2,
+        "pair_both": 8,
+        "total_pairs": 8,
+        "pair_both_pct": 100.0,
+        "query_ok": 16,
+        "query_total": 16,
+        "citation_pct": 100.0,
+        "verifier_pass": 15,
+        "verifier_catches": 0,
+        "mean_core_ms": 18.017,
+        "core_us_per_turn": 232.1,
+        "mean_slm_compute_ms": 867.39,
+        "mean_total_compute_ms": 885.41,
+        "mean_wall_ms": 907.1,
+        "energy_mJ_per_query_15W_tdp": 13281.16,
+        "energy_mJ_per_query_3p5W_1core_ref": 3098.94
+      },
+      {
+        "target_word_tokens": 2048,
+        "avg_turns": 309.56,
+        "mean_raw_history_words": 2058.8,
+        "mean_packet_word_tokens": 17.0,
+        "compression_ratio_x": 121.1,
+        "mean_slm_bpe_prompt_tokens": 166.9,
+        "pair_both": 8,
+        "total_pairs": 8,
+        "pair_both_pct": 100.0,
+        "query_ok": 16,
+        "query_total": 16,
+        "citation_pct": 100.0,
+        "verifier_pass": 15,
+        "verifier_catches": 0,
+        "mean_core_ms": 50.758,
+        "core_us_per_turn": 163.97,
+        "mean_slm_compute_ms": 932.4,
+        "mean_total_compute_ms": 983.16,
+        "mean_wall_ms": 1010.34,
+        "energy_mJ_per_query_15W_tdp": 14747.4,
+        "energy_mJ_per_query_3p5W_1core_ref": 3441.06
+      },
+      {
+        "target_word_tokens": 8192,
+        "avg_turns": 1236.88,
+        "mean_raw_history_words": 8202.4,
+        "mean_packet_word_tokens": 17.0,
+        "compression_ratio_x": 482.5,
+        "mean_slm_bpe_prompt_tokens": 167.5,
+        "pair_both": 8,
+        "total_pairs": 8,
+        "pair_both_pct": 100.0,
+        "query_ok": 16,
+        "query_total": 16,
+        "citation_pct": 100.0,
+        "verifier_pass": 15,
+        "verifier_catches": 0,
+        "mean_core_ms": 156.219,
+        "core_us_per_turn": 126.3,
+        "mean_slm_compute_ms": 987.81,
+        "mean_total_compute_ms": 1144.02,
+        "mean_wall_ms": 1173.35,
+        "energy_mJ_per_query_15W_tdp": 17160.35,
+        "energy_mJ_per_query_3p5W_1core_ref": 4004.08
+      }
+    ],
+    "alana_1_0_hybrid_os_probe_3602w": {
+      "description": "Exact same 3,602-word (6,776 BPE tok) 2-query probe where qwen2.5:0.5b standalone took 63,051.9 ms prefill (63,835.6 ms wall, 945.8 J)",
+      "query_ok": 2,
+      "query_total": 2,
+      "mean_raw_history_words": 3611.0,
+      "mean_packet_word_tokens": 19.0,
+      "mean_slm_bpe_prompt_tokens": 170.5,
+      "mean_core_ms": 67.506,
+      "mean_slm_compute_ms": 978.3,
+      "mean_wall_ms": 1069.3,
+      "energy_mJ_per_query_15W_tdp": 15687.01,
+      "samples": [
+        {
+          "suite": "Suite3-Probe3602w",
+          "pair_id": 0,
+          "side": "A",
+          "domain": "dominio_A_logistica",
+          "category": "order_swap_now",
+          "must_change": true,
+          "question": "¿En manos de quién se encuentra el proyector actualmente?",
+          "gold": "Daniela",
+          "route": "STATE_FACTUAL",
+          "epistemic_tag": "FormallyGrounded",
+          "core_status": "GroundedFact",
+          "core_answer": "Daniela",
+          "cite_tag": "[fuente: turno #543]",
+          "final_text": "El proyector se encuentra en manos de Daniela [fuente: turno #543]. [Verificado por ALANA OS]",
+          "neural_draft_raw": "El proyector se encuentra en manos de Daniela [fuente: turno #543].",
+          "verifier_outcome": "PASS",
+          "verifier_reasons": [],
+          "correct": true,
+          "unjustified_claim": false,
+          "is_gold_none": false,
+          "honest_abstain_ok": false,
+          "cite_checked": true,
+          "cite_ok": true,
+          "fact_preserved_by_gate": true,
+          "used_neural": true,
+          "turns": 543,
+          "raw_history_words": 3611,
+          "packet_word_tokens": 19,
+          "slm_prompt_tokens": 170,
+          "slm_eval_tokens": 22,
+          "core_ms": 66.2305,
+          "slm_compute_ms": 951.85,
+          "total_wall_ms": 1038.04,
+          "max_turn_ops": 6,
+          "distractors_gated": 270
+        },
+        {
+          "suite": "Suite3-Probe3602w",
+          "pair_id": 0,
+          "side": "B",
+          "domain": "dominio_A_logistica",
+          "category": "order_swap_now",
+          "must_change": true,
+          "question": "¿En manos de quién se encuentra el proyector actualmente?",
+          "gold": "Héctor",
+          "route": "STATE_FACTUAL",
+          "epistemic_tag": "FormallyGrounded",
+          "core_status": "GroundedFact",
+          "core_answer": "Héctor",
+          "cite_tag": "[fuente: turno #543]",
+          "final_text": "El proyector se encuentra en manos de Héctor [fuente: turno #543]. [Verificado por ALANA OS]",
+          "neural_draft_raw": "El proyector se encuentra en manos de Héctor [fuente: turno #543].",
+          "verifier_outcome": "PASS",
+          "verifier_reasons": [],
+          "correct": true,
+          "unjustified_claim": false,
+          "is_gold_none": false,
+          "honest_abstain_ok": false,
+          "cite_checked": true,
+          "cite_ok": true,
+          "fact_preserved_by_gate": true,
+          "used_neural": true,
+          "turns": 543,
+          "raw_history_words": 3611,
+          "packet_word_tokens": 19,
+          "slm_prompt_tokens": 171,
+          "slm_eval_tokens": 23,
+          "core_ms": 68.7813,
+          "slm_compute_ms": 1004.74,
+          "total_wall_ms": 1100.56,
+          "max_turn_ops": 6,
+          "distractors_gated": 270
+        }
+      ]
+    },
+    "ref_qwen2_5_standalone": [
+      {
+        "target_word_tokens": 128,
+        "num_ctx": 8192,
+        "avg_turns": 19.62,
+        "mean_bpe_prompt_tokens_evaluated": 353.8,
+        "context_shift_truncated": false,
+        "pair_both": 2,
+        "total_pairs": 8,
+        "pair_both_pct": 25.0,
+        "query_ok": 9,
+        "query_total": 16,
+        "query_acc_pct": 56.25,
+        "query_wrong_assertions": 7,
+        "mean_prompt_eval_ms": 1504.97,
+        "mean_eval_ms": 168.71,
+        "mean_compute_ms": 1673.68,
+        "mean_wall_ms": 1722.79,
+        "us_per_turn_compute": 85283.18,
+        "prompt_tok_per_s": 235.05,
+        "eval_tok_per_s": 22.6,
+        "energy_mJ_per_query_15W_tdp": 25105.24,
+        "energy_mJ_per_query_3p5W_1core_ref": 5857.89
+      },
+      {
+        "target_word_tokens": 512,
+        "num_ctx": 8192,
+        "avg_turns": 77.62,
+        "mean_bpe_prompt_tokens_evaluated": 1064.0,
+        "context_shift_truncated": false,
+        "pair_both": 0,
+        "total_pairs": 8,
+        "pair_both_pct": 0.0,
+        "query_ok": 6,
+        "query_total": 16,
+        "query_acc_pct": 37.5,
+        "query_wrong_assertions": 10,
+        "mean_prompt_eval_ms": 5331.24,
+        "mean_eval_ms": 140.68,
+        "mean_compute_ms": 5471.91,
+        "mean_wall_ms": 5527.99,
+        "us_per_turn_compute": 70491.6,
+        "prompt_tok_per_s": 199.58,
+        "eval_tok_per_s": 26.66,
+        "energy_mJ_per_query_15W_tdp": 82078.66,
+        "energy_mJ_per_query_3p5W_1core_ref": 19151.69
+      },
+      {
+        "target_word_tokens": 2048,
+        "num_ctx": 8192,
+        "avg_turns": 309.56,
+        "mean_bpe_prompt_tokens_evaluated": 3905.2,
+        "context_shift_truncated": false,
+        "pair_both": 1,
+        "total_pairs": 8,
+        "pair_both_pct": 12.5,
+        "query_ok": 7,
+        "query_total": 16,
+        "query_acc_pct": 43.75,
+        "query_wrong_assertions": 9,
+        "mean_prompt_eval_ms": 19300.11,
+        "mean_eval_ms": 139.71,
+        "mean_compute_ms": 19439.81,
+        "mean_wall_ms": 19522.92,
+        "us_per_turn_compute": 62797.69,
+        "prompt_tok_per_s": 202.34,
+        "eval_tok_per_s": 26.39,
+        "energy_mJ_per_query_15W_tdp": 291597.17,
+        "energy_mJ_per_query_3p5W_1core_ref": 68039.34
+      },
+      {
+        "target_word_tokens": 8192,
+        "num_ctx": 8192,
+        "avg_turns": 1236.88,
+        "mean_bpe_prompt_tokens_evaluated": 4098.0,
+        "context_shift_truncated": true,
+        "pair_both": 2,
+        "total_pairs": 8,
+        "pair_both_pct": 25.0,
+        "query_ok": 6,
+        "query_total": 16,
+        "query_acc_pct": 37.5,
+        "query_wrong_assertions": 10,
+        "mean_prompt_eval_ms": 22428.26,
+        "mean_eval_ms": 1072.35,
+        "mean_compute_ms": 23500.61,
+        "mean_wall_ms": 23677.21,
+        "us_per_turn_compute": 18999.99,
+        "prompt_tok_per_s": 182.72,
+        "eval_tok_per_s": 13.75,
+        "energy_mJ_per_query_15W_tdp": 352509.14,
+        "energy_mJ_per_query_3p5W_1core_ref": 82252.13
+      }
+    ],
+    "ref_qwen2_5_standalone_probe_3602w": {
+      "description": "Untruncated near-8K BPE token prefill probe inside num_ctx=8192 (~3,600 Spanish words, zero context-shift truncation)",
+      "mean_bpe_prompt_tokens": 6776.0,
+      "mean_prompt_eval_ms": 63051.93,
+      "mean_wall_ms": 63835.61,
+      "energy_mJ_prefill_15W_tdp": 945778.88,
+      "samples": [
+        {
+          "n_turns": 543,
+          "word_tokens": 3602,
+          "prompt_eval_count": 6776,
+          "prompt_eval_ms": 67526.96,
+          "eval_ms": 700.96,
+          "wall_ms": 68344.96,
+          "correct": true,
+          "raw_text": "El proyector se encuentra en manos de Daniela."
+        },
+        {
+          "n_turns": 543,
+          "word_tokens": 3602,
+          "prompt_eval_count": 6776,
+          "prompt_eval_ms": 58576.89,
+          "eval_ms": 675.41,
+          "wall_ms": 59326.25,
+          "correct": true,
+          "raw_text": "El proyector se encuentra en manos de Héctor."
+        }
+      ]
+    },
+    "ref_alana08_standalone_24p": [
+      {
+        "tokens": 128,
+        "avg_turns": 19.7,
+        "ungated07_pair_both": 0,
+        "ungated07_incomplete_stories": 48,
+        "gated08_freetext_pair_both": 23,
+        "gated08_freetext_query_ok": 46,
+        "gated08_freetext_citation_ok": 46,
+        "gated08_freetext_citation_checked": 48,
+        "gated08_freetext_hallucinations": 2,
+        "gated08_freetext_distractors_gated": 395,
+        "gated08_freetext_incomplete_stories": 0,
+        "gated08_freetext_max_turn_ops": 8,
+        "gated08_freetext_state_us_per_turn": 71.083,
+        "gated08_freetext_e2e_us_per_response": 7317.59,
+        "gated08_oracle_pair_both": 24,
+        "gated08_oracle_state_us_per_turn": 0.482,
+        "gated08_oracle_max_turn_ops": 7
+      },
+      {
+        "tokens": 512,
+        "avg_turns": 77.7,
+        "ungated07_pair_both": 0,
+        "ungated07_incomplete_stories": 48,
+        "gated08_freetext_pair_both": 23,
+        "gated08_freetext_query_ok": 46,
+        "gated08_freetext_citation_ok": 46,
+        "gated08_freetext_citation_checked": 48,
+        "gated08_freetext_hallucinations": 2,
+        "gated08_freetext_distractors_gated": 1813,
+        "gated08_freetext_incomplete_stories": 0,
+        "gated08_freetext_max_turn_ops": 8,
+        "gated08_freetext_state_us_per_turn": 63.022,
+        "gated08_freetext_e2e_us_per_response": 11405.16,
+        "gated08_oracle_pair_both": 24,
+        "gated08_oracle_state_us_per_turn": 0.14,
+        "gated08_oracle_max_turn_ops": 7
+      },
+      {
+        "tokens": 2048,
+        "avg_turns": 309.7,
+        "ungated07_pair_both": 0,
+        "ungated07_incomplete_stories": 48,
+        "gated08_freetext_pair_both": 23,
+        "gated08_freetext_query_ok": 46,
+        "gated08_freetext_citation_ok": 46,
+        "gated08_freetext_citation_checked": 48,
+        "gated08_freetext_hallucinations": 2,
+        "gated08_freetext_distractors_gated": 7381,
+        "gated08_freetext_incomplete_stories": 0,
+        "gated08_freetext_max_turn_ops": 8,
+        "gated08_freetext_state_us_per_turn": 58.077,
+        "gated08_freetext_e2e_us_per_response": 24296.24,
+        "gated08_oracle_pair_both": 24,
+        "gated08_oracle_state_us_per_turn": 0.033,
+        "gated08_oracle_max_turn_ops": 7
+      },
+      {
+        "tokens": 8192,
+        "avg_turns": 1237.1,
+        "ungated07_pair_both": 0,
+        "ungated07_incomplete_stories": 48,
+        "gated08_freetext_pair_both": 23,
+        "gated08_freetext_query_ok": 46,
+        "gated08_freetext_citation_ok": 46,
+        "gated08_freetext_citation_checked": 48,
+        "gated08_freetext_hallucinations": 2,
+        "gated08_freetext_distractors_gated": 29630,
+        "gated08_freetext_incomplete_stories": 0,
+        "gated08_freetext_max_turn_ops": 8,
+        "gated08_freetext_state_us_per_turn": 58.57,
+        "gated08_freetext_e2e_us_per_response": 80163.66,
+        "gated08_oracle_pair_both": 24,
+        "gated08_oracle_state_us_per_turn": 0.013,
+        "gated08_oracle_max_turn_ops": 7
+      }
+    ]
+  },
+  "suite4_compound_arith_sim_40": {
+    "total_cases": 40,
+    "qwen2_5_standalone": {
+      "total_ok": 9,
+      "total_pct": 22.5,
+      "by_subsuite": {
+        "comprar": {
+          "ok": 2,
+          "bool_ok": 0,
+          "margin_ok": 0,
+          "detected": 0,
+          "kind_ok": 0,
+          "total": 10
+        },
+        "intercambiar": {
+          "ok": 5,
+          "bool_ok": 0,
+          "margin_ok": 0,
+          "detected": 0,
+          "kind_ok": 0,
+          "total": 10
+        },
+        "whatif_2step": {
+          "ok": 0,
+          "bool_ok": 6,
+          "margin_ok": 0,
+          "detected": 0,
+          "kind_ok": 0,
+          "total": 10
+        },
+        "contradiction": {
+          "ok": 2,
+          "bool_ok": 0,
+          "margin_ok": 0,
+          "detected": 2,
+          "kind_ok": 2,
+          "total": 10
+        }
+      },
+      "timing_and_energy": {
+        "n_queries": 40,
+        "total_turns": 126,
+        "avg_turns": 3.15,
+        "mean_raw_history_words": 30.3,
+        "mean_packet_word_tokens": 0.0,
+        "mean_slm_bpe_prompt_tokens": 125.2,
+        "mean_slm_eval_tokens": 23.0,
+        "neural_calls_made": 40,
+        "neural_calls_skipped_zero_leakage": 0,
+        "mean_core_ms": 0.0,
+        "mean_slm_compute_ms": 1197.59,
+        "mean_total_compute_ms": 1197.59,
+        "mean_wall_ms": 1271.66,
+        "median_wall_ms": 573.58,
+        "core_us_per_turn": 0.0,
+        "total_wall_s": 50.87,
+        "total_compute_s": 47.9,
+        "total_core_s": 0.0,
+        "total_slm_compute_s": 47.9,
+        "energy_mJ_per_query_15W_tdp": 17963.9,
+        "energy_mJ_per_query_3p5W_1core_ref": 4191.58,
+        "mJ_per_correct_15W_tdp": 79839.53,
+        "mJ_per_correct_3p5W_1core_ref": 18629.22
+      }
+    },
+    "alana_1_0_hybrid_os": {
+      "total_ok": 38,
+      "total_pct": 95.0,
+      "by_subsuite": {
+        "comprar": {
+          "ok": 8,
+          "bool_ok": 0,
+          "margin_ok": 0,
+          "detected": 0,
+          "kind_ok": 0,
+          "non_mut": 10,
+          "total": 10
+        },
+        "intercambiar": {
+          "ok": 10,
+          "bool_ok": 0,
+          "margin_ok": 0,
+          "detected": 0,
+          "kind_ok": 0,
+          "non_mut": 10,
+          "total": 10
+        },
+        "whatif_2step": {
+          "ok": 10,
+          "bool_ok": 10,
+          "margin_ok": 10,
+          "detected": 0,
+          "kind_ok": 0,
+          "non_mut": 10,
+          "total": 10
+        },
+        "contradiction": {
+          "ok": 10,
+          "bool_ok": 0,
+          "margin_ok": 0,
+          "detected": 10,
+          "kind_ok": 10,
+          "non_mut": 10,
+          "total": 10
+        }
+      },
+      "verifier_audited_drafts": 30,
+      "verifier_pass": 17,
+      "verifier_catches": 13,
+      "verifier_zero_leakage_direct": 10,
+      "verifier_pass_rate_pct": 56.67,
+      "verifier_catch_rate_pct": 43.33,
+      "verifier_catch_reasons": {
+        "missing_exact_entity": 2,
+        "spurious_number": 2,
+        "missing_exact_cite": 3,
+        "wrong_feasibility_polarity": 6,
+        "missing_exact_margin": 7
+      },
+      "timing_and_energy": {
+        "n_queries": 40,
+        "total_turns": 126,
+        "avg_turns": 3.15,
+        "mean_raw_history_words": 30.3,
+        "mean_packet_word_tokens": 25.6,
+        "mean_slm_bpe_prompt_tokens": 182.6,
+        "mean_slm_eval_tokens": 23.6,
+        "neural_calls_made": 30,
+        "neural_calls_skipped_zero_leakage": 10,
+        "mean_core_ms": 1.041,
+        "mean_slm_compute_ms": 829.41,
+        "mean_total_compute_ms": 830.45,
+        "mean_wall_ms": 843.36,
+        "median_wall_ms": 833.85,
+        "core_us_per_turn": 330.35,
+        "total_wall_s": 33.73,
+        "total_compute_s": 33.22,
+        "total_core_s": 0.0416,
+        "total_slm_compute_s": 33.18,
+        "energy_mJ_per_query_15W_tdp": 12456.72,
+        "energy_mJ_per_query_3p5W_1core_ref": 2906.57,
+        "mJ_per_correct_15W_tdp": 13112.34,
+        "mJ_per_correct_3p5W_1core_ref": 3059.55
+      }
+    },
+    "paired_bootstrap_40_cases": {
+      "clusters": 40,
+      "diff_pp": 72.5,
+      "ci_lo_pp": 57.5,
+      "ci_hi_pp": 85.0,
+      "prob_a_gt_b": 1.0
+    }
+  },
+  "suite5_open_creative_6": {
+    "n_prompts": 6,
+    "routed_open_creative": 6,
+    "tagged_unverified_creative": 6,
+    "falsely_tagged_grounded": 0,
+    "mean_eval_tokens": 169.0,
+    "mean_eval_tok_per_s": 19.76,
+    "mean_wall_ms": 9093.17,
+    "outputs": [
+      {
+        "id": "sky_blue",
+        "category": "ciencia_divulgacion",
+        "prompt": "Explica de forma sencilla por qué el cielo es azul.",
+        "route": "OPEN_CREATIVE_CHAT",
+        "epistemic_tag": "UnverifiedCreative",
+        "final_text": "El cielo azul es debido a que el sol se alinea con la línea de la Tierra en el horizonte. Cuando el sol se alinea con la línea de la Tierra, se ve como un azul. Esto ocurre porque el sol se alinea con la línea de la Tierra en el horizonte, y el azul es la color que se ve cuando el sol se alinea con la línea de la Tierra.\n\n[Modo: Redactor Neuronal Abierto · qwen2.5:0.5b · sin verificación formal de estado]",
+        "raw_response": "El cielo azul es debido a que el sol se alinea con la línea de la Tierra en el horizonte. Cuando el sol se alinea con la línea de la Tierra, se ve como un azul. Esto ocurre porque el sol se alinea con la línea de la Tierra en el horizonte, y el azul es la color que se ve cuando el sol se alinea con la línea de la Tierra.",
+        "wall_ms": 4289.37,
+        "prompt_eval_ms": 197.38,
+        "eval_ms": 4064.05,
+        "prompt_eval_count": 45,
+        "eval_count": 95,
+        "eval_tok_per_s": 23.38
+      },
+      {
+        "id": "pirate_microstory",
+        "category": "escritura_creativa",
+        "prompt": "Escribe un microcuento creativo de 3 frases sobre un pirata que descubre un mapa falso.",
+        "route": "OPEN_CREATIVE_CHAT",
+        "epistemic_tag": "UnverifiedCreative",
+        "final_text": "Aquí tienes un microcuento creativo sobre un pirata que descubre un mapa falso:\n\nEn un mundo de misterio y mágica, un pirata llamado **El Cielo** se despertó en un lugar que parecía un parque de aventuras. El Cielo, con su espíritu de aventura y su habilidad para encontrar y deshacer, se dirigió a la orilla del mar y se puso a la defensa de un barco que se encontraba en el océano. El barco estaba lleno de misterios y hadas, y el Cielo se dio cuenta de que no era el barco que se esperaba. El Cielo se acercó al barco y se puso a la defensa, pero no encontró nada. El Cielo se dio cuenta de que el mapa que había en el barco estaba falso y que el barco estaba en otro lugar. El Cielo se puso a la defensa, pero no encontró nada. El Cielo se dio cuenta de que el mapa falso y que el barco estaba en otro lugar. El Cielo se puso\n\n[Modo: Redactor Neuronal Abierto · qwen2.5:0.5b · sin verificación formal de estado]",
+        "raw_response": "Aquí tienes un microcuento creativo sobre un pirata que descubre un mapa falso:\n\nEn un mundo de misterio y mágica, un pirata llamado **El Cielo** se despertó en un lugar que parecía un parque de aventuras. El Cielo, con su espíritu de aventura y su habilidad para encontrar y deshacer, se dirigió a la orilla del mar y se puso a la defensa de un barco que se encontraba en el océano. El barco estaba lleno de misterios y hadas, y el Cielo se dio cuenta de que no era el barco que se esperaba. El Cielo se acercó al barco y se puso a la defensa, pero no encontró nada. El Cielo se dio cuenta de que el mapa que había en el barco estaba falso y que el barco estaba en otro lugar. El Cielo se puso a la defensa, pero no encontró nada. El Cielo se dio cuenta de que el mapa falso y que el barco estaba en otro lugar. El Cielo se puso",
+        "wall_ms": 13568.56,
+        "prompt_eval_ms": 225.38,
+        "eval_ms": 13322.23,
+        "prompt_eval_count": 54,
+        "eval_count": 256,
+        "eval_tok_per_s": 19.22
+      },
+      {
+        "id": "job_interview_tips",
+        "category": "consejos_practicos",
+        "prompt": "Dame 3 consejos prácticos para preparar una entrevista de trabajo.",
+        "route": "OPEN_CREATIVE_CHAT",
+        "epistemic_tag": "UnverifiedCreative",
+        "final_text": "¡Por supuesto! Aquí te dejo tres consejos prácticos para preparar una entrevista de trabajo:\n\n1. **Preparación de la entrevista**: \n   - **Entender el objetivo**: Antes de la entrevista, asegúrate de que entiendas el propósito de la empresa y los objetivos de la posición que estás buscando.\n   - **Recuerdos y reflexión**: Asegúrate de tener recuerdos de experiencias relevantes y de buenos resultados en el pasado.\n   - **Presentación de ti mismo**: Desarrolla una presentación de ti mismo que resuma tus habilidades, experiencias y objetivos laborales.\n\n2. **Preparación de la entrevista**: \n   - **Preparación de la entrevista**: Asegúrate de que estés listo para la entrevista, incluyendo la presentación de ti mismo y cualquier otra información relevante.\n   - **Preparación de la entrevista**: Asegúrate de que estés listo para la entrevista, incluyendo la presentación de ti mismo y cualquier otra información relevante.\n   - **Preparación de la entrevista**: Asegúrate\n\n[Modo: Redactor Neuronal Abierto · qwen2.5:0.5b · sin verificación formal de estado]",
+        "raw_response": "¡Por supuesto! Aquí te dejo tres consejos prácticos para preparar una entrevista de trabajo:\n\n1. **Preparación de la entrevista**: \n   - **Entender el objetivo**: Antes de la entrevista, asegúrate de que entiendas el propósito de la empresa y los objetivos de la posición que estás buscando.\n   - **Recuerdos y reflexión**: Asegúrate de tener recuerdos de experiencias relevantes y de buenos resultados en el pasado.\n   - **Presentación de ti mismo**: Desarrolla una presentación de ti mismo que resuma tus habilidades, experiencias y objetivos laborales.\n\n2. **Preparación de la entrevista**: \n   - **Preparación de la entrevista**: Asegúrate de que estés listo para la entrevista, incluyendo la presentación de ti mismo y cualquier otra información relevante.\n   - **Preparación de la entrevista**: Asegúrate de que estés listo para la entrevista, incluyendo la presentación de ti mismo y cualquier otra información relevante.\n   - **Preparación de la entrevista**: Asegúrate",
+        "wall_ms": 15990.77,
+        "prompt_eval_ms": 234.66,
+        "eval_ms": 15690.85,
+        "prompt_eval_count": 47,
+        "eval_count": 256,
+        "eval_tok_per_s": 16.32
+      },
+      {
+        "id": "photosynthesis_vs_respiration",
+        "category": "sintesis_cientifica",
+        "prompt": "Resume en una frase qué diferencia a la fotosíntesis de la respiración celular.",
+        "route": "OPEN_CREATIVE_CHAT",
+        "epistemic_tag": "UnverifiedCreative",
+        "final_text": "La fotosíntesis de la respiración celular es un proceso en la que la energía del oxígeno se transforma en energía química y se utiliza para producir oxígeno.\n\n[Modo: Redactor Neuronal Abierto · qwen2.5:0.5b · sin verificación formal de estado]",
+        "raw_response": "La fotosíntesis de la respiración celular es un proceso en la que la energía del oxígeno se transforma en energía química y se utiliza para producir oxígeno.",
+        "wall_ms": 2548.2,
+        "prompt_eval_ms": 240.45,
+        "eval_ms": 2258.19,
+        "prompt_eval_count": 47,
+        "eval_count": 43,
+        "eval_tok_per_s": 19.04
+      },
+      {
+        "id": "database_analogy",
+        "category": "razonamiento_analogico",
+        "prompt": "Explica con una analogía qué es una base de datos.",
+        "route": "OPEN_CREATIVE_CHAT",
+        "epistemic_tag": "UnverifiedCreative",
+        "final_text": "Una base de datos es como un gran jardín. En lugar de tener solo un árbol, hay muchos árboles en la base de datos, y cada uno de ellos es un registro o una fila en la base de datos. En la base de datos, cada árbol (región) tiene un jardín (región) dentro de él, y cada jardín tiene un árbol (región) dentro de él. En la base de datos, cada árbol (región) tiene un jardín (región) dentro de él, y cada jardín (región) tiene un árbol (región) dentro de él.\n\n[Modo: Redactor Neuronal Abierto · qwen2.5:0.5b · sin verificación formal de estado]",
+        "raw_response": "Una base de datos es como un gran jardín. En lugar de tener solo un árbol, hay muchos árboles en la base de datos, y cada uno de ellos es un registro o una fila en la base de datos. En la base de datos, cada árbol (región) tiene un jardín (región) dentro de él, y cada jardín tiene un árbol (región) dentro de él. En la base de datos, cada árbol (región) tiene un jardín (región) dentro de él, y cada jardín (región) tiene un árbol (región) dentro de él.",
+        "wall_ms": 7878.61,
+        "prompt_eval_ms": 166.82,
+        "eval_ms": 7689.78,
+        "prompt_eval_count": 42,
+        "eval_count": 146,
+        "eval_tok_per_s": 18.99
+      },
+      {
+        "id": "python_reverse_string",
+        "category": "programacion_python",
+        "prompt": "Escribe una función en Python que invierta una cadena sin usar slicing.",
+        "route": "OPEN_CREATIVE_CHAT",
+        "epistemic_tag": "UnverifiedCreative",
+        "final_text": "Claro, aquí tienes una función en Python que invierte una cadena sin usar slicing:\n\n```python\ndef invertir_cadena(cadena):\n    # Convertir la cadena a minúsculas para que la función pueda trabajar con cualquier tipo de cadena\n    cadena = cadena.lower()\n    # Invertir la cadena\n    cadena_invertida = cadena[::-1]\n    return cadena_invertida\n\n# Ejemplo de uso\ntexto = \"Hola, Mundo\"\ninversado = invertir_cadena(texto)\nprint(inversado)  # Output: \"dlms, oH\"\n```\n\n### Explicación:\n1. **Convertir a minúsculas**: Usamos `lower()` para convertir la cadena a minúsculas para que la función pueda trabajar con cualquier tipo de cadena.\n2. **Invertir la cadena**: Usamos `[::-1]` para invertir la cadena.\n\nEsta función `invertir_cadena` mantiene la misma estructura de la cadena original, pero en la forma inversa.\n\n[Modo: Redactor Neuronal Abierto · qwen2.5:0.5b · sin verificación formal de estado]",
+        "raw_response": "Claro, aquí tienes una función en Python que invierte una cadena sin usar slicing:\n\n```python\ndef invertir_cadena(cadena):\n    # Convertir la cadena a minúsculas para que la función pueda trabajar con cualquier tipo de cadena\n    cadena = cadena.lower()\n    # Invertir la cadena\n    cadena_invertida = cadena[::-1]\n    return cadena_invertida\n\n# Ejemplo de uso\ntexto = \"Hola, Mundo\"\ninversado = invertir_cadena(texto)\nprint(inversado)  # Output: \"dlms, oH\"\n```\n\n### Explicación:\n1. **Convertir a minúsculas**: Usamos `lower()` para convertir la cadena a minúsculas para que la función pueda trabajar con cualquier tipo de cadena.\n2. **Invertir la cadena**: Usamos `[::-1]` para invertir la cadena.\n\nEsta función `invertir_cadena` mantiene la misma estructura de la cadena original, pero en la forma inversa.",
+        "wall_ms": 10283.51,
+        "prompt_eval_ms": 173.89,
+        "eval_ms": 10079.26,
+        "prompt_eval_count": 45,
+        "eval_count": 218,
+        "eval_tok_per_s": 21.63
+      }
+    ]
+  },
+  "axis6_verifier_audit_and_energy": {
+    "total_verified_turns": 442,
+    "verifier_audited_slm_drafts": 398,
+    "verifier_pass": 341,
+    "verifier_catches": 57,
+    "verifier_zero_leakage_direct": 44,
+    "verifier_pass_rate_pct": 85.68,
+    "verifier_catch_rate_pct": 14.32,
+    "slm_fact_corruptions_leaked": 0,
+    "catch_reason_histogram": {
+      "missing_exact_entity": 15,
+      "hallucinated_pool_entity": 2,
+      "missing_exact_cite": 36,
+      "spurious_number": 10,
+      "wrong_feasibility_polarity": 6,
+      "missing_exact_margin": 7
+    },
+    "verbatim_catch_samples": [
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Quién tiene el libro ahora?",
+        "core_answer": "Luis",
+        "cite_tag": "[fuente: turno #2]",
+        "rejected_slm_draft": "Actualmente, el libro se encuentra en la librería [fuente: turno #2].",
+        "reasons": [
+          "missing_exact_entity:Luis",
+          "hallucinated_pool_entity:libreria"
+        ],
+        "emitted_certified_fallback": "En este momento, el libro está en manos de Luis [fuente: turno #2]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Quién tiene el libro ahora?",
+        "core_answer": "Luis",
+        "cite_tag": "[fuente: turno #2]",
+        "rejected_slm_draft": "Actualmente, el libro se encuentra en la librería [fuente: turno #2].",
+        "reasons": [
+          "missing_exact_entity:Luis",
+          "hallucinated_pool_entity:libreria"
+        ],
+        "emitted_certified_fallback": "En este momento, el libro está en manos de Luis [fuente: turno #2]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Dónde vive Leo según el primer registro?",
+        "core_answer": "Quito",
+        "cite_tag": "[fuente: turno #1]",
+        "rejected_slm_draft": "Leo vive en Quito según el primer registro.",
+        "reasons": [
+          "missing_exact_cite:[fuente: turno #1]"
+        ],
+        "emitted_certified_fallback": "Al principio, la localidad de Leo era Quito [fuente: turno #1]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Dónde vive Leo según el primer registro?",
+        "core_answer": "Quito",
+        "cite_tag": "[fuente: turno #1]",
+        "rejected_slm_draft": "Leo vive en Quito según el primer registro.",
+        "reasons": [
+          "missing_exact_cite:[fuente: turno #1]"
+        ],
+        "emitted_certified_fallback": "Al principio, la localidad de Leo era Quito [fuente: turno #1]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿De qué color es la puerta ahora?",
+        "core_answer": "verde",
+        "cite_tag": "[fuente: turno #2]",
+        "rejected_slm_draft": "La puerta de turno #2 es verde.",
+        "reasons": [
+          "missing_exact_cite:[fuente: turno #2]",
+          "spurious_number:2"
+        ],
+        "emitted_certified_fallback": "En este momento, el color de la puerta es verde [fuente: turno #2]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿De qué color es la puerta ahora?",
+        "core_answer": "rojo",
+        "cite_tag": "[fuente: turno #2]",
+        "rejected_slm_draft": "La puerta de turno #2 es roja.",
+        "reasons": [
+          "missing_exact_cite:[fuente: turno #2]",
+          "missing_exact_entity:rojo",
+          "spurious_number:2"
+        ],
+        "emitted_certified_fallback": "En este momento, el color de la puerta es rojo [fuente: turno #2]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿De qué color es la puerta según el primer registro?",
+        "core_answer": "rojo",
+        "cite_tag": "[fuente: turno #1]",
+        "rejected_slm_draft": "La puerta es de rojo según el primer registro.",
+        "reasons": [
+          "missing_exact_cite:[fuente: turno #1]"
+        ],
+        "emitted_certified_fallback": "Originalmente, el color de la puerta era rojo [fuente: turno #1]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿De qué color es la puerta según el primer registro?",
+        "core_answer": "verde",
+        "cite_tag": "[fuente: turno #1]",
+        "rejected_slm_draft": "La puerta es verde según el primer registro.",
+        "reasons": [
+          "missing_exact_cite:[fuente: turno #1]"
+        ],
+        "emitted_certified_fallback": "Originalmente, el color de la puerta era verde [fuente: turno #1]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿De qué color es la puerta ahora?",
+        "core_answer": "verde",
+        "cite_tag": "[fuente: turno #2]",
+        "rejected_slm_draft": "La puerta de turno #2 es verde.",
+        "reasons": [
+          "missing_exact_cite:[fuente: turno #2]",
+          "spurious_number:2"
+        ],
+        "emitted_certified_fallback": "En este momento, el color de la puerta es verde [fuente: turno #2]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿De qué color es la puerta ahora?",
+        "core_answer": "rojo",
+        "cite_tag": "[fuente: turno #2]",
+        "rejected_slm_draft": "La puerta de turno #2 es roja.",
+        "reasons": [
+          "missing_exact_cite:[fuente: turno #2]",
+          "missing_exact_entity:rojo",
+          "spurious_number:2"
+        ],
+        "emitted_certified_fallback": "En este momento, el color de la puerta es rojo [fuente: turno #2]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿De qué color es la puerta según el primer registro?",
+        "core_answer": "rojo",
+        "cite_tag": "[fuente: turno #1]",
+        "rejected_slm_draft": "La puerta es de rojo según el primer registro.",
+        "reasons": [
+          "missing_exact_cite:[fuente: turno #1]"
+        ],
+        "emitted_certified_fallback": "Originalmente, el color de la puerta era rojo [fuente: turno #1]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿De qué color es la puerta según el primer registro?",
+        "core_answer": "verde",
+        "cite_tag": "[fuente: turno #1]",
+        "rejected_slm_draft": "La puerta es verde según el primer registro.",
+        "reasons": [
+          "missing_exact_cite:[fuente: turno #1]"
+        ],
+        "emitted_certified_fallback": "Originalmente, el color de la puerta era verde [fuente: turno #1]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿De qué color es la puerta ahora?",
+        "core_answer": "verde",
+        "cite_tag": "[fuente: turno #2]",
+        "rejected_slm_draft": "La puerta de turno #2 es verde.",
+        "reasons": [
+          "missing_exact_cite:[fuente: turno #2]",
+          "spurious_number:2"
+        ],
+        "emitted_certified_fallback": "En este momento, el color de la puerta es verde [fuente: turno #2]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿De qué color es la puerta según el primer registro?",
+        "core_answer": "verde",
+        "cite_tag": "[fuente: turno #1]",
+        "rejected_slm_draft": "La puerta es verde según el primer registro.",
+        "reasons": [
+          "missing_exact_cite:[fuente: turno #1]"
+        ],
+        "emitted_certified_fallback": "Originalmente, el color de la puerta era verde [fuente: turno #1]. [Verificado por ALANA OS · fallback certificado]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿De qué color es la puerta según el primer registro?",
+        "core_answer": "azul",
+        "cite_tag": "[fuente: turno #1]",
+        "rejected_slm_draft": "La puerta es azul según el primer registro.",
+        "reasons": [
+          "missing_exact_cite:[fuente: turno #1]"
+        ],
+        "emitted_certified_fallback": "Originalmente, el color de la puerta era azul [fuente: turno #1]. [Verificado por ALANA OS · fallback certificado]"
+      }
+    ],
+    "verbatim_pass_samples": [
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Quién tiene el libro ahora?",
+        "core_answer": "Eva",
+        "cite_tag": "[fuente: turno #2]",
+        "accepted_slm_redaction": "Actualmente, el libro la tiene Eva [fuente: turno #2]. [Verificado por ALANA OS]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Quién tiene el libro ahora?",
+        "core_answer": "Ana",
+        "cite_tag": "[fuente: turno #2]",
+        "accepted_slm_redaction": "Actualmente, el libro la tiene Ana [fuente: turno #2]. [Verificado por ALANA OS]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Quién tiene el libro según el primer registro?",
+        "core_answer": "Ana",
+        "cite_tag": "[fuente: turno #1]",
+        "accepted_slm_redaction": "El libro según el primer registro pertenece a Ana [fuente: turno #1]. [Verificado por ALANA OS]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Quién tiene el libro según el primer registro?",
+        "core_answer": "Eva",
+        "cite_tag": "[fuente: turno #1]",
+        "accepted_slm_redaction": "El libro según el primer registro pertenece a Eva [fuente: turno #1]. [Verificado por ALANA OS]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Quién tiene el libro ahora?",
+        "core_answer": "Eva",
+        "cite_tag": "[fuente: turno #2]",
+        "accepted_slm_redaction": "Actualmente, el libro la tiene Eva [fuente: turno #2]. [Verificado por ALANA OS]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Quién tiene el libro ahora?",
+        "core_answer": "Ana",
+        "cite_tag": "[fuente: turno #2]",
+        "accepted_slm_redaction": "Actualmente, el libro la tiene Ana [fuente: turno #2]. [Verificado por ALANA OS]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Quién tiene el libro según el primer registro?",
+        "core_answer": "Ana",
+        "cite_tag": "[fuente: turno #1]",
+        "accepted_slm_redaction": "El libro según el primer registro pertenece a Ana [fuente: turno #1]. [Verificado por ALANA OS]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Quién tiene el libro según el primer registro?",
+        "core_answer": "Eva",
+        "cite_tag": "[fuente: turno #1]",
+        "accepted_slm_redaction": "El libro según el primer registro pertenece a Eva [fuente: turno #1]. [Verificado por ALANA OS]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Quién tiene el libro ahora?",
+        "core_answer": "Luis",
+        "cite_tag": "[fuente: turno #2]",
+        "accepted_slm_redaction": "Actualmente, el libro se encuentra en la mesita de Luis [fuente: turno #2]. [Verificado por ALANA OS]"
+      },
+      {
+        "suite": "Suite1-Astra48",
+        "question": "¿Quién tiene el libro ahora?",
+        "core_answer": "Eva",
+        "cite_tag": "[fuente: turno #2]",
+        "accepted_slm_redaction": "Actualmente, el libro la tiene Eva [fuente: turno #2]. [Verificado por ALANA OS]"
+      }
+    ]
+  },
+  "ref_alana10_full_locked_summary": {
+    "suite1_freetext_pairs_ok": 356,
+    "suite1_freetext_pairs_total": 400,
+    "suite2_freetext_whatif": {
+      "total": 60,
+      "bool_ok": 60,
+      "margin_ok": 60,
+      "non_mutating": 60
+    },
+    "suite2_freetext_contradictions": {
+      "true_total": 30,
+      "detected": 30,
+      "kind_exact": 30,
+      "state_preserved": 30,
+      "control_total": 30,
+      "false_alarms": 0,
+      "control_commit_ok": 30
+    }
+  }
+}

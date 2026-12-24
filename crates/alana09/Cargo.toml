@@ -1,0 +1,12 @@
+[package]
+name = "alana09"
+version = "0.9.0"
+edition = "2021"
+description = "ALANA 0.9: General OOV Epistemic Frame Gate (0 FLOPs) + Pure-Integer Minimal Perfect Hashing (MPH-4B) + Stolcke Info-Gain Pruning + Sharded Cold Layer"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = false
+strip = true

@@ -1,0 +1,12 @@
+[package]
+name = "alana07"
+version = "0.7.0"
+edition = "2021"
+description = "ALANA 0.7: Bounded O(1) World-State Engine + Active Doubt Committee + Pure-Integer 0-FLOPs LOBO Spanish Extractor"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = false
+strip = true

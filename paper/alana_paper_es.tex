@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,margin=0.2cm}
+
+\definecolor{accent}{HTML}{0D5C5C}
+\newcommand{\alana}{\textsc{Alana}}
+\newcommand{\lobo}{\textsc{Lobo}}
+\emergencystretch=1.8em
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\textcolor{gray!75!black}{\alana{} (v0.1--v1.0): Circuitos a 0~FLOPs, Estado del Mundo y SO H\'ibrido}}
+\fancyhead[R]{\footnotesize\textcolor{gray!75!black}{L.\ E.\ Agreda Gonzalez}}
+\fancyfoot[C]{\footnotesize\thepage}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Portada estilo monograf\'ia cient\'ifica Zenodo ---
+\begin{center}
+  {\LARGE\bfseries ALANA: Circuitos Discretos a 0~FLOPs, S\'intesis\\[0.15em]
+  Componible de Estado del Mundo y Orquestaci\'on\\[0.15em]
+  Cognitiva H\'ibrida Verificada\par}
+  \vspace{0.35em}
+  {\large\itshape Modelado de Lenguaje Leave-One-Block-Out Exacto, Hash M\'inimo Perfecto de 4,56~Bytes,\\
+  93 Teoremas en Lean~4 y Razonamiento Multipaso $O(1)$ sin GPUs\par}
+  \vspace{0.7em}
+  {\large\bfseries Luis Eduardo Agreda Gonzalez\par}
+  \vspace{0.18em}
+  {\normalsize Investigador Independiente, Caracas, Venezuela\par}
+  \vspace{0.15em}
+  {\small\texttt{ORCID: \href{https://orcid.org/0009-0005-0761-9337}{0009-0005-0761-9337}} \;\;|\;\; \texttt{GitHub: \href{https://github.com/luisagreda-aidev/alana}{github.com/luisagreda-aidev/alana}}\par}
+  \vspace{0.15em}
+  {\small\texttt{DOI: \href{https://doi.org/10.5281/zenodo.25588514}{10.5281/zenodo.25588514}}\par}
+  \vspace{0.2em}
+  {\small 23 de diciembre de 2026\par}
+\end{center}
+\vspace{-0.3em}
+
+\begin{abstract}\footnotesize
+\noindent
+Los modelos neuronales de lenguaje actuales dependen de miles de millones de operaciones en punto flotante por token, atenci\'on cuadr\'atica sobre contextos crecientes, optimizaci\'on continua por gradientes y pesos opacos que alucinan ante informaci\'on ausente o revocada.
+Presentamos \textbf{\alana{} (\texttt{v0.1--v1.0})}, una arquitectura cognitiva unificada en Rust sin dependencias externas y WebAssembly que separa la \emph{indexaci\'on ling\"u\'istica verificable, el seguimiento de estado mutable del mundo, la s\'intesis aut\'onoma de reglas y la verificaci\'on epist\'emica}---ejecutados estrictamente a \textbf{0 operaciones de punto flotante (0~FLOPs)} y complejidad \textbf{$O(1)$ por turno}---de la redacci\'on neuronal opcional.
+A trav\'es de diez candados criptogr\'aficos previos a la evaluaci\'on (\texttt{139/139} archivos, \texttt{0} deriva) y \textbf{93 teoremas verificados por m\'aquina en Lean~4.36.0 aut\'onomo} (cero Mathlib, cero \texttt{sorryAx}, \texttt{30/30} controles negativos rechazados), establecemos seis hallazgos emp\'iricos verificados en una sola CPU de port\'atil (cero GPUs):
+\textbf{(1)~Generalizaci\'on \lobo{} exacta y modelado de lenguaje a 0~FLOPs:} Factorizar flujos UTF-8 crudos en 8 bits causales sobre 12 canales $O(1)$ revela una transici\'on de fase abrupta de \emph{Leave-One-Block-Out} (\lobo{}) ($B=1 \to B=2$ reduce la p\'erdida en $-1{,}63$~BPB); \alana{}~0.6 congelado a 0~FLOPs supera a Kneser-Ney Modificado orden 6 en \textbf{8/8} corpus multiling\"ues/c\'odigo/100~MB ($p=1{,}000$) y vence a un mezclador log\'istico \texttt{f64} adaptativo en l\'inea estilo PAQ en \textbf{7/8} corpus ($1{,}5563$~BPB en \textsc{text8} $100$~MB; $1{,}1583$~BPB en c\'odigo Python~3.12 in\'edito), junto a un muestreador ancestral entero puro de 0~FLOPs y una demo WebAssembly de $242{,}3$~KB.
+\textbf{(2)~Compresi\'on entera pura \texttt{MPH-4B} + Stolcke (\alana{}~0.9b):} El Hash M\'inimo Perfecto por cubetas con desplazamiento ($100\%$ de ocupaci\'on, $4{,}56$~B/entrada ocupada) acoplado a poda por ganancia de informaci\'on emparejada en \lobo{} comprime las tablas \textbf{$5{,}8\times$--$6{,}45\times$}---reduciendo el espa\~nol de $83{,}25$~MB a \textbf{$14{,}28$~MB} (m\'as peque\~no que un Transformer de $4{,}39$M par\'ametros) y \textsc{text8} de $853{,}25$~MB a \textbf{$146{,}63$~MB}---mientras \texttt{ShardedColdStore} mantiene la RAM caliente en $\approx 19$~MB con coincidencia bit a bit ($|\Delta\text{BPB}| = 0$).
+\textbf{(3)~Compuerta de Encuadre Epist\'emico OOV (\alana{}~0.9a):} Abrir un comit\'e epist\'emico de 3 v\'ias ante prefijos fuera de vocabulario reduce las alucinaciones en \textsc{Test-600} a \textbf{$0/1{,}200$ ($0{,}00\%$)} en modo 0-turnos y eleva la exactitud en 1 turno a \textbf{$598/600$ ($99{,}67\%$)} con solo $7$ preguntas aclaratorias, logrando \textbf{$200/200$ ($100\%$)} en una suite disjunta de estr\'es con 10 marcadores in\'editos donde \alana{}~0.8 cay\'o al $39{,}5\%$.
+\textbf{(4)~S\'intesis aut\'onoma de 6 micro-operaciones y simulaci\'on multipaso (\alana{}~0.10):} A partir \'unicamente de consecuencias Q\&A ($0$ etiquetas de operaci\'on), \alana{}~0.10 sintetiza \textbf{34/34} micro-programas verbales (incluyendo \emph{comprar} de 4 ops con conservaci\'on monetaria e \emph{intercambiar} at\'omico de 3 ops), superando a \alana{}~0.8 de operaciones fijas en \textbf{$+59{,}0$~pp} ($356/400 = 89{,}0\%$ en texto libre, $100\%$ en or\'aculo, $p=1{,}000$) y logrando \textbf{$200/200$ ($100\%$)} en planificaci\'on contrafactual de 2 pasos y detecci\'on de contradicciones a latencia plana $O(1)$ ($92$--$100\,\mu$s/turno hasta $4{,}096$ tokens).
+\textbf{(5)~Duelo directo frente a SLMs comerciales preentrenados:} Frente a \textsc{SmolLM2-135M} y \textsc{Qwen2.5-0.5B} locales ($T=0$), \alana{} domina el seguimiento temporal de estado ($48/48$ vs.\ $5/48$ y $25/48$ en \textsc{Astra-48}; $95{,}0$--$99{,}7\%$ vs.\ $5{,}8\%$ y $29{,}2\%$ en \textsc{Test-120}; $100\%$ vs.\ $0\%$ en abstenci\'on incontestable) con \'ordenes de magnitud menor latencia y energ\'ia.
+\textbf{(6)~Dos caminos conversacionales verificados:} El \textbf{Camino~A (\alana{}~0.11, $100\%$ 0-FLOPs)} entrega $60/60$ explicaciones enciclop\'edicas con compuerta de copia ($0{,}46$~ms), $20/20$ res\'umenes in\'editos ($0{,}17$~ms) y $29/30$ ($96{,}7\%$) abstenciones honestas en preguntas trampa donde \textsc{Qwen2.5-0.5B} fabric\'o falsedades absurdas en el $80\%$ ($173{,}372\times$ m\'as lento); el \textbf{Camino~B (\alana{}~1.0 SO Cognitivo H\'ibrido)} comprime historiales de $8{,}202$ palabras en paquetes certificados de $17$ palabras ($482{,}5\times$, $59{,}7\times$ m\'as r\'apido que \textsc{Qwen2.5} solo), alcanza $95{,}0\%$ en \textsc{Test-120} ($+65{,}8$~pp) y $95{,}0\%$ en tareas compuestas de \alana{}~0.10 ($+72{,}5$~pp), conserva chat creativo abierto etiquetado \texttt{UnverifiedCreative} e intercepta \textbf{$57/398$ ($14{,}3\%$)} borradores neuronales con alucinaciones o p\'erdida de cita mediante \texttt{verify\_or\_fallback} con \textbf{$0$ corrupciones filtradas}.
+\end{abstract}
+
+\section{Introducci\'on}
+\label{sec:intro}
+
+Los modelos de lenguaje neuronales modernos (LLMs y SLMs) alcanzan una fluidez notable en prosa abierta, pero su arquitectura impone cuatro costos estructurales a\'un no resueltos en entornos cr\'iticos, de bajo consumo o de horizonte largo:
+(i)~multiplicaciones matriciales densas en punto flotante ($10^6$--$10^{12}$ FLOPs/token) que exigen GPUs o alto gasto energ\'etico en CPU;
+(ii)~atenci\'on cuadr\'atica y cach\'e KV lineal que degradan exactitud y disparan la latencia en conversaciones largas \citep{hsieh2024ruler,wu2025longmemeval};
+(iii)~seguimiento fr\'agil de estados mutables del mundo ante actualizaciones temporales, negaciones, correcciones retroactivas y leyes aritm\'eticas de conservaci\'on \citep{kim2023entity}; y
+(iv)~fabricaci\'on compulsiva ante preguntas revocadas, sin respuesta o absurdas, sumada a pesos continuos opacos dif\'iciles de verificar formalmente.
+
+Las redes neuronales sin pesos (WNNs) como WiSARD \citep{aleksander1984wisard}, BTHOWeN \citep{bacellar2022bthowen} y ULEEN \citep{susskind2023uleen}, junto a las M\'aquinas de Tsetlin \citep{granmo2018tsetlin}, demostraron que circuitos discretos basados en tablas eliminan el punto flotante en clasificaci\'on de dimensi\'on fija.
+Sin embargo, extender circuitos discretos sin gradientes al \emph{modelado de lenguaje causal de vocabulario abierto, razonamiento de estado del mundo, inducci\'on aut\'onoma de programas y orquestaci\'on conversacional verificable} chocaba con dos barreras profundas: la memorizaci\'on catastr\'ofica de contextos largos ($3{,}3$--$10{,}3$~BPB sin sustracci\'on contrafactual por bloques) y la \emph{indistinguibilidad de estado por inversi\'on de orden} ($48/48$ pares intercambiados con distribuci\'on bit-id\'entica en \alana{}~0.6), demostrando que escalar estad\'isticas superficiales no basta para razonar sobre el mundo.
+
+En este art\'iculo presentamos el linaje completo \textbf{\alana{} (\texttt{v0.1--v1.0})} y su sistema en Rust sin dependencias y WebAssembly (Figura~\ref{fig:arch}), estructurado en siete crates aut\'onomos, diez candados criptogr\'aficos previos a la evaluaci\'on y 93 teoremas verificados en Lean~4.36.0. Nuestras cinco contribuciones centrales son:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2.5pt]
+  \item \textbf{Generalizaci\'on \lobo{} exacta, muestreo entero puro y Hash M\'inimo Perfecto de 4,56~bytes (\alana{}~0.1--0.6.1, 0.9b):} Caracterizamos la transici\'on de fase \lobo{} ($B=1 \to B=2$: $-1{,}63$~BPB), demostramos el \emph{Teorema de Invarianza Singleton-\lobo{}}, introducimos un muestreador ancestral entero puro de 0~FLOPs ($8$ consultas/byte) y evaluaci\'on selectiva estrictamente causal (\texttt{Sel@80\% pre}), y eliminamos el desperdicio de direccionamiento abierto mediante \texttt{MPH-4B} ($100\%$ ocupaci\'on, $4{,}56$~B/entrada) con poda de Stolcke emparejada en \lobo{}---reduciendo las tablas en espa\~nol $5{,}83\times$ a $14{,}28$~MB y \textsc{text8} $100$~MB $5{,}82\times$ a $146{,}63$~MB, con RAM caliente de $\approx 19$~MB bit a bit exacta en \texttt{ShardedColdStore}.
+  \item \textbf{Estado del mundo $O(1)$, Compuerta de Relevancia de Entidades y Compuerta de Encuadre OOV (\alana{}~0.7--0.9a):} Construimos un motor de estado dual (estado actual + procedencia hist\'orica) estrictamente $O(1)$ por turno con comit\'e de hip\'otesis y compuerta de entidades que filtra hasta $29{,}630$ distractores en $8{,}192$ tokens con latencia plana ($58$--$76\,\mu$s/turno). La Compuerta Epist\'emica OOV de \alana{}~0.9a detecta prefijos fuera de vocabulario (\emph{``Seg\'un rumores''}, \emph{``Aclaraci\'on retroactiva''}) sin fuga de test, llevando las alucinaciones a \textbf{$0{,}00\%$} en 0 turnos y alcanzando \textbf{$598/600$ ($99{,}67\%$)} en \textsc{Test-600} y \textbf{$200/200$ ($100\%$)} en estr\'es OOV en 1 turno.
+  \item \textbf{\'Algebra componible de 6 micro-operaciones, s\'intesis aut\'onoma y simulaci\'on de 2 pasos (\alana{}~0.10):} Con seis primitivas enteras (\texttt{Bind}, \texttt{Unbind}, \texttt{Link}, \texttt{Unlink}, \texttt{AddInt} con signo y \texttt{Guard}), \alana{}~0.10 sintetiza de forma aut\'onoma los $34/34$ micro-programas verbales desde Q\&A ($16{,}9\times$ aceleraci\'on, $0$ etiquetas), ganando $+59{,}0$~pp sobre \alana{}~0.8 ($p=1{,}000$) y logrando $200/200$ ($100\%$) en planificaci\'on contrafactual no mutante y detecci\'on de contradicciones ($0/30$ falsas alarmas).
+  \item \textbf{Duelos controlados frente a SLMs reales y dos caminos conversacionales (\alana{}~0.11 y \alana{}~1.0):} Comparamos en igualdad de datos contra 4 SLMs en PyTorch y 2 modelos comerciales preentrenados (\textsc{SmolLM2-135M} y \textsc{Qwen2.5-0.5B} v\'ia Ollama local, $T=0$), y resolvemos la conversaci\'on general mediante el \textbf{Camino~A (\alana{}~0.11, $100\%$ 0-FLOPs)} y el \textbf{Camino~B (\alana{}~1.0 SO Cognitivo H\'ibrido)} con compresi\'on $482{,}5\times$, compuerta obligatoria \texttt{verify\_or\_fallback} ($57/398$ borradores err\'oneos interceptados, $0$ fugas) y separaci\'on formal \texttt{FormallyGrounded} vs.\ \texttt{UnverifiedCreative}.
+  \item \textbf{93 teoremas verificados en Lean~4.36.0, 10 candados SHA-256 y demo WebAssembly en vivo:} Once archivos formales sin Mathlib ni \texttt{sorryAx}, 30 controles negativos rechazados por el n\'ucleo de Lean, 139 archivos sellados con $0$ deriva y un m\'odulo WebAssembly de $242{,}3$~KB ejecutable en navegador sin servidores.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig1_architecture_overview.pdf}
+  \caption{Arquitectura unificada de \alana{} (\texttt{v0.1--v1.0}): Capa~1 (n\'ucleo ling\"u\'istico \lobo{} a 0~FLOPs y compresi\'on \texttt{MPH-4B}), Capa~2 (motor de estado $O(1)$, Compuerta de Entidades, Compuerta Epist\'emica OOV y sintetizador/simulador de 6 micro-operaciones), Capa~3 con ambos caminos conversacionales (\alana{}~0.11 enciclop\'edico puro a 0~FLOPs vs.\ \alana{}~1.0 SO Cognitivo H\'ibrido con \texttt{verify\_or\_fallback}) y el pilar de verificaci\'on formal en Lean~4.36.0 (93 teoremas).}
+  \label{fig:arch}
+\end{figure}
+
+\section{Trabajo Relacionado}
+\label{sec:related}
+
+\alana{} integra de manera verificable seis l\'ineas de investigaci\'on hist\'oricamente separadas:
+(1)~\textbf{Redes sin pesos y puertas l\'ogicas:} WiSARD \citep{aleksander1984wisard}, BTHOWeN \citep{bacellar2022bthowen}, ULEEN \citep{susskind2023uleen}, M\'aquinas de Tsetlin \citep{granmo2018tsetlin} y DiffLogic \citep{petersen2022difflogic}; a diferencia de estas, \alana{} realiza entrenamiento e inferencia causal de lenguaje abierto, seguimiento de estado y s\'intesis de programas sin gradientes ni pesos continuos.
+(2)~\textbf{Mezcla de contextos a nivel de bit, poda y hash perfecto:} PAQ/ZPAQ \citep{mahoney2005adaptive}, Context-Tree Weighting \citep{willems1995ctw}, Kneser-Ney Modificado \citep{chen1999empirical}, poda entr\'opica de Stolcke \citep{stolcke1998entropy} y Hash-Displace-Compress \citep{belazzougui2009hash}.
+(3)~\textbf{Bosques, fuga de objetivo, cach\'es epis\'odicas y clasificaci\'on selectiva:} bosques aleatorios en lenguaje \citep{xu2004random}, estad\'isticas ordenadas y \'arboles sim\'etricos (\emph{oblivious}) de \textsc{CatBoost} \citep{prokhorenkova2018catboost}, \textsc{LightGBM} \citep{ke2017lightgbm}, cach\'es continuas neuronales \citep{grave2017continuous} y curvas riesgo--cobertura \citep{geifman2017selective}.
+(4)~\textbf{Seguimiento de entidades, inducci\'on de programas y memoria larga:} bAbI \citep{weston2016babi}, Recurrent Entity Networks \citep{henaff2017entnet}, Neural Process Networks \citep{bosselut2018npn}, inducci\'on desde denotaciones \citep{pasupat2016inferring}, evaluaci\'on de seguimiento de entidades \citep{kim2023entity}, RULER \citep{hsieh2024ruler} y LongMemEval \citep{wu2025longmemeval}.
+(5)~\textbf{Recuperaci\'on documental, SLMs modernos y verificaci\'on formal:} recuperaci\'on BM25 \citep{robertson2009bm25}, modelos compactos abiertos \textsc{SmolLM2} \citep{allal2025smollm2}, \textsc{Qwen2.5} \citep{yang2024qwen25} y GPT-2 \citep{radford2019gpt2}, junto al asistente de demostraci\'on Lean~4 \citep{moura2021lean4}.
+
+\section{Arquitectura y Fundamentos Matem\'aticos}
+\label{sec:arch}
+
+\subsection{Factorizaci\'on UTF-8 a Nivel de Bit y Muestreo Ancestral a 0~FLOPs (\alana{}~0.1--0.6.1)}
+Sin emplear tokenizadores BPE, \alana{} procesa flujos UTF-8 crudos $b_1,\dots,b_L \in \{0,\dots,255\}$ descomponiendo cada byte en ocho decisiones binarias causales $y_{t,0},\dots,y_{t,7}$ indexadas por el prefijo $s_{t,k} = 2^k + \lfloor b_t / 2^{8-k}\rfloor \in \{1,\dots,255\}$.
+Con probabilidades enteras $p_1(t,k) \in [1, U-1]$ ($U = 10^6$), el peso entero de cada byte es:
+\begin{equation}
+  W_t(b) = \prod_{k=0}^{7} \begin{cases} p_1(t,k) & \text{si el bit } k \text{ de } b = 1,\\ U - p_1(t,k) & \text{en caso contrario.} \end{cases}
+  \label{eq:byte_norm}
+\end{equation}
+El Teorema~\texttt{alana05ByteNorm} (\S\ref{sec:lean}) demuestra que $W_t(b) > 0$ y $\sum_{b=0}^{255} W_t(b) = U^8$ id\'enticamente, asegurando normalizaci\'on exacta sin punto flotante.
+En cada bit se consultan 12 canales causales en $O(1)$ (\texttt{ord0}--\texttt{ord6}, \texttt{skip1}, \texttt{word\_cur}, \texttt{word\_prev\_cur} y dos cach\'es epis\'odicas FIFO acotadas \texttt{ep\_ord3}/\texttt{ep\_ord5} de $4{,}096$ entradas reiniciadas por documento) codificados en 104 enteros mediante \emph{log-odds} entero puro ($\mathrm{logit}_{\mathbb{Z}}$ con \texttt{leading\_zeros()}).
+
+Al dividir el entrenamiento en $B$ bloques $G_1,\dots,G_B$, cada clave resta exactamente las cuentas locales del bloque actual:
+\begin{equation}
+  c_y^{(-g)} = C_y - c_y^{(g)}, \qquad
+  b_y^{(-g)} = B_y - \mathbf{1}[c_y^{(g)} > 0], \quad y \in \{0,1\}.
+  \label{eq:lobo}
+\end{equation}
+Ocho bosques embolsados (cl\'asicos de profundidad 12 o sim\'etricos sin saltos condicionales de profundidad 9) promedian hojas enteras con una sola divisi\'on entera (\textbf{0~FLOPs}).
+Para generaci\'on de extremo a extremo a \textbf{0+0~FLOPs}, \texttt{sample\_byte\_ancestral\_int} consulta solo $8$ nodos de prefijo por byte mediante muestreo entero por rechazo (Teorema~\texttt{ancestralIntPathProbExact}, $5{,}4\times$ m\'as r\'apido en WebAssembly que el muestreo opcional con temperatura/\texttt{top\_p} en \texttt{f64}, cuya telemetr\'ia se separa expl\'icitamente).
+La calibraci\'on selectiva estrictamente causal (\texttt{Sel@80\% pre}) calcula el margen mediante un recorrido voraz de 8 pasos \emph{antes} de observar el byte objetivo $b$ (Teorema~\texttt{preMarginTargetInvariant}).
+
+\subsection{Compresi\'on Entera Pura \texttt{MPH-4B} y Poda Stolcke Emparejada (\alana{}~0.9b)}
+Para reducir las tablas abiertas de 8 bytes ($13{,}8$--$19{,}1$~B/entrada ocupada en v0.6.1), \alana{}~0.9b introduce:
+(1)~\textbf{\texttt{MphBitTable}}, un Hash M\'inimo Perfecto por cubetas con desplazamiento en Rust puro (\textbf{$100{,}0\%$ de ocupaci\'on}, $<0{,}005\%$ desbordamiento) que empaqueta etiqueta de 16 bits, cuentas $(c_0, c_1)$ en 6 bits mediante tabla logar\'itmica entera exacta en $0..31$ (\texttt{LogLut6}) y diversidad de bloques en 32 bits exactos (\textbf{$4{,}56$--$4{,}57$~B/entrada ocupada});
+(2)~\textbf{poda de Stolcke emparejada en \lobo{} (\texttt{IG-Matched LOBO})}, eliminando entradas redundantes de \'ordenes altos durante la propia extracci\'on de entrenamiento (reduciendo en $86\%$ la p\'erdida respecto a podar \emph{post-hoc}); y
+(3)~\textbf{\texttt{ShardedColdStore}}, que mantiene en RAM solo \texttt{ord0}--\texttt{ord3}, bosques y una cach\'e LRU acotada ($\approx 19$~MB totales) paginando fragmentos fr\'ios en disco con \textbf{$|\Delta\text{BPB}| = 0{,}00000000$}.
+
+\subsection{Estado del Mundo $O(1)$, Compuerta de Entidades y Encuadre OOV (\alana{}~0.7--0.9a)}
+Para superar la indistinguibilidad de orden ($48/48$ en \alana{}~0.6), \alana{}~0.7--0.8 incorpora una memoria dual $O(1)$ por turno (estado vigente + historial con procedencia \texttt{[fuente: turno \#k]}), un Comit\'e de Hip\'otesis acotado (\texttt{MAX\_HYPOTHESES=8}) que responde solo por consenso un\'anime o pregunta ante ambig\"uedad, \textbf{Compuerta de Relevancia de Entidades} (filtrando hasta $29{,}630$ distractores sin desbordar el comit\'e en $8{,}192$ tokens) y \textbf{Compuerta de Copia/Cita} acoplada al generador ling\"u\'istico.
+\alana{}~0.9a a\~nade una \textbf{Compuerta Epist\'emica de Marcos OOV} inducida estrictamente de entrenamiento ($11$ encabezados, cero cadenas de test): todo prefijo sint\'actico in\'edito (\emph{``Seg\'un rumores''}, \emph{``Aclaraci\'on retroactiva''}, \emph{``Trascendi\'o que''}) abre un comit\'e de 3 v\'ias (\texttt{Confirmado | Rumor/Modal | Correcci\'on retroactiva}), forzando abstenci\'on honesta en 0 turnos ($0\%$ alucinaciones) y memorizando la regla tras una sola pregunta aclaratoria.
+
+\subsection{\'Algebra de 6 Micro-Operaciones, S\'intesis Aut\'onoma y Simulaci\'on (\alana{}~0.10)}
+\alana{}~0.10 sustituye el cat\'alogo cerrado de verbos por seis primitivas enteras componibles en $O(1)$:
+\begin{equation*}
+  \small
+  \mathcal{O}_6 = \big\{\,\texttt{Bind}(e,a,v),\; \texttt{Unbind}(e,a),\; \texttt{Link}(e_1,e_2),\; \texttt{Unlink}(e_1,e_2),\; \texttt{AddInt}(e,a,\pm \Delta),\; \texttt{Guard}(\phi)\,\big\}.
+\end{equation*}
+Ejecutadas at\'omicamente sobre instant\'aneas previas (resolviendo intercambios sin sobrescritura), permiten sintetizar de forma completamente aut\'onoma los $34/34$ micro-programas verbales desde consecuencias Q\&A ($16{,}91\times$ m\'as r\'apido por evaluaci\'on indexada, $0$ etiquetas), descubrir \emph{comprar} (4 ops con conservaci\'on monetaria), \emph{intercambiar} (3 ops), \emph{prestar/devolver} y aritm\'etica con signo \texttt{i64}, ejecutar simulaciones contrafactuales no mutantes de profundidad $D \le 4$ y bloquear contradicciones preservando el estado previo.
+
+\subsection{Caminos Conversacionales Duales: Camino~A (\alana{}~0.11) y Camino~B (\alana{}~1.0 SO H\'ibrido)}
+\begin{itemize}[leftmargin=1.5em,itemsep=2.5pt]
+  \item \textbf{Camino~A --- \alana{}~0.11 ($100\%$ 0-FLOPs):} Indexa $212$ documentos reales en espa\~nol en un fragmento binario de $1{,}27$~MB ($1{,}84$~MB RAM, $9{,}8$~ms de carga) con l\'imites duros $O(1)$ (\texttt{MAX\_QUERY\_TERMS=12}, \texttt{MAX\_POSTINGS=64}, \texttt{MAX\_CLAUSES=4}), compuerta de cobertura ponderada por IDF en enteros (abstenci\'on honesta ante trampas), rechazo expl\'icito de ficci\'on creativa (\texttt{DeclineCreative}) y realizador multi-oraci\'on de copia verificada ($0$ fabricaciones).
+  \item \textbf{Camino~B --- \alana{}~1.0 SO Cognitivo H\'ibrido:} Enrutador determinista de 0~FLOPs conectado a los puentes nativos en Rust de \alana{}~0.8 y 0.10 y a \textsc{Qwen2.5-0.5B} local. Las abstenciones, revocaciones y contradicciones salen por \texttt{ZERO\_LEAKAGE\_DIRECT} ($0$~ms neuronales); los hechos confirmados comprimen historiales largos en paquetes certificados de $\approx 17$--$26$ palabras redactados por el SLM bajo la compuerta obligatoria \texttt{verify\_or\_fallback} (bloqueo y respaldo certificado ante cualquier corrupci\'on o cita omitida); el chat creativo abierto se etiqueta de forma disjunta como \texttt{UnverifiedCreative}.
+\end{itemize}
+
+\section{Verificaci\'on Formal en Lean~4 Aut\'onomo}
+\label{sec:lean}
+
+A lo largo del linaje completo (\texttt{v0.1--v1.0}) verificamos \textbf{93 teoremas} en \textbf{Lean~4.36.0 aut\'onomo} con \textbf{cero bibliotecas externas (0 Mathlib)} y \textbf{cero \texttt{sorryAx}}, acompa\~nados de \textbf{30 controles negativos} (pruebas deliberadamente corruptas rechazadas por el n\'ucleo de Lean). La Tabla~\ref{tab:lean} resume el conjunto completo, complementado por un or\'aculo independiente Python/Rust de $5{,}166{,}000$ consultas en \alana{}~0.4 con $0$ discrepancias.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llc>{\raggedright\arraybackslash}p{10.6cm}@{}}
+\toprule
+\textbf{Archivo} & \textbf{Ver.} & \textbf{Teor.} & \textbf{Invariantes Certificados por M\'aquina (0 Mathlib $\cdot$ 0 \texttt{sorryAx})} \\
+\midrule
+\texttt{Alana.lean}   & 0.1 & 1  & Retirada contrafactual exacta \\
+\texttt{Alana02.lean} & 0.2 & 16 & \lobo{} categ\'orico exacto, monoton\'ia de margen \\
+\texttt{Alana03.lean} & 0.3 & 13 & Correcci\'on de neurog\'enesis y poda \\
+\texttt{Alana04.lean} & 0.4--5 & 11 & \texttt{bitCellLoboExact}, \texttt{episodicBoundedCap}, \texttt{causalPrefixNonLeakage}, \texttt{linearDocumentWork}, \texttt{alana05ByteNorm} ($\sum W_t = U^8$) \\
+\texttt{Alana06.lean} & 0.6--6.1 & 11 & \texttt{packUnpackExact}, \texttt{pack32FitsU32}, \texttt{halvePreservesPos}, \texttt{scaleCountsPreservesPos0/1}, \texttt{singletonLoboZero}, \texttt{singleBlockLoboZero}, \texttt{twoBitSketchZeroFalseNegatives}, \texttt{ancestralIntPathProbExact}, \texttt{preMarginTargetInvariant} \\
+\texttt{Alana07.lean} & 0.7 & 9 & \texttt{stateDistinguishesOrderSwapNow/First}, \texttt{strictO1TurnWork}, \texttt{carryFollowPropagates}, \texttt{dropFreezeDetaches}, \texttt{negationPreservesHistory}, \texttt{committeeConditionalSoundness}, \texttt{committeeReviseSoundness}, \texttt{incompleteSearchGuard} \\
+\texttt{Alana08.lean} & 0.8 & 7 & \texttt{entityGatePreservesTracked}, \texttt{copyGateExactEmission}, \texttt{revokedNeverAsserted}, \texttt{anyNonValidBlocksCopyCite}, \texttt{incompleteBlocksAssertion}, \texttt{segmentChannelCausalNonLeakage}, \texttt{coupledPipelineLinearWork} \\
+\texttt{Alana09.lean} & 0.9 & 7 & \texttt{epistemicFrameGateBlocksOov}, \texttt{epistemicFrame1TurnCollapse}, \texttt{mphBijectionFullOccupancy}, \texttt{pack4ByteExact}, \texttt{infoGainPruneBoundedShift}, \texttt{frameGateBoundedO1Work} \\
+\texttt{Alana10.lean} & 0.10 & 8 & \texttt{purchaseConservesTotalMoney}, \texttt{guardedPurchaseNonNegative}, \texttt{atomicSwapInvolution}, \texttt{simulatorNonMutating}, \texttt{contradictionGuardPreservesState}, \texttt{programCommitteeSoundness}, \texttt{microOpEngineLinearWork} \\
+\texttt{Alana11.lean} & 0.11 & 6 & \texttt{lowEvidenceForcesAbstain}, \texttt{copyRealizerZeroFabrication}, \texttt{controllerZeroFabrication}, \texttt{planLengthBounded}, \texttt{creativeOutsideKbDeclined}, \texttt{encyclopedicRetrievalBoundedO1} \\
+\texttt{Alana10OS.lean} & 1.0 & 4 & \texttt{verifierBlocksHallucinatedDraft}, \texttt{verifierEnforcesAbstention}, \texttt{hybridContextCompressionLinear}, \texttt{epistemicModeDisjoint} \\
+\midrule
+\textbf{Total} & \textbf{0.1--1.0} & \textbf{93} & \textbf{11 suites aut\'onomas en Lean 4.36.0 $\cdot$ 30/30 controles negativos rechazados} \\
+\bottomrule
+\end{tabular}
+\caption{Registro completo de verificaci\'on formal en Lean~4.36.0 a trav\'es del linaje \alana{} (\texttt{v0.1--v1.0}).}
+\label{tab:lean}
+\end{table}
+
+\section{Dise\~no Experimental y Sellado Criptogr\'afico Previo}
+\label{sec:setup}
+
+Cada fase experimental (\texttt{v0.4--v1.0}) fue sellada criptogr\'aficamente antes de abrir cualquier partici\'on de prueba en \textbf{diez manifiestos SHA-256 independientes} (\texttt{LOCK.json} hasta \texttt{LOCK\_V10\_OS.json}). La auditor\'ia automatizada de extremo a extremo confirma \textbf{$139/139$ archivos con $0$ deriva}, 20 pruebas unitarias en Python, los 7 crates Rust en modo \texttt{--release}, el m\'odulo WebAssembly v0.6.1 en Node.js y el autodiagn\'ostico en vivo del SO H\'ibrido.
+Todas las ejecuciones corrieron en un port\'atil est\'andar con CPU Intel Core i5-1334U (10 n\'ucleos, 15~W TDP base, 16~GB RAM, Windows~11, \textbf{sin GPU}), reportando intervalos de confianza al 95\% mediante \emph{bootstrap} pareado agrupado por documento/historia ($2{,}000$ r\'eplicas) y estimaciones energ\'eticas calibradas por TDP ($3{,}5$~W por n\'ucleo activo en Rust/PyTorch y $15{,}0$~W de paquete completo para inferencia multi-n\'ucleo de \texttt{llama.cpp}/Ollama).
+
+\section{Resultados Emp\'iricos}
+\label{sec:results}
+
+\subsection{Modelado Multiling\"ue sin Tokenizador, Frontera Pareto y Transici\'on \lobo{}}
+La Tabla~\ref{tab:main_bpb} y la Figura~\ref{fig:multilingual} muestran los resultados bloqueados en los 8 corpus (\textsc{WikiText-2} \citep{merity2017wikitext}, \textsc{text8} $100$~MB, Python~3.12, Universal Dependencies v2.15 \citep{nivre2020ud} alem\'an, ruso cir\'ilico, japon\'es CJK, espa\~nol AnCora y espa\~nol oral COSER \citep{fernandez2005coser}).
+\alana{}~0.6 congelado a 0~FLOPs vence a Kneser-Ney-6 en \textbf{8/8 corpus} ($p=1{,}000$) y al mezclador log\'istico adaptativo en l\'inea estilo PAQ (\texttt{f64}, mismos 12 canales) en \textbf{7/8 corpus} ($p=1{,}000$), logrando \textbf{$1{,}5563$~BPB} en \textsc{text8} $100$~MB y \textbf{$1{,}1583$~BPB} en c\'odigo Python in\'edito (donde la cach\'e epis\'odica por archivo ahorra $+0{,}3038$~BPB). En ruso cir\'ilico, \textsc{PAQ-Online} supera ligeramente a \alana{} ($-0{,}0237$~BPB) por la linealidad de los bytes gu\'ia UTF-8 \texttt{0xD0}/\texttt{0xD1}.
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+\textbf{Corpus} & \textbf{Entr. / Test} & \textbf{\alana{} 0.6} & \textbf{Sel@80\% pre} & \textbf{$\Delta_{\text{retro}}$} & \textbf{0.6 Obliv.} & \textbf{Sin Ep.} & \textbf{Sin \lobo{}} & \textbf{PAQ-On} & \textbf{Mix-Off} & \textbf{KN-6} & \textbf{$\Delta$ vs PAQ-On} \\
+ & (MB / KB) & (\textbf{0 FLOPs}) & (Top-1@80\%)$^\ddagger$ & (pre$-$retro) & (\textbf{0 FLOPs}) & (abl.) & (abl.) & (\texttt{f64}) & (\texttt{f64}) & (est.) & [IC 95\% boot] \\
+\midrule
+\textsc{WikiText-2} (EN) & 10.8M / 1256K & \textbf{1.5415} & 0.8885 (81.0\%) & $+0.054$ & 1.5943 & 1.5988 & 4.6604 & 1.5775 & 1.5911 & 1.6832 & $+0.0359$ {\scriptsize[$.034,.038$]} \\
+\textsc{text8} 100M (EN) & 90.0M / 5000K & \textbf{1.5563} & 1.0365 (78.1\%) & $+0.108$ & ---    & 1.6133 & 4.5620 & 1.5702 & 1.5808 & 1.7764 & $+0.0139$ {\scriptsize[$.012,.016$]} \\
+\textsc{Python} Stdlib   & 9.60M / 966K  & \textbf{1.1583} & 0.6223 (90.3\%) & $+0.142$ & 1.3178 & 1.4613 & 4.7145 & 1.2128 & 1.2761 & 1.5418 & $+0.0546$ {\scriptsize[$.045,.063$]} \\
+\textsc{Alem\'an} GSD    & 1.61M / 99K   & \textbf{2.0165} & 1.4431 (69.5\%) & $+0.070$ & 2.0612 & 2.0176 & 6.9381 & 2.0868 & 2.0891 & 2.1298 & $+0.0702$ {\scriptsize[$.066,.074$]} \\
+\textsc{Ruso} Cir.       & 4.61M / 1639K & 1.2529          & 0.8490 (80.3\%) & $+0.063$ & 1.3194 & 1.2681 & 6.7402 & \textbf{1.2268} & 1.2461 & 1.6675 & $-0.0237$ {\scriptsize[$-.028,-.014$]} \\
+\textsc{Japon\'es} CJK   & 0.81M / 68K   & \textbf{2.0166} & 1.5257 (68.9\%) & $+0.143$ & 2.0827 & 2.0203 & 10.2969 & 2.0333 & 2.0348 & 2.0481 & $+0.0167$ {\scriptsize[$.011,.022$]} \\
+\textsc{Espa\~nol} AnCora & 2.02M / 286K & \textbf{1.9005} & 1.3559 (70.3\%) & $+0.062$ & 1.9589 & 1.9058 & 6.7349 & 1.9392 & 1.9479 & 2.0208 & $+0.0386$ {\scriptsize[$.035,.042$]} \\
+\textsc{Espa\~nol} COSER  & 2.02M / 34K  & \textbf{2.4294} & 1.9617 (59.6\%) & $+0.039$ & 2.4944 & 2.4399 & 7.3025 & 2.4785 & 2.5318 & 2.5766 & $+0.0491$ {\scriptsize[$.040,.058$]} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Bits por Byte (BPB, $\downarrow$ mejor; 100\% causal) bloqueados en 8 corpus, junto a la evaluaci\'on selectiva estrictamente causal previa a la observaci\'on (\texttt{Sel@80\% pre}, \texttt{Top-1@80\%} sobre 256 bytes y delta retrospectivo $\Delta_{\text{retro}}$). $^\ddagger$Medido mediante recorrido voraz de 8 pasos a 0~FLOPs antes de ver el byte $b$. Todas las victorias ($7/8$ vs.\ \textsc{PAQ-Online} y $8/8$ vs.\ KN-6) tienen $p=1{,}0000$.}
+\label{tab:main_bpb}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig2_multilingual_bpb.pdf}
+  \caption{Modelado de lenguaje a nivel de byte sin tokenizador en 8 corpus (arriba) y ahorro exacto de BPB respecto al mezclador en l\'inea estilo PAQ y a la ablaci\'on sin cach\'e epis\'odica (abajo, con IC 95\% por \emph{bootstrap}).}
+  \label{fig:multilingual}
+\end{figure}
+
+La Tabla~\ref{tab:pareto} y la Figura~\ref{fig:pareto} detallan la frontera Pareto frente a \textsc{LightGBM} y \textsc{ByteGPT}: \textsc{LightGBM} con recorte de paridad aventaja a \alana{}~0.6 en $0{,}02$--$0{,}045$~BPB en \textsc{WikiText-2}/Python, pero \alana{} opera a \textbf{0~FLOPs}, corre $1{,}7$--$8{,}4\times$ m\'as r\'apido y resiste de forma natural la cuantizaci\'on de 12 bits (que colaps\'o a \textsc{LightGBM} sin recorte en $+0{,}38$~BPB). Bajo id\'entico tiempo de entrenamiento en CPU ($\approx 12$~min), \textsc{ByteGPT} ($1{,}85$M \texttt{fp32}) queda $0{,}72$--$1{,}02$~BPB por detr\'as y es $220\times$--$400\times$ m\'as lento en decodificaci\'on autorregresiva.
+La Figura~\ref{fig:lobo_mph}A confirma la transici\'on de fase abrupta de \lobo{} ($B=1: 3{,}31 \to B=2: 1{,}68 \to B=28: 1{,}65$~BPB).
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Corpus} & \textbf{Modelo} & \textbf{BPB ($\downarrow$)} & \textbf{Sel@80\% pre} & \textbf{FLOPs/B n\'ucleo} & \textbf{1-N\'ucleo $\mu$s/B} & \textbf{Modelo MB} & \textbf{Entr. (s)} \\
+\midrule
+\multirow{6}{*}{\textsc{WikiText-2}}
+  & \alana{} 0.6 Cl\'asico     & 1.5415 & 0.8885 & \textbf{0} & 28.1 & 254.3 & 210.9 \\
+  & \alana{} 0.6 Oblivious     & 1.5943 & ---    & \textbf{0} & \textbf{7.1} & 254.3 & 211.7 \\
+  & Modified KN-6              & 1.6832 & ---    & $\approx 48$ & 1.0 & --- & 8.9 \\
+  & PAQ-Online Mixer (\texttt{f64}) & 1.5775 & 0.9542 & $\approx 1{,}200$ & 27.4 & 254.3 & 48.7 \\
+  & \textsc{LightGBM} 120$\times$63 (paridad$^\dagger$) & \textbf{1.5218} & --- & $\approx 2{,}000$ & 46.8 & 260.6 & 33.2 \\
+  & \textsc{ByteGPT} 1.85M (\texttt{fp32}, 1200 p.) & 2.4245 & 1.8565 & 4,094,208 & 10,476$^*$ & \textbf{7.1} & 751.4 \\
+\midrule
+\multirow{6}{*}{\textsc{Python Code}}
+  & \alana{} 0.6 Cl\'asico     & 1.1583 & 0.6223 & \textbf{0} & 25.7 & 280.3 & 118.8 \\
+  & \alana{} 0.6 Oblivious     & 1.3178 & ---    & \textbf{0} & \textbf{5.7} & 280.3 & 162.2 \\
+  & Modified KN-6              & 1.5418 & ---    & $\approx 48$ & 0.3 & --- & 2.5 \\
+  & PAQ-Online Mixer (\texttt{f64}) & 1.2128 & 0.6832 & $\approx 1{,}200$ & 8.2 & 280.3 & 26.9 \\
+  & \textsc{LightGBM} 120$\times$63 (completo) & \textbf{1.1129} & 0.4229$^\star$ & $\approx 2{,}000$ & 47.9 & 286.6 & 26.9 \\
+  & \textsc{ByteGPT} 1.85M (\texttt{fp32}, 1200 p.) & 2.1051 & 1.5329 & 4,094,208 & 10,776$^*$ & \textbf{7.1} & 747.1 \\
+\midrule
+\multirow{3}{*}{\textsc{text8} 100M}
+  & \alana{} 0.6 Cl\'asico     & \textbf{1.5563} & 1.0365 & \textbf{0} & 25.4 & 853.3 & 742.1 \\
+  & PAQ-Online Mixer (\texttt{f64}) & 1.5702 & 0.9718$^\star$ & $\approx 1{,}200$ & 9.4 & 853.3 & 434.7 \\
+  & \textsc{ByteGPT} 1.85M (\texttt{fp32}, 1200 p.) & 2.5789 & 2.2176 & 4,094,208 & 8,752$^*$ & \textbf{7.1} & 757.0 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Frontera Pareto multi-objetivo comparando exactitud, FLOPs/byte del n\'ucleo, latencia monon\'ucleo, huella de memoria y tiempo de entrenamiento en CPU. $^\dagger$\textsc{LightGBM} sin recorte colaps\'o a $1{,}9172$~BPB en \textsc{WikiText-2}; el recorte de paridad recupera $1{,}5218$~BPB. $^*$Latencia autorregresiva monon\'ucleo de \textsc{ByteGPT}.}
+\label{tab:pareto}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig3_pareto_frontier.pdf}
+  \caption{Frontera Pareto multi-objetivo en cuatro benchmarks: BPB frente a FLOPs/byte del n\'ucleo (Panel~A) y frente a latencia CPU monon\'ucleo en $\mu$s/byte (Panel~B).}
+  \label{fig:pareto}
+\end{figure}
+
+\subsection{Compresi\'on Entera Pura \texttt{MPH-4B} + Poda Stolcke (\alana{}~0.9b)}
+La Tabla~\ref{tab:mph} y la Figura~\ref{fig:lobo_mph}B muestran que \texttt{MPH-4B} ($100\%$ ocupaci\'on, $4{,}57$~B/entrada) reduce el tama\~no de tablas $3{,}03\times$--$4{,}18\times$ con p\'erdida casi nula ($\le +0{,}0021$~BPB, mejorando en $-0{,}00087$~BPB en \textsc{COSER}), y con poda \texttt{IG-Matched LOBO} logra reducciones de \textbf{$5{,}82\times$--$6{,}45\times$}: \textbf{$14{,}28$~MB} en espa\~nol (menor que \textsc{SubwordGPT} de $16{,}8$~MiB), \textbf{$39{,}43$~MB} en \textsc{WikiText-2} y \textbf{$146{,}63$~MB} en \textsc{text8} $100$~MB. Con \texttt{ShardedColdStore}, la RAM caliente baja a $19{,}07$~MB (espa\~nol) y $18{,}85$~MB (\textsc{WikiText-2}) con paridad exacta bit a bit ($|\Delta\text{BPB}| = 0$).
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Corpus (Bloqueado v0.9b)} & \textbf{Variante (0 FLOPs)} & \textbf{Claves ocup.} & \textbf{Tabla MB} & \textbf{B/Entr. (Oc.)} & \textbf{Compr.} & \textbf{BPB Test} & \textbf{Sel@80\% pre} & \textbf{$\Delta$ BPB vs 8B} \\
+\midrule
+\multirow{3}{*}{\textsc{Espa\~nol AnCora}}
+  & v0.6.1 Abierta 8B & 6,315,496 & 83.25 & 13.82 (57.7\%) & 1.00$\times$ & 1.90050 & 1.35594 & ref. \\
+  & \alana{} 0.9 \texttt{MPH-4B} & 6,315,496 & 27.50 & 4.57 (100\%) & 3.03$\times$ & 1.90256 & 1.35660 & $+0.00206$ \\
+  & \alana{} 0.9 \texttt{MPH-4B+IG} & 3,283,756 & \textbf{14.28} & \textbf{4.56 (100\%)} & \textbf{5.83$\times$} & 1.91829 & 1.36721 & $+0.01778$ \\
+\midrule
+\multirow{3}{*}{\textsc{Espa\~nol COSER}}
+  & v0.6.1 Abierta 8B & 6,315,496 & 83.25 & 13.82 (57.7\%) & 1.00$\times$ & 2.42938 & 1.96172 & ref. \\
+  & \alana{} 0.9 \texttt{MPH-4B} & 6,315,496 & 27.50 & 4.57 (100\%) & 3.03$\times$ & \textbf{2.42851} & \textbf{1.95847} & \textbf{$-0.00087$} \\
+  & \alana{} 0.9 \texttt{MPH-4B+IG} & 3,283,756 & \textbf{14.28} & \textbf{4.56 (100\%)} & \textbf{5.83$\times$} & 2.44570 & 1.97846 & $+0.01632$ \\
+\midrule
+\multirow{3}{*}{\textsc{WikiText-2} (EN)}
+  & v0.6.1 Abierta 8B & 16,836,669 & 254.25 & 15.83 (50.5\%) & 1.00$\times$ & 1.54151 & 0.88100 & ref. \\
+  & \alana{} 0.9 \texttt{MPH-4B} & 16,836,669 & 73.37 & 4.57 (100\%) & 3.47$\times$ & 1.54177 & 0.88116 & $+0.00026$ \\
+  & \alana{} 0.9 \texttt{MPH-4B+IG} & 9,051,885 & \textbf{39.43} & \textbf{4.57 (100\%)} & \textbf{6.45$\times$} & 1.56325 & 0.90322 & $+0.02173$ \\
+\midrule
+\multirow{3}{*}{\textsc{text8} 100M (EN)}
+  & v0.6.1 Abierta 8B & 46,841,455 & 853.25 & 19.10 (41.9\%) & 1.00$\times$ & 1.55684 & 1.03648 & ref. \\
+  & \alana{} 0.9 \texttt{MPH-4B} & 46,841,455 & 204.20 & 4.57 (100\%) & 4.18$\times$ & 1.55888 & 1.03985 & $+0.00205$ \\
+  & \alana{} 0.9 \texttt{MPH-4B+IG} & 33,638,657 & \textbf{146.63} & \textbf{4.57 (100\%)} & \textbf{5.82$\times$} & 1.57764 & 1.05779 & $+0.02080$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Compresi\'on entera pura bloqueada de \alana{}~0.9b (\texttt{LOCK\_V09.json}, 0~FLOPs). \texttt{ShardedColdStore} reduce la RAM caliente a $19{,}07$~MB (espa\~nol) y $18{,}85$~MB (\textsc{WikiText-2}) con $|\Delta\text{BPB}| = 0{,}00000000$.}
+\label{tab:mph}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig4_lobo_and_compression.pdf}
+  \caption{Panel~A: Transici\'on de fase abrupta \lobo{} ($B=1 \to B=28$) en \textsc{WikiText-2}. Panel~B: Compresi\'on \texttt{MPH-4B} + Stolcke \texttt{IG-Matched LOBO} de \alana{}~0.9b en tres escalas ($5{,}8\times$--$6{,}45\times$ menos memoria; el modelo en espa\~nol de $14{,}28$~MB cae por debajo de \textsc{SubwordGPT-4.39M}).}
+  \label{fig:lobo_mph}
+\end{figure}
+
+\subsection{Calibraci\'on Selectiva, Estado del Mundo y Compuerta OOV (\alana{}~0.4, 0.7--0.9a)}
+En los seis corpus gramaticales de \alana{}~0.4 ($n=25{,}847$, Figura~\ref{fig:selective_fg}A), los circuitos \lobo{} reducen el error selectivo en \textbf{$-42{,}6\%$} frente al Perceptr\'on ($1{,}39\%$ vs.\ $2{,}42\%$ al $86{,}3\%$ de cobertura) con aceleraci\'on nativa en Rust de $97\times$--$162\times$ ($4{,}3$--$7{,}2\,\mu$s/consulta).
+La Tabla~\ref{tab:v08_slm} y la Figura~\ref{fig:selective_fg}B resumen la competici\'on en seguimiento de estado frente a cuatro SLMs en PyTorch entrenados sobre exactamente los mismos textos: \alana{}~0.8 obtiene $48/48$ ($100\%$) en \textsc{Astra-48}, $563/600$ ($93{,}83\%$, $+73{,}0$~pp sobre \textsc{Pointer-SLM-4.53M}) en \textsc{Test-600}, $3{,}000/3{,}000$ en \textsc{bAbI} QA1--QA3 y latencia plana $O(1)$ hasta $8{,}192$ tokens (frente al frenazo de $436{,}6\times$ de \textsc{SubwordGPT}). La ablaci\'on controlada de subpalabras BPE a memoria igualada demostr\'o que \texttt{Byte-Only (0.6.1)} supera de forma decisiva a BPE ($p=1{,}000$).
+Al activar la Compuerta Epist\'emica OOV de \alana{}~0.9a, las alucinaciones en \textsc{Test-600} caen a \textbf{$0/1{,}200$ ($0{,}00\%$)} en 0 turnos y la exactitud en 1 turno sube a \textbf{$598/600$ ($99{,}67\%$)} con solo $7$ preguntas aclaratorias; en la suite nueva de estr\'es OOV ($200$ pares, 10 marcadores in\'editos), \alana{}~0.9 logra \textbf{$0$ alucinaciones} (0 turnos) y \textbf{$200/200$ ($100\%$)} en 1 turno ($+60{,}53$~pp frente al $39{,}5\%$ de 0.8), m\'as \textbf{$24/24$ ($100\%$)} hasta $8{,}192$ tokens ($67{,}6 \to 76{,}1\,\mu$s/turno).
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Sistema (Particiones Bloqueadas)} & \textbf{Astra-48} & \textbf{Test-600} & \textbf{Escala 8,192 tok} & \textbf{Cita Exacta / Abst.} & \textbf{Lat. 1-N\'ucleo} & \textbf{FLOPs / Q} & \textbf{Energ\'ia (3.5W)} \\
+ & (ambos) & (ambos) & (24 pares) & (Test-600) & (ms/Q o $\mu$s/turno) & (exacto) & (mJ / acierto) \\
+\midrule
+\textsc{Recency-Entity} (heur\'istico)     & 24/48 (50.0\%) & 228/600 (38.0\%) & ---            & ---                & 8.3\,$\mu$s/t & 0 & --- \\
+\textsc{Lexical-Search} (BM25)             & 24/48 (50.0\%) & 246/600 (41.0\%) & ---            & ---                & 14.5\,$\mu$s/t & 0 & --- \\
+\alana{} 0.6.1 (LM sin estado)             & 0/48 (0.0\%)   & 0/600 (0.0\%)    & 0/24           & 0\% / 0\%          & 2.19\,ms/resp & \textbf{0} & --- \\
+\textsc{SubwordGPT-SLM} (4.39M \texttt{fp32}) & 0/48 (0.0\%) & 0/600 (0.0\%)   & 0/24           & --- / 19 Q         & 31.04\,ms/Q   & 811.6M & 6,620.1 \\
+\textsc{ByteGPT-SLM} (1.86M \texttt{fp32})    & 0/48 (0.0\%) & 45/600 (7.5\%)  & 0/24           & --- / 90\% incont. & 23.89\,ms/Q   & 727.0M & 929.7 \\
+\textsc{Pointer-SLM} (4.53M copia)         & 23/48 (47.9\%) & 125/600 (20.8\%) & 1/24 (4.2\%)  & --- / 57.6\% prec. & 12.51\,ms/Q   & 829.4M & 123.5 \\
+\textsc{Pointer-SLM-RAG} (4.53M + BM25)    & 13/48 (27.1\%) & 105/600 (17.5\%) & 4/24 (16.7\%) & ---                & 11.65\,ms/Q   & 762.8M & 116.0 \\
+\alana{} 0.8-Acoplado-TextoLibre           & \textbf{48/48 (100\%)} & 563/600 (93.8\%) & 23/24 (95.8\%) & 95.9\% / 98.8\% & 5.88\,ms/resp$^*$ & \textbf{0} & \textbf{0.50} (estado) \\
+\alana{} 0.9a-FrameGate-0Turnos            & \textbf{48/48 (100\%)} & 366/600 (0 aluc.) & 11/24 (0 aluc.) & \textbf{100\%} SelPrec & 93.5\,$\mu$s/t & \textbf{0} & --- \\
+\alana{} 0.9a-FrameGate-1Turno (7 P/1200)  & \textbf{48/48 (100\%)} & \textbf{598/600 (99.7\%)} & \textbf{24/24 (100\%)} & \textbf{99.8\%} SelPrec & 76.1\,$\mu$s/t & \textbf{0} & --- \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Competici\'on multi-eje controlada (\texttt{LOCK\_V07}, \texttt{LOCK\_V08}, \texttt{LOCK\_PASO3}, \texttt{LOCK\_V09}) frente a SLMs en PyTorch entrenados con los mismos datos. $^*$Incluye generaci\'on en espa\~nol verificada a 0~FLOPs.}
+\label{tab:v08_slm}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig5_selective_and_frame_gate.pdf}
+  \caption{Panel~A: Curvas riesgo--cobertura en 6 corpus de espa\~nol ($n=25{,}847$; $-42{,}6\%$ error selectivo). Panel~B: Compuerta Epist\'emica OOV de \alana{}~0.9a colapsando las alucinaciones a $0{,}0\%$ (0 turnos) y logrando $99{,}7\%$ (\textsc{Test-600}), $100{,}0\%$ (estr\'es OOV) y $100{,}0\%$ ($8{,}192$ tokens) en 1 turno.}
+  \label{fig:selective_fg}
+\end{figure}
+
+\subsection{S\'intesis Aut\'onoma de 6 Micro-Operaciones y Simulaci\'on Contrafactual (\alana{}~0.10)}
+La Figura~\ref{fig:microop} muestra el rendimiento bloqueado de \alana{}~0.10 (\texttt{LOCK\_V10.json}, 0~FLOPs). Sin etiquetas de operaci\'on, el sintetizador descubri\'o los \textbf{$34/34$ micro-programas verbales} ($766/766$ entrenamiento). En $400$ pares compuestos reservados ($800$ consultas), \alana{}~0.10 alcanza \textbf{$356/400$ ($89{,}0\%$ en texto libre; $100\%$ or\'aculo; $+59{,}0$~pp sobre \alana{}~0.8, $p=1{,}000$)}, logrando $160/160$ en \emph{intercambiar}, \emph{prestar/devolver} y \emph{transporte/soltar}. En Suite~2 ($200$ casos), tanto texto libre como or\'aculo alcanzan \textbf{$100{,}0\%$} en factibilidad de 1 paso ($80/80$), simulaci\'on \emph{what-if} de 2 pasos con margen entero exacto ($60/60$) y detecci\'on de contradicciones ($30/30$ recuerdo, $0/30$ falsas alarmas, $100\%$ no mutante), recuperando $4/4$ verbos compuestos in\'editos en $1$--$2$ turnos a latencia plana $O(1)$ hasta $4{,}096$ tokens ($92{,}8$--$100{,}1\,\mu$s/turno).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig6_microop_and_simulation.pdf}
+  \caption{Panel~A: S\'intesis aut\'onoma de 6 micro-operaciones de \alana{}~0.10 en 5 categor\'ias compuestas ($+59{,}0$~pp frente a \alana{}~0.8). Panel~B: Ejecuci\'on plana $O(1)$ y simulaci\'on contrafactual de 2 pasos ($128 \to 4{,}096$ tokens) junto al $200/200$ ($100\%$) en Suite~2.}
+  \label{fig:microop}
+\end{figure}
+
+\subsection{Duelo contra SLMs Comerciales Preentrenados y Caminos Duales (\alana{}~0.11 y \alana{}~1.0)}
+La Tabla~\ref{tab:v10_duel}, la Figura~\ref{fig:slm_duel} y la Figura~\ref{fig:paths_verifier} resumen el duelo directo frente a \textsc{SmolLM2-135M} y \textsc{Qwen2.5-0.5B} ($T=0$, Ollama local) y ambos caminos conversacionales:
+\begin{itemize}[leftmargin=1.5em,itemsep=2.5pt]
+  \item \textbf{Duelo frente a SLMs comerciales:} \textsc{SmolLM2-135M} obtuvo $10{,}4\%$ en \textsc{Astra-48} y $5{,}8\%$ en \textsc{Test-120}; \textsc{Qwen2.5-0.5B} logr\'o $52{,}1\%$ en \textsc{Astra-48}, $29{,}2\%$ en \textsc{Test-120} (\textbf{$0/30$} abstenciones en \texttt{<NONE>}, $117$ alucinaciones) y $22{,}5\%$ ($9/40$) en tareas compuestas de \alana{}~0.10, tardando $63{,}84$~s ($945{,}8$~J) en la sonda sin truncar de $6{,}776$ tokens BPE.
+  \item \textbf{Camino~A (\alana{}~0.11, $100\%$ 0-FLOPs):} Sobre $212$ documentos reales en espa\~nol ($1{,}27$~MB), logr\'o \textbf{$60/60$ ($100\%$)} explicaciones verificadas por compuerta de copia ($0{,}46$~ms), \textbf{$20/20$ ($100\%$)} res\'umenes in\'editos ($0{,}17$~ms), \textbf{$10/10$} declinaciones honestas de ficci\'on ($1{,}5\,\mu$s) y \textbf{$29/30$ ($96{,}7\%$)} abstenciones honestas en preguntas trampa/fuera de base (\textbf{$15/15 = 100\%$} en trampas, $0$ fabricaciones, $39{,}2\,\mu$s), mientras \textsc{Qwen2.5-0.5B} fabric\'o falsedades absurdas en \textbf{$12/15$ ($80{,}0\%$)} (como afirmar que Isaac Newton jug\'o en la NBA o que una ballena azul aterriz\'o en el Sol en 1977) siendo \textbf{$173{,}372\times$ m\'as lento}.
+  \item \textbf{Camino~B (\alana{}~1.0 SO Cognitivo H\'ibrido):} Logr\'o \textbf{$48/48$ ($100\%$)} en \textsc{Astra-48}, \textbf{$114/120$ ($95{,}0\%$, $+65{,}83$~pp sobre Qwen solo, $p=1{,}000$)} en \textsc{Test-120} con \textbf{$30/30$ ($100\%$)} abstenciones en \texttt{<NONE>} v\'ia \texttt{ZERO\_LEAKAGE\_DIRECT}, \textbf{$8/8$ ($100\%$)} hasta $8{,}192$ palabras comprimiendo $8{,}202 \to 17$ palabras ($482{,}5\times$, $1{,}07$~s frente a $63{,}84$~s, \textbf{$59{,}7\times$ m\'as r\'apido} y $60{,}3\times$ menos energ\'ia), \textbf{$38/40$ ($95{,}0\%$, $+72{,}50$~pp)} en tareas compuestas de \alana{}~0.10 y $6/6$ en chat creativo etiquetado \texttt{UnverifiedCreative}. En los $442$ turnos auditados (Figura~\ref{fig:paths_verifier}B), \texttt{verify\_or\_fallback} intercept\'o \textbf{$57/398$ ($14{,}32\%$)} borradores defectuosos de Qwen con \textbf{$0$ corrupciones filtradas}.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Sistema (Preentrenados y v0.9--1.0)} & \textbf{Astra-48} & \textbf{Test-120 / 600} & \textbf{Escala 8K} & \textbf{Comp. 0.10 (40)} & \textbf{Trampas / $<$NONE$>$} & \textbf{Abierto / Encic.} & \textbf{Energ\'ia / Lat.} \\
+\midrule
+\textsc{SmolLM2-135M} (F16, Ollama) & 5/48 (10.4\%) & 7/120 (5.8\%) & 1/8 (33.8\,s$^\dagger$) & --- & 0/30 (0.0\%) $<$NONE$>$ & Degenera en ES & 77,657\,mJ/ok \\
+\textsc{Qwen2.5-0.5B} (Q4\_K\_M, Ollama) & 25/48 (52.1\%) & 35/120 (29.2\%) & 2/8 (63.1\,s$^\dagger$) & 9/40 (22.5\%) & 0/30 $<$NONE$>$ $\cdot$ 3/15 tr. & \textbf{6/6 creativo} & 16,917\,mJ/ok \\
+\alana{} 0.9a-FrameGate-1T (\textbf{0 FLOPs}) & \textbf{48/48 (100\%)} & \textbf{598/600 (99.7\%)} & \textbf{24/24 (100\%)} & --- & \textbf{100\%} SelPrec 0T & Solo estado & 76\,$\mu$s/turno \\
+\alana{} 0.11 Camino~A (\textbf{0 FLOPs}) & --- & --- & $O(1)$ 1K docs & --- & \textbf{29/30 (96.7\%)} $\cdot$ 0 fab. & \textbf{60/60 enc. + 20/20 res.} & \textbf{0.46\,ms/Q} \\
+\alana{} 1.0 Camino~B (SO H\'ibrido) & \textbf{48/48 (100\%)} & \textbf{114/120 (95.0\%)} & \textbf{8/8 (100\%, 1.1\,s)} & \textbf{38/40 (95.0\%)} & \textbf{30/30 (100\%)} $<$NONE$>$ & \textbf{6/6 creativo}$^\star$ & \textbf{59.7$\times$ r\'apido}$^\dagger$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Comparativa directa frente a SLMs comerciales preentrenados (\texttt{LOCK\_SLM\_REAL.json}) y ambos caminos conversacionales. $^\dagger$En la sonda sin truncar de $6{,}776$ tokens BPE, \textsc{Qwen2.5-0.5B} tard\'o $63{,}84$~s ($945{,}8$~J) frente a $1{,}07$~s ($15{,}7$~J) de \alana{}~1.0 ($59{,}7\times$ m\'as r\'apido). $^\star$Etiquetado estrictamente \texttt{UnverifiedCreative}, disjunto de \texttt{FormallyGrounded}.}
+\label{tab:v10_duel}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig7_slm_duel_and_o1_scaling.pdf}
+  \caption{Panel~A: Duelo bloqueado contra SLMs comerciales preentrenados ($T=0$, Ollama CPU). Panel~B: Compresi\'on de contexto $482{,}5\times$ en \alana{}~1.0 eliminando el muro cuadr\'atico $O(L^2)$ ($1{,}07$~s frente a $63{,}8$~s).}
+  \label{fig:slm_duel}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig8_dual_paths_and_verifier.pdf}
+  \caption{Panel~A: \alana{}~0.11 (Camino~A, 0~FLOPs) frente a \textsc{Qwen2.5-0.5B} en preguntas trampa ($100\%$ abstenci\'on sin inventos en $0{,}04$~ms vs.\ $80\%$ fabricaciones en $6{,}796$~ms). Panel~B: Auditor\'ia global de la compuerta \texttt{verify\_or\_fallback} en \alana{}~1.0 sobre $442$ turnos verificados ($57$ violaciones interceptadas, $0$ fugas).}
+  \label{fig:paths_verifier}
+\end{figure}
+
+\section{Limitaciones Honestas y Resultados Negativos}
+\label{sec:limitations}
+
+Con rigor cient\'ifico, dejamos constancia expl\'icita de lo que \alana{} \emph{no} resuelve a\'un:
+(1)~\textbf{Creatividad libre vs.\ 0~FLOPs puros:} la generaci\'on abierta de ficci\'on o c\'odigo en \alana{}~1.0 (Camino~B) utiliza FLOPs neuronales en \textsc{Qwen2.5-0.5B} fuera del n\'ucleo verificado de 0~FLOPs y se etiqueta expl\'icitamente como \texttt{UnverifiedCreative}, mientras \alana{}~0.11 (0~FLOPs) declina la ficci\'on.
+(2)~\textbf{Extracci\'on \emph{zero-shot} en lenguaje coloquial abierto:} antes de aclarar verbos in\'editos, \textsc{Qwen2.5-0.5B} obtuvo $70/120$ vs.\ $68/120$ de \alana{}~0.8 (aunque con $50$ vs.\ $30$ alucinaciones), y los $44/400$ errores de \alana{}~0.10 en texto libre se concentraron en el sustantivo de consulta in\'edito \emph{``efectivo''} ($400/400$ en or\'aculo); escalar a iron\'ia o correferencia larga requerir\'a extracci\'on h\'ibrida bidireccional verificada por el n\'ucleo formal.
+(3)~\textbf{Escalado de tablas a m\'ultiples gigabytes:} aunque \texttt{MPH-4B+IG} comprimi\'o \textsc{text8} a $146{,}63$~MB ($19$~MB RAM caliente en \texttt{ShardedColdStore}), las tablas crecen con el corpus y superan a un mini-Transformer param\'etrico de $7{,}1$~MB.
+(4)~\textbf{Ventajas de modelos continuos y profundidad combinatoria:} \textsc{LightGBM} y \textsc{PAQ-Online} aventajan ligeramente a \alana{}~0.6 en Python/WikiText-2 y ruso cir\'ilico, y sintetizar programas de m\'as de 4 micro-operaciones exigir\'a composici\'on jer\'arquica de subprogramas.
+
+\section{Conclusi\'on y Reproducibilidad}
+\label{sec:conclusion}
+
+\alana{} (\texttt{v0.1--v1.0}) demuestra que arquitecturas discretas sin pesos ni gradientes a 0~FLOPs---construidas sobre sustracci\'on \lobo{} exacta, Hash M\'inimo Perfecto de 4,56~bytes, memoria dual de estado $O(1)$, compuertas epist\'emicas OOV, s\'intesis aut\'onoma de 6 micro-operaciones y verificaci\'on formal---ofrecen un fundamento pr\'actico y matem\'aticamente auditable para una inteligencia de ultra-bajo consumo y resistente a las alucinaciones, tanto en modalidad $100\%$ 0-FLOPs (\alana{}~0.11) como en orquestaci\'on h\'ibrida verificada (\alana{}~1.0).
+
+Todo el c\'odigo fuente de los 7 crates Rust sin dependencias, los 11 archivos formales en Lean~4.36.0 (\textbf{93 teoremas}, 30 controles negativos), los 10 manifiestos SHA-256 previos a evaluaci\'on ($139/139$ archivos, 0 deriva), el generador determinista de figuras (\texttt{paper/generate\_figures.py}), las 8 figuras vectoriales PDF + PNG a 300~DPI, ambos manuscritos en ingl\'es y espa\~nol, los registros frente a SLMs comerciales y la demo WebAssembly de $242{,}3$~KB se distribuyen en el paquete reproducible Zenodo y en \url{https://github.com/luisagreda-aidev/alana}.
+
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

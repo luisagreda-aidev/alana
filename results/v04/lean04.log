@@ -1,0 +1,11 @@
+'Alana04.bitCellLoboExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana04.episodicBoundedCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana04.causalPrefixNonLeakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana04.clampProbBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana04.obliviousExactSteps' depends on axioms: [propext, Quot.sound]
+'Alana04.obliviousStrictBounds' does not depend on any axioms
+'Alana04.forestAvgStrictBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana04.linearDocumentWork' depends on axioms: [propext, Quot.sound]
+'Alana04.byteWeightPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana04.byteDistSumExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana04.alana05ByteNorm' depends on axioms: [propext, Classical.choice, Quot.sound]

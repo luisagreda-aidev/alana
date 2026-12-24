@@ -1,0 +1,48 @@
+PAIR	tenencia	Ana	Eva	false	ahora	Eva	Ana	0	152
+PAIR	tenencia	Ana	Eva	false	según el primer registro	Ana	Eva	0	172
+PAIR	tenencia	Ana	Eva	true	ahora	Eva	Ana	0	297
+PAIR	tenencia	Ana	Eva	true	según el primer registro	Ana	Eva	0	317
+PAIR	tenencia	Eva	Luis	false	ahora	Luis	Eva	0	153
+PAIR	tenencia	Eva	Luis	false	según el primer registro	Eva	Luis	0	173
+PAIR	tenencia	Eva	Luis	true	ahora	Luis	Eva	0	298
+PAIR	tenencia	Eva	Luis	true	según el primer registro	Eva	Luis	0	318
+PAIR	tenencia	Luis	Raúl	false	ahora	Raúl	Luis	0	155
+PAIR	tenencia	Luis	Raúl	false	según el primer registro	Luis	Raúl	0	175
+PAIR	tenencia	Luis	Raúl	true	ahora	Raúl	Luis	0	300
+PAIR	tenencia	Luis	Raúl	true	según el primer registro	Luis	Raúl	0	320
+PAIR	tenencia	Raúl	Ana	false	ahora	Ana	Raúl	0	154
+PAIR	tenencia	Raúl	Ana	false	según el primer registro	Raúl	Ana	0	174
+PAIR	tenencia	Raúl	Ana	true	ahora	Ana	Raúl	0	299
+PAIR	tenencia	Raúl	Ana	true	según el primer registro	Raúl	Ana	0	319
+PAIR	ciudad	Lima	Quito	false	ahora	Quito	Lima	0	137
+PAIR	ciudad	Lima	Quito	false	según el primer registro	Lima	Quito	0	157
+PAIR	ciudad	Lima	Quito	true	ahora	Quito	Lima	0	282
+PAIR	ciudad	Lima	Quito	true	según el primer registro	Lima	Quito	0	302
+PAIR	ciudad	Quito	Bogotá	false	ahora	Bogotá	Quito	0	140
+PAIR	ciudad	Quito	Bogotá	false	según el primer registro	Quito	Bogotá	0	160
+PAIR	ciudad	Quito	Bogotá	true	ahora	Bogotá	Quito	0	285
+PAIR	ciudad	Quito	Bogotá	true	según el primer registro	Quito	Bogotá	0	305
+PAIR	ciudad	Bogotá	Madrid	false	ahora	Madrid	Bogotá	0	141
+PAIR	ciudad	Bogotá	Madrid	false	según el primer registro	Bogotá	Madrid	0	161
+PAIR	ciudad	Bogotá	Madrid	true	ahora	Madrid	Bogotá	0	286
+PAIR	ciudad	Bogotá	Madrid	true	según el primer registro	Bogotá	Madrid	0	306
+PAIR	ciudad	Madrid	Lima	false	ahora	Lima	Madrid	0	138
+PAIR	ciudad	Madrid	Lima	false	según el primer registro	Madrid	Lima	0	158
+PAIR	ciudad	Madrid	Lima	true	ahora	Lima	Madrid	0	283
+PAIR	ciudad	Madrid	Lima	true	según el primer registro	Madrid	Lima	0	303
+PAIR	color	rojo	verde	false	ahora	verde	rojo	0	168
+PAIR	color	rojo	verde	false	según el primer registro	rojo	verde	0	188
+PAIR	color	rojo	verde	true	ahora	verde	rojo	0	313
+PAIR	color	rojo	verde	true	según el primer registro	rojo	verde	0	333
+PAIR	color	verde	azul	false	ahora	azul	verde	0	168
+PAIR	color	verde	azul	false	según el primer registro	verde	azul	0	188
+PAIR	color	verde	azul	true	ahora	azul	verde	0	313
+PAIR	color	verde	azul	true	según el primer registro	verde	azul	0	333
+PAIR	color	azul	negro	false	ahora	negro	azul	0	168
+PAIR	color	azul	negro	false	según el primer registro	azul	negro	0	188
+PAIR	color	azul	negro	true	ahora	negro	azul	0	313
+PAIR	color	azul	negro	true	según el primer registro	azul	negro	0	333
+PAIR	color	negro	rojo	false	ahora	rojo	negro	0	168
+PAIR	color	negro	rojo	false	según el primer registro	negro	rojo	0	188
+PAIR	color	negro	rojo	true	ahora	rojo	negro	0	313
+PAIR	color	negro	rojo	true	según el primer registro	negro	rojo	0	333

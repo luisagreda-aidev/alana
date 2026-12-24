@@ -1,0 +1,63 @@
+{
+  "version": "0.6.1",
+  "created_utc": "2026-12-23T20:08:16.360021+00:00",
+  "manifest_sha256": "a9a5d7e7bee48ed9691217c1fdcea3065ea08da209cdaf61214034102113575d",
+  "files": {
+    "alana06/src/alana04_core.rs": {
+      "sha256": "73931cfba72648798d0c4520dc8f9315bcc0acdcb03ec0f0f3a4a88e112e8834",
+      "bytes": 19273
+    },
+    "alana06/src/alana06_lm.rs": {
+      "sha256": "f371f9e0f37fefbb317bdf7927bec2e2c02bbc9e6aa3051fd326b8cf45d72587",
+      "bytes": 76764
+    },
+    "alana06/src/circuits.rs": {
+      "sha256": "8a21fbc9b13b35e6b89274d6de396382bb932715960c9a4d7e1eeca57c55c3aa",
+      "bytes": 22777
+    },
+    "alana06/src/compact_table.rs": {
+      "sha256": "20f012068b22e0940cdb9e43122a530cf4871d3146655e6ab81a623a78019024",
+      "bytes": 10235
+    },
+    "alana06/src/hash_sha.rs": {
+      "sha256": "7ff9d7f6cbeb383f958dbb734b860d8caef05b384495f0eb72242df88f4b1b32",
+      "bytes": 7180
+    },
+    "alana06/src/lib.rs": {
+      "sha256": "5a9e9a8292d0ddbae0194ac850eb52366cc826be79550695079454f7c0d08536",
+      "bytes": 5021
+    },
+    "alana06/src/main.rs": {
+      "sha256": "7b1c8ced7342da99b597ad4051fb51496b0e988b5ae6b9e8759f421679246916",
+      "bytes": 51279
+    },
+    "alana06/Cargo.toml": {
+      "sha256": "f114d740fe0ea35c6595b1d0bdd9ca243ed6fdd032c3a517e448b375c81fed6f",
+      "bytes": 454
+    },
+    "Alana06.lean": {
+      "sha256": "65d91f88fd04b4f64be169025ea3ba5e3a25873a728ed87ba91f428c3a011fa8",
+      "bytes": 16595
+    },
+    "verificar_lean06.py": {
+      "sha256": "112d3a71a87160e8a2c64691c798b2eca48716ae9d80d4f028bccde232d6b6e6",
+      "bytes": 2853
+    },
+    "demo/alana06.wasm": {
+      "sha256": "3050cc3f2c7ba58830fd060df191ded7f293a873da501c658d8e20169547f9a3",
+      "bytes": 248158
+    },
+    "demo/alana_es_demo.alana": {
+      "sha256": "22ad438ce72c14bc8825b09b06569cd611558aaa66d93ca9224f41a1da6289c4",
+      "bytes": 39870837
+    },
+    "demo/index.html": {
+      "sha256": "79d55105e07e8dfedaa051cebcac8fbcb1e9cff02ad4799db33b4fe395adae1c",
+      "bytes": 36521
+    },
+    "datos_v06/DATASETS_SHA256.json": {
+      "sha256": "9e62fcba7e66eb12574cb9b03f29dc57dc3fba2f83a3269f5631faf17530cf51",
+      "bytes": 2186
+    }
+  }
+}

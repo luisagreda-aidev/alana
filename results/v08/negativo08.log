@@ -1,0 +1,41 @@
+=== neg_revoked_copy_cite (EXPECTED REJECTION, rc=1) ===
+'Alana08.entityGatePreservesTracked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana08.copyGateExactEmission' depends on axioms: [propext]
+'Alana08.revokedNeverAsserted' depends on axioms: [propext]
+'Alana08.anyNonValidBlocksCopyCite' depends on axioms: [propext, Quot.sound]
+'Alana08.incompleteBlocksAssertion' depends on axioms: [propext]
+'Alana08.segmentChannelCausalNonLeakage' depends on axioms: [propext]
+'Alana08.coupledPipelineLinearWork' depends on axioms: [propext, Quot.sound]
+C:\Users\luisa\AppData\Local\Temp\tmps7umfjyi.lean:358:144: error: Tactic `decide` proved that the proposition
+  Alana08.controllerDecide false [Alana08.EpistemicStatus.revoked 2] = Alana08.ControllerMode.groundedCopyCite [65] 2
+is false
+
+
+
+=== neg_incomplete_copy_cite (EXPECTED REJECTION, rc=1) ===
+'Alana08.entityGatePreservesTracked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana08.copyGateExactEmission' depends on axioms: [propext]
+'Alana08.revokedNeverAsserted' depends on axioms: [propext]
+'Alana08.anyNonValidBlocksCopyCite' depends on axioms: [propext, Quot.sound]
+'Alana08.incompleteBlocksAssertion' depends on axioms: [propext]
+'Alana08.segmentChannelCausalNonLeakage' depends on axioms: [propext]
+'Alana08.coupledPipelineLinearWork' depends on axioms: [propext, Quot.sound]
+C:\Users\luisa\AppData\Local\Temp\tmpkbcu7ir6.lean:358:149: error: Tactic `decide` proved that the proposition
+  Alana08.controllerDecide true [Alana08.EpistemicStatus.valid [65] 1] = Alana08.ControllerMode.groundedCopyCite [65] 1
+is false
+
+
+
+=== neg_copy_gate_mutated (EXPECTED REJECTION, rc=1) ===
+'Alana08.entityGatePreservesTracked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana08.copyGateExactEmission' depends on axioms: [propext]
+'Alana08.revokedNeverAsserted' depends on axioms: [propext]
+'Alana08.anyNonValidBlocksCopyCite' depends on axioms: [propext, Quot.sound]
+'Alana08.incompleteBlocksAssertion' depends on axioms: [propext]
+'Alana08.segmentChannelCausalNonLeakage' depends on axioms: [propext]
+'Alana08.coupledPipelineLinearWork' depends on axioms: [propext, Quot.sound]
+C:\Users\luisa\AppData\Local\Temp\tmpgiwdrmom.lean:358:105: error: Tactic `decide` proved that the proposition
+  Alana08.sliceBytes (Alana08.emitCopyCite [1] [65, 66] [91] [46]) 1 2 = [65, 67]
+is false
+
+

@@ -1,0 +1,4 @@
+'Alana10OS.verifierBlocksHallucinatedDraft' depends on axioms: [propext]
+'Alana10OS.verifierEnforcesAbstention' depends on axioms: [propext]
+'Alana10OS.hybridContextCompressionLinear' depends on axioms: [propext, Quot.sound]
+'Alana10OS.epistemicModeDisjoint' depends on axioms: [propext]

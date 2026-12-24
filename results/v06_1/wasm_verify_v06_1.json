@@ -1,0 +1,42 @@
+{
+  "load_ms": 619.4,
+  "model_info": {
+    "ok": true,
+    "name": "ALANA 0.6 Español (GSD train 2.01 MB · 0 FLOPs)",
+    "entries": 1833286,
+    "mem_bytes": 29623296,
+    "has_nolobo": true,
+    "has_kn": true,
+    "has_04": true
+  },
+  "ancestral_int": {
+    "ms": 26.7,
+    "sampler_mode": "ancestral_int_0flops",
+    "core_flops": 0,
+    "sampler_flops": 0,
+    "total_flops": 0,
+    "forest_queries_per_byte": 8,
+    "bytes": 120,
+    "valid_utf8": true,
+    "comparisons": 303951,
+    "mean_margin_permille": 800,
+    "sample": "televisión botella;\nLasqui), 5 movimiento solo padre elechaleta objetiva: \"Yavelogade decicletas es una escoger trato e"
+  },
+  "temp_topp_f64": {
+    "ms": 145.5,
+    "sampler_mode": "temp_topp_f64",
+    "core_flops": 0,
+    "sampler_flops": 647536,
+    "total_flops": 647536,
+    "forest_queries_per_byte": 255,
+    "bytes": 120,
+    "valid_utf8": true,
+    "comparisons": 9704481,
+    "mean_entropy": 2.0995,
+    "sample": "esta ciudad de abril de 1.150 y 1990, los cuales para su esposa de la cuenca del País Vasco y respectiva para disposici"
+  },
+  "backward_compat_alana_generate_mode": "ancestral_int_0flops",
+  "score_bpb": 1.6856,
+  "score_core_flops": 0,
+  "restore04_pred": "los"
+}

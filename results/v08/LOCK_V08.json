@@ -1,0 +1,24 @@
+{
+  "version": "ALANA 0.8",
+  "zero_flops_core": true,
+  "zero_flops_sampler": true,
+  "locked_files": {
+    "alana08/Cargo.toml": "95a6f95b088f08fb6b63ca50898c5a26ee305afcfb75b5f0d849cc7565069128",
+    "alana08/src/main.rs": "4557165db63a6abef2fe50baf9dcf127b5096c46a6961303fc686754ea487cb5",
+    "alana08/src/hash_sha.rs": "d673a7980abae3da64c84611dce6ede3a5e858c93b11a74b3f86952ccc542aba",
+    "alana08/src/circuits.rs": "59b70e0713bcf1d4818589ae7a0ca4778373a0f584d180ccf9b791224b5e791e",
+    "alana08/src/compact_table.rs": "a7da97f0c0c8a9a9b9b3519549525f1d6c1cd55d40b3757d7cec5012fe50edfe",
+    "alana08/src/lm_reader.rs": "a8ba8a9d0bd6b96de24b3bb5fe125cd48e7e65a9a6af18db4e31080f31c0e029",
+    "alana08/src/state08.rs": "3743b0dbf948a717d0612e9d11dcfbc13fd1b7e0facf9706191869083e37f8eb",
+    "alana08/src/extractor08.rs": "11c3e025f811e93aeec7420a5e36f64cb4958bcd51a83ce8f167787f86dc7950",
+    "alana08/src/corpus08.rs": "6c02cc2659b38fb761e4a9c6614f1584fbe539da3120c65f114bd49e1e9de477",
+    "alana08/src/coupled_gen.rs": "e3fa43f9857947c47247ff38294eb3daa69366fdad87f46d0f36414025295319",
+    "alana08/src/subword_ablation.rs": "1e7bf07aebd730bf0c98c6b90d914a574e38f7a86415f80deded6aa90d900ac6",
+    "PROTOCOLO_08.md": "7b75f5a44d84d25f9c85e4721d1b716908d810efd66582838efbf1106ed3e9c7",
+    "Alana08.lean": "2d5247cb9bc3ff2019159ac0167ee29ced53c2d2242c71afe39a85ace068a22c",
+    "verificar_lean08.py": "61347ba38e015138db04249ce6222ad6c9a6be619ebb891b9dcda3f454aaf8fa",
+    "demo/alana_es_demo.alana": "22ad438ce72c14bc8825b09b06569cd611558aaa66d93ca9224f41a1da6289c4",
+    "datos_v07/DATASETS_SHA256.json": "b4dcc09cf1b3e74d694b6f061cb4584440f8de569af18c788a0a964e0112854b",
+    "datos_v06/DATASETS_SHA256.json": "9e62fcba7e66eb12574cb9b03f29dc57dc3fba2f83a3269f5631faf17530cf51"
+  }
+}

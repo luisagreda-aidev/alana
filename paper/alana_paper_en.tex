@@ -1,0 +1,515 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,margin=0.2cm}
+
+\definecolor{accent}{HTML}{0D5C5C}
+\newcommand{\alana}{\textsc{Alana}}
+\newcommand{\lobo}{\textsc{Lobo}}
+\emergencystretch=1.8em
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\textcolor{gray!75!black}{\alana{} (v0.1--v1.0): Zero-FLOPs Circuits, World-State Synthesis \& Hybrid OS}}
+\fancyhead[R]{\footnotesize\textcolor{gray!75!black}{L.\ E.\ Agreda Gonzalez}}
+\fancyfoot[C]{\footnotesize\thepage}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Signature Zenodo Monograph Title Block ---
+\begin{center}
+  {\LARGE\bfseries ALANA: Zero-FLOPs Discrete Circuits, Composable\\[0.15em]
+  World-State Synthesis, and Verified Hybrid\\[0.15em]
+  Cognitive Orchestration\par}
+  \vspace{0.35em}
+  {\large\itshape Exact Leave-One-Block-Out Language Modeling, 4.56-Byte Minimal Perfect Hashing,\\
+  93 Lean 4 Proofs, and $O(1)$ Multi-Step Reasoning Without GPUs\par}
+  \vspace{0.7em}
+  {\large\bfseries Luis Eduardo Agreda Gonzalez\par}
+  \vspace{0.18em}
+  {\normalsize Independent Researcher, Caracas, Venezuela\par}
+  \vspace{0.15em}
+  {\small\texttt{ORCID: \href{https://orcid.org/0009-0005-0761-9337}{0009-0005-0761-9337}} \;\;|\;\; \texttt{GitHub: \href{https://github.com/luisagreda-aidev/alana}{github.com/luisagreda-aidev/alana}}\par}
+  \vspace{0.15em}
+  {\small\texttt{DOI: \href{https://doi.org/10.5281/zenodo.25588514}{10.5281/zenodo.25588514}}\par}
+  \vspace{0.2em}
+  {\small December 23, 2026\par}
+\end{center}
+\vspace{-0.3em}
+
+\begin{abstract}\footnotesize
+\noindent
+Modern neural language models depend on billions of floating-point multiply--accumulate operations per token, quadratic self-attention over growing contexts, continuous gradient optimization, and opaque parameter weights that hallucinate under missing or revoked evidence.
+We introduce \textbf{\alana{} (\texttt{v0.1--v1.0})}, a unified, zero-dependency Rust and WebAssembly cognitive architecture that separates \emph{verifiable linguistic indexing, mutable world-state reasoning, autonomous rule synthesis, and epistemic verification}---all executing strictly at \textbf{0 floating-point operations (0~FLOPs)} and \textbf{$O(1)$ per-turn complexity}---from optional neural prose rendering.
+Across ten cryptographically sealed pre-evaluation locks (\texttt{139/139} files, \texttt{0} drift) and \textbf{93 machine-checked theorems in standalone Lean~4.36.0} (zero Mathlib, zero \texttt{sorryAx}, \texttt{30/30} broken-proof negative controls rejected), we establish six verified empirical findings on a single consumer laptop CPU (zero GPUs):
+\textbf{(1)~Exact \lobo{} Generalization \& 0-FLOPs Language Modeling:} Factorizing raw UTF-8 streams into 8 causal bits over 12 $O(1)$ channels reveals a sharp Leave-One-Block-Out (\lobo{}) phase transition ($B=1 \to B=2$ cuts loss by $-1.63$~BPB); frozen 0-FLOPs \alana{}~0.6 beats Modified Kneser-Ney-6 on \textbf{8/8} cross-script/code/100~MB corpora ($p=1.000$) and beats an online adaptive PAQ-style \texttt{f64} logistic mixer on \textbf{7/8} corpora ($1.5563$~BPB on \textsc{text8} $100$~MB; $1.1583$~BPB on unseen Python~3.12 code), paired with a 0-FLOPs pure-integer ancestral sampler and a $242.3$~KB client-side WebAssembly demo.
+\textbf{(2)~Pure-Integer \texttt{MPH-4B} + Stolcke Compression (\alana{}~0.9b):} Split-bucket Minimal Perfect Hashing ($100\%$ occupancy, $4.56$~B/occupied entry) coupled with \lobo{}-matched information-gain pruning compresses lookup tables \textbf{$5.8\times$--$6.45\times$}---shrinking Spanish models from $83.25$~MB to \textbf{$14.28$~MB} (smaller than a $4.39$M-parameter Transformer) and \textsc{text8} from $853.25$~MB to \textbf{$146.63$~MB}---while bit-exact \texttt{ShardedColdStore} keeps hot RAM at $\approx 19$~MB ($|\Delta\text{BPB}| = 0$).
+\textbf{(3)~OOV Epistemic Frame Gate (\alana{}~0.9a):} Opening a 3-way epistemic committee on unseen framing prefixes cuts hallucinations on \textsc{Test-600} to \textbf{$0/1{,}200$ ($0.00\%$)} in 0-turn mode and raises 1-turn pair accuracy to \textbf{$598/600$ ($99.67\%$)} with only $7$ clarifying questions, reaching \textbf{$200/200$ ($100\%$)} on a disjoint $10$-cue OOV stress suite where \alana{}~0.8 collapsed to $39.5\%$.
+\textbf{(4)~Autonomous 6-Micro-Op Program Synthesis \& Multi-Step Simulation (\alana{}~0.10):} From raw Q\&A consequences alone ($0$ op labels), \alana{}~0.10 synthesizes \textbf{34/34} verb micro-programs (including 4-op money-conserving \emph{comprar} and 3-op atomic \emph{intercambiar}), outperforming fixed-op \alana{}~0.8 by \textbf{$+59.0$~pp} ($356/400 = 89.0\%$ FreeText, $100\%$ Oracle, $p=1.000$) and achieving \textbf{$200/200$ ($100\%$)} on 2-step counterfactual planning and contradiction guarding at flat $O(1)$ latency ($92$--$100\,\mu$s/turn up to $4{,}096$ tokens).
+\textbf{(5)~Head-to-Head vs.\ Pretrained Commercial SLMs:} Against local \textsc{SmolLM2-135M} and \textsc{Qwen2.5-0.5B} ($T=0$), \alana{} dominates temporal world-state tracking ($48/48$ vs.\ $5/48$ and $25/48$ on \textsc{Astra-48}; $95.0$--$99.7\%$ vs.\ $5.8\%$ and $29.2\%$ on \textsc{Test-120}; $100\%$ vs.\ $0\%$ on unanswerable abstention) while running orders of magnitude faster at $O(1)$.
+\textbf{(6)~Dual Conversational Paths:} \textbf{Path~A (\alana{}~0.11, $100\%$ 0-FLOPs)} delivers $60/60$ copy-gated encyclopedic explanations ($0.46$~ms), $20/20$ unseen summaries ($0.17$~ms), and $29/30$ ($96.7\%$) honest abstentions on trick questions where \textsc{Qwen2.5-0.5B} fabricated $80\%$ absurd falsehoods ($173{,}372\times$ slower); \textbf{Path~B (\alana{}~1.0 Hybrid Cognitive OS)} compresses $8{,}202$-word histories into $17$-word certified packets ($482.5\times$, $59.7\times$ faster than \textsc{Qwen2.5} standalone), hits $95.0\%$ on \textsc{Test-120} ($+65.8$~pp) and $95.0\%$ on compound \alana{}~0.10 tasks ($+72.5$~pp), retains open creative chat tagged \texttt{UnverifiedCreative}, and intercepts \textbf{$57/398$ ($14.3\%$)} hallucinated or uncited neural drafts via \texttt{verify\_or\_fallback} with \textbf{$0$ leaked corruptions}.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Contemporary large and small language models (LLMs and SLMs) achieve remarkable open-ended prose fluency, yet their architectural foundations impose four structural costs that remain unresolved in safety-critical, resource-constrained, and long-horizon settings:
+(i)~dense floating-point matrix multiplications ($10^6$--$10^{12}$ FLOPs/token) demanding dedicated accelerators or high CPU energy budgets;
+(ii)~quadratic attention prefill and linear KV-cache growth that degrade accuracy and spike latency over multi-thousand-token histories \citep{hsieh2024ruler,wu2025longmemeval};
+(iii)~fragile tracking of mutable world states under temporal updates, negations, retroactive corrections, and arithmetic conservation laws \citep{kim2023entity}; and
+(iv)~compulsive fabrication on revoked, unanswerable, or nonsensical queries, paired with opaque continuous weights resistant to machine-checked formal verification.
+
+Weightless neural networks (WNNs) such as WiSARD \citep{aleksander1984wisard}, BTHOWeN \citep{bacellar2022bthowen}, and ULEEN \citep{susskind2023uleen}, alongside Tsetlin Machines \citep{granmo2018tsetlin}, demonstrated that lookup-based integer circuits eliminate floating-point arithmetic on fixed-dimensional classification.
+Extending weightless, gradient-free circuits to \emph{causal open-vocabulary language modeling, multi-step world-state reasoning, autonomous program induction, and verifiable conversational orchestration} has remained an open challenge for two deep reasons.
+First, naive discrete ensembles trained over high-order context tables suffer catastrophic memorization ($3.3$--$10.3$~BPB): high-order counts mirror training labels, causing decision trees to ignore lower-order channels and collapse on unseen text.
+Second, as an adversarial audit of \alana{}~0.6 explicitly proved, pure bag-of-counts $n$-gram caches suffer \emph{order-swap state indistinguishability} ($48/48$ swapped update pairs produce bit-identical next-byte distributions), demonstrating that scaling surface language statistics alone cannot yield reliable world-state reasoning.
+
+In this paper, we present the complete \textbf{\alana{} (\texttt{v0.1--v1.0})} research lineage and zero-dependency Rust/WebAssembly system (Figure~\ref{fig:arch}), built across seven standalone crates, ten pre-evaluation SHA-256 locks, and 93 standalone Lean~4.36.0 theorems.
+Rather than attempting to recreate a continuous Transformer in binary form, \alana{} establishes a complementary cognitive architecture organized around five primary contributions:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2.5pt]
+  \item \textbf{Exact \lobo{} Generalization, Pure-Integer Sampling \& 4.56-Byte Minimal Perfect Hashing (\alana{}~0.1--0.6.1, 0.9b):} We characterize the sharp Leave-One-Block-Out (\lobo{}) generalization phase transition ($B=1 \to B=2$: $-1.63$~BPB), prove a \emph{Singleton-\lobo{} Invariance Theorem} justifying zero-false-negative 2-bit sketch prefiltering, introduce an exact 0-FLOPs pure-integer ancestral byte sampler ($8$ queries/byte) and strictly causal pre-observation selective metrics (\texttt{Sel@80\% pre}), and eliminate open-addressing overhead via pure-integer Split-Bucket Displacement Minimal Perfect Hashing (\texttt{MPH-4B}, $100\%$ occupancy, $4.56$~B/occupied entry) coupled with \lobo{}-matched Stolcke information-gain pruning---shrinking Spanish tables $5.83\times$ to $14.28$~MB and \textsc{text8} $100$~MB $5.82\times$ to $146.63$~MB while keeping bit-exact \texttt{ShardedColdStore} hot RAM at $\approx 19$~MB.
+  \item \textbf{$O(1)$ Mutable World-State Tracking, Entity-Relevance Gating \& OOV Epistemic Frame Gate (\alana{}~0.7--0.9a):} We construct a bounded $O(1)$-per-turn dual-view state engine (current state + historical provenance) with a bounded Hypothesis Committee and Entity-Relevance Gating that filters up to $29{,}630$ unseen distractors at $8{,}192$ tokens with zero latency drift ($58$--$76\,\mu$s/turn). In \alana{}~0.9a, a syntactic OOV Epistemic Frame Gate detects out-of-vocabulary framing cues (\emph{``Seg\'un rumores''}, \emph{``Aclaraci\'on retroactiva''}, \emph{``Trascendi\'o que''}) with zero test leakage, collapsing unjustified claims to \textbf{$0.00\%$} in 0-turn mode and hitting \textbf{$598/600$ ($99.67\%$)} on \textsc{Test-600} and \textbf{$200/200$ ($100\%$)} on a disjoint 10-cue OOV stress suite after a single clarifying turn per cue.
+  \item \textbf{Composable 6-Micro-Op Algebra, Autonomous Program Synthesis \& 2-Step Counterfactual Simulation (\alana{}~0.10):} Replacing hard-coded domain verbs with six integer primitives (\texttt{Bind}, \texttt{Unbind}, \texttt{Link}, \texttt{Unlink}, signed \texttt{AddInt}, \texttt{Guard}), \alana{}~0.10 autonomously synthesizes all $34/34$ verb micro-programs purely from Q\&A consequences ($16.9\times$ indexed speedup, $0$ op labels)---including 4-op money-conserving \emph{comprar} and 3-op atomic \emph{intercambiar}---scoring $+59.0$~pp over fixed-op \alana{}~0.8 ($p=1.000$) and $200/200$ ($100\%$) on non-mutating 2-step what-if planning and contradiction guarding ($0/30$ false alarms).
+  \item \textbf{Controlled Duels vs.\ Neural SLMs \& Dual Conversational Paths (\alana{}~0.11 \& \alana{}~1.0):} Under identical locked splits, we benchmark \alana{} against four custom PyTorch SLMs (including a $4.53$M copy-pointer Transformer) and two real GPU-pretrained checkpoints (\textsc{SmolLM2-135M} and \textsc{Qwen2.5-0.5B} via local Ollama, $T=0$). We then resolve open conversation cleanly along two honest paths: \textbf{Path~A (\alana{}~0.11, $100\%$ 0-FLOPs)} for copy-gated encyclopedic explanation, summarization, and trick-question immunity ($96.7\%$ abstention vs.\ $80\%$ absurd fabrications by \textsc{Qwen2.5-0.5B}); and \textbf{Path~B (\alana{}~1.0 Hybrid Cognitive OS)}, which pairs \alana{}'s 0-FLOPs cognitive engines with \textsc{Qwen2.5-0.5B} behind $482.5\times$ context compression, a mandatory \texttt{verify\_or\_fallback} verifier ($57/398$ corrupted drafts caught, $0$ leaks), and disjoint \texttt{FormallyGrounded} vs.\ \texttt{UnverifiedCreative} tagging.
+  \item \textbf{93 Standalone Lean~4.36.0 Proofs, Zero-Drift Cryptographic Locks \& Live WASM Artifact:} Across eleven proof files (\texttt{Alana.lean}--\texttt{Alana10OS.lean}), 93 theorems are verified by the bare Lean~4.36.0 kernel with zero Mathlib and zero \texttt{sorryAx}, alongside 30 intentionally corrupted negative proof controls verified rejected, ten pre-evaluation SHA-256 lock manifests ($139/139$ files, $0$ drift), and a $242.3$~KB client-side WebAssembly live demo.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig1_architecture_overview.pdf}
+  \caption{Unified architecture of the \alana{} (\texttt{v0.1--v1.0}) cognitive stack: Layer~1 (tokenizer-free 0-FLOPs byte-level \lobo{} circuits and \texttt{MPH-4B} compression), Layer~2 ($O(1)$ mutable world-state engine, Entity-Relevance Gate, OOV Epistemic Frame Gate, and 6-micro-op program synthesizer/simulator), Layer~3 dual conversational paths (\alana{}~0.11 pure 0-FLOPs encyclopedic planner vs.\ \alana{}~1.0 Hybrid Cognitive OS with mandatory \texttt{verify\_or\_fallback}), and the 93-theorem standalone Lean~4.36.0 formal audit pillar.}
+  \label{fig:arch}
+\end{figure}
+
+\section{Related Work}
+\label{sec:related}
+
+\alana{} synthesizes principles from six distinct research communities while subjecting the unified stack to formal verification and adversarial benchmarking:
+
+\paragraph{Weightless and Logic-Gate Neural Networks.}
+RAM-based weightless networks began with WiSARD \citep{aleksander1984wisard} and evolved toward hardware-efficient edge inference in BTHOWeN \citep{bacellar2022bthowen} and ULEEN \citep{susskind2023uleen}.
+Tsetlin Machines \citep{granmo2018tsetlin} induce conjunctive propositional rules via finite-state automata without gradients, while Differentiable Logic Gate Networks \citep{petersen2022difflogic} optimize relaxed logic gates via floating-point backpropagation before discretizing.
+Unlike WNNs/Tsetlin Machines (restricted to fixed-width classification) and DiffLogic (continuous gradient training), \alana{} executes both training and causal open-vocabulary UTF-8 language modeling, world-state induction, and discourse verification without continuous weights or gradients.
+
+\paragraph{Context Mixing, Statistical LMs, Pruning, and Minimal Perfect Hashing.}
+Bit-level byte factorization over heterogeneous context channels underpins PAQ/ZPAQ compressors \citep{mahoney2005adaptive} and Context-Tree Weighting \citep{willems1995ctw}, while Modified Kneser-Ney \citep{chen1999empirical} remains the canonical interpolated $n$-gram control.
+PAQ mixes bit predictions using online floating-point logistic regression in stretched log-odds space; \alana{} compares directly against both offline and online adaptive PAQ-style \texttt{f64} mixers over the exact same 12 channels.
+For compact storage, \alana{}~0.9b adapts entropy/information-gain backoff pruning \citep{stolcke1998entropy} directly inside \lobo{} training (\texttt{IG-Matched LOBO}) and implements pure-integer Hash-Displace-Compress Minimal Perfect Hashing \citep{belazzougui2009hash} in zero-dependency Rust.
+
+\paragraph{Tree Ensembles, Target Leakage, Episodic Caches, and Selective Prediction.}
+\citet{xu2004random} introduced random forests for word-level language modeling; \textsc{CatBoost} \citep{prokhorenkova2018catboost} popularized ordered target statistics and symmetric (\emph{oblivious}) trees to reduce target leakage in floating-point boosting, while \textsc{LightGBM} \citep{ke2017lightgbm} provides strong leaf-wise GBDTs.
+\alana{} generalizes leakage elimination to exact group-level \lobo{} subtraction over streaming multi-order tables, incorporates a bounded $O(1)$ discrete episodic bit cache inspired by neural continuous caches \citep{grave2017continuous}, and evaluates abstention under selective classification risk--coverage curves \citep{geifman2017selective}.
+
+\paragraph{World-State Entity Tracking, Program Induction, and Long-Context Evaluation.}
+Symbolic and neural entity tracking has been studied through bAbI \citep{weston2016babi}, Recurrent Entity Networks \citep{henaff2017entnet}, Neural Process Networks \citep{bosselut2018npn}, denotation-driven logical form induction \citep{pasupat2016inferring}, and probing of Transformer entity tracking \citep{kim2023entity}.
+Recent long-context and interactive memory suites---RULER \citep{hsieh2024ruler} and LongMemEval \citep{wu2025longmemeval}---expose severe degradation in neural LLMs under distractors, knowledge updates, and abstention.
+\alana{}~0.7--0.10 directly address these failure modes via $O(1)$ dual-view state tracking, active-doubt hypothesis committees, autonomous 6-micro-op program synthesis, and bounded counterfactual simulation.
+
+\paragraph{Retrieval, Pretrained Small Language Models, and Formal Verification.}
+\alana{}~0.11 draws on bounded integer inverted indexing related to probabilistic retrieval \citep{robertson2009bm25}, adding hard $O(1)$ posting caps and formally proved copy-only realization.
+Our external neural baselines evaluate modern open-weight small language models---\textsc{SmolLM2-135M} \citep{allal2025smollm2} and \textsc{Qwen2.5-0.5B} \citep{yang2024qwen25}---alongside GPT-2-style causal Transformers \citep{radford2019gpt2}.
+All 93 invariants are machine-checked in standalone Lean~4 \citep{moura2021lean4}.
+
+\section{Architecture and Mathematical Foundations}
+\label{sec:arch}
+
+\subsection{Bit-Level UTF-8 Factorization and Pure-Integer 0-FLOPs Sampling (\alana{}~0.1--0.6.1)}
+\alana{} operates directly on raw UTF-8 byte streams $b_1,\dots,b_L \in \{0,\dots,255\}$ without tokenizers.
+Each byte $b_t$ decomposes into eight causal binary decisions $y_{t,0},\dots,y_{t,7} \in \{0,1\}$ (MSB first), indexed by prefix tree node $s_{t,k} = 2^k + \lfloor b_t / 2^{8-k}\rfloor \in \{1,\dots,255\}$.
+Given an integer bit-probability circuit $p_1(t,k) \in [1, U-1]$ with denominator $U = 10^6$, the integer weight of any byte $b$ is:
+\begin{equation}
+  W_t(b) = \prod_{k=0}^{7} \begin{cases} p_1(t,k) & \text{if bit } k \text{ of } b = 1,\\ U - p_1(t,k) & \text{otherwise.} \end{cases}
+  \label{eq:byte_norm}
+\end{equation}
+Theorem~\texttt{alana05ByteNorm} (\S\ref{sec:lean}) proves $W_t(b) > 0$ for all $b$ and $\sum_{b=0}^{255} W_t(b) = U^8$ identically, guaranteeing exact normalization without floating-point arithmetic.
+
+At every bit $(t,k)$, \alana{} queries 12 strictly $O(1)$ causal channels: dense direct tables \texttt{ord0} ($256$) and \texttt{ord1} ($65{,}536$); hashed global tables \texttt{ord2}--\texttt{ord6}, non-contiguous \texttt{skip1} ($b_{t-2}, b_{t-3}$), current word-prefix \texttt{word\_cur}, and word-bigram \texttt{word\_prev\_cur}; plus two per-document FIFO episodic caches \texttt{ep\_ord3} and \texttt{ep\_ord5} capped at $4{,}096$ entries and updated strictly \emph{after} byte $b_t$ is scored.
+Each channel returns $(c_0, c_1, b_0, b_1)$ (bit counts and distinct training blocks observing $0$ and $1$), mapped into a 104-byte integer evidence vector $\mathbf{x}_{t,k} \in \{0,\dots,255\}^{104}$ using a pure-integer log-odds transform with $r_1 = \lfloor 32 c_1 / (c_0 + 1)\rfloor$ and $r_0 = \lfloor 32 c_0 / (c_1 + 1)\rfloor$:
+\begin{equation}
+  \mathrm{logit}_{\mathbb{Z}}(c_0, c_1) =
+  \begin{cases}
+    128 + \min(126, \beta(r_1)) & c_1 \ge c_0,\\
+    (128 - \min(127, \beta(r_0)))_+ & c_1 < c_0,
+  \end{cases}
+  \label{eq:int_logit}
+\end{equation}
+where $\beta(n) = n$ for $n < 16$ and $12 + \lfloor \log_2 n\rfloor$ via hardware \texttt{leading\_zeros()} otherwise.
+
+\paragraph{Exact \lobo{} Subtraction and 0-FLOPs Ancestral Sampling.}
+Partitioning training text into $B$ contiguous document blocks $G_1,\dots,G_B$, any key $h$ with global totals $(C_0, C_1, B_0, B_1)$ and local block-$g$ counts $(c_0^{(g)}, c_1^{(g)})$ exposes exact counterfactual evidence during training of block $g$:
+\begin{equation}
+  c_y^{(-g)} = C_y - c_y^{(g)}, \qquad
+  b_y^{(-g)} = B_y - \mathbf{1}[c_y^{(g)} > 0], \quad y \in \{0,1\}.
+  \label{eq:lobo}
+\end{equation}
+Eight specialized bagged forests ($k \in \{0..7\}$, default $48$ classic depth-12 trees or $32$ branchless depth-9 \emph{oblivious} trees) split over integer thresholds $\mathbf{x}[f] \le \theta$ and store precomputed Laplace integers $\hat{p} = \mathrm{clamp}(\lfloor U(n_1+1)/(n_0+n_1+2)\rfloor, 1, U-1)$, averaging leaf integers with a single integer division (\textbf{0~FLOPs}).
+For genuinely \textbf{0-FLOPs end-to-end generation}, \alana{}~0.6.1 implements \texttt{sample\_byte\_ancestral\_int}: traversing only the $8$ chosen prefix nodes from $s_0=1$, drawing unbiased uniform $u_k \in [0,U)$ via integer rejection sampling, and setting $y_k = \mathbf{1}[u_k < p_1(s_k)]$.
+Theorem~\texttt{ancestralIntPathProbExact} proves exact distributional equivalence to $W_t(b)/U^8$ at $0$ core + $0$ sampler FLOPs ($8$ queries/B vs.\ $255$ queries and $\approx 5.4\text{K}$ \texttt{f64} FLOPs/B for optional temperature/top-$p$ shaping, reported separately).
+Likewise, strictly causal selective calibration (\texttt{Sel@80\% pre}) scores byte confidence via an $8$-step greedy MAP rollout \emph{prior} to observing target byte $b$ (Theorem~\texttt{preMarginTargetInvariant}).
+
+\subsection{Pure-Integer \texttt{MPH-4B} Compression and \lobo{}-Matched Stolcke Pruning (\alana{}~0.9b)}
+Open-addressed 8-byte tables (\texttt{CompactBitTable} in v0.6, load factor $\le 0.70$, power-of-2 sizing) consume $13.8$--$19.1$~B per occupied entry ($853.25$~MiB on \textsc{text8}).
+\alana{}~0.9b eliminates empty-slot waste completely via two pure-integer mechanisms:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Split-Bucket Displacement Minimal Perfect Hash (\texttt{MphBitTable}):} Keys are partitioned into buckets ($\approx 4$ keys/bucket), sorted descending by size, and assigned 8-bit displacement seeds into an exact-$N$ slot array (\textbf{$100.0\%$ slot occupancy}, $<0.005\%$ tiny overflow fallback). Each slot packs a 16-bit tag, 6-bit logarithmically quantized counts $(c_0, c_1)$ via a 64-entry exact-through-31 integer table (\texttt{LogLut6}, spanning $0..7{,}168$ at 0~FLOPs), and 2-bit block-diversity codes $(b_0, b_1)$ into exactly \textbf{32 bits}---achieving \textbf{$4.56$--$4.57$~B/occupied entry} including seed metadata.
+  \item \textbf{\lobo{}-Matched Information-Gain Pruning (\texttt{IG-Matched LOBO}) \& \texttt{ShardedColdStore}:} High-order keys (\texttt{ord4}--\texttt{ord6}, \texttt{word\_prev\_cur}) whose integer log-odds shift $|\mathrm{logit}_{\mathbb{Z}}(\text{child}) - \mathrm{logit}_{\mathbb{Z}}(\text{parent})| \le \delta_{\max}$ with total count $< T$ are pruned \emph{inside} \lobo{} feature extraction rather than post-hoc, preventing train/test distribution mismatch (cutting dev degradation by $86\%$: $+0.130 \to +0.018$~BPB). Finally, \texttt{ShardedColdStore} keeps \texttt{ord0}--\texttt{ord3} + forests + a bounded $2$--$4$~MB LRU cache in RAM and pages cold high-order shards on demand with \textbf{bit-exact $|\Delta\text{BPB}| = 0.00000000$}.
+\end{enumerate}
+
+\subsection{$O(1)$ Dual-View World State, Entity Gate, and OOV Epistemic Frame Gate (\alana{}~0.7--0.9a)}
+To break the $48/48$ order-swap indistinguishability of surface $n$-gram caches without introducing quadratic attention, \alana{}~0.7 introduces a bounded $O(1)$-per-turn dual-view state machine maintaining both \emph{current facts} (with validity status \texttt{Valid | Revoked | Tentative}) and \emph{bounded historical provenance} (first/previous values and exact turn IDs \texttt{[fuente: turno \#k]}).
+When an unknown predicate arrives, a bounded Hypothesis Committee (\texttt{MAX\_HYPOTHESES=8}) propagates candidate interpretations in parallel, answering \emph{only} on unanimous consensus across all surviving hypotheses and otherwise emitting an active clarifying question.
+\alana{}~0.8 adds: (i)~\textbf{Entity-Relevance Gating}, skipping irrelevant unseen-predicate clauses touching unqueried entities so distractor floods never overflow the hypothesis budget across $8{,}192$-token contexts; and (ii)~a verified \textbf{Copy/Citation Gate} coupling state answers directly to the 0-FLOPs linguistic generator.
+
+In \alana{}~0.9a, we close the remaining OOV lexical framing vulnerability (\emph{``Seg\'un rumores''}, \emph{``Aclaraci\'on retroactiva''}) via a syntactic \textbf{OOV Epistemic Frame Gate} with zero test leakage: known framing prefixes ($11$ total) are induced strictly from \texttt{es\_train.tsv}.
+Any unseen leading framing span (delimited by \texttt{:} / \texttt{,} or complementizer \emph{``<1..3 words> que <clause>''}) touching a tracked entity opens a 3-way Epistemic Frame Committee (\texttt{Confirmed | ModalRumor | RetroCorrection}).
+In 0-turn mode, conflicting branches force honest abstention ($0\%$ hallucinations); in 1-turn mode, a single clarifying answer caches the learned framing rule permanently for all subsequent stories.
+
+\subsection{Composable 6-Micro-Op Algebra, Autonomous Program Synthesis \& Simulation (\alana{}~0.10)}
+\alana{}~0.10 replaces fixed domain operations with a Turing-bounded composable algebra of six pure-integer micro-operations executing in $O(1)$ per turn:
+\begin{equation*}
+  \small
+  \mathcal{O}_6 = \big\{\,\texttt{Bind}(e,a,v),\; \texttt{Unbind}(e,a),\; \texttt{Link}(e_1,e_2),\; \texttt{Unlink}(e_1,e_2),\; \texttt{AddInt}(e,a,\pm \Delta),\; \texttt{Guard}(\phi)\,\big\}.
+\end{equation*}
+Composite verb meanings are micro-programs of length $1 \le \ell \le 4$ evaluated atomically over pre-snapshots (so multi-slot exchanges read pre-state simultaneously without clobbering, solving atomic \emph{intercambiar}).
+Given raw multi-turn stories and Q\&A pairs with \textbf{zero operation labels}, \alana{}~0.10's indexed episode synthesizer discovers all $34/34$ verb micro-programs autonomously ($16.91\times$ faster than naive search), recovering guarded 4-op \emph{comprar} (conserving total money across buyer and seller), 3-op \emph{intercambiar}, 3-op \emph{prestar/devolver} (separating legal \texttt{owner} from physical \texttt{holder}/\texttt{lender}), and signed \texttt{i64} balance/stock arithmetic.
+A bounded non-mutating \textbf{Counterfactual Simulator} ($D \le 4$) clones only the active entity slice to answer 1-step feasibility and 2-step \emph{what-if} questions with exact integer margins/deficits without mutating real state, while \textbf{Contradiction Guarding} rejects infeasible mutations (\texttt{InsufficientFunds}, \texttt{InsufficientStock}, \texttt{OwnershipMismatch}, \texttt{HolderMismatch}) while preserving the prior consistent state intact.
+
+\subsection{Dual Conversational Architectures: Path~A (\alana{}~0.11) and Path~B (\alana{}~1.0 Hybrid OS)}
+To address general conversation honestly without conflating verifiable factual synthesis with unconstrained creative fiction, we implement and evaluate both complementary architectures:
+\begin{itemize}[leftmargin=1.5em,itemsep=2.5pt]
+  \item \textbf{Path~A --- \alana{}~0.11 ($100\%$ 0-FLOPs Encyclopedic Discourse Planner):} Indexes real Spanish Wikipedia and practical technical prose into a binary shard (\texttt{kb.alana11}, $1.27$~MB, $1.84$~MB RAM, $9.8$~ms cold load) with hard $O(1)$ bounds (\texttt{MAX\_QUERY\_TERMS=12}, \texttt{MAX\_POSTINGS=64}, \texttt{MAX\_CLAUSES=4}). An integer IDF-weighted coverage gate forces honest abstention when key entities/predicates lack evidence; creative fiction queries route to \texttt{DeclineCreative}; supported queries compile a structured multi-clause discourse plan whose copy-only realizer is formally prohibited from emitting any non-source text.
+  \item \textbf{Path~B --- \alana{}~1.0 Hybrid Cognitive OS:} A pure-integer cognitive router (\texttt{alana\_os.py}) connected to native release Rust bridges (\texttt{alana08\_bridge.exe}, \texttt{alana10\_bridge.exe}) and local \textsc{Qwen2.5-0.5B} (\texttt{Ollama}). Factual and arithmetic turns execute in the 0-FLOPs core: abstentions, revocations, and contradictions bypass the LLM completely (\texttt{ZERO\_LEAKAGE\_DIRECT}); confirmed facts compress arbitrarily long histories into $\approx 17$--$26$ word certified packets rendered by the SLM (\texttt{num\_ctx=512}) and audited by a mandatory 0-FLOPs post-generation gate (\texttt{verify\_or\_fallback}) that enforces exact entity, numeric margin, polarity, and \texttt{[fuente: turno \#k]} citation preservation or transparently falls back to \alana{}'s certified answer. Open creative prompts route to \texttt{OPEN\_CREATIVE\_CHAT} and are irrevocably tagged \texttt{UnverifiedCreative}, disjoint from \texttt{FormallyGrounded}.
+\end{itemize}
+
+\section{Formal Verification in Standalone Lean 4}
+\label{sec:lean}
+
+Because every core mechanism of \alana{} operates strictly over finite integers and explicit discrete transitions, its safety and mathematical invariants admit direct machine-checked proof.
+Across the complete lineage (\texttt{v0.1--v1.0}), we verified \textbf{93 theorems} in standalone \textbf{Lean~4.36.0} core with \textbf{zero external libraries (0 Mathlib)} and \textbf{zero \texttt{sorryAx}}, validated alongside \textbf{30 negative controls} (intentionally broken proof scripts verified rejected by the Lean kernel).
+Table~\ref{tab:lean} summarizes the entire verified suite, complemented by an independent Python/Rust \lobo{} oracle verifying $5{,}166{,}000$ slot queries in \alana{}~0.4 with $0$ discrepancies.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llc>{\raggedright\arraybackslash}p{10.8cm}@{}}
+\toprule
+\textbf{Proof File} & \textbf{Ver.} & \textbf{Thms} & \textbf{Core Machine-Checked Invariants (0 Mathlib $\cdot$ 0 \texttt{sorryAx})} \\
+\midrule
+\texttt{Alana.lean}   & 0.1 & 1  & Exact counterfactual leave-one-out withdrawal \\
+\texttt{Alana02.lean} & 0.2 & 16 & Categorical \lobo{} exactness, margin monotonicity \\
+\texttt{Alana03.lean} & 0.3 & 13 & Autonomous neurogenesis \& pruning soundness \\
+\texttt{Alana04.lean} & 0.4--5 & 11 & \texttt{bitCellLoboExact}, \texttt{episodicBoundedCap}, \texttt{causalPrefixNonLeakage}, \texttt{linearDocumentWork}, \texttt{alana05ByteNorm} ($\sum_{b=0}^{255} W_t(b) = U^8$) \\
+\texttt{Alana06.lean} & 0.6--6.1 & 11 & \texttt{packUnpackExact}, \texttt{pack32FitsU32}, \texttt{halvePreservesPos}, \texttt{scaleCountsPreservesPos0/1}, \texttt{singletonLoboZero}, \texttt{singleBlockLoboZero}, \texttt{twoBitSketchZeroFalseNegatives}, \texttt{ancestralIntPathProbExact}, \texttt{preMarginTargetInvariant} \\
+\texttt{Alana07.lean} & 0.7 & 9 & \texttt{stateDistinguishesOrderSwapNow/First}, \texttt{strictO1TurnWork}, \texttt{carryFollowPropagates}, \texttt{dropFreezeDetaches}, \texttt{negationPreservesHistory}, \texttt{committeeConditionalSoundness}, \texttt{committeeReviseSoundness}, \texttt{incompleteSearchGuard} \\
+\texttt{Alana08.lean} & 0.8 & 7 & \texttt{entityGatePreservesTracked}, \texttt{copyGateExactEmission}, \texttt{revokedNeverAsserted}, \texttt{anyNonValidBlocksCopyCite}, \texttt{incompleteBlocksAssertion}, \texttt{segmentChannelCausalNonLeakage}, \texttt{coupledPipelineLinearWork} \\
+\texttt{Alana09.lean} & 0.9 & 7 & \texttt{epistemicFrameGateBlocksOov}, \texttt{epistemicFrame1TurnCollapse}, \texttt{mphBijectionFullOccupancy}, \texttt{pack4ByteExact}, \texttt{infoGainPruneBoundedShift}, \texttt{frameGateBoundedO1Work} \\
+\texttt{Alana10.lean} & 0.10 & 8 & \texttt{purchaseConservesTotalMoney}, \texttt{guardedPurchaseNonNegative}, \texttt{atomicSwapInvolution}, \texttt{simulatorNonMutating}, \texttt{contradictionGuardPreservesState}, \texttt{programCommitteeSoundness}, \texttt{microOpEngineLinearWork} \\
+\texttt{Alana11.lean} & 0.11 & 6 & \texttt{lowEvidenceForcesAbstain}, \texttt{copyRealizerZeroFabrication}, \texttt{controllerZeroFabrication}, \texttt{planLengthBounded}, \texttt{creativeOutsideKbDeclined}, \texttt{encyclopedicRetrievalBoundedO1} \\
+\texttt{Alana10OS.lean} & 1.0 & 4 & \texttt{verifierBlocksHallucinatedDraft}, \texttt{verifierEnforcesAbstention}, \texttt{hybridContextCompressionLinear}, \texttt{epistemicModeDisjoint} \\
+\midrule
+\textbf{Total} & \textbf{0.1--1.0} & \textbf{93} & \textbf{11 standalone Lean 4.36.0 suites $\cdot$ 30/30 negative controls verified rejected} \\
+\bottomrule
+\end{tabular}
+\caption{Complete machine-checked formal verification ledger across the \alana{} (\texttt{v0.1--v1.0}) lineage.}
+\label{tab:lean}
+\end{table}
+
+\section{Experimental Setup and Cryptographic Pre-Evaluation Locking}
+\label{sec:setup}
+
+To eliminate post-hoc tuning, test contamination, or selective reporting, every experimental stage across \texttt{v0.4--v1.0} was cryptographically sealed \emph{prior} to opening any held-out test split across \textbf{ten independent SHA-256 lock manifests} (\texttt{LOCK.json}, \texttt{LOCK\_V06\_1.json}, \texttt{LOCK\_V07.json}, \texttt{LOCK\_V08.json}, \texttt{LOCK\_PASO3\_ADDENDUM.json}, \texttt{LOCK\_V09.json}, \texttt{LOCK\_V10.json}, \texttt{LOCK\_SLM\_REAL.json}, \texttt{LOCK\_V11.json}, \texttt{LOCK\_V10\_OS.json}).
+End-to-end automated regression verifies \textbf{$139/139$ locked files with $0$ drift}, all 20 Python tests (\texttt{v0.1--v0.3}), all 7 Rust crates (\texttt{cargo test --release}), WebAssembly v0.6.1 execution in Node.js, and the live Hybrid OS self-test.
+
+\paragraph{Hardware \& Statistical Protocol.}
+All experiments run locally on a single commodity laptop CPU (10-core Intel Core i5-1334U, 15~W base TDP, 16~GB RAM, Windows~11, \textbf{zero GPUs}).
+All comparative claims report paired document- or story-clustered bootstrap confidence intervals ($2{,}000$ resamples, 95\% CI, and exact win probability $p$).
+For energy accounting where hardware RAPL is unavailable on Windows, we report calibrated TDP-based active compute energy ($\text{CPU\_s} \times 3.5\text{ W}$ active single-core reference for single-threaded Rust/PyTorch comparisons, and $\text{compute\_s} \times 15.0\text{ W}$ full-package TDP for multi-core \texttt{llama.cpp}/Ollama comparisons).
+
+\paragraph{Benchmarks \& Strong Baselines.}
+Our evaluation spans six experimental suites:
+(1)~\textbf{8 byte-level LM benchmarks} across 5 languages + code + 100~MB (\textsc{WikiText-2} \citep{merity2017wikitext}, \textsc{text8} \citep{mahoney2005adaptive}, Python~3.12 stdlib, Universal Dependencies v2.15 \citep{nivre2020ud} German/Russian/Japanese/Spanish AnCora, and oral Spanish COSER \citep{fernandez2005coser}) against KN-6 \citep{chen1999empirical}, offline and online adaptive PAQ-style \texttt{f64} mixers, \textsc{LightGBM} $120\times 63$ \citep{ke2017lightgbm}, and a $1.85$M \texttt{fp32} \textsc{ByteGPT} \citep{radford2019gpt2};
+(2)~\textbf{Selective classification} across 6 Spanish UD/COSER corpora ($n=25{,}847$);
+(3)~\textbf{World-state reasoning \& OOV framing} on \textsc{Astra-48}, \textsc{Test-600} (disjoint entities/paraphrases across 12 categories), official English \textsc{bAbI} QA1--QA3 ($3{,}000$ Q) \citep{weston2016babi}, a new $200$-pair disjoint OOV framing stress suite, and $128 \to 8{,}192$-token scaling against 4 PyTorch SLMs (up to $4.53$M \textsc{Pointer-SLM} + BM25);
+(4)~\textbf{Compound program synthesis, simulation \& contradictions} on $400$ held-out pairs ($800$~Q), $200$ feasibility/2-step what-if/contradiction cases, $4$ unseen compound verbs ($80$ stories), and $128 \to 4{,}096$-token scaling;
+(5)~\textbf{Pretrained commercial SLM duels} against local \textsc{SmolLM2-135M} (F16, \citep{allal2025smollm2}) and \textsc{Qwen2.5-0.5B} (Q4\_K\_M, \citep{yang2024qwen25}) via Ollama ($T=0$, generous parser audited at $0/456$ false negatives and $12/12$ positive controls); and
+(6)~\textbf{Dual conversational benchmarks} across $212$ real Spanish Wikipedia/guide articles ($120$ locked queries including $30$ trick/unanswerable probes) and $442$ end-to-end verified Hybrid OS turns plus $6$ open creative probes.
+
+\section{Empirical Results}
+\label{sec:results}
+
+\subsection{Tokenizer-Free Cross-Script Language Modeling, Pareto Frontier \& \lobo{} Transition}
+Table~\ref{tab:main_bpb} and Figure~\ref{fig:multilingual} present locked byte-level perplexity across all 8 corpora.
+Frozen 0-FLOPs \alana{}~0.6 beats Modified Kneser-Ney-6 on \textbf{8/8 corpora} ($+0.0316$ to $+0.4071$~BPB, $p=1.000$) and beats the \emph{online adaptive} PAQ-style \texttt{f64} logistic mixer over the identical 12 channels on \textbf{7/8 corpora} ($+0.0139$ to $+0.0702$~BPB, $p=1.000$), reaching \textbf{$1.5563$~BPB} on $100$~MB \textsc{text8} and \textbf{$1.1583$~BPB} on unseen Python~3.12 code (where the per-file bounded episodic cache alone saves $+0.3038$~BPB, $p=1.000$).
+On Russian Cyrillic, \alana{} beats KN-6 by $+0.4071$~BPB but trails \textsc{PAQ-Online} by $-0.0237$~BPB because alternating UTF-8 lead bytes (\texttt{0xD0}/\texttt{0xD1}) are unusually linearly separable in stretched log-odds space.
+Across all 8 benchmarks, strictly causal pre-observation selective evaluation (\texttt{Sel@80\% pre}) cuts BPB by $0.47$--$0.66$~bits with $59.6\%$--$90.3\%$ exact 256-way byte top-1 accuracy, outperforming \textsc{PAQ-Online}'s own pre-observation ranking on $6/7$ corpora in BPB and $7/7$ in top-1 accuracy.
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+\textbf{Corpus} & \textbf{Train / Test} & \textbf{\alana{} 0.6} & \textbf{Sel@80\% pre} & \textbf{$\Delta_{\text{retro}}$} & \textbf{0.6 Obliv.} & \textbf{No-Ep} & \textbf{No-\lobo{}} & \textbf{PAQ-On} & \textbf{Mix-Off} & \textbf{KN-6} & \textbf{$\Delta$ vs PAQ-On} \\
+ & (MB / KB) & (\textbf{0 FLOPs}) & (Top-1@80\%)$^\ddagger$ & (pre$-$retro) & (\textbf{0 FLOPs}) & (abl.) & (abl.) & (\texttt{f64}) & (\texttt{f64}) & (stat.) & [95\% boot CI] \\
+\midrule
+\textsc{WikiText-2} (EN) & 10.8M / 1256K & \textbf{1.5415} & 0.8885 (81.0\%) & $+0.054$ & 1.5943 & 1.5988 & 4.6604 & 1.5775 & 1.5911 & 1.6832 & $+0.0359$ {\scriptsize[$.034,.038$]} \\
+\textsc{text8} 100M (EN) & 90.0M / 5000K & \textbf{1.5563} & 1.0365 (78.1\%) & $+0.108$ & ---    & 1.6133 & 4.5620 & 1.5702 & 1.5808 & 1.7764 & $+0.0139$ {\scriptsize[$.012,.016$]} \\
+\textsc{Python} Stdlib   & 9.60M / 966K  & \textbf{1.1583} & 0.6223 (90.3\%) & $+0.142$ & 1.3178 & 1.4613 & 4.7145 & 1.2128 & 1.2761 & 1.5418 & $+0.0546$ {\scriptsize[$.045,.063$]} \\
+\textsc{German} GSD      & 1.61M / 99K   & \textbf{2.0165} & 1.4431 (69.5\%) & $+0.070$ & 2.0612 & 2.0176 & 6.9381 & 2.0868 & 2.0891 & 2.1298 & $+0.0702$ {\scriptsize[$.066,.074$]} \\
+\textsc{Russian} Cyr.    & 4.61M / 1639K & 1.2529          & 0.8490 (80.3\%) & $+0.063$ & 1.3194 & 1.2681 & 6.7402 & \textbf{1.2268} & 1.2461 & 1.6675 & $-0.0237$ {\scriptsize[$-.028,-.014$]} \\
+\textsc{Japanese} CJK    & 0.81M / 68K   & \textbf{2.0166} & 1.5257 (68.9\%) & $+0.143$ & 2.0827 & 2.0203 & 10.2969 & 2.0333 & 2.0348 & 2.0481 & $+0.0167$ {\scriptsize[$.011,.022$]} \\
+\textsc{Spanish} AnCora  & 2.02M / 286K  & \textbf{1.9005} & 1.3559 (70.3\%) & $+0.062$ & 1.9589 & 1.9058 & 6.7349 & 1.9392 & 1.9479 & 2.0208 & $+0.0386$ {\scriptsize[$.035,.042$]} \\
+\textsc{Spanish} COSER   & 2.02M / 34K   & \textbf{2.4294} & 1.9617 (59.6\%) & $+0.039$ & 2.4944 & 2.4399 & 7.3025 & 2.4785 & 2.5318 & 2.5766 & $+0.0491$ {\scriptsize[$.040,.058$]} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Locked \alana{}~0.6 test Bits per Byte (BPB, $\downarrow$ better; 100\% causal across all bytes) across 8 benchmarks, paired with strictly causal pre-observation selective metrics (\texttt{Sel@80\% pre}, exact 256-way \texttt{Top-1@80\%}, and retrospective optimism delta $\Delta_{\text{retro}} = \text{pre} - \text{retro}$). $^\ddagger$Measured via 0-FLOPs 8-step greedy pre-observation rollout prior to observing target byte $b$ (\texttt{v06\_1/} and \texttt{v09/} for \textsc{text8}). All 7 wins vs.\ \textsc{PAQ-Online} and all 8 wins vs.\ KN-6 have paired bootstrap $p=1.0000$.}
+\label{tab:main_bpb}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig2_multilingual_bpb.pdf}
+  \caption{Cross-script, source code, and 100~MB byte-level language modeling (top) and exact BPB savings relative to adaptive online PAQ-style \texttt{f64} mixing and no-episodic ablation (bottom, with 95\% document-clustered bootstrap intervals).}
+  \label{fig:multilingual}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Corpus} & \textbf{Model} & \textbf{BPB ($\downarrow$)} & \textbf{Sel@80\% pre} & \textbf{Core FLOPs/B} & \textbf{1-Core $\mu$s/B} & \textbf{Model MB} & \textbf{Train (s)} \\
+\midrule
+\multirow{6}{*}{\textsc{WikiText-2}}
+  & \alana{} 0.6 Classic       & 1.5415 & 0.8885 & \textbf{0} & 28.1 & 254.3 & 210.9 \\
+  & \alana{} 0.6 Oblivious     & 1.5943 & ---    & \textbf{0} & \textbf{7.1} & 254.3 & 211.7 \\
+  & Modified KN-6              & 1.6832 & ---    & $\approx 48$ & 1.0 & --- & 8.9 \\
+  & PAQ-Online Mixer (\texttt{f64}) & 1.5775 & 0.9542 & $\approx 1{,}200$ & 27.4 & 254.3 & 48.7 \\
+  & \textsc{LightGBM} 120$\times$63 (parity$^\dagger$) & \textbf{1.5218} & --- & $\approx 2{,}000$ & 46.8 & 260.6 & 33.2 \\
+  & \textsc{ByteGPT} 1.85M (\texttt{fp32}, 1200 st.) & 2.4245 & 1.8565 & 4,094,208 & 10,476$^*$ & \textbf{7.1} & 751.4 \\
+\midrule
+\multirow{6}{*}{\textsc{Python Code}}
+  & \alana{} 0.6 Classic       & 1.1583 & 0.6223 & \textbf{0} & 25.7 & 280.3 & 118.8 \\
+  & \alana{} 0.6 Oblivious     & 1.3178 & ---    & \textbf{0} & \textbf{5.7} & 280.3 & 162.2 \\
+  & Modified KN-6              & 1.5418 & ---    & $\approx 48$ & 0.3 & --- & 2.5 \\
+  & PAQ-Online Mixer (\texttt{f64}) & 1.2128 & 0.6832 & $\approx 1{,}200$ & 8.2 & 280.3 & 26.9 \\
+  & \textsc{LightGBM} 120$\times$63 (full) & \textbf{1.1129} & 0.4229$^\star$ & $\approx 2{,}000$ & 47.9 & 286.6 & 26.9 \\
+  & \textsc{ByteGPT} 1.85M (\texttt{fp32}, 1200 st.) & 2.1051 & 1.5329 & 4,094,208 & 10,776$^*$ & \textbf{7.1} & 747.1 \\
+\midrule
+\multirow{3}{*}{\textsc{text8} 100M}
+  & \alana{} 0.6 Classic       & \textbf{1.5563} & 1.0365 & \textbf{0} & 25.4 & 853.3 & 742.1 \\
+  & PAQ-Online Mixer (\texttt{f64}) & 1.5702 & 0.9718$^\star$ & $\approx 1{,}200$ & 9.4 & 853.3 & 434.7 \\
+  & \textsc{ByteGPT} 1.85M (\texttt{fp32}, 1200 st.) & 2.5789 & 2.2176 & 4,094,208 & 8,752$^*$ & \textbf{7.1} & 757.0 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Multi-objective Pareto frontier comparing BPB, strictly causal \texttt{Sel@80\% pre} ($^\star$denotes frozen v0.6 retrospective reference), core FLOPs/byte, single-core latency, model footprint, and CPU training time. $^\dagger$Unclipped \textsc{LightGBM} collapsed to $1.9172$~BPB on \textsc{WikiText-2} under 12-bit table packing; parity clipping recovers $1.5218$~BPB. $^*$\textsc{ByteGPT} autoregressive single-core latency (128-byte chunked prefill takes $68.4$--$84.2\,\mu$s/B).}
+\label{tab:pareto}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig3_pareto_frontier.pdf}
+  \caption{Multi-objective Pareto frontier across four benchmarks: test BPB vs.\ core FLOPs/byte (Panel~A) and single-core CPU latency in $\mu$s/byte (Panel~B).}
+  \label{fig:pareto}
+\end{figure}
+
+Table~\ref{tab:pareto} and Figure~\ref{fig:pareto} trace the Pareto frontier against floating-point \textsc{LightGBM} and \textsc{ByteGPT}.
+Parity-clipped \textsc{LightGBM} leads \alana{}~0.6 Classic by $0.02$--$0.045$~BPB on \textsc{WikiText-2} and \textsc{Python Code}, while \alana{} executes at \textbf{0~FLOPs}, runs $1.7$--$1.9\times$ faster in Classic mode ($6.6$--$8.4\times$ faster in branchless Oblivious mode), and remained naturally immune to the 12-bit count quantization collapse that degraded unclipped \textsc{LightGBM} by $+0.38$~BPB.
+Under equal single-machine CPU training time ($\approx 12$~min), \textsc{ByteGPT} ($1.85$M \texttt{fp32} parameters, $4.09\text{M}$ FLOPs/B) trails \alana{} by $0.72$--$1.02$~BPB while running $220\times$--$400\times$ slower autoregressively.
+
+Figure~\ref{fig:lobo_mph}A isolates the \lobo{} phase transition on \textsc{WikiText-2}: training with $B=1$ collapses to $3.3114$~BPB; splitting the identical bytes into $B=2$ blocks with exact \lobo{} subtraction immediately drops loss by \textbf{$-1.628$~BPB} to $1.6832$~BPB, converging monotonically to $1.6467$~BPB at $B=28$.
+Scaling data $43\times$ ($0.25 \to 10.8$~MB) never rescues no-\lobo{} ($>4.64$~BPB), confirming that exact group-level counterfactual subtraction is the governing mechanism of generalization.
+
+\subsection{Pure-Integer \texttt{MPH-4B} + Stolcke Compression (\alana{}~0.9b)}
+Table~\ref{tab:mph} and Figure~\ref{fig:lobo_mph}B demonstrate that \alana{}~0.9b closes the open-addressing memory gap at 0~FLOPs.
+Replacing 8-byte open-addressed tables ($41.9$--$57.7\%$ occupancy) with 4-byte \texttt{MPH-4B} ($100\%$ occupancy, $4.57$~B/entry, built in $2.97$~s on $6.3\text{M}$ keys and $19.62$~s on $46.8\text{M}$ \textsc{text8} keys) cuts table size $3.03\times$--$4.18\times$ with negligible loss ($\Delta = +0.00026$ to $+0.00206$~BPB, and $-0.00087$~BPB \emph{better} on spoken \textsc{COSER}).
+Pairing \texttt{MPH-4B} with \texttt{IG-Matched LOBO} shrinks Spanish tables \textbf{$5.83\times$} ($83.25 \to 14.28$~MB---smaller than \textsc{SubwordGPT}'s $16.8$~MiB), \textsc{WikiText-2} \textbf{$6.45\times$} ($254.25 \to 39.43$~MB), and \textsc{text8} $100$~MB \textbf{$5.82\times$} ($853.25 \to 146.63$~MB) within $+0.016$--$+0.022$~BPB.
+With \texttt{ShardedColdStore}, hot RAM drops to $19.07$~MB (Spanish) and $18.85$~MB (\textsc{WikiText-2}, $13.9\times$ smaller than full v0.6.1) with exact bit-for-bit parity ($|\Delta\text{BPB}| = 0.00000000$).
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Corpus (Locked v0.9b)} & \textbf{Variant (0 FLOPs)} & \textbf{Occupied Keys} & \textbf{Table MB} & \textbf{B/Entry (Occ.)} & \textbf{Compr.} & \textbf{Test BPB} & \textbf{Sel@80\% pre} & \textbf{$\Delta$ BPB vs 8B} \\
+\midrule
+\multirow{3}{*}{\textsc{Spanish AnCora}}
+  & v0.6.1 Open-Addr 8B & 6,315,496 & 83.25 & 13.82 (57.7\%) & 1.00$\times$ & 1.90050 & 1.35594 & ref. \\
+  & \alana{} 0.9 \texttt{MPH-4B} & 6,315,496 & 27.50 & 4.57 (100\%) & 3.03$\times$ & 1.90256 & 1.35660 & $+0.00206$ \\
+  & \alana{} 0.9 \texttt{MPH-4B+IG} & 3,283,756 & \textbf{14.28} & \textbf{4.56 (100\%)} & \textbf{5.83$\times$} & 1.91829 & 1.36721 & $+0.01778$ \\
+\midrule
+\multirow{3}{*}{\textsc{Spanish COSER}}
+  & v0.6.1 Open-Addr 8B & 6,315,496 & 83.25 & 13.82 (57.7\%) & 1.00$\times$ & 2.42938 & 1.96172 & ref. \\
+  & \alana{} 0.9 \texttt{MPH-4B} & 6,315,496 & 27.50 & 4.57 (100\%) & 3.03$\times$ & \textbf{2.42851} & \textbf{1.95847} & \textbf{$-0.00087$} \\
+  & \alana{} 0.9 \texttt{MPH-4B+IG} & 3,283,756 & \textbf{14.28} & \textbf{4.56 (100\%)} & \textbf{5.83$\times$} & 2.44570 & 1.97846 & $+0.01632$ \\
+\midrule
+\multirow{3}{*}{\textsc{WikiText-2} (EN)}
+  & v0.6.1 Open-Addr 8B & 16,836,669 & 254.25 & 15.83 (50.5\%) & 1.00$\times$ & 1.54151 & 0.88100 & ref. \\
+  & \alana{} 0.9 \texttt{MPH-4B} & 16,836,669 & 73.37 & 4.57 (100\%) & 3.47$\times$ & 1.54177 & 0.88116 & $+0.00026$ \\
+  & \alana{} 0.9 \texttt{MPH-4B+IG} & 9,051,885 & \textbf{39.43} & \textbf{4.57 (100\%)} & \textbf{6.45$\times$} & 1.56325 & 0.90322 & $+0.02173$ \\
+\midrule
+\multirow{3}{*}{\textsc{text8} 100M (EN)}
+  & v0.6.1 Open-Addr 8B & 46,841,455 & 853.25 & 19.10 (41.9\%) & 1.00$\times$ & 1.55684 & 1.03648 & ref. \\
+  & \alana{} 0.9 \texttt{MPH-4B} & 46,841,455 & 204.20 & 4.57 (100\%) & 4.18$\times$ & 1.55888 & 1.03985 & $+0.00205$ \\
+  & \alana{} 0.9 \texttt{MPH-4B+IG} & 33,638,657 & \textbf{146.63} & \textbf{4.57 (100\%)} & \textbf{5.82$\times$} & 1.57764 & 1.05779 & $+0.02080$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Locked \alana{}~0.9b pure-integer compression (\texttt{LOCK\_V09.json}, 0~FLOPs). Bit-exact \texttt{ShardedColdStore} further caps hot RAM at $19.07$~MB (Spanish) and $18.85$~MB (\textsc{WikiText-2}) with $|\Delta\text{BPB}| = 0.00000000$.}
+\label{tab:mph}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig4_lobo_and_compression.pdf}
+  \caption{Panel~A: Sharp \lobo{} phase transition ($B=1 \to B=28$) on \textsc{WikiText-2}. Panel~B: \alana{}~0.9b pure-integer \texttt{MPH-4B} + Stolcke \texttt{IG-Matched LOBO} compression across 3 scales ($5.8\times$--$6.45\times$ smaller tables; Spanish $14.28$~MB falls below \textsc{SubwordGPT-4.39M}'s $16.8$~MiB).}
+  \label{fig:lobo_mph}
+\end{figure}
+
+\subsection{Selective Calibration, World-State Reasoning, and OOV Epistemic Frame Gate (\alana{}~0.4, 0.7--0.9a)}
+Across the six locked Spanish grammatical restoration corpora of \alana{}~0.4 ($n=25{,}847$, Figure~\ref{fig:selective_fg}A), exact \lobo{} circuits cut selective error by \textbf{$-42.6\%$} relative to a feature-matched Perceptron ($1.39\%$ vs.\ $2.42\%$ at $86.3\%$ coverage, $p \ge 0.996$ on every split), while branchless oblivious Rust accelerates inference $97\times$--$162\times$ over Python ($4.3$--$7.2\,\mu$s/query).
+
+Table~\ref{tab:v08_slm} summarizes the locked multi-axis world-state competition across \alana{}~0.7--0.9a and four PyTorch neural SLMs trained on identical raw data.
+\alana{}~0.8 reaches \textbf{48/48 ($100\%$)} on \textsc{Astra-48} ($96/96$ exact citations, $0$ hallucinations), \textbf{563/600 ($93.83\%$)} on unseen natural Spanish stories (\textbf{$+73.0$~pp} over the anti-strawman copy-pointer \textsc{Pointer-SLM-4.53M}, $p=1.000$), $3{,}000/3{,}000$ on English \textsc{bAbI} QA1--QA3 ($0$ errors across 13 unseen-verb holdouts), and flat $O(1)$ latency up to $8{,}192$ tokens ($58.6\,\mu$s/turn vs.\ \textsc{SubwordGPT}'s $436.6\times$ RoPE prefill slowdown to $7{,}973$~ms and $27.13$~J/query).
+A controlled BPE-segment ablation at strictly matched compact table memory ($\le 83.25$~MB) confirmed that \texttt{Byte-Only (0.6.1)} decisively outperformed BPE segments on both \textsc{AnCora} ($1.9030$ vs.\ $1.9271$/$1.9365$~BPB) and \textsc{COSER} ($2.4356$ vs.\ $2.4480$/$2.4609$~BPB, $p=1.000$).
+
+Activating \alana{}~0.9a's \textbf{OOV Epistemic Frame Gate} (Figure~\ref{fig:selective_fg}B) eliminates the residual $6\%$ free-text framing gap without touching any test strings:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{\textsc{Test-600}:} 0-turn mode achieves \textbf{$0/1{,}200$ ($0.00\%$) hallucinations} ($100\%$ selective precision on $820/820$ answered queries); 1-turn mode jumps to \textbf{$598/600$ ($99.67\%$, $1{,}198/1{,}200$ Q, $+5.19$~pp, $p=1.000$)} using only \textbf{7 clarifying questions} across $1{,}200$ stories (bringing both \texttt{preserve\_modal\_rumor} and \texttt{retro\_correct} to $100\%$).
+  \item \textbf{Disjoint 200-Pair OOV Stress Suite ($10$ unseen framing cues):} \alana{}~0.8 collapsed to $39.5\%$ ($204/400$ hallucinations), whereas \alana{}~0.9 hits \textbf{$0/400$ ($0.00\%$) hallucinations} (0-turn) and \textbf{$200/200$ ($100.0\%$)} (1-turn, $+60.53$~pp, $p=1.000$) with only $10$ clarifying questions, plus \textbf{$24/24$ ($100\%$)} across $128 \to 8{,}192$ tokens ($67.6 \to 76.1\,\mu$s/turn).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{System (Locked Zero-Leakage Splits)} & \textbf{Astra-48} & \textbf{Test-600} & \textbf{Scale 8,192 tok} & \textbf{Exact Cite / Abst.} & \textbf{1-Core Lat.} & \textbf{FLOPs / Q} & \textbf{Energy (3.5W)} \\
+ & (pair-both) & (pair-both) & (24 pairs) & (Test-600) & (ms/Q or $\mu$s/turn) & (exact) & (mJ / correct) \\
+\midrule
+\textsc{Recency-Entity} (heuristic)        & 24/48 (50.0\%) & 228/600 (38.0\%) & ---            & ---                & 8.3\,$\mu$s/t & 0 & --- \\
+\textsc{Lexical-Search} (BM25)             & 24/48 (50.0\%) & 246/600 (41.0\%) & ---            & ---                & 14.5\,$\mu$s/t & 0 & --- \\
+\alana{} 0.6.1 (ungrounded int-LM)         & 0/48 (0.0\%)   & 0/600 (0.0\%)    & 0/24           & 0\% / 0\%          & 2.19\,ms/resp & \textbf{0} & --- \\
+\textsc{SubwordGPT-SLM} (4.39M \texttt{fp32}) & 0/48 (0.0\%) & 0/600 (0.0\%)   & 0/24           & --- / 19 Q         & 31.04\,ms/Q   & 811.6M & 6,620.1 \\
+\textsc{ByteGPT-SLM} (1.86M \texttt{fp32})    & 0/48 (0.0\%) & 45/600 (7.5\%)  & 0/24           & --- / 90\% unans.  & 23.89\,ms/Q   & 727.0M & 929.7 \\
+\textsc{Pointer-SLM} (4.53M copy-head)     & 23/48 (47.9\%) & 125/600 (20.8\%) & 1/24 (4.2\%)  & --- / 57.6\% prec. & 12.51\,ms/Q   & 829.4M & 123.5 \\
+\textsc{Pointer-SLM-RAG} (4.53M + BM25)    & 13/48 (27.1\%) & 105/600 (17.5\%) & 4/24 (16.7\%) & ---                & 11.65\,ms/Q   & 762.8M & 116.0 \\
+\alana{} 0.8-Coupled-FreeText (gated+copy) & \textbf{48/48 (100\%)} & 563/600 (93.8\%) & 23/24 (95.8\%) & 95.9\% / 98.8\% & 5.88\,ms/resp$^*$ & \textbf{0} & \textbf{0.50} (state) \\
+\alana{} 0.9a-FrameGate-0Turn (no clarify) & \textbf{48/48 (100\%)} & 366/600 (0 halluc) & 11/24 (0 halluc) & \textbf{100\%} SelPrec & 93.5\,$\mu$s/t & \textbf{0} & --- \\
+\alana{} 0.9a-FrameGate-1Turn (7 Qs/1200)  & \textbf{48/48 (100\%)} & \textbf{598/600 (99.7\%)} & \textbf{24/24 (100\%)} & \textbf{99.8\%} SelPrec & 76.1\,$\mu$s/t & \textbf{0} & --- \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Controlled multi-axis world-state competition (\texttt{LOCK\_V07}, \texttt{LOCK\_V08}, \texttt{LOCK\_PASO3}, \texttt{LOCK\_V09}) across disjoint entities, unseen Spanish paraphrases, $8{,}192$-token scaling, and PyTorch neural SLMs trained on identical data. $^*$Includes full grounded Spanish generation via \texttt{alana\_es\_demo.alana} (0 total FLOPs).}
+\label{tab:v08_slm}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig5_selective_and_frame_gate.pdf}
+  \caption{Panel~A: Selective risk--coverage curves across 6 Spanish corpora ($n=25{,}847$; $-42.6\%$ selective error vs.\ Perceptron). Panel~B: \alana{}~0.9a OOV Epistemic Frame Gate collapsing hallucinations to $0.0\%$ in 0-turn mode and achieving $99.7\%$ (\textsc{Test-600}), $100.0\%$ (200-pair OOV Stress), and $100.0\%$ ($8{,}192$-token scaling) in 1-turn mode.}
+  \label{fig:selective_fg}
+\end{figure}
+
+\subsection{Autonomous 6-Micro-Op Program Synthesis \& Counterfactual Simulation (\alana{}~0.10)}
+Figure~\ref{fig:microop} presents the locked evaluation of \alana{}~0.10 (\texttt{LOCK\_V10.json}, 0~FLOPs).
+Without operation labels, indexed episode synthesis discovered all \textbf{$34/34$ verb micro-programs} ($766/766$ train accuracy in both Oracle and FreeText, $16.91\times$ search speedup).
+On 400 held-out compound pairs ($800$ Q, disjoint entities/paraphrases), fixed-op \alana{}~0.8 collapsed to $30.0\%$ ($120/400$, failing buys, atomic swaps, loans, and signed arithmetic), whereas \alana{}~0.10 reaches \textbf{$356/400$ ($89.0\%$ FreeText; $400/400 = 100.0\%$ Oracle; $+59.0$~pp vs.\ 0.8, $p=1.000$)}, hitting $160/160$ ($100\%$) on atomic \emph{intercambiar}, \emph{prestar/devolver}, and \emph{transport/drop}.
+On Suite~2 ($200$ cases), both Oracle and FreeText hit \textbf{$100.0\%$} across 1-step feasibility ($80/80$ bool + exact deficit/surplus), 2-step \emph{what-if} planning ($60/60$), and contradiction guarding ($30/30$ recall, $30/30$ exact type, $0/30$ false alarms, $100\%$ non-mutating real state).
+On Suite~3, $4/4$ unseen compound verbs (\emph{adquiri\'o}, \emph{permut\'o}, \emph{desembols\'o}, \emph{reembols\'o}) recovered their exact micro-program in $1$--$2$ clarifying turns, and Suite~4 confirmed flat $O(1)$ latency across $128 \to 4{,}096$ tokens ($92.8$--$100.1\,\mu$s/turn; $32$--$48\,\mu$s per 2-step counterfactual simulation; up to $27{,}938$ distractors gated).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig6_microop_and_simulation.pdf}
+  \caption{Panel~A: \alana{}~0.10 autonomous 6-micro-op synthesis across five compound reasoning categories ($n=160$ Q each; $+59.0$~pp over fixed-op \alana{}~0.8). Panel~B: Flat $O(1)$ execution and 2-step counterfactual simulation latency across $128 \to 4{,}096$ tokens, alongside $200/200$ ($100\%$) Suite~2 simulation and contradiction accuracy.}
+  \label{fig:microop}
+\end{figure}
+
+\subsection{Pretrained Commercial SLM Duels \& Dual Conversational Paths (\alana{}~0.11 \& \alana{}~1.0)}
+Table~\ref{tab:v10_duel}, Figure~\ref{fig:slm_duel}, and Figure~\ref{fig:paths_verifier} summarize our locked head-to-head competition against real GPU-pretrained SLMs (\textsc{SmolLM2-135M} F16 and \textsc{Qwen2.5-0.5B} Q4\_K\_M via local Ollama, $T=0$) alongside both conversational architectures:
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{System (Locked Pretrained \& v0.9--1.0)} & \textbf{Astra-48} & \textbf{Test-120 / 600} & \textbf{8K Scale} & \textbf{Comp. 0.10 (40)} & \textbf{Tricks / $<$NONE$>$ Abst.} & \textbf{Open / Encyc.} & \textbf{Energy / Lat.} \\
+\midrule
+\textsc{SmolLM2-135M} (F16, Ollama) & 5/48 (10.4\%) & 7/120 (5.8\%) & 1/8 (33.8\,s$^\dagger$) & --- & 0/30 (0.0\%) $<$NONE$>$ & Degenerates ES & 77,657\,mJ/ok \\
+\textsc{Qwen2.5-0.5B} (Q4\_K\_M, Ollama) & 25/48 (52.1\%) & 35/120 (29.2\%) & 2/8 (63.1\,s$^\dagger$) & 9/40 (22.5\%) & 0/30 $<$NONE$>$ $\cdot$ 3/15 tricks & \textbf{6/6 creative} & 16,917\,mJ/ok \\
+\alana{} 0.9a-FrameGate-1Turn (\textbf{0 FLOPs}) & \textbf{48/48 (100\%)} & \textbf{598/600 (99.7\%)} & \textbf{24/24 (100\%)} & --- & \textbf{100\%} 0-turn SelPrec & State only & 76\,$\mu$s/turn \\
+\alana{} 0.11 Path~A (\textbf{0 FLOPs} Encyc.) & --- & --- & $O(1)$ 1K docs & --- & \textbf{29/30 (96.7\%)} $\cdot$ 0 fabric. & \textbf{60/60 enc. + 20/20 sum} & \textbf{0.46\,ms/Q} \\
+\alana{} 1.0 Path~B (Hybrid OS + Qwen) & \textbf{48/48 (100\%)} & \textbf{114/120 (95.0\%)} & \textbf{8/8 (100\%, 1.1\,s)} & \textbf{38/40 (95.0\%)} & \textbf{30/30 (100\%)} $<$NONE$>$ & \textbf{6/6 creative}$^\star$ & \textbf{59.7$\times$ faster}$^\dagger$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Head-to-head comparison against real pretrained SLMs (\texttt{LOCK\_SLM\_REAL.json}) and both conversational architectures (\alana{}~0.11 Path~A pure 0-FLOPs encyclopedic planner and \alana{}~1.0 Path~B Hybrid Cognitive OS). $^\dagger$On the untruncated $3{,}602$-word ($6{,}776$ BPE token) probe, \textsc{Qwen2.5-0.5B} took $63.84$~s ($945.8$~J @ 15W), whereas \alana{}~1.0 compressed $8{,}202 \to 17$ words ($482.5\times$) and finished in $1.07$~s ($59.7\times$ faster, $60.3\times$ lower energy). $^\star$Open-creative chat in \alana{}~1.0 is explicitly tagged \texttt{UnverifiedCreative}, disjoint from \texttt{FormallyGrounded}.}
+\label{tab:v10_duel}
+\end{table}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2.5pt]
+  \item \textbf{Pretrained SLM Vulnerabilities:} Even with generous sentence parsing ($0/456$ false negatives, $12/12$ on positive controls), \textsc{SmolLM2-135M} reached only $10.4\%$ on \textsc{Astra-48} and $5.8\%$ on \textsc{Test-120}; \textsc{Qwen2.5-0.5B} reached $52.1\%$ on \textsc{Astra-48}, $29.2\%$ on \textsc{Test-120} ($117$ hallucinations, \textbf{$0/30$ ($0.0\%$)} honest \texttt{<NONE>} abstentions), and $9/40$ ($22.5\%$) on compound \alana{}~0.10 tasks ($0/10$ 2-step what-if margins). On the untruncated $6{,}776$-BPE-token probe, \textsc{Qwen2.5-0.5B} required $63.84$~s ($945.8$~J) vs.\ $80.16$~ms for \alana{}~0.8.
+  \item \textbf{Path~A (\alana{}~0.11, $100\%$ 0-FLOPs Encyclopedic Planner):} Over $212$ real Spanish articles ($1.27$~MB shard, $1.84$~MB RAM, $9.83$~ms load), \alana{}~0.11 delivered \textbf{$60/60$ ($100\%$)} copy-gated explanations ($59/60$ exact primary doc, $2.0226$~BPB fluency, $0.46$~ms/Q), \textbf{$20/20$ ($100\%$)} unseen Wikipedia summaries ($0.17$~ms/Q), \textbf{$10/10$} honest creative declines ($1.5\,\mu$s/Q), and \textbf{$29/30$ ($96.7\%$)} honest abstentions on trick/unanswerable questions (\textbf{$15/15 = 100\%$} on entity-graft tricks, $0$ fabrications, $39.2\,\mu$s/Q). Under an explicit anti-hallucination prompt on the exact same $15$ trick questions, \textsc{Qwen2.5-0.5B} fabricated absurd falsehoods on \textbf{$12/15$ ($80.0\%$)}---e.g., claiming Isaac Newton played in the NBA and that a blue whale landed on the Sun in 1977---while running \textbf{$173{,}372\times$ slower} ($6{,}796$~ms/Q).
+  \item \textbf{Path~B (\alana{}~1.0 Hybrid Cognitive OS):} Combining \alana{}'s 0-FLOPs Rust engines with \textsc{Qwen2.5-0.5B} behind \texttt{verify\_or\_fallback} achieved \textbf{$48/48$ ($100\%$)} on \textsc{Astra-48}, \textbf{$114/120$ ($95.0\%$, $+65.83$~pp vs.\ Qwen standalone, $p=1.000$)} on \textsc{Test-120} with \textbf{$30/30$ ($100\%$)} \texttt{<NONE>} abstentions via \texttt{ZERO\_LEAKAGE\_DIRECT}, \textbf{$8/8$ ($100\%$)} across $128 \to 8{,}192$ words compressing $8{,}202 \to 17$ words ($482.5\times$, $1.07$~s vs.\ $63.84$~s on the untruncated probe), \textbf{$38/40$ ($95.0\%$, $+72.50$~pp, $p=1.000$)} on compound \alana{}~0.10 tasks, and $6/6$ fluent creative outputs explicitly tagged \texttt{UnverifiedCreative}. Crucially, across $442$ verified turns (Figure~\ref{fig:paths_verifier}B), \texttt{verify\_or\_fallback} actively intercepted \textbf{$57/398$ ($14.32\%$)} corrupted SLM drafts (36 dropped citations, 15 corrupted entities, 10 spurious numbers, 7 missing margins, 6 wrong polarities, 2 external hallucinations), preventing \textbf{100\%} of factual leaks ($0$ leaked corruptions).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig7_slm_duel_and_o1_scaling.pdf}
+  \caption{Panel~A: Locked head-to-head accuracy against real pretrained SLMs (\textsc{SmolLM2-135M} and \textsc{Qwen2.5-0.5B}, $T=0$) across four axes. Panel~B: $482.5\times$ context compression in \alana{}~1.0 Hybrid OS eliminating the $O(L^2)$ neural prefill wall ($1.07$~s / $15.7$~J vs.\ $63.8$~s / $945.8$~J on the untruncated $6{,}776$-BPE-token probe).}
+  \label{fig:slm_duel}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig8_dual_paths_and_verifier.pdf}
+  \caption{Panel~A: \alana{}~0.11 (Path~A, 0~FLOPs) copy-gated grounding and trick-question immunity ($100\%$ on 15 entity-graft tricks in $0.04$~ms) vs.\ \textsc{Qwen2.5-0.5B} ($80\%$ absurd fabrications, $173{,}372\times$ slower). Panel~B: \alana{}~1.0 Hybrid OS post-generation verifier audit (\texttt{verify\_or\_fallback}) breaking down all $57$ intercepted SLM draft violations across $442$ verified turns ($0$ leaked corruptions).}
+  \label{fig:paths_verifier}
+\end{figure}
+
+\section{Honest Limitations and Negative Results}
+\label{sec:limitations}
+
+Scientific integrity requires foregrounding every regime where \alana{} does \emph{not} dominate or where architectural tradeoffs remain open:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2.5pt]
+  \item \textbf{Open-Ended Creative Writing vs.\ Strict 0~FLOPs:} Pure 0-FLOPs \alana{}~0.6 drifts semantically in ungrounded free prose after $\approx 10$--$15$ words, and pure 0-FLOPs \alana{}~0.11 explicitly declines fiction or poetry. Creative generation and arbitrary Python coding in \alana{}~1.0 (Path~B) rely on the paired neural SLM (\textsc{Qwen2.5-0.5B}), which incurs neural FLOPs outside the formally verified 0-FLOPs Cognitive OS core and is strictly tagged \texttt{UnverifiedCreative}.
+  \item \textbf{Zero-Shot Open-Vocabulary Extraction:} Before clarification on completely unseen verbs, \textsc{Qwen2.5-0.5B} slightly edged pre-clarification \alana{}~0.8 ($70/120$ vs.\ $68/120$, albeit with $50$ vs.\ $30$ hallucinations; \alana{} jumps to $90/120$ after 1 turn). In \alana{}~0.10 FreeText, all $44/400$ residual errors stemmed from an unseen test query noun (\emph{``efectivo''}) absent from training ($400/400$ Oracle). Scaling extraction to colloquial idioms, sarcasm, or long-range coreference motivates future neuro-symbolic bidirectional parsing (neural candidate extraction + 0-FLOPs formal verification).
+  \item \textbf{Memory--Compute Tradeoff at Multi-Gigabyte Scale:} While \alana{}~0.9b's \texttt{MPH-4B+IG} compressed tables $5.8\times$--$6.45\times$ ($14.28$~MB Spanish; $146.63$~MB \textsc{text8}; $\approx 19$~MB hot RAM in \texttt{ShardedColdStore}), explicit lookup tables still grow with corpus size and exceed a $7.1$~MB parametric Transformer on $100$~MB text.
+  \item \textbf{Floating-Point Continuous Baselines \& Combinatorial Synthesis Depth:} Parity-clipped \textsc{LightGBM} leads \alana{}~0.6 by $0.02$--$0.045$~BPB on \textsc{Python Code}/\textsc{WikiText-2}, \textsc{PAQ-Online} leads on Russian Cyrillic by $0.024$~BPB, and multi-epoch GPU-trained Transformers achieve lower BPB given orders-of-magnitude more FLOPs. Likewise, scaling \alana{}~0.10's program synthesis beyond length-4 micro-programs to complex multi-step domains will require hierarchical subprogram composition.
+  \item \textbf{Sampler Telemetry Separation:} While exact ancestral decoding runs at $0+0$ FLOPs ($8$ queries/B), optional temperature/top-$p$ shaping over all $256$ bytes requires $\approx 5.4\text{K}$ \texttt{f64} sampler FLOPs/B and is always reported separately from the 0-FLOPs core.
+\end{enumerate}
+
+\section{Conclusion and Reproducibility}
+\label{sec:conclusion}
+
+\alana{} (\texttt{v0.1--v1.0}) demonstrates that weightless, gradient-free, 0-FLOPs discrete architectures---grounded in exact Leave-One-Block-Out counterfactual subtraction, pure-integer Minimal Perfect Hashing, $O(1)$ dual-view world states, epistemic framing committees, autonomous 6-micro-op program synthesis, and copy-gated verification---form a practical, formally auditable foundation for low-energy, hallucination-resistant intelligence.
+Rather than competing with multi-billion-parameter LLMs on open creative writing, \alana{} establishes both a self-contained $100\%$ 0-FLOPs factual/reasoning engine and a verified Hybrid Cognitive OS capable of compressing $8{,}202$-word contexts by $482.5\times$, cutting neural energy by $60\times$, and intercepting every hallucinated or uncited draft before it reaches the user.
+
+All source code across all 7 zero-dependency Rust crates, all 11 standalone Lean~4.36.0 proof files (\textbf{93 theorems}, 30 negative controls), all 10 pre-evaluation SHA-256 lock manifests ($139/139$ files, 0 drift), the deterministic figure generator (\texttt{paper/generate\_figures.py}), all 8 vector PDF + 300-DPI PNG figures, both English and Spanish compiled manuscripts, real pretrained SLM audit logs, and the $242.3$~KB client-side WebAssembly live demo are released in the complete reproducible Zenodo archive at \url{https://github.com/luisagreda-aidev/alana}.
+
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

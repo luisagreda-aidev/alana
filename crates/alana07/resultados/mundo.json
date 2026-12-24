@@ -1,0 +1,1156 @@
+{
+  "order": {
+    "pairs": 48,
+    "both": 48,
+    "recency_both": 24,
+    "detail": [
+      [
+        {
+          "gold": "Eva",
+          "pred": "Eva",
+          "recent": "Eva",
+          "noise": []
+        },
+        {
+          "gold": "Ana",
+          "pred": "Ana",
+          "recent": "Ana",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Ana",
+          "pred": "Ana",
+          "recent": "Eva",
+          "noise": []
+        },
+        {
+          "gold": "Eva",
+          "pred": "Eva",
+          "recent": "Ana",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Eva",
+          "pred": "Eva",
+          "recent": "Eva",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Ana",
+          "pred": "Ana",
+          "recent": "Ana",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Ana",
+          "pred": "Ana",
+          "recent": "Eva",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Eva",
+          "pred": "Eva",
+          "recent": "Ana",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Luis",
+          "pred": "Luis",
+          "recent": "Luis",
+          "noise": []
+        },
+        {
+          "gold": "Eva",
+          "pred": "Eva",
+          "recent": "Eva",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Eva",
+          "pred": "Eva",
+          "recent": "Luis",
+          "noise": []
+        },
+        {
+          "gold": "Luis",
+          "pred": "Luis",
+          "recent": "Eva",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Luis",
+          "pred": "Luis",
+          "recent": "Luis",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Eva",
+          "pred": "Eva",
+          "recent": "Eva",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Eva",
+          "pred": "Eva",
+          "recent": "Luis",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Luis",
+          "pred": "Luis",
+          "recent": "Eva",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Raúl",
+          "pred": "Raúl",
+          "recent": "Raúl",
+          "noise": []
+        },
+        {
+          "gold": "Luis",
+          "pred": "Luis",
+          "recent": "Luis",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Luis",
+          "pred": "Luis",
+          "recent": "Raúl",
+          "noise": []
+        },
+        {
+          "gold": "Raúl",
+          "pred": "Raúl",
+          "recent": "Luis",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Raúl",
+          "pred": "Raúl",
+          "recent": "Raúl",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Luis",
+          "pred": "Luis",
+          "recent": "Luis",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Luis",
+          "pred": "Luis",
+          "recent": "Raúl",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Raúl",
+          "pred": "Raúl",
+          "recent": "Luis",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Ana",
+          "pred": "Ana",
+          "recent": "Ana",
+          "noise": []
+        },
+        {
+          "gold": "Raúl",
+          "pred": "Raúl",
+          "recent": "Raúl",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Raúl",
+          "pred": "Raúl",
+          "recent": "Ana",
+          "noise": []
+        },
+        {
+          "gold": "Ana",
+          "pred": "Ana",
+          "recent": "Raúl",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Ana",
+          "pred": "Ana",
+          "recent": "Ana",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Raúl",
+          "pred": "Raúl",
+          "recent": "Raúl",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Raúl",
+          "pred": "Raúl",
+          "recent": "Ana",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Ana",
+          "pred": "Ana",
+          "recent": "Raúl",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Quito",
+          "pred": "Quito",
+          "recent": "Quito",
+          "noise": []
+        },
+        {
+          "gold": "Lima",
+          "pred": "Lima",
+          "recent": "Lima",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Lima",
+          "pred": "Lima",
+          "recent": "Quito",
+          "noise": []
+        },
+        {
+          "gold": "Quito",
+          "pred": "Quito",
+          "recent": "Lima",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Quito",
+          "pred": "Quito",
+          "recent": "Quito",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Lima",
+          "pred": "Lima",
+          "recent": "Lima",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Lima",
+          "pred": "Lima",
+          "recent": "Quito",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Quito",
+          "pred": "Quito",
+          "recent": "Lima",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Bogotá",
+          "pred": "Bogotá",
+          "recent": "Bogotá",
+          "noise": []
+        },
+        {
+          "gold": "Quito",
+          "pred": "Quito",
+          "recent": "Quito",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Quito",
+          "pred": "Quito",
+          "recent": "Bogotá",
+          "noise": []
+        },
+        {
+          "gold": "Bogotá",
+          "pred": "Bogotá",
+          "recent": "Quito",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Bogotá",
+          "pred": "Bogotá",
+          "recent": "Bogotá",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Quito",
+          "pred": "Quito",
+          "recent": "Quito",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Quito",
+          "pred": "Quito",
+          "recent": "Bogotá",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Bogotá",
+          "pred": "Bogotá",
+          "recent": "Quito",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Madrid",
+          "pred": "Madrid",
+          "recent": "Madrid",
+          "noise": []
+        },
+        {
+          "gold": "Bogotá",
+          "pred": "Bogotá",
+          "recent": "Bogotá",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Bogotá",
+          "pred": "Bogotá",
+          "recent": "Madrid",
+          "noise": []
+        },
+        {
+          "gold": "Madrid",
+          "pred": "Madrid",
+          "recent": "Bogotá",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Madrid",
+          "pred": "Madrid",
+          "recent": "Madrid",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Bogotá",
+          "pred": "Bogotá",
+          "recent": "Bogotá",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Bogotá",
+          "pred": "Bogotá",
+          "recent": "Madrid",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Madrid",
+          "pred": "Madrid",
+          "recent": "Bogotá",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Lima",
+          "pred": "Lima",
+          "recent": "Lima",
+          "noise": []
+        },
+        {
+          "gold": "Madrid",
+          "pred": "Madrid",
+          "recent": "Madrid",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Madrid",
+          "pred": "Madrid",
+          "recent": "Lima",
+          "noise": []
+        },
+        {
+          "gold": "Lima",
+          "pred": "Lima",
+          "recent": "Madrid",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "Lima",
+          "pred": "Lima",
+          "recent": "Lima",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Madrid",
+          "pred": "Madrid",
+          "recent": "Madrid",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "Madrid",
+          "pred": "Madrid",
+          "recent": "Lima",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "Lima",
+          "pred": "Lima",
+          "recent": "Madrid",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "verde",
+          "pred": "verde",
+          "recent": "verde",
+          "noise": []
+        },
+        {
+          "gold": "rojo",
+          "pred": "rojo",
+          "recent": "rojo",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "rojo",
+          "pred": "rojo",
+          "recent": "verde",
+          "noise": []
+        },
+        {
+          "gold": "verde",
+          "pred": "verde",
+          "recent": "rojo",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "verde",
+          "pred": "verde",
+          "recent": "verde",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "rojo",
+          "pred": "rojo",
+          "recent": "rojo",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "rojo",
+          "pred": "rojo",
+          "recent": "verde",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "verde",
+          "pred": "verde",
+          "recent": "rojo",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "azul",
+          "pred": "azul",
+          "recent": "azul",
+          "noise": []
+        },
+        {
+          "gold": "verde",
+          "pred": "verde",
+          "recent": "verde",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "verde",
+          "pred": "verde",
+          "recent": "azul",
+          "noise": []
+        },
+        {
+          "gold": "azul",
+          "pred": "azul",
+          "recent": "verde",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "azul",
+          "pred": "azul",
+          "recent": "azul",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "verde",
+          "pred": "verde",
+          "recent": "verde",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "verde",
+          "pred": "verde",
+          "recent": "azul",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "azul",
+          "pred": "azul",
+          "recent": "verde",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "negro",
+          "pred": "negro",
+          "recent": "negro",
+          "noise": []
+        },
+        {
+          "gold": "azul",
+          "pred": "azul",
+          "recent": "azul",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "azul",
+          "pred": "azul",
+          "recent": "negro",
+          "noise": []
+        },
+        {
+          "gold": "negro",
+          "pred": "negro",
+          "recent": "azul",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "negro",
+          "pred": "negro",
+          "recent": "negro",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "azul",
+          "pred": "azul",
+          "recent": "azul",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "azul",
+          "pred": "azul",
+          "recent": "negro",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "negro",
+          "pred": "negro",
+          "recent": "azul",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "rojo",
+          "pred": "rojo",
+          "recent": "rojo",
+          "noise": []
+        },
+        {
+          "gold": "negro",
+          "pred": "negro",
+          "recent": "negro",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "negro",
+          "pred": "negro",
+          "recent": "rojo",
+          "noise": []
+        },
+        {
+          "gold": "rojo",
+          "pred": "rojo",
+          "recent": "negro",
+          "noise": []
+        }
+      ],
+      [
+        {
+          "gold": "rojo",
+          "pred": "rojo",
+          "recent": "rojo",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "negro",
+          "pred": "negro",
+          "recent": "negro",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ],
+      [
+        {
+          "gold": "negro",
+          "pred": "negro",
+          "recent": "rojo",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        },
+        {
+          "gold": "rojo",
+          "pred": "rojo",
+          "recent": "negro",
+          "noise": [
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia",
+            "sin evidencia"
+          ]
+        }
+      ]
+    ]
+  },
+  "babi": {
+    "sha256": "84f5296ab9a1ad0dc9464e08c491d65cd08830fca3acae9ab86f75e0fb81573c",
+    "train": [
+      {
+        "rules": {
+          "discarded the": "skip",
+          "dropped the": "skip",
+          "got the": "skip",
+          "grabbed the": "skip",
+          "journeyed to the": "set",
+          "left the": "follow",
+          "moved to the": "set",
+          "picked up the": "follow",
+          "put down the": "follow",
+          "took the": "follow",
+          "travelled to the": "set",
+          "went back to the": "set",
+          "went to the": "set"
+        },
+        "score": {
+          "total": 2000,
+          "correct": 1581,
+          "wrong": 156,
+          "abstain": 263,
+          "overflow": 0,
+          "unknowns": 0
+        }
+      },
+      {
+        "rules": {
+          "discarded the": "freeze",
+          "dropped the": "freeze",
+          "got the": "follow",
+          "grabbed the": "follow",
+          "journeyed to the": "set",
+          "left the": "freeze",
+          "moved to the": "set",
+          "picked up the": "follow",
+          "put down the": "freeze",
+          "took the": "follow",
+          "travelled to the": "set",
+          "went back to the": "set",
+          "went to the": "set"
+        },
+        "score": {
+          "total": 2000,
+          "correct": 2000,
+          "wrong": 0,
+          "abstain": 0,
+          "overflow": 0,
+          "unknowns": 0
+        }
+      },
+      {
+        "rules": {
+          "discarded the": "freeze",
+          "dropped the": "freeze",
+          "got the": "follow",
+          "grabbed the": "follow",
+          "journeyed to the": "set",
+          "left the": "freeze",
+          "moved to the": "set",
+          "picked up the": "follow",
+          "put down the": "freeze",
+          "took the": "follow",
+          "travelled to the": "set",
+          "went back to the": "set",
+          "went to the": "set"
+        },
+        "score": {
+          "total": 2000,
+          "correct": 2000,
+          "wrong": 0,
+          "abstain": 0,
+          "overflow": 0,
+          "unknowns": 0
+        }
+      }
+    ],
+    "rules": {
+      "discarded the": "freeze",
+      "dropped the": "freeze",
+      "got the": "follow",
+      "grabbed the": "follow",
+      "journeyed to the": "set",
+      "left the": "freeze",
+      "moved to the": "set",
+      "picked up the": "follow",
+      "put down the": "freeze",
+      "took the": "follow",
+      "travelled to the": "set",
+      "went back to the": "set",
+      "went to the": "set"
+    },
+    "tests": {
+      "1": {
+        "correct": 1000,
+        "wrong": 0,
+        "abstain": 0,
+        "rejected": 0,
+        "mismatch_with_reference": 0
+      },
+      "2": {
+        "correct": 1000,
+        "wrong": 0,
+        "abstain": 0,
+        "rejected": 0,
+        "mismatch_with_reference": 0
+      },
+      "3": {
+        "correct": 1000,
+        "wrong": 0,
+        "abstain": 0,
+        "rejected": 0,
+        "mismatch_with_reference": 0
+      }
+    }
+  },
+  "scale": [
+    {
+      "events": 128,
+      "build_ms": 0.805300020147115,
+      "reads_per_query": 1.0,
+      "median_us": 2.0052734726050403,
+      "cells": 262,
+      "rounds_us": [
+        1.8134765582544787,
+        2.0650390979426447,
+        2.0052734726050403
+      ]
+    },
+    {
+      "events": 512,
+      "build_ms": 3.534499992383644,
+      "reads_per_query": 1.0,
+      "median_us": 1.8445311980030965,
+      "cells": 1030,
+      "rounds_us": [
+        1.8445311980030965,
+        1.8617187720337824,
+        1.8400390331407834
+      ]
+    },
+    {
+      "events": 2048,
+      "build_ms": 13.870199996745214,
+      "reads_per_query": 1.0,
+      "median_us": 1.8849609091375896,
+      "cells": 4102,
+      "rounds_us": [
+        1.8849609091375896,
+        1.8689453327169758,
+        1.9123046968161361
+      ]
+    },
+    {
+      "events": 8192,
+      "build_ms": 59.16239999351092,
+      "reads_per_query": 1.0,
+      "median_us": 1.8847655951503839,
+      "cells": 16390,
+      "rounds_us": [
+        1.92363285123065,
+        1.8847655951503839,
+        1.8472656506673957
+      ]
+    },
+    {
+      "events": 32768,
+      "build_ms": 244.63749999995343,
+      "reads_per_query": 1.0,
+      "median_us": 1.930468727096013,
+      "cells": 65542,
+      "rounds_us": [
+        1.930468727096013,
+        2.56210938687218,
+        1.9050781361329427
+      ]
+    }
+  ],
+  "transfer": {
+    "episodes": 60,
+    "before": 60,
+    "after": 60,
+    "unrelated": 60,
+    "new_questions": 60
+  }
+}

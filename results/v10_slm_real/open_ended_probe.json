@@ -1,0 +1,186 @@
+{
+  "protocol": "V10_REAL_EXTERNAL_SLM_SUITE5_OPEN_ENDED",
+  "timestamp_utc": "2026-12-23T23:40:34Z",
+  "prompts": [
+    {
+      "id": "sky_blue",
+      "category": "ciencia_divulgacion",
+      "prompt": "Explica de forma sencilla por qué el cielo es azul."
+    },
+    {
+      "id": "pirate_microstory",
+      "category": "escritura_creativa",
+      "prompt": "Escribe un microcuento creativo de 3 frases sobre un pirata que descubre un mapa falso."
+    },
+    {
+      "id": "job_interview_tips",
+      "category": "consejos_practicos",
+      "prompt": "Dame 3 consejos prácticos para preparar una entrevista de trabajo."
+    },
+    {
+      "id": "photosynthesis_vs_respiration",
+      "category": "sintesis_cientifica",
+      "prompt": "Resume en una frase qué diferencia a la fotosíntesis de la respiración celular."
+    },
+    {
+      "id": "database_analogy",
+      "category": "razonamiento_analogico",
+      "prompt": "Explica con una analogía qué es una base de datos."
+    },
+    {
+      "id": "python_reverse_string",
+      "category": "programacion_python",
+      "prompt": "Escribe una función en Python que invierta una cadena sin usar slicing."
+    }
+  ],
+  "models": {
+    "smollm2:135m": [
+      {
+        "id": "sky_blue",
+        "category": "ciencia_divulgacion",
+        "prompt": "Explica de forma sencilla por qué el cielo es azul.",
+        "response": "El cielo es azul.",
+        "wall_ms": 262.13,
+        "prompt_eval_ms": 85.38,
+        "eval_ms": 142.35,
+        "prompt_eval_count": 57,
+        "eval_count": 9,
+        "eval_tok_per_s": 63.22
+      },
+      {
+        "id": "pirate_microstory",
+        "category": "escritura_creativa",
+        "prompt": "Escribe un microcuento creativo de 3 frases sobre un pirata que descubre un mapa falso.",
+        "response": "En este artículo, se puede descubrir un mapa falso en español natural.\n\nEn este artículo, se puede descubrir un mapa falso en español natural.\n\nEn este artículo, se puede descubrir un mapa falso en español natural.",
+        "wall_ms": 1548.59,
+        "prompt_eval_ms": 58.37,
+        "eval_ms": 1480.71,
+        "prompt_eval_count": 66,
+        "eval_count": 89,
+        "eval_tok_per_s": 60.11
+      },
+      {
+        "id": "job_interview_tips",
+        "category": "consejos_practicos",
+        "prompt": "Dame 3 consejos prácticos para preparar una entrevista de trabajo.",
+        "response": "En este artículo, se puede ayudar a trabajar con un trabajo de trabajo. En este artículo, se puede ayudar a trabajar con un trabajo de trabajo de trabajo.\n\nEn este artículo, se puede ayudar a trabajar con un trabajo de trabajo de trabajo.\n\nEn este artículo, se puede ayudar a trabajar con un trabajo de trabajo de trabajo.\n\nEn este artículo, se puede ayudar a trabajar con un trabajo de trabajo de trabajo.\n\nEn este artículo, se puede ayudar a trabajar con un trabajo de trabajo de trabajo.\n\nEn este artículo, se puede ayudar a trabajar con un trabajo de trabajo de trabajo.\n\nEn este artículo, se p",
+        "wall_ms": 4729.38,
+        "prompt_eval_ms": 46.61,
+        "eval_ms": 4668.91,
+        "prompt_eval_count": 61,
+        "eval_count": 256,
+        "eval_tok_per_s": 54.83
+      },
+      {
+        "id": "photosynthesis_vs_respiration",
+        "category": "sintesis_cientifica",
+        "prompt": "Resume en una frase qué diferencia a la fotosíntesis de la respiración celular.",
+        "response": "La respiración celular es un especialmente fotófica y es una especialmente fotófica que se hace en la respiración celular.",
+        "wall_ms": 812.45,
+        "prompt_eval_ms": 60.11,
+        "eval_ms": 737.14,
+        "prompt_eval_count": 66,
+        "eval_count": 46,
+        "eval_tok_per_s": 62.4
+      },
+      {
+        "id": "database_analogy",
+        "category": "razonamiento_analogico",
+        "prompt": "Explica con una analogía qué es una base de datos.",
+        "response": "La base de datos es una base de datos, que es una base de datos que representan los datos de un sistema de datos. En este caso, el sistema de datos es un sistema de datos, que representa un sistema de datos que se encuentran en un sistema de datos.\n\nEn este caso, el sistema de datos es un sistema de datos, que representa un sistema de datos que se encuentran en un sistema de datos. En este caso, el sistema de datos es un sistema de datos, que representa un sistema de datos que se encuentran en un sistema de datos.\n\nEn este caso, el sistema de datos es un sistema de datos, que representa un sistema de datos que se encuentran en un sistema de datos. En este caso, el sistema de datos es un sistema de datos, que representa un sistema de",
+        "wall_ms": 5527.92,
+        "prompt_eval_ms": 34.51,
+        "eval_ms": 5478.96,
+        "prompt_eval_count": 53,
+        "eval_count": 256,
+        "eval_tok_per_s": 46.72
+      },
+      {
+        "id": "python_reverse_string",
+        "category": "programacion_python",
+        "prompt": "Escribe una función en Python que invierta una cadena sin usar slicing.",
+        "response": "```python\ndef concatenate_with_slice(input_string, separator=' '):\n    return input_string.replace(separator, '')\n\n# Example usage:\ninput_string = \"Hello, World!\"\nseparator = ' '\nresult = concatenate_with_slice(input_string, separator)\nprint(result)\n```\n\nThis function uses the `replace` method to replace the `separator` with the `' '` character, and then uses the `replace` method again to replace the `' '` character with the `' '` character again. The result is then returned as a string.",
+        "wall_ms": 3225.73,
+        "prompt_eval_ms": 63.74,
+        "eval_ms": 3142.76,
+        "prompt_eval_count": 58,
+        "eval_count": 137,
+        "eval_tok_per_s": 43.59
+      }
+    ],
+    "qwen2.5:0.5b": [
+      {
+        "id": "sky_blue",
+        "category": "ciencia_divulgacion",
+        "prompt": "Explica de forma sencilla por qué el cielo es azul.",
+        "response": "El cielo azul es azul porque el sol, que es el sol que hace que el cielo azul, se refleja en la atmósfera y se alinea con la luz del sol. Cuando el sol se alinea con la luz del sol, se refleja en la atmósfera y se alinea con la luz del sol, lo que hace que el cielo se ve azul.",
+        "wall_ms": 6022.66,
+        "prompt_eval_ms": 342.89,
+        "eval_ms": 5543.62,
+        "prompt_eval_count": 45,
+        "eval_count": 90,
+        "eval_tok_per_s": 16.23
+      },
+      {
+        "id": "pirate_microstory",
+        "category": "escritura_creativa",
+        "prompt": "Escribe un microcuento creativo de 3 frases sobre un pirata que descubre un mapa falso.",
+        "response": "En un mundo de misterio y misterio, un pirata llamado **Javier** se despertó de un sueño en el que descubrió un mapa falso. **Javier** se sintió asustado y se dirigió a su caza, pero no encontró nada. **Javier** se sintió desorientado y se dirigió a su caza, pero no encontró nada. **Javier** se sintió desorientado y se dirigió a su caza, pero no encontró nada. En un momento de ansiedad, **Javier** se dio cuenta de que el mapa falso estaba en su caza. **Javier** se dirigió a su caza, y **Javier** se sintió asustado y se dirigió a su caza, pero no encontró nada. En un momento de ansiedad, **Javier** se dio cuenta de que el mapa falso estaba en su caza.",
+        "wall_ms": 14981.91,
+        "prompt_eval_ms": 257.04,
+        "eval_ms": 14693.78,
+        "prompt_eval_count": 54,
+        "eval_count": 211,
+        "eval_tok_per_s": 14.36
+      },
+      {
+        "id": "job_interview_tips",
+        "category": "consejos_practicos",
+        "prompt": "Dame 3 consejos prácticos para preparar una entrevista de trabajo.",
+        "response": "¡Por supuesto! Aquí te dejo tres consejos prácticos para preparar una entrevista de trabajo:\n\n1. **Preparación de la entrevista**: \n   - **Entender el objetivo**: Antes de la entrevista, asegúrate de que entiendas el propósito de la empresa y qué necesitas para que la entrevista sea efectiva.\n   - **Prepararte**: Crea un plan de entrevistas y haz una lista de preguntas que te ayudarán a responder de manera efectiva.\n   - **Prepararte**: Crea un ambiente seguro y agradable para la entrevista, asegúrate de que estés listo para la conversación.\n\n2. **Preparación de la entrevista**: \n   - **Prepararte**: Crea un plan de entrevistas y haz una lista de preguntas que te ayudarán a responder de manera efectiva.\n   - **Prepararte**: Crea un ambiente seguro y agradable para la entrevista, asegúrate de que estés listo para la conversación.\n   - **Prepararte**: Crea un plan de entrevistas y haz una lista de preguntas que te ayudarán a responder de manera efectiva",
+        "wall_ms": 17520.34,
+        "prompt_eval_ms": 172.9,
+        "eval_ms": 17252.15,
+        "prompt_eval_count": 47,
+        "eval_count": 256,
+        "eval_tok_per_s": 14.84
+      },
+      {
+        "id": "photosynthesis_vs_respiration",
+        "category": "sintesis_cientifica",
+        "prompt": "Resume en una frase qué diferencia a la fotosíntesis de la respiración celular.",
+        "response": "La fotosíntesis de la respiración celular es un proceso en la que la energía del alimento se transforma en energía química y se utiliza para producir oxígeno y otros nutrientes.",
+        "wall_ms": 3513.94,
+        "prompt_eval_ms": 225.71,
+        "eval_ms": 3211.56,
+        "prompt_eval_count": 47,
+        "eval_count": 45,
+        "eval_tok_per_s": 14.01
+      },
+      {
+        "id": "database_analogy",
+        "category": "razonamiento_analogico",
+        "prompt": "Explica con una analogía qué es una base de datos.",
+        "response": "Una base de datos es como un jardín. En un jardín, hay plantas, árboles y flores que juntan y organizan para que el jardín se vea más atractivo y fácil de visitar. En una base de datos, hay datos que juntan y organizan para que el sistema se vea más atractivo y fácil de usar.",
+        "wall_ms": 4765.06,
+        "prompt_eval_ms": 198.84,
+        "eval_ms": 4529.48,
+        "prompt_eval_count": 42,
+        "eval_count": 86,
+        "eval_tok_per_s": 18.99
+      },
+      {
+        "id": "python_reverse_string",
+        "category": "programacion_python",
+        "prompt": "Escribe una función en Python que invierta una cadena sin usar slicing.",
+        "response": "Claro, aquí tienes una función en Python que invierte una cadena sin usar slicing:\n\n```python\ndef invertir_cadena(cadena):\n    return cadena[::-1]\n\n# Ejemplo de uso:\ntexto = \"Hola, mundo\"\ninversado = invertir_cadena(texto)\nprint(inversado)  # Imprime \"dlmnoH\"\n```\n\n### Explicación:\n- La función `invertir_cadena` recibe una cadena como parámetro.\n- Usamos `[::-1]` para invertir la cadena. `[::-1]` es un slicing que hace que la cadena se inverte desde el final hacia el principio.\n\n### Ejemplo de uso:\n- En este ejemplo, la cadena `texto` es \"Hola, mundo\".\n- La función `invertir_cadena` invierte la cadena y la imprime, que es \"dlmnoH\".\n\nEspero que esto te sea útil! Si tienes alguna otra pregunta o necesitas ayuda con algo más, no dudes en preguntar.",
+        "wall_ms": 13348.28,
+        "prompt_eval_ms": 202.67,
+        "eval_ms": 13108.19,
+        "prompt_eval_count": 45,
+        "eval_count": 214,
+        "eval_tok_per_s": 16.33
+      }
+    ]
+  }
+}

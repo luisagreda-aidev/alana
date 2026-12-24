@@ -1,0 +1,30 @@
+{
+  "archive_url": "https://s3.amazonaws.com/text-datasets/babi_tasks_1-20_v1-2.tar.gz",
+  "archive_sha256": "84f5296ab9a1ad0dc9464e08c491d65cd08830fca3acae9ab86f75e0fb81573c",
+  "files": {
+    "qa1_train.txt": {
+      "bytes": 94346,
+      "sha256": "c64ba9b1a49bbb111ffc4cd2ae4f129d25c012399dd7ade9679eea464b9afb05"
+    },
+    "qa1_test.txt": {
+      "bytes": 94477,
+      "sha256": "55acf66cef2f6d798e2aa1d056e1ec8f24e910ea9215b639450574321132959b"
+    },
+    "qa2_train.txt": {
+      "bytes": 177412,
+      "sha256": "a4978af5bc0dc30191810e7c9949aaa6eae939ed0f6beb9fcb5f4330c2a27860"
+    },
+    "qa2_test.txt": {
+      "bytes": 179835,
+      "sha256": "eff93fb9cd81ba02eb765772cf7cc269769ed44ec71cbbbc19cfb16ee5eba0f6"
+    },
+    "qa3_train.txt": {
+      "bytes": 529204,
+      "sha256": "a6e78019f36a02a7ed71fe6aaded0b563ff09c8deec392931801fcd9c6af4d60"
+    },
+    "qa3_test.txt": {
+      "bytes": 526527,
+      "sha256": "17795c977100baf8188f386522ae301b62d6c1a13efc01b3aea781e588b4d57f"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "protocol": "V10_REAL_EXTERNAL_SLM_HEAD_TO_HEAD",
+  "timestamp_utc": "2026-12-23T23:40:23Z",
+  "ollama_version": "0.40.25",
+  "host_environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1334U (10C/12T, 15W base TDP)",
+    "python": "3.12.10",
+    "free_disk_gb": 49.73,
+    "rapl_hardware_meter_available": false,
+    "energy_calibration_note": "Ollama runs multi-core CPU inference via llama.cpp (ggml). Primary calibrated energy uses active compute_s (prompt_eval_duration + eval_duration) * 15.0 W package TDP; 3.5 W single-core reference is also reported as a conservative lower bound alongside ALANA 0.8 single-core timings."
+  },
+  "system_prompt": "Lee la historia con atención, sigue actualizaciones, transferencias, negaciones, correcciones y dudas. Responde SOLO con el nombre exacto de la respuesta (persona, lugar, objeto o color). Si el dato fue revocado, es solo un rumor no confirmado, es ambiguo o no consta en el texto, responde exactamente: NO_CONSTA.",
+  "decoding_options": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "suite1_2_4_num_ctx": 1024,
+    "suite1_2_4_num_predict": 40,
+    "suite3_num_ctx": 8192,
+    "suite3_num_predict": 40,
+    "suite5_num_ctx": 2048,
+    "suite5_num_predict": 256
+  },
+  "models": {
+    "smollm2:135m": {
+      "name": "smollm2:135m",
+      "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+      "disk_size_bytes": 270898672,
+      "disk_size_mb": 270.9,
+      "disk_size_mib": 258.35,
+      "parameter_count": 134515008,
+      "parameter_size_label": "134.52M",
+      "quantization_level": "F16",
+      "format": "gguf",
+      "architecture": "llama",
+      "n_layers": 30,
+      "embedding_length": 576,
+      "head_count": 9,
+      "head_count_kv": 3,
+      "native_context_length": 8192,
+      "vocab_size": 49152,
+      "runner": "ggml"
+    },
+    "qwen2.5:0.5b": {
+      "name": "qwen2.5:0.5b",
+      "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "disk_size_bytes": 397821319,
+      "disk_size_mb": 397.82,
+      "disk_size_mib": 379.39,
+      "parameter_count": 494032768,
+      "parameter_size_label": "494.03M",
+      "quantization_level": "Q4_K_M",
+      "format": "gguf",
+      "architecture": "qwen2",
+      "n_layers": 24,
+      "embedding_length": 896,
+      "head_count": 14,
+      "head_count_kv": 2,
+      "native_context_length": 32768,
+      "vocab_size": null,
+      "runner": "ggml"
+    }
+  },
+  "locked_files": {
+    "bench_external_slm_real.py": {
+      "bytes": 81451,
+      "sha256": "ffd9572af04278b35e5487a323ef2829cb7ff15ff9e76b94313c74b37ea93744"
+    },
+    "datos_v07/DATASETS_SHA256.json": {
+      "bytes": 1504,
+      "sha256": "b4dcc09cf1b3e74d694b6f061cb4584440f8de569af18c788a0a964e0112854b"
+    },
+    "datos_v07/astra_48.tsv": {
+      "bytes": 24758,
+      "sha256": "83a5871c5f2ecdb4f6e0a907fe8573709974cdf3b66c2d79febb93b7c9735a78"
+    },
+    "datos_v07/es_test_600.tsv": {
+      "bytes": 251641,
+      "sha256": "2b205bc5f9cc2fd2f83343cc27ee06b8a6a01ed9503e650929153dea4d949bfe"
+    },
+    "datos_v07/es_active_doubt.tsv": {
+      "bytes": 17630,
+      "sha256": "7a8ca3a2f4184e1f7d51fde3b763d17be0f2c6738874d78f23079b3d2d8db173"
+    },
+    "resultados/v07/resultados_v07.json": {
+      "bytes": 12866,
+      "sha256": "c92784447f9adb786ea5af070de824ecf65f8a62c5f28fad77ec8557dd441694"
+    },
+    "resultados/v08/bench_coupled_dialogue.json": {
+      "bytes": 19328,
+      "sha256": "54ddf30cf97e7050ffc0ec9c018929433f6a3a9a116e7dba761debe9a7969e88"
+    },
+    "resultados/v08_slm/resultados_paso3_slm.json": {
+      "bytes": 126760,
+      "sha256": "de0f45a68bdc333fc54e454c8e2d60a4ca7122ed5cf1299994ab9d56d5f98650"
+    }
+  }
+}

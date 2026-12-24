@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALANA 0.4 + 0.5 — Motor Nativo Rust, Multiescala y Primer LM Generativo Sin Pesos (0 FLOPs)</title>
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-alt: #f0ece3;
+  --ink: #1b2228;
+  --muted: #52606d;
+  --border: #d8d2c5;
+  --accent: #0f5c5c;
+  --accent-soft: #e3f1f0;
+  --warn: #a65400;
+  --warn-soft: #fff2e0;
+  --err: #a12020;
+  --err-soft: #fdecec;
+  --ok: #1b6b3a;
+  --ok-soft: #e6f5ec;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+header.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.25rem;
+}
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h1 {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+  line-height: 1.2;
+}
+.lead {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  max-width: 78ch;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.75rem;
+}
+.kpi {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+.kpi .val {
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.kpi .lbl {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Modern Web Guidance: Single-row scrollable accessible tablist with border-based underline */
+.tabs-shell {
+  margin-top: 1.25rem;
+}
+.tablist {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  scroll-snap-type: inline proximity;
+  scrollbar-width: thin;
+}
+.tablist [role="tab"] {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tablist [role="tab"]:hover { color: var(--ink); }
+.tablist [role="tab"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+.tablist [role="tab"][aria-selected="true"] {
+  color: var(--accent);
+}
+/* WCAG 1.4.1 & Forced Colors safe indicator via border on pseudo-element */
+.tablist [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--accent);
+}
+/* Modern Web Guidance: no padding/border/bg on hidden="until-found" panel element itself */
+.panels-grid {
+  display: grid;
+}
+.panels-grid > [role="tabpanel"] {
+  grid-area: 1 / 1;
+}
+.panel-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  padding: 1.35rem 1.5rem 1.75rem;
+}
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.22rem;
+}
+h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.02rem;
+}
+.note {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin: 0.75rem 0 1.1rem;
+}
+.warn-note {
+  background: var(--warn-soft);
+  border-left: 4px solid var(--warn);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin: 0.75rem 0 1.1rem;
+}
+
+/* Modern Web Guidance: Responsive @container data tables with sticky headers */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 75vh);
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 0.75rem 0 1.25rem;
+}
+.table-wrapper:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+caption {
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+thead th {
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  white-space: nowrap;
+}
+tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--surface);
+  z-index: 1;
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid #ece7dc;
+  font-weight: 700;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid #ece7dc;
+  white-space: nowrap;
+}
+tbody tr:hover td, tbody tr:hover th { background: #faf8f3; }
+.best { font-weight: 800; color: var(--ok); }
+.bad { font-weight: 700; color: var(--err); }
+
+@container (width < 600px) {
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }
+  tr {
+    margin-block-end: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    white-space: normal;
+  }
+  tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--muted);
+  }
+}
+
+/* Modern Web Guidance: Brand-consistent native range slider with fallback */
+.slider-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  margin: 0.75rem 0 1rem;
+}
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.slider-head label { font-weight: 700; }
+.slider-val {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+}
+input[type="range"] {
+  --slider-track-size: 0.5rem;
+  --slider-thumb-size: 1.25rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: #cfc8b8;
+  --slider-fill-color: var(--accent);
+  --slider-thumb-color: var(--accent);
+  --slider-direction: to right;
+  --attr-min: attr(min type(<number>), 0);
+  --attr-max: attr(max type(<number>), 100);
+  --control-value: attr(value type(<number>), 50);
+  --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+@supports not (opacity: progress(1, 0, 100)) {
+  input[type="range"] {
+    --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+  }
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 0;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+input[type="range"]::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+input[type="range"]::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+input[type="range"]::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 0;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--slider-fill-color);
+  outline-offset: 4px;
+}
+
+/* Generation inspector */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.6rem 0 0.9rem;
+}
+.pill-btn {
+  appearance: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pill-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.gen-stage {
+  background: #fcfbf8;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1.9;
+  word-break: break-word;
+}
+.gen-prompt {
+  font-weight: 800;
+  color: var(--ink);
+  background: #e9e4d9;
+  padding: 0.1rem 0.25rem;
+  border-radius: 4px;
+}
+.gen-ch {
+  display: inline;
+  padding: 0.08rem 0.02rem;
+  border-radius: 3px;
+  cursor: default;
+}
+.ch-high { background: #dff4e7; color: #0c3d20; }
+.ch-mid { background: #fff4d6; color: #5c3c00; }
+.ch-low { background: #fde2e2; color: #7a1414; text-decoration: underline wavy #c0392b; }
+
+/* Latency bar visualization */
+.bars {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.75rem 0 1.25rem;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 1fr 110px;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+}
+.bar-track {
+  height: 18px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.bar-fill.py { background: #9b4d3f; }
+.bar-fill.ob { background: #1b6b3a; }
+.bar-fill.perc { background: #6b7280; }
+
+/* Case cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+.card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  background: #fdfcfa;
+}
+.card-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
+}
+.tag-ok { background: var(--ok-soft); color: var(--ok); }
+.tag-ep { background: var(--accent-soft); color: var(--accent); }
+.tag-err { background: var(--err-soft); color: var(--err); }
+.tag-warn { background: var(--warn-soft); color: var(--warn); }
+.ctx-line {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin: 0.25rem 0 0.45rem;
+}
+.meta-line {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0.2rem 0;
+}
+.rule-box {
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--surface-alt);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  word-break: break-word;
+}
+.code-pill {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  background: var(--surface-alt);
+  padding: 0.12rem 0.4rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="eyebrow">ALANA 0.4 + 0.5 · Motor Nativo Rust · 0 FLOPs · Verificado en Lean 4.36</div>
+    <h1>De circuitos locales en Python a un motor nativo sin pesos y el primer LM generativo causal</h1>
+    <p class="lead">
+      Un único binario Rust sin dependencias externas (<code>alana.exe</code>) ataca simultáneamente los tres límites honestos de ALANA 0.3:
+      velocidad nativa (<strong>7.2 µs/consulta</strong> en circuitos <em>oblivious</em> sin ramas), contexto multiescala O(L) con caché episódico acotado,
+      y generación causal byte a byte de texto libre en español (<strong>1.80–1.87 BPB</strong>, venciendo a Kneser-Ney-6 y a un mezclador logístico <code>f64</code>).
+    </p>
+    <div class="kpi-grid" id="hero-kpis"></div>
+  </header>
+
+  <section class="tabs-shell" aria-label="Explorador de resultados ALANA 0.4 y 0.5">
+    <div class="tablist" role="tablist" aria-label="Secciones de ALANA 0.4 y 0.5">
+      <button type="button" role="tab" id="tab-lm" aria-selected="true" tabindex="0">ALANA 0.5 · LM Generativo (BPB)</button>
+      <button type="button" role="tab" id="tab-04" aria-selected="false" tabindex="-1">ALANA 0.4 · 6 Corpus y Velocidad</button>
+      <button type="button" role="tab" id="tab-cases" aria-selected="false" tabindex="-1">Inspector de Casos y Límites</button>
+      <button type="button" role="tab" id="tab-formal" aria-selected="false" tabindex="-1">Lean 4 · Oráculo LOBO · Lock</button>
+    </div>
+
+    <div class="panels-grid">
+      <!-- PANEL 1: ALANA 0.5 LM -->
+      <div role="tabpanel" id="panel-lm" aria-labelledby="tab-lm">
+        <div class="panel-inner">
+          <h2>ALANA 0.5: Modelo de lenguaje causal byte a byte (0 FLOPs, cero pesos)</h2>
+          <p class="note">
+            Entrenado exclusivamente sobre los <strong>2.01 MB</strong> de texto UTF-8 limpio de <code>GSD train</code> (29 bloques) con LOBO exacto
+            y evaluado una sola vez tras sellar <code>LOCK.json</code> sobre <strong>506,326 bytes</strong> inéditos de 4 dominios (<code>GSD test</code>,
+            <code>AnCora test</code>, <code>PUD test</code> y español oral rural <code>COSER</code>).
+          </p>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-lm">
+            <table>
+              <caption id="cap-lm">Bits por Byte (BPB, menor es mejor) en los 4 corpus sellados</caption>
+              <thead>
+                <tr>
+                  <th>Corpus (bytes / docs)</th>
+                  <th>ALANA 0.5 (0 FLOPs)</th>
+                  <th>ALANA 0.5 @80%</th>
+                  <th>0.5 Oblivious (sin ramas)</th>
+                  <th>Sin Episódico</th>
+                  <th>Sin LOBO (colapso)</th>
+                  <th>Kneser-Ney-6 (MKN)</th>
+                  <th>Mezclador f64 (SGD)</th>
+                  <th>IC 95% vs f64 Mixer</th>
+                </tr>
+              </thead>
+              <tbody id="lm-tbody"></tbody>
+            </table>
+          </div>
+
+          <h3>Inspector interactivo de generación libre en español (telemetría de entropía por carácter)</h3>
+          <p class="meta-line">
+            Selecciona una continuación generada realmente por ALANA 0.5 (<code>0 FLOPs</code>, 100% UTF-8 válido) y ajusta el umbral de entropía
+            para ver en qué caracteres el modelo está seguro (verde) y en cuáles señala incertidumbre / abstención (rojo subrayado).
+          </p>
+          <div class="pill-row" id="gen-pills" role="group" aria-label="Prompts generados por ALANA 0.5"></div>
+          <div class="slider-box">
+            <div class="slider-head">
+              <label for="entropy-slider">Umbral de alerta de incertidumbre (bits/byte)</label>
+              <span class="slider-val" id="entropy-readout">2.50 bits/byte</span>
+            </div>
+            <input type="range" id="entropy-slider" min="100" max="450" step="10" value="250" aria-valuetext="2.50 bits por byte">
+            <div class="meta-line" id="gen-stats"></div>
+          </div>
+          <div class="gen-stage" id="gen-stage" aria-live="polite"></div>
+          <p class="warn-note">
+            <strong>Límite honesto de ALANA 0.5:</strong> con solo 2 MB de entrenamiento y memoria causal local+episódica, ALANA 0.5 domina la ortografía UTF-8,
+            las tildes, la morfología y la sintaxis local (superando a Kneser-Ney-6 y a un mezclador logístico <code>f64</code>), pero <strong>todavía no mantiene
+            coherencia temática ni factual de párrafo largo</strong> como un LLM entrenado con miles de millones de tokens.
+          </p>
+        </div>
+      </div>
+
+      <!-- PANEL 2: ALANA 0.4 -->
+      <div role="tabpanel" id="panel-04" aria-labelledby="tab-04" hidden="until-found">
+        <div class="panel-inner">
+          <h2>ALANA 0.4: Circuitos multiescala O(L) en Rust nativo frente a 0.3 y Perceptrón-0.4</h2>
+          <div class="slider-box">
+            <div class="slider-head">
+              <label for="cov-slider">Cobertura selectiva simultánea en los 6 corpus (25,847 ejemplos)</label>
+              <span class="slider-val" id="cov-readout">85%</span>
+            </div>
+            <input type="range" id="cov-slider" min="50" max="100" step="5" value="85" aria-valuetext="85 por ciento de cobertura">
+            <div class="meta-line" id="cov-summary"></div>
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-04">
+            <table>
+              <caption id="cap-04">Errores selectivos en los 6 corpus UD r2.15 al nivel de cobertura seleccionado</caption>
+              <thead>
+                <tr>
+                  <th>Corpus</th>
+                  <th>Respondidos k / n</th>
+                  <th>ALANA 0.4 (24+ep)</th>
+                  <th>0.4 Oblivious (sin ramas)</th>
+                  <th>ALANA 0.3-Rust (16)</th>
+                  <th>Perceptrón-0.4 (24+ep)</th>
+                  <th>Latencia 0.4-ob</th>
+                </tr>
+              </thead>
+              <tbody id="s04-tbody"></tbody>
+            </table>
+          </div>
+
+          <h3>Aceleración real de latencia por consulta (Python 0.3 vs Rust nativo 0.4)</h3>
+          <div class="bars" id="latency-bars"></div>
+          <p class="warn-note">
+            <strong>Nota transparente sobre el caché episódico en 0.4:</strong> en el agregado de los 6 corpus en la cuota bloqueada (<code>k=22,296</code>),
+            la ablación puramente intraoracional <code>ALANA 0.4-noep</code> logró <strong>307 errores (1.38%)</strong> frente a <strong>310 (1.39%)</strong>
+            con el caché episódico de 16 oraciones (y 324 en ALANA 0.3-Rust, 540 en Perceptrón-0.4). El caché episódico sí ayudó en <code>AnCora dev</code>
+            (63 vs 66) y en siglas/entidades repetidas (<code>nyse</code>, <code>komercni banka</code>), mientras en ALANA 0.5 sí produjo una mejora
+            estadísticamente significativa (<code>p=1.000</code>) en los 4 corpus.
+          </p>
+        </div>
+      </div>
+
+      <!-- PANEL 3: CASES -->
+      <div role="tabpanel" id="panel-cases" aria-labelledby="tab-cases" hidden="until-found">
+        <div class="panel-inner">
+          <h2>Inspector mecánico de casos: rescates multiescala, memoria episódica y fallos honestos</h2>
+          <div class="pill-row" id="case-filters" role="group" aria-label="Filtrar casos de ALANA 0.4"></div>
+          <div class="cards" id="case-cards"></div>
+        </div>
+      </div>
+
+      <!-- PANEL 4: FORMAL -->
+      <div role="tabpanel" id="panel-formal" aria-labelledby="tab-formal" hidden="until-found">
+        <div class="panel-inner">
+          <h2>Verificación formal en Lean 4.36, Oráculo LOBO 0.4 y Sellado Pre-Examen</h2>
+          <p class="note">
+            Todas las propiedades estructurales críticas están demostradas en <strong>Lean 4 puro sin Mathlib y con cero <code>sorryAx</code></strong>
+            en <code>Alana04.lean</code>, acompañadas de 3 controles negativos explícitamente rechazados por Lean 4.
+          </p>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-lean">
+            <table>
+              <caption id="cap-lean">Teoremas certificados en Alana04.lean y controles de integridad</caption>
+              <thead>
+                <tr>
+                  <th>Teorema / Control</th>
+                  <th>Garantía demostrada</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="formal-tbody"></tbody>
+            </table>
+          </div>
+          <div id="lock-summary" class="meta-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = __DATA_JSON__;
+
+function fmtPct(num, den) {
+  return ((num / Math.max(den, 1)) * 100).toFixed(2) + "%";
+}
+
+// 1. Hero KPIs
+(function renderHero() {
+  const t04 = DATA.m04.totals;
+  const lm = DATA.m05.splits;
+  const kpis = [
+    { val: `${t04.err_04_noep} / ${t04.err_04}`, lbl: `Errores 0.4-noep / 0.4 en 22,296 resp. (vs ${t04.err_perc} Perceptrón)` },
+    { val: `${t04.avg_us_04_ob.toFixed(2)} µs/q`, lbl: `Latencia 0.4 Oblivious (~${Math.round(700 / t04.avg_us_04_ob)}× más rápido que Python 0.3)` },
+    { val: `${lm.ancora.bpb_05.toFixed(4)} BPB`, lbl: `ALANA 0.5 en AnCora (vs ${lm.ancora.bpb_kn6.toFixed(4)} KN-6 y ${lm.ancora.bpb_mixer.toFixed(4)} Mixer f64)` },
+    { val: `${lm.pud.bpb_05.toFixed(4)} BPB`, lbl: `ALANA 0.5 en PUD (${lm.pud.bpb_05_sel80.toFixed(4)} BPB al 80% selectivo)` },
+    { val: `${DATA.oracle.slot_checks.toLocaleString("es-ES")}`, lbl: `Ranuras verificadas por Oráculo LOBO 0.4 (0 discrepancias)` },
+    { val: "11 teoremas", lbl: "Lean 4.36 puro sin Mathlib ni sorryAx (incl. suma 256 bytes = UNIT⁸)" },
+  ];
+  const host = document.getElementById("hero-kpis");
+  host.innerHTML = kpis.map(k => `<div class="kpi"><div class="val">${k.val}</div><div class="lbl">${k.lbl}</div></div>`).join("");
+})();
+
+// 2. Accessible Tabs (Modern Web Guidance: aria-selected, roving tabindex, hidden="until-found", beforematch)
+(function initTabs() {
+  const tablist = document.querySelector('[role="tablist"]');
+  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map(t => document.querySelector(`[aria-labelledby="${t.id}"]`));
+
+  function selectTab(idx, focusTab = false) {
+    tabs.forEach((tab, i) => {
+      const sel = i === idx;
+      tab.setAttribute("aria-selected", sel ? "true" : "false");
+      tab.tabIndex = sel ? 0 : -1;
+      if (sel) {
+        panels[i].removeAttribute("hidden");
+        tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+      } else {
+        panels[i].setAttribute("hidden", "until-found");
+      }
+    });
+    if (focusTab) tabs[idx].focus();
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => selectTab(idx, false));
+    tab.addEventListener("keydown", e => {
+      let next = null;
+      if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        selectTab(next, true);
+      }
+    });
+  });
+
+  panels.forEach((panel, idx) => {
+    panel.addEventListener("beforematch", () => selectTab(idx, false));
+  });
+})();
+
+// 3. Slider helper syncing --attr-min, --attr-max, --control-value
+function wireSlider(el, onChange) {
+  function sync() {
+    el.style.setProperty("--attr-min", el.min || "0");
+    el.style.setProperty("--attr-max", el.max || "100");
+    el.style.setProperty("--control-value", el.value);
+    onChange(Number(el.value));
+  }
+  el.addEventListener("input", sync);
+  sync();
+}
+
+// 4. ALANA 0.5 LM table + interactive generator telemetry
+(function initLM() {
+  const names = { gsd: "GSD test (web/wiki)", ancora: "AnCora test (prensa)", pud: "PUD test (paralelo)", coser: "COSER (oral rural)" };
+  const tb = document.getElementById("lm-tbody");
+  tb.innerHTML = ["gsd", "ancora", "pud", "coser"].map(k => {
+    const s = DATA.m05.splits[k];
+    const bm = s.boot_vs_mixer;
+    return `<tr>
+      <th>${names[k]}<br><small style="color:var(--muted);font-weight:400">${s.bytes.toLocaleString("es-ES")} B · ${s.docs} docs</small></th>
+      <td data-label="ALANA 0.5" class="best">${s.bpb_05.toFixed(4)}</td>
+      <td data-label="0.5 @80%">${s.bpb_05_sel80.toFixed(4)} (${(s.hc80_acc_05 * 100).toFixed(1)}%)</td>
+      <td data-label="0.5 Oblivious">${s.bpb_05_ob.toFixed(4)}</td>
+      <td data-label="Sin Episódico">${s.bpb_05_noep.toFixed(4)}</td>
+      <td data-label="Sin LOBO" class="bad">${s.bpb_05_nolobo.toFixed(4)}</td>
+      <td data-label="Kneser-Ney-6">${s.bpb_kn6.toFixed(4)}</td>
+      <td data-label="Mezclador f64">${s.bpb_mixer.toFixed(4)}</td>
+      <td data-label="IC 95% vs f64" class="best">+${bm.diff_bpb.toFixed(4)} [${bm.ci_lo.toFixed(4)}, ${bm.ci_hi.toFixed(4)}]</td>
+    </tr>`;
+  }).join("");
+
+  let curGenIdx = 0;
+  let curThresh = 2.5;
+  const pills = document.getElementById("gen-pills");
+  const stage = document.getElementById("gen-stage");
+  const stats = document.getElementById("gen-stats");
+  const readout = document.getElementById("entropy-readout");
+  const slider = document.getElementById("entropy-slider");
+
+  function renderGen() {
+    const g = DATA.gens[curGenIdx];
+    const enc = new TextEncoder();
+    const chars = Array.from(g.generated);
+    let bytePos = 0;
+    let flagged = 0;
+    const spans = chars.map(ch => {
+      const blen = enc.encode(ch).length;
+      let hSum = 0;
+      let pMin = 1;
+      for (let j = 0; j < blen && (bytePos + j) < g.byte_entropies.length; j++) {
+        hSum += g.byte_entropies[bytePos + j];
+        pMin = Math.min(pMin, g.byte_top_probs[bytePos + j]);
+      }
+      bytePos += blen;
+      const cls = hSum >= curThresh ? "ch-low" : (hSum >= curThresh * 0.55 ? "ch-mid" : "ch-high");
+      if (hSum >= curThresh) flagged++;
+      const esc = ch === "&" ? "&amp;" : ch === "<" ? "&lt;" : ch === ">" ? "&gt;" : ch === "\n" ? "↵\n" : ch;
+      return `<span class="gen-ch ${cls}" title="Entropía: ${hSum.toFixed(2)} bits | P(top1): ${(pMin * 100).toFixed(1)}%">${esc}</span>`;
+    }).join("");
+    stage.innerHTML = `<span class="gen-prompt">${g.prompt}</span>${spans}`;
+    stats.textContent = `UTF-8 válido: ${g.valid_utf8 ? "Sí (100%)" : "No"} · ${g.bytes} bytes en ${g.elapsed_ms.toFixed(1)} ms · Entropía media: ${g.mean_entropy_bpb.toFixed(2)} bits/byte · Caracteres marcados por encima de ${curThresh.toFixed(2)} b/B: ${flagged}/${chars.length}`;
+  }
+
+  pills.innerHTML = DATA.gens.map((g, i) =>
+    `<button type="button" class="pill-btn" aria-pressed="${i === 0 ? "true" : "false"}" data-idx="${i}">${g.prompt.trim()}</button>`
+  ).join("");
+  pills.addEventListener("click", e => {
+    const btn = e.target.closest("button[data-idx]");
+    if (!btn) return;
+    curGenIdx = Number(btn.dataset.idx);
+    pills.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === curGenIdx ? "true" : "false"));
+    renderGen();
+  });
+
+  wireSlider(slider, val => {
+    curThresh = val / 100;
+    readout.textContent = `${curThresh.toFixed(2)} bits/byte`;
+    slider.setAttribute("aria-valuetext", `${curThresh.toFixed(2)} bits por byte`);
+    renderGen();
+  });
+})();
+
+// 5. ALANA 0.4 interactive coverage table + latency bars
+(function init04() {
+  const splitOrder = ["gsd", "ancora", "pud", "ancora_dev", "coser", "ancora_train"];
+  const splitLabels = {
+    gsd: "GSD test",
+    ancora: "AnCora test",
+    pud: "PUD test",
+    ancora_dev: "AnCora dev",
+    coser: "COSER (oral rural)",
+    ancora_train: "AnCora train (250 docs)"
+  };
+  const tbody = document.getElementById("s04-tbody");
+  const readout = document.getElementById("cov-readout");
+  const summary = document.getElementById("cov-summary");
+  const slider = document.getElementById("cov-slider");
+
+  wireSlider(slider, cov => {
+    readout.textContent = `${cov}%`;
+    slider.setAttribute("aria-valuetext", `${cov} por ciento de cobertura`);
+    let totK = 0, totN = 0, e04 = 0, e04o = 0, e03 = 0, ep = 0;
+    const rows = splitOrder.map(k => {
+      const sp = DATA.m04.splits[k];
+      const pt = sp.curve.find(c => c.cov === cov);
+      totK += pt.k; totN += sp.n;
+      e04 += pt.err_04; e04o += pt.err_04_ob; e03 += pt.err_03; ep += pt.err_perc;
+      return `<tr>
+        <th>${splitLabels[k]}</th>
+        <td data-label="k / n">${pt.k.toLocaleString("es-ES")} / ${sp.n.toLocaleString("es-ES")}</td>
+        <td data-label="ALANA 0.4" class="best">${pt.err_04} (${fmtPct(pt.err_04, pt.k)})</td>
+        <td data-label="0.4 Oblivious">${pt.err_04_ob} (${fmtPct(pt.err_04_ob, pt.k)})</td>
+        <td data-label="ALANA 0.3-Rust">${pt.err_03} (${fmtPct(pt.err_03, pt.k)})</td>
+        <td data-label="Perceptrón-0.4" class="bad">${pt.err_perc} (${fmtPct(pt.err_perc, pt.k)})</td>
+        <td data-label="Latencia 0.4-ob">${sp.us_04_ob.toFixed(2)} µs/q</td>
+      </tr>`;
+    });
+    rows.push(`<tr style="background:var(--surface-alt)">
+      <th>TOTAL 6 CORPUS</th>
+      <td data-label="k / n"><strong>${totK.toLocaleString("es-ES")} / ${totN.toLocaleString("es-ES")}</strong></td>
+      <td data-label="ALANA 0.4" class="best">${e04} (${fmtPct(e04, totK)})</td>
+      <td data-label="0.4 Oblivious"><strong>${e04o} (${fmtPct(e04o, totK)})</strong></td>
+      <td data-label="ALANA 0.3-Rust"><strong>${e03} (${fmtPct(e03, totK)})</strong></td>
+      <td data-label="Perceptrón-0.4" class="bad">${ep} (${fmtPct(ep, totK)})</td>
+      <td data-label="Latencia 0.4-ob"><strong>${DATA.m04.totals.avg_us_04_ob.toFixed(2)} µs/q</strong></td>
+    </tr>`);
+    tbody.innerHTML = rows.join("");
+    const red = (((ep - e04) / Math.max(ep, 1)) * 100).toFixed(1);
+    summary.textContent = `Al ${cov}% de cobertura global (${totK.toLocaleString("es-ES")} respuestas): ALANA 0.4 comete ${e04} errores (${fmtPct(e04, totK)}) vs ${ep} del Perceptrón-0.4 (−${red}% errores) y ${e03} de ALANA 0.3-Rust.`;
+  });
+
+  const t = DATA.m04.totals;
+  const latItems = [
+    { label: "ALANA 0.3 en Python puro (ref.)", us: 700, cls: "py" },
+    { label: "ALANA 0.4 Classic 128×d11 (Rust)", us: t.avg_us_04, cls: "" },
+    { label: "ALANA 0.3 Classic 96×d10 (Rust)", us: t.avg_us_03, cls: "" },
+    { label: "ALANA 0.4 Oblivious 96×d10 (sin ramas)", us: t.avg_us_04_ob, cls: "ob" },
+    { label: "Perceptrón-0.4 nativo (Rust)", us: t.avg_us_perc, cls: "perc" }
+  ];
+  document.getElementById("latency-bars").innerHTML = latItems.map(it => {
+    const pct = Math.max(1.5, Math.min(100, (it.us / 700) * 100));
+    const sp = (700 / Math.max(it.us, 0.01)).toFixed(0);
+    return `<div class="bar-row">
+      <div><strong>${it.label}</strong></div>
+      <div class="bar-track"><div class="bar-fill ${it.cls}" style="width:${pct}%"></div></div>
+      <div style="text-align:right;font-family:var(--mono)">${it.us.toFixed(2)} µs (${sp}×)</div>
+    </div>`;
+  }).join("");
+})();
+
+// 6. Case Inspector
+(function initCases() {
+  const cats = [
+    { id: "all", label: "Todos" },
+    { id: "0", label: "Rescates multiescala (0.4✓ vs 0.3✗)" },
+    { id: "1", label: "Rescates episódicos" },
+    { id: "2", label: "Abstención salvadora" },
+    { id: "4", label: "Caso emblemático (virus)" },
+    { id: "3", label: "Fallos honestos de 0.4" }
+  ];
+  let active = "all";
+  const fhost = document.getElementById("case-filters");
+  const chost = document.getElementById("case-cards");
+
+  function render() {
+    const list = DATA.m04.cases.filter(c => active === "all" || String(c.cat) === active);
+    const tagMap = {
+      0: ["Rescate multiescala", "tag-ok"],
+      1: ["Rescate episódico", "tag-ep"],
+      2: ["Abstención oportuna", "tag-warn"],
+      3: ["Fallo honesto 0.4", "tag-err"],
+      4: ["Límite emblemático", "tag-err"]
+    };
+    chost.innerHTML = list.map(c => {
+      const [tLbl, tCls] = tagMap[c.cat] || ["Caso", "tag-warn"];
+      const epSum = c.ep_counts.reduce((a, b) => a + b, 0);
+      return `<article class="card">
+        <span class="card-tag ${tCls}">${tLbl} · ${c.split}</span>
+        <div class="ctx-line">${c.ctx}</div>
+        <div class="meta-line">
+          <strong>Oro:</strong> <code>${c.gold}</code> ·
+          <strong>0.4:</strong> <code>${c.pred_04}</code> (${c.ans_04 ? "responde" : "se abstiene"}) ·
+          <strong>0.3:</strong> <code>${c.pred_03}</code> ·
+          <strong>Perc:</strong> <code>${c.pred_perc}</code>
+        </div>
+        <div class="meta-line">
+          Reg. clausal izq/der: <code>${c.claus_left}</code> / <code>${c.claus_right}</code> ·
+          Episódico doc: <code>[${c.ep_counts.join(",")}]</code>${epSum > 0 ? " (activo)" : ""}
+        </div>
+        <div class="rule-box">Regla circuito #0: ${c.rule0}</div>
+      </article>`;
+    }).join("");
+  }
+
+  fhost.innerHTML = cats.map(c =>
+    `<button type="button" class="pill-btn" aria-pressed="${c.id === "all" ? "true" : "false"}" data-cat="${c.id}">${c.label}</button>`
+  ).join("");
+  fhost.addEventListener("click", e => {
+    const btn = e.target.closest("button[data-cat]");
+    if (!btn) return;
+    active = btn.dataset.cat;
+    fhost.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === active ? "true" : "false"));
+    render();
+  });
+  render();
+})();
+
+// 7. Lean 4 & Formal Verification panel
+(function initFormal() {
+  const rows = [
+    ["Alana04.bitCellLoboExact", "Equivalencia exacta del contador binario LOBO con omisión de bloque respecto a reconstrucción desde cero.", "OK · 0 sorryAx"],
+    ["Alana04.episodicBoundedCap", "La memoria episódica FIFO por documento nunca excede CAP entradas en streams de longitud arbitraria.", "OK · 0 sorryAx"],
+    ["Alana04.causalPrefixNonLeakage", "Invarianza estricta al prefijo causal: el estado en t no depende de ningún byte en posiciones ≥ t.", "OK · 0 sorryAx"],
+    ["Alana04.clampProbBounds / obliviousStrictBounds", "Salida entera estrictamente en [1, UNIT−1] para toda hoja y circuito oblivious (0 FLOPs).", "OK · 0 sorryAx"],
+    ["Alana04.obliviousExactSteps", "Todo circuito oblivious ejecuta exactamente `depth` comparaciones enteras (cero divergencia de ramas).", "OK · 0 sorryAx"],
+    ["Alana04.forestAvgStrictBounds", "El promedio entero de un bosque no vacío preserva 1 ≤ p < UNIT sin desbordar ni anularse.", "OK · 0 sorryAx"],
+    ["Alana04.linearDocumentWork", "Procesar un documento de longitud L cuesta como máximo L·C operaciones (estrictamente O(L), sin O(L²)).", "OK · 0 sorryAx"],
+    ["Alana04.alana05ByteNorm", "Teorema de validez del LM 0.5: los 256 bytes UTF-8 tienen peso entero > 0 y suman exactamente UNIT⁸.", "OK · 0 sorryAx"],
+    ["3 Controles Negativos Lean 4", "Pruebas rotas (LOBO roto, desbordamiento episódico, suma ≠ UNIT²) rechazadas por Lean 4.", "3/3 rechazados"],
+    ["Oráculo LOBO 0.4 independiente", `${DATA.oracle.slot_checks.toLocaleString("es-ES")} comprobaciones de ranura (30 omisiones × 24 esquemas) en ${DATA.oracle.elapsed_secs.toFixed(2)} s.`, "0 discrepancias"],
+    ["Pruebas unitarias Rust (cargo test)", "SHA-256 NIST, keep estable, suma 256 bytes = 1, Kneser-Ney suma = 1, LOBO exacto y cap episódico.", "7/7 OK"]
+  ];
+  document.getElementById("formal-tbody").innerHTML = rows.map(r =>
+    `<tr><th>${r[0]}</th><td data-label="Garantía">${r[1]}</td><td data-label="Estado" class="best">${r[2]}</td></tr>`
+  ).join("");
+  document.getElementById("lock-summary").innerHTML =
+    `<strong>LOCK.json SHA-256 (sellado antes de abrir los exámenes):</strong> <span class="code-pill">${DATA.m04.lock_sha256}</span>`;
+})();
+</script>
+</body>
+</html>

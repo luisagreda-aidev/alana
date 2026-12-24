@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALANA 0.2 · Circuitos discretos de confianza sin pesos</title>
+<style>
+:root{
+  --ink:#172d2a;--paper:#f4f3ed;--hair:#c7d0c9;--accent:#b84125;
+  --green:#086d57;--sage:#e7efe9;--cream:#fffefa;--muted:#49625b;
+  --amber:#a86b00;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1160px;margin:auto;padding:28px 4% 48px}
+header,.head,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--ink);padding-bottom:16px}
+header b{letter-spacing:.18em;font-size:23px}
+small,.label{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase}
+h1{font:normal clamp(32px,4.2vw,54px)/1.08 Georgia,serif;margin:30px 0 12px;letter-spacing:-.03em}
+h2{font:normal clamp(22px,2.5vw,30px)/1.18 Georgia,serif;margin:38px 0 12px;letter-spacing:-.02em}
+p{margin:8px 0 16px;max-width:76ch}
+.dim{color:var(--muted)}
+a{color:var(--green)}
+button{font:inherit;cursor:pointer;background:transparent;color:inherit;border:1px solid var(--hair);border-radius:6px;padding:8px 13px}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid #daa02c;outline-offset:2px}
+/* Accessible tablist with shape underline (not color alone) */
+.tablist{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:18px 0 12px;scroll-snap-type:inline proximity}
+.tablist [role="tab"]{flex:none;position:relative;font-size:14px;font-weight:600;background:var(--cream);scroll-snap-align:start}
+.tablist [role="tab"][aria-selected="true"]{color:var(--green);border-color:var(--ink);background:#eef6f2}
+.tablist [role="tab"][aria-selected="true"]::after{content:"";position:absolute;inset:auto 8px -1px;border-block-end:3px solid var(--green)}
+.board{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--hair);border-radius:12px;background:var(--cream);overflow:hidden}
+.board>section{padding:24px}
+aside{padding:24px;background:var(--sage)}
+#phrase{font:normal clamp(24px,3vw,38px)/1.28 Georgia,serif;margin:10px 0 18px}
+mark{color:var(--accent);background:#fbe4d9;padding:1px 7px;border-radius:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.kpis div{border-top:2px solid var(--ink);padding:10px 0 6px}
+.kpis b{display:block;font:normal 28px/1.15 Georgia,serif;margin-bottom:3px;color:var(--green)}
+.kpis .bad{color:var(--accent)}
+.bars{display:grid;gap:8px;margin:16px 0}
+.bar-row{display:grid;grid-template-columns:44px 1fr 64px;align-items:center;gap:10px;font:600 14px ui-monospace,Consolas,monospace}
+.bar-track{height:14px;background:#dce5df;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--green);border-radius:999px}
+.bar-fill.init{background:#8ea39a}
+.bar-fill.win{background:var(--green)}
+.verdicts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+.verdicts div{background:var(--paper);border:1px solid var(--hair);padding:10px 12px;border-radius:8px}
+.verdicts b{display:block;font-size:19px}
+.verdicts .ok{color:var(--green)}
+.verdicts .err{color:var(--accent)}
+.gates{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:5px;font:13px/1.4 ui-monospace,Consolas,monospace}
+.gates li{background:var(--cream);border:1px solid #c3d5cb;border-radius:6px;padding:6px 10px;display:flex;justify-content:space-between;gap:8px}
+.tree-btns{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.tree-btns button{font:12px ui-monospace,Consolas,monospace;padding:4px 9px;background:var(--cream)}
+.tree-btns button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* Native range slider following Modern Web Guidance */
+.slider-box{background:var(--cream);border:1px solid var(--hair);border-radius:12px;padding:22px;margin:14px 0}
+.slider-wrap{margin:12px 0 18px}
+input[type="range"]{
+  --slider-track-size:0.5rem;--slider-thumb-size:1.3rem;
+  --slider-track-radius:999px;--slider-thumb-radius:50%;
+  --slider-track-color:#c9d6cf;--slider-fill-color:var(--green);
+  --slider-thumb-color:var(--ink);
+  --attr-min:0;--attr-max:6;--control-value:3;
+  --slider-progress:calc(progress(var(--control-value),var(--attr-min),var(--attr-max)) * 100%);
+  appearance:none;inline-size:100%;block-size:2.5rem;margin:0;padding:0;border:0;background:transparent;cursor:pointer;
+}
+@supports not (opacity:progress(1,0,100)){
+  input[type="range"]{
+    --slider-progress:calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+  }
+}
+input[type="range"]::-webkit-slider-runnable-track{
+  block-size:var(--slider-track-size);border:0;border-radius:var(--slider-track-radius);
+  background:linear-gradient(to right,var(--slider-fill-color) var(--slider-progress),var(--slider-track-color) var(--slider-progress));
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;inline-size:var(--slider-thumb-size);block-size:var(--slider-thumb-size);
+  margin-block-start:calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border:2px solid var(--cream);border-radius:var(--slider-thumb-radius);background:var(--slider-thumb-color);
+}
+input[type="range"]::-moz-range-track{block-size:var(--slider-track-size);border:0;border-radius:var(--slider-track-radius);background:var(--slider-track-color)}
+input[type="range"]::-moz-range-progress{block-size:var(--slider-track-size);border-radius:var(--slider-track-radius);background:var(--slider-fill-color)}
+input[type="range"]::-moz-range-thumb{inline-size:var(--slider-thumb-size);block-size:var(--slider-thumb-size);border:2px solid var(--cream);border-radius:var(--slider-thumb-radius);background:var(--slider-thumb-color)}
+input[type="range"]:focus-visible{outline:3px solid #daa02c;outline-offset:4px}
+.curve-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}
+svg.chart{width:100%;height:auto;background:var(--paper);border:1px solid var(--hair);border-radius:8px;display:block}
+/* Responsive table following Modern Web Guidance */
+.table-wrapper{overflow:auto;max-inline-size:100%;container-type:inline-size;border:1px solid var(--hair);border-radius:10px;background:var(--cream);margin:14px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+caption{text-align:left;padding:12px 14px 4px;font:600 12px ui-monospace,Consolas,monospace;text-transform:uppercase;color:var(--muted)}
+thead{position:sticky;inset-block-start:0;z-index:1;background:var(--sage)}
+th,td{padding:10px 12px;border-bottom:1px solid #d4dfd8;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tbody th{position:sticky;inset-inline-start:0;background:var(--cream);font-weight:600}
+@container (width < 620px){
+  table,thead,tbody,tr,th,td{display:block;white-space:normal}
+  thead{display:none}
+  tr{margin:10px;border:1px solid var(--hair);border-radius:8px;overflow:hidden}
+  tbody th{position:sticky;inset-block-start:0;z-index:2;background:var(--sage);text-align:left}
+  td{display:flex;justify-content:space-between;gap:12px;text-align:right}
+  td::before{content:attr(data-label);font-weight:600;color:var(--muted);text-align:left}
+}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-size:13px;color:var(--muted)}
+@media(max-width:780px){.board,.curve-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <b>ALANA <span style="font-size:14px">0.2</span></b>
+  <small>Circuitos discretos de confianza · Sin pesos · CPU · Lean 4</small>
+</header>
+
+<h1>Aprender cuándo desconfiar de la propia memoria</h1>
+<p class="dim">ALANA 0.2 entrena 96 circuitos discretos de comparación ocultando el bloque completo de cada ejemplo de entrenamiento. Así aprende sin pesos ni gradientes cuándo contradecir su asociación léxica y cuándo abstenerse. Todos los datos mostrados proceden del experimento bloqueado por huella SHA-256.</p>
+
+<div class="kpis" id="hero-kpis"></div>
+
+<h2>1. Casos reales: desconfianza aprendida y traza discreta</h2>
+<div class="tablist" role="tablist" aria-label="Casos reales de examen" id="case-tabs"></div>
+
+<div class="board" role="tabpanel" id="case-panel">
+  <section>
+    <div class="head"><small id="case-corpus"></small><small id="case-item" class="dim"></small></div>
+    <div id="phrase" aria-live="polite"></div>
+    <div class="verdicts" id="case-verdicts"></div>
+    <div class="head"><small>Confianza discreta por candidato (0 – 1)</small><small id="case-margin" class="dim"></small></div>
+    <div class="bars" id="case-bars"></div>
+    <p id="case-note" class="dim" style="font-size:14px;margin-bottom:0"></p>
+  </section>
+  <aside>
+    <div class="head"><small>Compuertas discretas activadas</small><small class="dim">profundidad ≤ 12</small></div>
+    <div class="tree-btns" id="tree-btns" aria-label="Elegir circuito"></div>
+    <ul class="gates" id="gate-list"></ul>
+  </aside>
+</div>
+
+<h2>2. Curva cobertura–riesgo frente al perceptrón promediado</h2>
+<div class="tablist" role="tablist" aria-label="Corpus de evaluación" id="split-tabs"></div>
+<div class="slider-box">
+  <div class="curve-grid">
+    <div>
+      <div class="head">
+        <label for="cov-slider" class="label">Cobertura emparejada</label>
+        <b id="cov-label" style="font:600 18px Georgia,serif;color:var(--green)"></b>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="cov-slider" min="0" max="6" step="1" value="3">
+      </div>
+      <div class="verdicts" id="cov-kpis"></div>
+      <p id="cov-ci" class="dim" style="font-size:13px;margin:8px 0 0"></p>
+    </div>
+    <div>
+      <svg class="chart" id="curve-svg" viewBox="0 0 460 250" role="img" aria-label="Curva de tasa de error frente a cobertura"></svg>
+    </div>
+  </div>
+</div>
+
+<h2>3. Resumen bloqueado en cuatro corpus (regresión y confirmación reservada)</h2>
+<div tabindex="0" role="region" aria-labelledby="summary-caption" class="table-wrapper">
+  <table>
+    <caption id="summary-caption">Comparación a igual cobertura (ALANA 0.2 sin pesos vs. Perceptrón promediado de 5 pasadas)</caption>
+    <thead>
+      <tr>
+        <th scope="col">Corpus</th>
+        <th scope="col">Respuestas / Total</th>
+        <th scope="col">ALANA 0.2 err.</th>
+        <th scope="col">Perceptrón err.</th>
+        <th scope="col">Sin LOBO err.</th>
+        <th scope="col">Ventaja (pp)</th>
+        <th scope="col">IC 95 % oraciones</th>
+      </tr>
+    </thead>
+    <tbody id="summary-body"></tbody>
+  </table>
+</div>
+
+<footer>
+  Datos públicos de Universal Dependencies r2.15 (<a href="https://universaldependencies.org/treebanks/es_gsd/index.html">Spanish GSD</a>, <a href="https://universaldependencies.org/treebanks/es_ancora/index.html">Spanish AnCora</a> y <a href="https://universaldependencies.org/treebanks/es_pud/index.html">Spanish PUD</a>). Entrenamiento exclusivo en GSD train; evaluación bloqueada mediante <code>resultados/v02/LOCK.json</code>. Prueba formal de 16 teoremas en <code>Alana02.lean</code> (Lean 4.36.0) y 0 discrepancias en el oráculo LOBO.
+</footer>
+</main>
+<script>
+const DATA = {"hero": [{"value": "106 vs 136", "label": "errores en regresión (6.189 resp.)"}, {"value": "95 vs 152", "label": "errores en reservados (7.318 resp.)"}, {"value": "818 KiB", "label": "modelo comprimido sin pesos ni floats"}, {"value": "16 + 0", "label": "teoremas Lean 4 y discrepancias LOBO"}], "cases": [{"title": "Desconfía de «principales»", "split_label": "GSD test (regresión)", "item": "es-test-001-s208:4", "phrase": "de _ principales marcas", "target": "las", "alana02_pred": "las", "initial_lookup": "los", "perceptron_pred": "las", "alana01_pred": "las", "override": true, "trust": 715750, "scores": [1400, 996, 187254, 903004], "note": "La asociación léxica inicial memoriza «principales» con «los». ALANA 0.2 detecta la pista femenina de «marcas» en la rama derecha, desconfía de la memoria léxica y corrige con acierto a «las».", "paths": [[["sufijo3.ventaja", 48, "<=", 90], ["palabra.apoyos", 16, ">", 1], ["derecha1.ventaja", 85, "<=", 86], ["palabra.fracción", 45, "<=", 87], ["derecha2.ventaja", 182, ">", 83], ["derecha3.género", 100, ">", 80], ["palabra.frecuencia", 17, "<=", 18], ["sufijo2.bloques", 16, ">", 11], ["sufijo5.ventaja", 93, "<=", 133]], [["sufijo3.ventaja", 48, "<=", 92], ["derecha1.ventaja", 85, ">", 60], ["derecha1.ventaja", 85, "<=", 185], ["palabra.apoyos", 16, ">", 0], ["sufijo4.ventaja", 54, "<=", 61], ["palabra.fracción", 45, "<=", 70], ["sufijo3.fracción", 22, "<=", 32], ["derecha3.fracción", 100, ">", 71], ["derecha1.género", 42, ">", 38], ["sufijo4.bloques", 16, ">", 13]], [["sufijo4.fracción", 27, "<=", 53], ["palabra.apoyos", 16, ">", 1], ["palabra.ventaja", 91, "<=", 150], ["derecha2.ventaja", 182, ">", 92], ["derecha2.fracción", 90, ">", 86], ["sufijo3.frecuencia", 20, "<=", 20], ["sufijo5.número", 100, ">", 66], ["derecha2.fracción", 90, "<=", 91], ["izquierda1.frecuencia", 23, ">", 20]], [["sufijo3.fracción", 22, "<=", 38], ["derecha1.fracción", 42, ">", 14], ["palabra.bloques", 16, ">", 0], ["derecha2.ventaja", 182, ">", 150], ["derecha2.frecuencia", 19, ">", 2], ["palabra.ventaja", 91, "<=", 138], ["derecha2.género", 90, "<=", 97], ["sufijo2.ventaja", 83, ">", 82], ["derecha3.fracción", 100, ">", 0]], [["palabra.ventaja", 91, "<=", 123], ["sufijo2.fracción", 39, ">", 26], ["sufijo5.fracción", 46, "<=", 91], ["sufijo3.fracción", 22, "<=", 93], ["palabra.fracción", 45, ">", 29], ["izquierda1.ventaja", 79, "<=", 114], ["derecha3.fracción", 100, ">", 45], ["derecha2.género", 90, ">", 75], ["izquierda3.frecuencia", 18, "<=", 18], ["derecha1.género", 42, "<=", 57], ["izquierda2.fracción", 37, ">", 36]]]}, {"title": "Reservado PUD: supera al perceptrón", "split_label": "PUD test (reservado)", "item": "n01015036:26", "phrase": "de _ 50 nombres", "target": "los", "alana02_pred": "los", "initial_lookup": "el", "perceptron_pred": "las", "alana01_pred": "", "override": true, "trust": 491812, "scores": [111599, 12278, 603411, 106244], "note": "Corpus reservado PUD (nunca visto en desarrollo). La asociación inicial proponía «el» y el perceptrón «las» (ambos erróneos). ALANA 0.2 corrige hacia «los» y además asigna un margen moderado (0.492) ante la ambigüedad del numeral.", "paths": [[["sufijo3.ventaja", 0, "<=", 90], ["palabra.apoyos", 3, ">", 1], ["derecha1.ventaja", 144, ">", 86], ["sufijo5.frecuencia", 0, "<=", 17], ["palabra.frecuencia", 13, "<=", 18], ["palabra.fracción", 23, "<=", 61], ["sufijo1.apoyos", 18, "<=", 20], ["izquierda1.género", 90, ">", 50], ["sufijo1.ventaja", 55, "<=", 61]], [["sufijo3.ventaja", 0, "<=", 92], ["derecha1.ventaja", 144, ">", 60], ["derecha1.ventaja", 144, "<=", 185], ["palabra.apoyos", 3, ">", 0], ["sufijo4.ventaja", 0, "<=", 61], ["palabra.fracción", 23, "<=", 70], ["sufijo3.fracción", 0, "<=", 32], ["derecha3.fracción", 0, "<=", 71], ["sufijo1.frecuencia", 20, ">", 18], ["derecha2.fracción", 66, ">", 28], ["sufijo4.género", 0, "<=", 26], ["izquierda2.género", 87, ">", 29]], [["sufijo4.fracción", 0, "<=", 53], ["palabra.apoyos", 3, ">", 1], ["palabra.ventaja", 53, "<=", 150], ["derecha2.ventaja", 133, ">", 92], ["derecha2.fracción", 66, "<=", 86], ["palabra.ventaja", 53, ">", 50], ["sufijo2.apoyos", 6, "<=", 22], ["sufijo3.fracción", 0, "<=", 12], ["sufijo1.apoyos", 18, ">", 17]], [["sufijo3.fracción", 0, "<=", 38], ["derecha1.fracción", 71, ">", 14], ["palabra.bloques", 3, ">", 0], ["derecha2.ventaja", 133, "<=", 150], ["palabra.fracción", 23, "<=", 70], ["sufijo1.frecuencia", 20, ">", 18], ["derecha3.fracción", 0, "<=", 31], ["sufijo4.fracción", 0, "<=", 32], ["palabra.fracción", 23, "<=", 30], ["palabra.ventaja", 53, "<=", 55], ["derecha3.bloques", 0, "<=", 5], ["izquierda2.ventaja", 87, ">", 2]], [["palabra.ventaja", 53, "<=", 123], ["sufijo2.fracción", 28, ">", 26], ["sufijo5.fracción", 0, "<=", 91], ["sufijo3.fracción", 0, "<=", 93], ["palabra.fracción", 23, "<=", 29], ["derecha2.género", 66, "<=", 82], ["palabra.número", 30, ">", 4], ["sufijo5.ventaja", 0, "<=", 46], ["palabra.fracción", 23, ">", 11], ["derecha3.fracción", 0, "<=", 10], ["palabra.género", 92, ">", 59]]]}, {"title": "Abstención útil (AnCora dev)", "split_label": "AnCora dev (reservado)", "item": "CESS-CAST-P-20011002-160-s10:30", "phrase": "con _ que sueñan", "target": "el", "alana02_pred": "la", "initial_lookup": "el", "perceptron_pred": "la", "alana01_pred": "", "override": true, "trust": 5016, "scores": [359372, 364388, 146094, 80026], "note": "Corpus reservado AnCora dev. El perceptrón emite «la» (error) dentro de su cuota, mientras ALANA 0.2 detecta empate casi exacto (margen 0.005) y se abstiene.", "paths": [[["sufijo3.ventaja", 76, "<=", 90], ["palabra.apoyos", 19, ">", 1], ["derecha1.ventaja", 67, "<=", 86], ["palabra.fracción", 31, "<=", 87], ["derecha2.ventaja", 123, ">", 83], ["derecha3.género", 0, "<=", 80], ["sufijo2.apoyos", 19, ">", 16], ["izquierda3.fracción", 42, ">", 15], ["izquierda3.apoyos", 14, "<=", 17], ["izquierda2.número", 81, ">", 78], ["derecha3.ventaja", 0, "<=", 94], ["izquierda1.número", 94, "<=", 94]], [["sufijo3.ventaja", 76, "<=", 92], ["derecha1.ventaja", 67, ">", 60], ["derecha1.ventaja", 67, "<=", 185], ["palabra.apoyos", 19, ">", 0], ["sufijo4.ventaja", 0, "<=", 61], ["palabra.fracción", 31, "<=", 70], ["sufijo3.fracción", 27, "<=", 32], ["derecha3.fracción", 0, "<=", 71], ["sufijo1.frecuencia", 23, ">", 18], ["derecha2.fracción", 47, ">", 28], ["sufijo4.género", 0, "<=", 26], ["izquierda2.género", 45, ">", 29]], [["sufijo4.fracción", 0, "<=", 53], ["palabra.apoyos", 19, ">", 1], ["palabra.ventaja", 88, "<=", 150], ["derecha2.ventaja", 123, ">", 92], ["derecha2.fracción", 47, "<=", 86], ["palabra.ventaja", 88, ">", 50], ["sufijo2.apoyos", 19, "<=", 22], ["sufijo3.fracción", 27, ">", 12], ["izquierda2.ventaja", 103, "<=", 150], ["izquierda2.fracción", 42, "<=", 50], ["derecha2.número", 71, ">", 50], ["derecha3.bloques", 0, "<=", 7]], [["sufijo3.fracción", 27, "<=", 38], ["derecha1.fracción", 27, ">", 14], ["palabra.bloques", 16, ">", 0], ["derecha2.ventaja", 123, "<=", 150], ["palabra.fracción", 31, "<=", 70], ["sufijo1.frecuencia", 23, ">", 18], ["derecha3.fracción", 0, "<=", 31], ["sufijo4.fracción", 0, "<=", 32], ["palabra.fracción", 31, ">", 30], ["sufijo3.género", 35, ">", 9], ["sufijo1.fracción", 30, "<=", 30], ["derecha2.ventaja", 123, ">", 100]], [["palabra.ventaja", 88, "<=", 123], ["sufijo2.fracción", 28, ">", 26], ["sufijo5.fracción", 0, "<=", 91], ["sufijo3.fracción", 27, "<=", 93], ["palabra.fracción", 31, ">", 29], ["izquierda1.ventaja", 60, "<=", 114], ["derecha3.fracción", 0, "<=", 45], ["izquierda2.ventaja", 103, ">", 83], ["derecha1.género", 31, "<=", 72], ["sufijo3.ventaja", 76, "<=", 76], ["derecha3.fracción", 0, "<=", 35], ["derecha2.género", 61, ">", 17]]]}, {"title": "Límite heredado: «virus»", "split_label": "AnCora test (regresión)", "item": "3LB-CAST-dc10-1-s10:4", "phrase": "que _ virus necesitan", "target": "los", "alana02_pred": "el", "initial_lookup": "el", "perceptron_pred": "el", "alana01_pred": "el", "override": false, "trust": 921691, "scores": [956339, 8591, 34648, 9069], "note": "Caso clásico de ALANA 0.1. Tanto ALANA 0.1, ALANA 0.2 como el perceptrón predicen «el» (texto real «los»). «virus» aparece en 3 bloques de GSD train siempre en singular y el par derecho («rus», «tan») nunca se observó: señala el límite de las claves fijas para ALANA 0.3.", "paths": [[["sufijo3.ventaja", 200, ">", 90], ["sufijo4.fracción", 100, ">", 86], ["palabra.ventaja", 200, ">", 190], ["sufijo2.bloques", 14, ">", 10], ["derecha3.ventaja", 0, "<=", 184], ["palabra.bloques", 3, "<=", 5], ["sufijo5.bloques", 3, "<=", 10], ["sufijo2.ventaja", 127, ">", 87], ["sufijo5.bloques", 3, "<=", 8], ["derecha1.apoyos", 16, "<=", 21], ["izquierda1.frecuencia", 19, "<=", 21], ["sufijo4.bloques", 3, "<=", 5]], [["sufijo3.ventaja", 200, ">", 92], ["palabra.unánime", 1, ">", 0], ["derecha2.fracción", 0, "<=", 88], ["sufijo3.frecuencia", 5, ">", 2], ["derecha3.género", 0, "<=", 94], ["palabra.frecuencia", 5, "<=", 11], ["sufijo5.ventaja", 200, ">", 188], ["derecha3.ventaja", 0, "<=", 178], ["derecha2.bloques", 0, "<=", 15], ["palabra.apoyos", 5, "<=", 10], ["derecha1.fracción", 3, "<=", 89], ["derecha2.ventaja", 0, "<=", 160]], [["sufijo4.fracción", 100, ">", 53], ["palabra.unánime", 1, ">", 0], ["palabra.apoyos", 5, "<=", 8], ["derecha2.género", 0, "<=", 53], ["sufijo5.fracción", 100, ">", 75], ["derecha1.género", 66, "<=", 85], ["sufijo3.apoyos", 5, "<=", 17], ["sufijo3.género", 100, ">", 83], ["derecha1.género", 66, "<=", 80], ["izquierda2.bloques", 1, ">", 0]], [["sufijo3.fracción", 100, ">", 38], ["palabra.fracción", 100, ">", 80], ["derecha2.ventaja", 0, "<=", 99], ["sufijo2.bloques", 14, ">", 5], ["sufijo4.género", 100, ">", 83], ["sufijo3.frecuencia", 5, "<=", 20], ["sufijo4.apoyos", 5, "<=", 19], ["sufijo4.apoyos", 5, "<=", 15], ["sufijo3.género", 100, ">", 93], ["palabra.frecuencia", 5, ">", 1]], [["palabra.ventaja", 200, ">", 123], ["palabra.fracción", 100, ">", 91], ["sufijo3.ventaja", 200, ">", 83], ["sufijo3.apoyos", 5, ">", 4], ["sufijo3.fracción", 100, ">", 97], ["derecha1.fracción", 3, "<=", 97], ["derecha3.género", 0, "<=", 99], ["sufijo1.ventaja", 50, "<=", 162]]]}, {"title": "Error con confianza alta", "split_label": "PUD test (reservado)", "item": "n01061041:8", "phrase": "por _ elección presidencial", "target": "las", "alana02_pred": "la", "initial_lookup": "la", "perceptron_pred": "la", "alana01_pred": "la", "override": false, "trust": 996464, "scores": [924, 997388, 595, 712], "note": "Límite honesto en PUD: ALANA 0.2 confió con margen alto en «la», pero el texto real llevaba «las». La confianza discreta reduce el riesgo, no certifica verdad.", "paths": [[["sufijo3.ventaja", 198, ">", 90], ["sufijo4.fracción", 99, ">", 86], ["palabra.ventaja", 200, ">", 190], ["sufijo2.bloques", 16, ">", 10], ["derecha3.ventaja", 200, ">", 184], ["izquierda1.unánime", 0, "<=", 0], ["izquierda1.género", 81, ">", 61], ["sufijo3.número", 99, ">", 92], ["izquierda1.ventaja", 166, "<=", 196], ["palabra.bloques", 8, "<=", 11], ["sufijo4.apoyos", 22, ">", 11], ["sufijo3.ventaja", 198, "<=", 198]], [["sufijo3.ventaja", 198, ">", 92], ["palabra.unánime", 1, ">", 0], ["derecha2.fracción", 95, ">", 88], ["derecha1.fracción", 88, "<=", 94], ["derecha1.número", 100, ">", 92], ["sufijo2.ventaja", 187, "<=", 194], ["izquierda3.apoyos", 17, ">", 1], ["izquierda2.ventaja", 196, ">", 194]], [["sufijo4.fracción", 99, ">", 53], ["palabra.unánime", 1, ">", 0], ["palabra.apoyos", 9, ">", 8], ["sufijo3.género", 99, ">", 94], ["derecha2.ventaja", 190, "<=", 194], ["palabra.apoyos", 9, "<=", 16], ["izquierda3.género", 100, ">", 98], ["derecha2.apoyos", 18, "<=", 19], ["sufijo4.bloques", 16, ">", 15]], [["sufijo3.fracción", 99, ">", 38], ["palabra.fracción", 100, ">", 80], ["derecha2.ventaja", 190, ">", 99], ["sufijo3.fracción", 99, ">", 97], ["sufijo4.género", 99, "<=", 99], ["izquierda3.fracción", 100, ">", 98], ["izquierda1.número", 96, "<=", 98], ["izquierda2.género", 98, ">", 96]], [["palabra.ventaja", 200, ">", 123], ["palabra.fracción", 100, ">", 91], ["sufijo3.ventaja", 198, ">", 83], ["sufijo3.apoyos", 23, ">", 4], ["sufijo3.fracción", 99, ">", 97], ["derecha1.fracción", 88, "<=", 97], ["derecha3.género", 100, ">", 99], ["palabra.bloques", 8, ">", 3], ["palabra.género", 100, ">", 99], ["sufijo4.género", 99, ">", 96]]]}], "splits": [{"key": "gsd", "label": "GSD test (regresión)", "curves": {"50": {"alana02": {"n": 1215, "answered": 608, "correct": 606, "errors": 2, "silent": 607, "coverage": 0.5004115226337449, "risk": 0.003289473684210526}, "alana02_best": {"n": 1215, "answered": 608, "correct": 607, "errors": 1, "silent": 607, "coverage": 0.5004115226337449, "risk": 0.001644736842105263}, "alana02_nolobo": {"n": 1215, "answered": 608, "correct": 601, "errors": 7, "silent": 607, "coverage": 0.5004115226337449, "risk": 0.011513157894736841}, "alana02_single_tree": {"n": 1215, "answered": 608, "correct": 606, "errors": 2, "silent": 607, "coverage": 0.5004115226337449, "risk": 0.003289473684210526}, "alana02_lookup": {"n": 1215, "answered": 608, "correct": 601, "errors": 7, "silent": 607, "coverage": 0.5004115226337449, "risk": 0.011513157894736841}, "alana02_pred_lookup_rank": {"n": 1215, "answered": 608, "correct": 601, "errors": 7, "silent": 607, "coverage": 0.5004115226337449, "risk": 0.011513157894736841}, "lookup_pred_alana02_rank": {"n": 1215, "answered": 608, "correct": 606, "errors": 2, "silent": 607, "coverage": 0.5004115226337449, "risk": 0.003289473684210526}, "alana02_shuffled": {"n": 1215, "answered": 608, "correct": 259, "errors": 349, "silent": 607, "coverage": 0.5004115226337449, "risk": 0.5740131578947368}, "perceptron": {"n": 1215, "answered": 608, "correct": 604, "errors": 4, "silent": 607, "coverage": 0.5004115226337449, "risk": 0.006578947368421052}, "majority": {"n": 1215, "answered": 608, "correct": 292, "errors": 316, "silent": 607, "coverage": 0.5004115226337449, "risk": 0.5197368421052632}}, "70": {"alana02": {"n": 1215, "answered": 850, "correct": 846, "errors": 4, "silent": 365, "coverage": 0.6995884773662552, "risk": 0.004705882352941176}, "alana02_best": {"n": 1215, "answered": 850, "correct": 846, "errors": 4, "silent": 365, "coverage": 0.6995884773662552, "risk": 0.004705882352941176}, "alana02_nolobo": {"n": 1215, "answered": 850, "correct": 839, "errors": 11, "silent": 365, "coverage": 0.6995884773662552, "risk": 0.012941176470588235}, "alana02_single_tree": {"n": 1215, "answered": 850, "correct": 845, "errors": 5, "silent": 365, "coverage": 0.6995884773662552, "risk": 0.0058823529411764705}, "alana02_lookup": {"n": 1215, "answered": 850, "correct": 836, "errors": 14, "silent": 365, "coverage": 0.6995884773662552, "risk": 0.01647058823529412}, "alana02_pred_lookup_rank": {"n": 1215, "answered": 850, "correct": 837, "errors": 13, "silent": 365, "coverage": 0.6995884773662552, "risk": 0.015294117647058824}, "lookup_pred_alana02_rank": {"n": 1215, "answered": 850, "correct": 846, "errors": 4, "silent": 365, "coverage": 0.6995884773662552, "risk": 0.004705882352941176}, "alana02_shuffled": {"n": 1215, "answered": 850, "correct": 361, "errors": 489, "silent": 365, "coverage": 0.6995884773662552, "risk": 0.5752941176470588}, "perceptron": {"n": 1215, "answered": 850, "correct": 843, "errors": 7, "silent": 365, "coverage": 0.6995884773662552, "risk": 0.00823529411764706}, "majority": {"n": 1215, "answered": 850, "correct": 394, "errors": 456, "silent": 365, "coverage": 0.6995884773662552, "risk": 0.5364705882352941}}, "80": {"alana02": {"n": 1215, "answered": 972, "correct": 967, "errors": 5, "silent": 243, "coverage": 0.8, "risk": 0.0051440329218107}, "alana02_best": {"n": 1215, "answered": 972, "correct": 965, "errors": 7, "silent": 243, "coverage": 0.8, "risk": 0.00720164609053498}, "alana02_nolobo": {"n": 1215, "answered": 972, "correct": 958, "errors": 14, "silent": 243, "coverage": 0.8, "risk": 0.01440329218106996}, "alana02_single_tree": {"n": 1215, "answered": 972, "correct": 967, "errors": 5, "silent": 243, "coverage": 0.8, "risk": 0.0051440329218107}, "alana02_lookup": {"n": 1215, "answered": 972, "correct": 943, "errors": 29, "silent": 243, "coverage": 0.8, "risk": 0.029835390946502057}, "alana02_pred_lookup_rank": {"n": 1215, "answered": 972, "correct": 947, "errors": 25, "silent": 243, "coverage": 0.8, "risk": 0.0257201646090535}, "lookup_pred_alana02_rank": {"n": 1215, "answered": 972, "correct": 967, "errors": 5, "silent": 243, "coverage": 0.8, "risk": 0.0051440329218107}, "alana02_shuffled": {"n": 1215, "answered": 972, "correct": 420, "errors": 552, "silent": 243, "coverage": 0.8, "risk": 0.5679012345679012}, "perceptron": {"n": 1215, "answered": 972, "correct": 961, "errors": 11, "silent": 243, "coverage": 0.8, "risk": 0.01131687242798354}, "majority": {"n": 1215, "answered": 972, "correct": 451, "errors": 521, "silent": 243, "coverage": 0.8, "risk": 0.5360082304526749}}, "target": {"alana02": {"n": 1215, "answered": 1079, "correct": 1062, "errors": 17, "silent": 136, "coverage": 0.8880658436213992, "risk": 0.015755329008341055}, "alana02_best": {"n": 1215, "answered": 1079, "correct": 1060, "errors": 19, "silent": 136, "coverage": 0.8880658436213992, "risk": 0.017608897126969416}, "alana02_nolobo": {"n": 1215, "answered": 1079, "correct": 1053, "errors": 26, "silent": 136, "coverage": 0.8880658436213992, "risk": 0.024096385542168676}, "alana02_single_tree": {"n": 1215, "answered": 1079, "correct": 1056, "errors": 23, "silent": 136, "coverage": 0.8880658436213992, "risk": 0.021316033364226137}, "alana02_lookup": {"n": 1215, "answered": 1079, "correct": 1037, "errors": 42, "silent": 136, "coverage": 0.8880658436213992, "risk": 0.03892493049119555}, "alana02_pred_lookup_rank": {"n": 1215, "answered": 1079, "correct": 1045, "errors": 34, "silent": 136, "coverage": 0.8880658436213992, "risk": 0.03151065801668211}, "lookup_pred_alana02_rank": {"n": 1215, "answered": 1079, "correct": 1058, "errors": 21, "silent": 136, "coverage": 0.8880658436213992, "risk": 0.019462465245597776}, "alana02_shuffled": {"n": 1215, "answered": 1079, "correct": 481, "errors": 598, "silent": 136, "coverage": 0.8880658436213992, "risk": 0.5542168674698795}, "perceptron": {"n": 1215, "answered": 1079, "correct": 1056, "errors": 23, "silent": 136, "coverage": 0.8880658436213992, "risk": 0.021316033364226137}, "majority": {"n": 1215, "answered": 1079, "correct": 497, "errors": 582, "silent": 136, "coverage": 0.8880658436213992, "risk": 0.5393883225208527}}, "90": {"alana02": {"n": 1215, "answered": 1094, "correct": 1072, "errors": 22, "silent": 121, "coverage": 0.9004115226337449, "risk": 0.02010968921389397}, "alana02_best": {"n": 1215, "answered": 1094, "correct": 1072, "errors": 22, "silent": 121, "coverage": 0.9004115226337449, "risk": 0.02010968921389397}, "alana02_nolobo": {"n": 1215, "answered": 1094, "correct": 1063, "errors": 31, "silent": 121, "coverage": 0.9004115226337449, "risk": 0.0283363802559415}, "alana02_single_tree": {"n": 1215, "answered": 1094, "correct": 1067, "errors": 27, "silent": 121, "coverage": 0.9004115226337449, "risk": 0.024680073126142597}, "alana02_lookup": {"n": 1215, "answered": 1094, "correct": 1052, "errors": 42, "silent": 121, "coverage": 0.9004115226337449, "risk": 0.038391224862888484}, "alana02_pred_lookup_rank": {"n": 1215, "answered": 1094, "correct": 1060, "errors": 34, "silent": 121, "coverage": 0.9004115226337449, "risk": 0.031078610603290677}, "lookup_pred_alana02_rank": {"n": 1215, "answered": 1094, "correct": 1068, "errors": 26, "silent": 121, "coverage": 0.9004115226337449, "risk": 0.02376599634369287}, "alana02_shuffled": {"n": 1215, "answered": 1094, "correct": 491, "errors": 603, "silent": 121, "coverage": 0.9004115226337449, "risk": 0.5511882998171846}, "perceptron": {"n": 1215, "answered": 1094, "correct": 1070, "errors": 24, "silent": 121, "coverage": 0.9004115226337449, "risk": 0.021937842778793418}, "majority": {"n": 1215, "answered": 1094, "correct": 507, "errors": 587, "silent": 121, "coverage": 0.9004115226337449, "risk": 0.5365630712979891}}, "95": {"alana02": {"n": 1215, "answered": 1154, "correct": 1117, "errors": 37, "silent": 61, "coverage": 0.9497942386831276, "risk": 0.032062391681109186}, "alana02_best": {"n": 1215, "answered": 1154, "correct": 1116, "errors": 38, "silent": 61, "coverage": 0.9497942386831276, "risk": 0.03292894280762565}, "alana02_nolobo": {"n": 1215, "answered": 1154, "correct": 1106, "errors": 48, "silent": 61, "coverage": 0.9497942386831276, "risk": 0.0415944540727903}, "alana02_single_tree": {"n": 1215, "answered": 1154, "correct": 1110, "errors": 44, "silent": 61, "coverage": 0.9497942386831276, "risk": 0.038128249566724434}, "alana02_lookup": {"n": 1215, "answered": 1154, "correct": 1098, "errors": 56, "silent": 61, "coverage": 0.9497942386831276, "risk": 0.04852686308492201}, "alana02_pred_lookup_rank": {"n": 1215, "answered": 1154, "correct": 1109, "errors": 45, "silent": 61, "coverage": 0.9497942386831276, "risk": 0.0389948006932409}, "lookup_pred_alana02_rank": {"n": 1215, "answered": 1154, "correct": 1098, "errors": 56, "silent": 61, "coverage": 0.9497942386831276, "risk": 0.04852686308492201}, "alana02_shuffled": {"n": 1215, "answered": 1154, "correct": 526, "errors": 628, "silent": 61, "coverage": 0.9497942386831276, "risk": 0.5441941074523396}, "perceptron": {"n": 1215, "answered": 1154, "correct": 1110, "errors": 44, "silent": 61, "coverage": 0.9497942386831276, "risk": 0.038128249566724434}, "majority": {"n": 1215, "answered": 1154, "correct": 531, "errors": 623, "silent": 61, "coverage": 0.9497942386831276, "risk": 0.5398613518197574}}, "100": {"alana02": {"n": 1215, "answered": 1215, "correct": 1155, "errors": 60, "silent": 0, "coverage": 1.0, "risk": 0.04938271604938271}, "alana02_best": {"n": 1215, "answered": 1215, "correct": 1155, "errors": 60, "silent": 0, "coverage": 1.0, "risk": 0.04938271604938271}, "alana02_nolobo": {"n": 1215, "answered": 1215, "correct": 1146, "errors": 69, "silent": 0, "coverage": 1.0, "risk": 0.056790123456790124}, "alana02_single_tree": {"n": 1215, "answered": 1215, "correct": 1147, "errors": 68, "silent": 0, "coverage": 1.0, "risk": 0.05596707818930041}, "alana02_lookup": {"n": 1215, "answered": 1215, "correct": 1133, "errors": 82, "silent": 0, "coverage": 1.0, "risk": 0.06748971193415639}, "alana02_pred_lookup_rank": {"n": 1215, "answered": 1215, "correct": 1155, "errors": 60, "silent": 0, "coverage": 1.0, "risk": 0.04938271604938271}, "lookup_pred_alana02_rank": {"n": 1215, "answered": 1215, "correct": 1133, "errors": 82, "silent": 0, "coverage": 1.0, "risk": 0.06748971193415639}, "alana02_shuffled": {"n": 1215, "answered": 1215, "correct": 555, "errors": 660, "silent": 0, "coverage": 1.0, "risk": 0.5432098765432098}, "perceptron": {"n": 1215, "answered": 1215, "correct": 1140, "errors": 75, "silent": 0, "coverage": 1.0, "risk": 0.06172839506172839}, "majority": {"n": 1215, "answered": 1215, "correct": 562, "errors": 653, "silent": 0, "coverage": 1.0, "risk": 0.5374485596707819}}}, "ci_note": "A cobertura objetivo (1.079/1.215): ventaja +0.56 pp. IC 95 % oraciones [-0.28. +1.24] pp."}, {"key": "ancora", "label": "AnCora test (regresión)", "curves": {"50": {"alana02": {"n": 5960, "answered": 2980, "correct": 2975, "errors": 5, "silent": 2980, "coverage": 0.5, "risk": 0.0016778523489932886}, "alana02_best": {"n": 5960, "answered": 2980, "correct": 2977, "errors": 3, "silent": 2980, "coverage": 0.5, "risk": 0.0010067114093959733}, "alana02_nolobo": {"n": 5960, "answered": 2980, "correct": 2942, "errors": 38, "silent": 2980, "coverage": 0.5, "risk": 0.012751677852348993}, "alana02_single_tree": {"n": 5960, "answered": 2980, "correct": 2977, "errors": 3, "silent": 2980, "coverage": 0.5, "risk": 0.0010067114093959733}, "alana02_lookup": {"n": 5960, "answered": 2980, "correct": 2912, "errors": 68, "silent": 2980, "coverage": 0.5, "risk": 0.022818791946308724}, "alana02_pred_lookup_rank": {"n": 5960, "answered": 2980, "correct": 2919, "errors": 61, "silent": 2980, "coverage": 0.5, "risk": 0.02046979865771812}, "lookup_pred_alana02_rank": {"n": 5960, "answered": 2980, "correct": 2975, "errors": 5, "silent": 2980, "coverage": 0.5, "risk": 0.0016778523489932886}, "alana02_shuffled": {"n": 5960, "answered": 2980, "correct": 1302, "errors": 1678, "silent": 2980, "coverage": 0.5, "risk": 0.5630872483221476}, "perceptron": {"n": 5960, "answered": 2980, "correct": 2952, "errors": 28, "silent": 2980, "coverage": 0.5, "risk": 0.009395973154362415}, "majority": {"n": 5960, "answered": 2980, "correct": 1338, "errors": 1642, "silent": 2980, "coverage": 0.5, "risk": 0.5510067114093959}}, "70": {"alana02": {"n": 5960, "answered": 4172, "correct": 4150, "errors": 22, "silent": 1788, "coverage": 0.7, "risk": 0.0052732502396931925}, "alana02_best": {"n": 5960, "answered": 4172, "correct": 4145, "errors": 27, "silent": 1788, "coverage": 0.7, "risk": 0.006471716203259827}, "alana02_nolobo": {"n": 5960, "answered": 4172, "correct": 4091, "errors": 81, "silent": 1788, "coverage": 0.7, "risk": 0.019415148609779484}, "alana02_single_tree": {"n": 5960, "answered": 4172, "correct": 4142, "errors": 30, "silent": 1788, "coverage": 0.7, "risk": 0.007190795781399808}, "alana02_lookup": {"n": 5960, "answered": 4172, "correct": 4050, "errors": 122, "silent": 1788, "coverage": 0.7, "risk": 0.029242569511025888}, "alana02_pred_lookup_rank": {"n": 5960, "answered": 4172, "correct": 4065, "errors": 107, "silent": 1788, "coverage": 0.7, "risk": 0.02564717162032598}, "lookup_pred_alana02_rank": {"n": 5960, "answered": 4172, "correct": 4150, "errors": 22, "silent": 1788, "coverage": 0.7, "risk": 0.0052732502396931925}, "alana02_shuffled": {"n": 5960, "answered": 4172, "correct": 1834, "errors": 2338, "silent": 1788, "coverage": 0.7, "risk": 0.5604026845637584}, "perceptron": {"n": 5960, "answered": 4172, "correct": 4113, "errors": 59, "silent": 1788, "coverage": 0.7, "risk": 0.01414189837008629}, "majority": {"n": 5960, "answered": 4172, "correct": 1871, "errors": 2301, "silent": 1788, "coverage": 0.7, "risk": 0.5515340364333653}}, "80": {"alana02": {"n": 5960, "answered": 4768, "correct": 4708, "errors": 60, "silent": 1192, "coverage": 0.8, "risk": 0.012583892617449664}, "alana02_best": {"n": 5960, "answered": 4768, "correct": 4708, "errors": 60, "silent": 1192, "coverage": 0.8, "risk": 0.012583892617449664}, "alana02_nolobo": {"n": 5960, "answered": 4768, "correct": 4607, "errors": 161, "silent": 1192, "coverage": 0.8, "risk": 0.033766778523489936}, "alana02_single_tree": {"n": 5960, "answered": 4768, "correct": 4701, "errors": 67, "silent": 1192, "coverage": 0.8, "risk": 0.014052013422818792}, "alana02_lookup": {"n": 5960, "answered": 4768, "correct": 4614, "errors": 154, "silent": 1192, "coverage": 0.8, "risk": 0.03229865771812081}, "alana02_pred_lookup_rank": {"n": 5960, "answered": 4768, "correct": 4635, "errors": 133, "silent": 1192, "coverage": 0.8, "risk": 0.027894295302013424}, "lookup_pred_alana02_rank": {"n": 5960, "answered": 4768, "correct": 4708, "errors": 60, "silent": 1192, "coverage": 0.8, "risk": 0.012583892617449664}, "alana02_shuffled": {"n": 5960, "answered": 4768, "correct": 2097, "errors": 2671, "silent": 1192, "coverage": 0.8, "risk": 0.5601929530201343}, "perceptron": {"n": 5960, "answered": 4768, "correct": 4680, "errors": 88, "silent": 1192, "coverage": 0.8, "risk": 0.018456375838926176}, "majority": {"n": 5960, "answered": 4768, "correct": 2122, "errors": 2646, "silent": 1192, "coverage": 0.8, "risk": 0.5549496644295302}}, "target": {"alana02": {"n": 5960, "answered": 5110, "correct": 5021, "errors": 89, "silent": 850, "coverage": 0.8573825503355704, "risk": 0.017416829745596867}, "alana02_best": {"n": 5960, "answered": 5110, "correct": 5020, "errors": 90, "silent": 850, "coverage": 0.8573825503355704, "risk": 0.01761252446183953}, "alana02_nolobo": {"n": 5960, "answered": 5110, "correct": 4910, "errors": 200, "silent": 850, "coverage": 0.8573825503355704, "risk": 0.03913894324853229}, "alana02_single_tree": {"n": 5960, "answered": 5110, "correct": 5008, "errors": 102, "silent": 850, "coverage": 0.8573825503355704, "risk": 0.019960861056751468}, "alana02_lookup": {"n": 5960, "answered": 5110, "correct": 4910, "errors": 200, "silent": 850, "coverage": 0.8573825503355704, "risk": 0.03913894324853229}, "alana02_pred_lookup_rank": {"n": 5960, "answered": 5110, "correct": 4940, "errors": 170, "silent": 850, "coverage": 0.8573825503355704, "risk": 0.033268101761252444}, "lookup_pred_alana02_rank": {"n": 5960, "answered": 5110, "correct": 5002, "errors": 108, "silent": 850, "coverage": 0.8573825503355704, "risk": 0.021135029354207437}, "alana02_shuffled": {"n": 5960, "answered": 5110, "correct": 2255, "errors": 2855, "silent": 850, "coverage": 0.8573825503355704, "risk": 0.5587084148727984}, "perceptron": {"n": 5960, "answered": 5110, "correct": 4997, "errors": 113, "silent": 850, "coverage": 0.8573825503355704, "risk": 0.022113502935420744}, "majority": {"n": 5960, "answered": 5110, "correct": 2275, "errors": 2835, "silent": 850, "coverage": 0.8573825503355704, "risk": 0.5547945205479452}}, "90": {"alana02": {"n": 5960, "answered": 5364, "correct": 5236, "errors": 128, "silent": 596, "coverage": 0.9, "risk": 0.023862788963460103}, "alana02_best": {"n": 5960, "answered": 5364, "correct": 5244, "errors": 120, "silent": 596, "coverage": 0.9, "risk": 0.02237136465324385}, "alana02_nolobo": {"n": 5960, "answered": 5364, "correct": 5111, "errors": 253, "silent": 596, "coverage": 0.9, "risk": 0.047166293810589115}, "alana02_single_tree": {"n": 5960, "answered": 5364, "correct": 5215, "errors": 149, "silent": 596, "coverage": 0.9, "risk": 0.027777777777777776}, "alana02_lookup": {"n": 5960, "answered": 5364, "correct": 5121, "errors": 243, "silent": 596, "coverage": 0.9, "risk": 0.04530201342281879}, "alana02_pred_lookup_rank": {"n": 5960, "answered": 5364, "correct": 5168, "errors": 196, "silent": 596, "coverage": 0.9, "risk": 0.036539895600298286}, "lookup_pred_alana02_rank": {"n": 5960, "answered": 5364, "correct": 5189, "errors": 175, "silent": 596, "coverage": 0.9, "risk": 0.03262490678598061}, "alana02_shuffled": {"n": 5960, "answered": 5364, "correct": 2367, "errors": 2997, "silent": 596, "coverage": 0.9, "risk": 0.5587248322147651}, "perceptron": {"n": 5960, "answered": 5364, "correct": 5204, "errors": 160, "silent": 596, "coverage": 0.9, "risk": 0.02982848620432513}, "majority": {"n": 5960, "answered": 5364, "correct": 2405, "errors": 2959, "silent": 596, "coverage": 0.9, "risk": 0.5516405667412378}}, "95": {"alana02": {"n": 5960, "answered": 5662, "correct": 5449, "errors": 213, "silent": 298, "coverage": 0.95, "risk": 0.037619215824796895}, "alana02_best": {"n": 5960, "answered": 5662, "correct": 5435, "errors": 227, "silent": 298, "coverage": 0.95, "risk": 0.04009184033910279}, "alana02_nolobo": {"n": 5960, "answered": 5662, "correct": 5324, "errors": 338, "silent": 298, "coverage": 0.95, "risk": 0.05969622041681385}, "alana02_single_tree": {"n": 5960, "answered": 5662, "correct": 5407, "errors": 255, "silent": 298, "coverage": 0.95, "risk": 0.04503708936771459}, "alana02_lookup": {"n": 5960, "answered": 5662, "correct": 5346, "errors": 316, "silent": 298, "coverage": 0.95, "risk": 0.055810667608618865}, "alana02_pred_lookup_rank": {"n": 5960, "answered": 5662, "correct": 5424, "errors": 238, "silent": 298, "coverage": 0.95, "risk": 0.04203461674320028}, "lookup_pred_alana02_rank": {"n": 5960, "answered": 5662, "correct": 5360, "errors": 302, "silent": 298, "coverage": 0.95, "risk": 0.05333804309431296}, "alana02_shuffled": {"n": 5960, "answered": 5662, "correct": 2504, "errors": 3158, "silent": 298, "coverage": 0.95, "risk": 0.5577534440127163}, "perceptron": {"n": 5960, "answered": 5662, "correct": 5410, "errors": 252, "silent": 298, "coverage": 0.95, "risk": 0.04450724125750618}, "majority": {"n": 5960, "answered": 5662, "correct": 2539, "errors": 3123, "silent": 298, "coverage": 0.95, "risk": 0.5515718827269516}}, "100": {"alana02": {"n": 5960, "answered": 5960, "correct": 5586, "errors": 374, "silent": 0, "coverage": 1.0, "risk": 0.06275167785234899}, "alana02_best": {"n": 5960, "answered": 5960, "correct": 5586, "errors": 374, "silent": 0, "coverage": 1.0, "risk": 0.06275167785234899}, "alana02_nolobo": {"n": 5960, "answered": 5960, "correct": 5511, "errors": 449, "silent": 0, "coverage": 1.0, "risk": 0.07533557046979866}, "alana02_single_tree": {"n": 5960, "answered": 5960, "correct": 5555, "errors": 405, "silent": 0, "coverage": 1.0, "risk": 0.06795302013422819}, "alana02_lookup": {"n": 5960, "answered": 5960, "correct": 5475, "errors": 485, "silent": 0, "coverage": 1.0, "risk": 0.08137583892617449}, "alana02_pred_lookup_rank": {"n": 5960, "answered": 5960, "correct": 5586, "errors": 374, "silent": 0, "coverage": 1.0, "risk": 0.06275167785234899}, "lookup_pred_alana02_rank": {"n": 5960, "answered": 5960, "correct": 5475, "errors": 485, "silent": 0, "coverage": 1.0, "risk": 0.08137583892617449}, "alana02_shuffled": {"n": 5960, "answered": 5960, "correct": 2664, "errors": 3296, "silent": 0, "coverage": 1.0, "risk": 0.553020134228188}, "perceptron": {"n": 5960, "answered": 5960, "correct": 5572, "errors": 388, "silent": 0, "coverage": 1.0, "risk": 0.06510067114093959}, "majority": {"n": 5960, "answered": 5960, "correct": 2678, "errors": 3282, "silent": 0, "coverage": 1.0, "risk": 0.5506711409395973}}}, "ci_note": "A cobertura objetivo (5.110/5.960): ventaja +0.47 pp. IC 95 % oraciones [+0.21. +0.78] pp, IC 95 % documentos [+0.21, +0.79] pp."}, {"key": "pud", "label": "PUD test (reservado)", "curves": {"50": {"alana02": {"n": 2528, "answered": 1264, "correct": 1262, "errors": 2, "silent": 1264, "coverage": 0.5, "risk": 0.0015822784810126582}, "alana02_best": {"n": 2528, "answered": 1264, "correct": 1262, "errors": 2, "silent": 1264, "coverage": 0.5, "risk": 0.0015822784810126582}, "alana02_nolobo": {"n": 2528, "answered": 1264, "correct": 1251, "errors": 13, "silent": 1264, "coverage": 0.5, "risk": 0.010284810126582278}, "alana02_single_tree": {"n": 2528, "answered": 1264, "correct": 1262, "errors": 2, "silent": 1264, "coverage": 0.5, "risk": 0.0015822784810126582}, "alana02_lookup": {"n": 2528, "answered": 1264, "correct": 1248, "errors": 16, "silent": 1264, "coverage": 0.5, "risk": 0.012658227848101266}, "alana02_pred_lookup_rank": {"n": 2528, "answered": 1264, "correct": 1248, "errors": 16, "silent": 1264, "coverage": 0.5, "risk": 0.012658227848101266}, "lookup_pred_alana02_rank": {"n": 2528, "answered": 1264, "correct": 1262, "errors": 2, "silent": 1264, "coverage": 0.5, "risk": 0.0015822784810126582}, "alana02_shuffled": {"n": 2528, "answered": 1264, "correct": 505, "errors": 759, "silent": 1264, "coverage": 0.5, "risk": 0.6004746835443038}, "perceptron": {"n": 2528, "answered": 1264, "correct": 1260, "errors": 4, "silent": 1264, "coverage": 0.5, "risk": 0.0031645569620253164}, "majority": {"n": 2528, "answered": 1264, "correct": 552, "errors": 712, "silent": 1264, "coverage": 0.5, "risk": 0.5632911392405063}}, "70": {"alana02": {"n": 2528, "answered": 1770, "correct": 1766, "errors": 4, "silent": 758, "coverage": 0.7001582278481012, "risk": 0.0022598870056497176}, "alana02_best": {"n": 2528, "answered": 1770, "correct": 1762, "errors": 8, "silent": 758, "coverage": 0.7001582278481012, "risk": 0.004519774011299435}, "alana02_nolobo": {"n": 2528, "answered": 1770, "correct": 1747, "errors": 23, "silent": 758, "coverage": 0.7001582278481012, "risk": 0.012994350282485875}, "alana02_single_tree": {"n": 2528, "answered": 1770, "correct": 1765, "errors": 5, "silent": 758, "coverage": 0.7001582278481012, "risk": 0.002824858757062147}, "alana02_lookup": {"n": 2528, "answered": 1770, "correct": 1746, "errors": 24, "silent": 758, "coverage": 0.7001582278481012, "risk": 0.013559322033898305}, "alana02_pred_lookup_rank": {"n": 2528, "answered": 1770, "correct": 1748, "errors": 22, "silent": 758, "coverage": 0.7001582278481012, "risk": 0.012429378531073447}, "lookup_pred_alana02_rank": {"n": 2528, "answered": 1770, "correct": 1766, "errors": 4, "silent": 758, "coverage": 0.7001582278481012, "risk": 0.0022598870056497176}, "alana02_shuffled": {"n": 2528, "answered": 1770, "correct": 723, "errors": 1047, "silent": 758, "coverage": 0.7001582278481012, "risk": 0.5915254237288136}, "perceptron": {"n": 2528, "answered": 1770, "correct": 1760, "errors": 10, "silent": 758, "coverage": 0.7001582278481012, "risk": 0.005649717514124294}, "majority": {"n": 2528, "answered": 1770, "correct": 769, "errors": 1001, "silent": 758, "coverage": 0.7001582278481012, "risk": 0.5655367231638418}}, "80": {"alana02": {"n": 2528, "answered": 2022, "correct": 2008, "errors": 14, "silent": 506, "coverage": 0.7998417721518988, "risk": 0.006923837784371909}, "alana02_best": {"n": 2528, "answered": 2022, "correct": 2008, "errors": 14, "silent": 506, "coverage": 0.7998417721518988, "risk": 0.006923837784371909}, "alana02_nolobo": {"n": 2528, "answered": 2022, "correct": 1992, "errors": 30, "silent": 506, "coverage": 0.7998417721518988, "risk": 0.01483679525222552}, "alana02_single_tree": {"n": 2528, "answered": 2022, "correct": 2009, "errors": 13, "silent": 506, "coverage": 0.7998417721518988, "risk": 0.006429277942631058}, "alana02_lookup": {"n": 2528, "answered": 2022, "correct": 1989, "errors": 33, "silent": 506, "coverage": 0.7998417721518988, "risk": 0.016320474777448073}, "alana02_pred_lookup_rank": {"n": 2528, "answered": 2022, "correct": 1989, "errors": 33, "silent": 506, "coverage": 0.7998417721518988, "risk": 0.016320474777448073}, "lookup_pred_alana02_rank": {"n": 2528, "answered": 2022, "correct": 2008, "errors": 14, "silent": 506, "coverage": 0.7998417721518988, "risk": 0.006923837784371909}, "alana02_shuffled": {"n": 2528, "answered": 2022, "correct": 841, "errors": 1181, "silent": 506, "coverage": 0.7998417721518988, "risk": 0.5840751730959446}, "perceptron": {"n": 2528, "answered": 2022, "correct": 2004, "errors": 18, "silent": 506, "coverage": 0.7998417721518988, "risk": 0.008902077151335312}, "majority": {"n": 2528, "answered": 2022, "correct": 887, "errors": 1135, "silent": 506, "coverage": 0.7998417721518988, "risk": 0.5613254203758655}}, "target": {"alana02": {"n": 2528, "answered": 2181, "correct": 2164, "errors": 17, "silent": 347, "coverage": 0.8627373417721519, "risk": 0.007794589637780834}, "alana02_best": {"n": 2528, "answered": 2181, "correct": 2163, "errors": 18, "silent": 347, "coverage": 0.8627373417721519, "risk": 0.008253094910591471}, "alana02_nolobo": {"n": 2528, "answered": 2181, "correct": 2126, "errors": 55, "silent": 347, "coverage": 0.8627373417721519, "risk": 0.02521779000458505}, "alana02_single_tree": {"n": 2528, "answered": 2181, "correct": 2162, "errors": 19, "silent": 347, "coverage": 0.8627373417721519, "risk": 0.00871160018340211}, "alana02_lookup": {"n": 2528, "answered": 2181, "correct": 2137, "errors": 44, "silent": 347, "coverage": 0.8627373417721519, "risk": 0.020174232003668042}, "alana02_pred_lookup_rank": {"n": 2528, "answered": 2181, "correct": 2143, "errors": 38, "silent": 347, "coverage": 0.8627373417721519, "risk": 0.01742320036680422}, "lookup_pred_alana02_rank": {"n": 2528, "answered": 2181, "correct": 2164, "errors": 17, "silent": 347, "coverage": 0.8627373417721519, "risk": 0.007794589637780834}, "alana02_shuffled": {"n": 2528, "answered": 2181, "correct": 919, "errors": 1262, "silent": 347, "coverage": 0.8627373417721519, "risk": 0.5786336542870243}, "perceptron": {"n": 2528, "answered": 2181, "correct": 2150, "errors": 31, "silent": 347, "coverage": 0.8627373417721519, "risk": 0.014213663457129757}, "majority": {"n": 2528, "answered": 2181, "correct": 958, "errors": 1223, "silent": 347, "coverage": 0.8627373417721519, "risk": 0.5607519486474094}}, "90": {"alana02": {"n": 2528, "answered": 2275, "correct": 2253, "errors": 22, "silent": 253, "coverage": 0.8999208860759493, "risk": 0.00967032967032967}, "alana02_best": {"n": 2528, "answered": 2275, "correct": 2254, "errors": 21, "silent": 253, "coverage": 0.8999208860759493, "risk": 0.009230769230769232}, "alana02_nolobo": {"n": 2528, "answered": 2275, "correct": 2213, "errors": 62, "silent": 253, "coverage": 0.8999208860759493, "risk": 0.027252747252747254}, "alana02_single_tree": {"n": 2528, "answered": 2275, "correct": 2249, "errors": 26, "silent": 253, "coverage": 0.8999208860759493, "risk": 0.011428571428571429}, "alana02_lookup": {"n": 2528, "answered": 2275, "correct": 2220, "errors": 55, "silent": 253, "coverage": 0.8999208860759493, "risk": 0.024175824175824177}, "alana02_pred_lookup_rank": {"n": 2528, "answered": 2275, "correct": 2232, "errors": 43, "silent": 253, "coverage": 0.8999208860759493, "risk": 0.018901098901098902}, "lookup_pred_alana02_rank": {"n": 2528, "answered": 2275, "correct": 2248, "errors": 27, "silent": 253, "coverage": 0.8999208860759493, "risk": 0.011868131868131869}, "alana02_shuffled": {"n": 2528, "answered": 2275, "correct": 962, "errors": 1313, "silent": 253, "coverage": 0.8999208860759493, "risk": 0.5771428571428572}, "perceptron": {"n": 2528, "answered": 2275, "correct": 2234, "errors": 41, "silent": 253, "coverage": 0.8999208860759493, "risk": 0.01802197802197802}, "majority": {"n": 2528, "answered": 2275, "correct": 1002, "errors": 1273, "silent": 253, "coverage": 0.8999208860759493, "risk": 0.5595604395604395}}, "95": {"alana02": {"n": 2528, "answered": 2402, "correct": 2357, "errors": 45, "silent": 126, "coverage": 0.9501582278481012, "risk": 0.018734388009991675}, "alana02_best": {"n": 2528, "answered": 2402, "correct": 2355, "errors": 47, "silent": 126, "coverage": 0.9501582278481012, "risk": 0.019567027477102414}, "alana02_nolobo": {"n": 2528, "answered": 2402, "correct": 2312, "errors": 90, "silent": 126, "coverage": 0.9501582278481012, "risk": 0.03746877601998335}, "alana02_single_tree": {"n": 2528, "answered": 2402, "correct": 2349, "errors": 53, "silent": 126, "coverage": 0.9501582278481012, "risk": 0.022064945878434637}, "alana02_lookup": {"n": 2528, "answered": 2402, "correct": 2328, "errors": 74, "silent": 126, "coverage": 0.9501582278481012, "risk": 0.030807660283097418}, "alana02_pred_lookup_rank": {"n": 2528, "answered": 2402, "correct": 2346, "errors": 56, "silent": 126, "coverage": 0.9501582278481012, "risk": 0.02331390507910075}, "lookup_pred_alana02_rank": {"n": 2528, "answered": 2402, "correct": 2335, "errors": 67, "silent": 126, "coverage": 0.9501582278481012, "risk": 0.027893422148209824}, "alana02_shuffled": {"n": 2528, "answered": 2402, "correct": 1038, "errors": 1364, "silent": 126, "coverage": 0.9501582278481012, "risk": 0.5678601165695254}, "perceptron": {"n": 2528, "answered": 2402, "correct": 2341, "errors": 61, "silent": 126, "coverage": 0.9501582278481012, "risk": 0.0253955037468776}, "majority": {"n": 2528, "answered": 2402, "correct": 1049, "errors": 1353, "silent": 126, "coverage": 0.9501582278481012, "risk": 0.5632805995004163}}, "100": {"alana02": {"n": 2528, "answered": 2528, "correct": 2431, "errors": 97, "silent": 0, "coverage": 1.0, "risk": 0.038370253164556965}, "alana02_best": {"n": 2528, "answered": 2528, "correct": 2431, "errors": 97, "silent": 0, "coverage": 1.0, "risk": 0.038370253164556965}, "alana02_nolobo": {"n": 2528, "answered": 2528, "correct": 2398, "errors": 130, "silent": 0, "coverage": 1.0, "risk": 0.051424050632911396}, "alana02_single_tree": {"n": 2528, "answered": 2528, "correct": 2413, "errors": 115, "silent": 0, "coverage": 1.0, "risk": 0.045490506329113924}, "alana02_lookup": {"n": 2528, "answered": 2528, "correct": 2389, "errors": 139, "silent": 0, "coverage": 1.0, "risk": 0.054984177215189875}, "alana02_pred_lookup_rank": {"n": 2528, "answered": 2528, "correct": 2431, "errors": 97, "silent": 0, "coverage": 1.0, "risk": 0.038370253164556965}, "lookup_pred_alana02_rank": {"n": 2528, "answered": 2528, "correct": 2389, "errors": 139, "silent": 0, "coverage": 1.0, "risk": 0.054984177215189875}, "alana02_shuffled": {"n": 2528, "answered": 2528, "correct": 1100, "errors": 1428, "silent": 0, "coverage": 1.0, "risk": 0.564873417721519}, "perceptron": {"n": 2528, "answered": 2528, "correct": 2418, "errors": 110, "silent": 0, "coverage": 1.0, "risk": 0.043512658227848104}, "majority": {"n": 2528, "answered": 2528, "correct": 1102, "errors": 1426, "silent": 0, "coverage": 1.0, "risk": 0.5640822784810127}}}, "ci_note": "A cobertura objetivo (2.181/2.528): ventaja +0.64 pp. IC 95 % oraciones [+0.23. +1.00] pp, IC 95 % documentos [+0.19, +1.06] pp."}, {"key": "ancora_dev", "label": "AnCora dev (reservado)", "curves": {"50": {"alana02": {"n": 5955, "answered": 2978, "correct": 2977, "errors": 1, "silent": 2977, "coverage": 0.5000839630562552, "risk": 0.000335795836131632}, "alana02_best": {"n": 5955, "answered": 2978, "correct": 2977, "errors": 1, "silent": 2977, "coverage": 0.5000839630562552, "risk": 0.000335795836131632}, "alana02_nolobo": {"n": 5955, "answered": 2978, "correct": 2954, "errors": 24, "silent": 2977, "coverage": 0.5000839630562552, "risk": 0.008059100067159167}, "alana02_single_tree": {"n": 5955, "answered": 2978, "correct": 2975, "errors": 3, "silent": 2977, "coverage": 0.5000839630562552, "risk": 0.0010073875083948958}, "alana02_lookup": {"n": 5955, "answered": 2978, "correct": 2915, "errors": 63, "silent": 2977, "coverage": 0.5000839630562552, "risk": 0.021155137676292814}, "alana02_pred_lookup_rank": {"n": 5955, "answered": 2978, "correct": 2922, "errors": 56, "silent": 2977, "coverage": 0.5000839630562552, "risk": 0.01880456682337139}, "lookup_pred_alana02_rank": {"n": 5955, "answered": 2978, "correct": 2977, "errors": 1, "silent": 2977, "coverage": 0.5000839630562552, "risk": 0.000335795836131632}, "alana02_shuffled": {"n": 5955, "answered": 2978, "correct": 1352, "errors": 1626, "silent": 2977, "coverage": 0.5000839630562552, "risk": 0.5460040295500336}, "perceptron": {"n": 5955, "answered": 2978, "correct": 2956, "errors": 22, "silent": 2977, "coverage": 0.5000839630562552, "risk": 0.007387508394895903}, "majority": {"n": 5955, "answered": 2978, "correct": 1365, "errors": 1613, "silent": 2977, "coverage": 0.5000839630562552, "risk": 0.5416386836803224}}, "70": {"alana02": {"n": 5955, "answered": 4168, "correct": 4154, "errors": 14, "silent": 1787, "coverage": 0.6999160369437447, "risk": 0.0033589251439539347}, "alana02_best": {"n": 5955, "answered": 4168, "correct": 4152, "errors": 16, "silent": 1787, "coverage": 0.6999160369437447, "risk": 0.003838771593090211}, "alana02_nolobo": {"n": 5955, "answered": 4168, "correct": 4105, "errors": 63, "silent": 1787, "coverage": 0.6999160369437447, "risk": 0.015115163147792706}, "alana02_single_tree": {"n": 5955, "answered": 4168, "correct": 4151, "errors": 17, "silent": 1787, "coverage": 0.6999160369437447, "risk": 0.004078694817658349}, "alana02_lookup": {"n": 5955, "answered": 4168, "correct": 4056, "errors": 112, "silent": 1787, "coverage": 0.6999160369437447, "risk": 0.026871401151631478}, "alana02_pred_lookup_rank": {"n": 5955, "answered": 4168, "correct": 4068, "errors": 100, "silent": 1787, "coverage": 0.6999160369437447, "risk": 0.02399232245681382}, "lookup_pred_alana02_rank": {"n": 5955, "answered": 4168, "correct": 4154, "errors": 14, "silent": 1787, "coverage": 0.6999160369437447, "risk": 0.0033589251439539347}, "alana02_shuffled": {"n": 5955, "answered": 4168, "correct": 1878, "errors": 2290, "silent": 1787, "coverage": 0.6999160369437447, "risk": 0.5494241842610365}, "perceptron": {"n": 5955, "answered": 4168, "correct": 4110, "errors": 58, "silent": 1787, "coverage": 0.6999160369437447, "risk": 0.013915547024952015}, "majority": {"n": 5955, "answered": 4168, "correct": 1917, "errors": 2251, "silent": 1787, "coverage": 0.6999160369437447, "risk": 0.5400671785028791}}, "80": {"alana02": {"n": 5955, "answered": 4764, "correct": 4716, "errors": 48, "silent": 1191, "coverage": 0.8, "risk": 0.010075566750629723}, "alana02_best": {"n": 5955, "answered": 4764, "correct": 4709, "errors": 55, "silent": 1191, "coverage": 0.8, "risk": 0.011544920235096557}, "alana02_nolobo": {"n": 5955, "answered": 4764, "correct": 4635, "errors": 129, "silent": 1191, "coverage": 0.8, "risk": 0.02707808564231738}, "alana02_single_tree": {"n": 5955, "answered": 4764, "correct": 4710, "errors": 54, "silent": 1191, "coverage": 0.8, "risk": 0.011335012594458438}, "alana02_lookup": {"n": 5955, "answered": 4764, "correct": 4603, "errors": 161, "silent": 1191, "coverage": 0.8, "risk": 0.0337951301427372}, "alana02_pred_lookup_rank": {"n": 5955, "answered": 4764, "correct": 4623, "errors": 141, "silent": 1191, "coverage": 0.8, "risk": 0.02959697732997481}, "lookup_pred_alana02_rank": {"n": 5955, "answered": 4764, "correct": 4715, "errors": 49, "silent": 1191, "coverage": 0.8, "risk": 0.010285474391267842}, "alana02_shuffled": {"n": 5955, "answered": 4764, "correct": 2132, "errors": 2632, "silent": 1191, "coverage": 0.8, "risk": 0.5524769101595298}, "perceptron": {"n": 5955, "answered": 4764, "correct": 4674, "errors": 90, "silent": 1191, "coverage": 0.8, "risk": 0.018891687657430732}, "majority": {"n": 5955, "answered": 4764, "correct": 2177, "errors": 2587, "silent": 1191, "coverage": 0.8, "risk": 0.5430310663308144}}, "target": {"alana02": {"n": 5955, "answered": 5137, "correct": 5059, "errors": 78, "silent": 818, "coverage": 0.8626364399664148, "risk": 0.015183959509441309}, "alana02_best": {"n": 5955, "answered": 5137, "correct": 5061, "errors": 76, "silent": 818, "coverage": 0.8626364399664148, "risk": 0.014794627214327428}, "alana02_nolobo": {"n": 5955, "answered": 5137, "correct": 4944, "errors": 193, "silent": 818, "coverage": 0.8626364399664148, "risk": 0.037570566478489394}, "alana02_single_tree": {"n": 5955, "answered": 5137, "correct": 5036, "errors": 101, "silent": 818, "coverage": 0.8626364399664148, "risk": 0.019661280903250925}, "alana02_lookup": {"n": 5955, "answered": 5137, "correct": 4924, "errors": 213, "silent": 818, "coverage": 0.8626364399664148, "risk": 0.04146388942962819}, "alana02_pred_lookup_rank": {"n": 5955, "answered": 5137, "correct": 4963, "errors": 174, "silent": 818, "coverage": 0.8626364399664148, "risk": 0.03387190967490753}, "lookup_pred_alana02_rank": {"n": 5955, "answered": 5137, "correct": 5029, "errors": 108, "silent": 818, "coverage": 0.8626364399664148, "risk": 0.021023943936149505}, "alana02_shuffled": {"n": 5955, "answered": 5137, "correct": 2341, "errors": 2796, "silent": 818, "coverage": 0.8626364399664148, "risk": 0.5442865485692038}, "perceptron": {"n": 5955, "answered": 5137, "correct": 5016, "errors": 121, "silent": 818, "coverage": 0.8626364399664148, "risk": 0.023554603854389723}, "majority": {"n": 5955, "answered": 5137, "correct": 2364, "errors": 2773, "silent": 818, "coverage": 0.8626364399664148, "risk": 0.5398092271753941}}, "90": {"alana02": {"n": 5955, "answered": 5360, "correct": 5243, "errors": 117, "silent": 595, "coverage": 0.9000839630562553, "risk": 0.021828358208955224}, "alana02_best": {"n": 5955, "answered": 5360, "correct": 5245, "errors": 115, "silent": 595, "coverage": 0.9000839630562553, "risk": 0.021455223880597014}, "alana02_nolobo": {"n": 5955, "answered": 5360, "correct": 5118, "errors": 242, "silent": 595, "coverage": 0.9000839630562553, "risk": 0.045149253731343285}, "alana02_single_tree": {"n": 5955, "answered": 5360, "correct": 5217, "errors": 143, "silent": 595, "coverage": 0.9000839630562553, "risk": 0.02667910447761194}, "alana02_lookup": {"n": 5955, "answered": 5360, "correct": 5115, "errors": 245, "silent": 595, "coverage": 0.9000839630562553, "risk": 0.0457089552238806}, "alana02_pred_lookup_rank": {"n": 5955, "answered": 5360, "correct": 5160, "errors": 200, "silent": 595, "coverage": 0.9000839630562553, "risk": 0.03731343283582089}, "lookup_pred_alana02_rank": {"n": 5955, "answered": 5360, "correct": 5195, "errors": 165, "silent": 595, "coverage": 0.9000839630562553, "risk": 0.030783582089552237}, "alana02_shuffled": {"n": 5955, "answered": 5360, "correct": 2434, "errors": 2926, "silent": 595, "coverage": 0.9000839630562553, "risk": 0.5458955223880597}, "perceptron": {"n": 5955, "answered": 5360, "correct": 5198, "errors": 162, "silent": 595, "coverage": 0.9000839630562553, "risk": 0.030223880597014925}, "majority": {"n": 5955, "answered": 5360, "correct": 2467, "errors": 2893, "silent": 595, "coverage": 0.9000839630562553, "risk": 0.5397388059701492}}, "95": {"alana02": {"n": 5955, "answered": 5657, "correct": 5446, "errors": 211, "silent": 298, "coverage": 0.9499580184718723, "risk": 0.037298921689941665}, "alana02_best": {"n": 5955, "answered": 5657, "correct": 5439, "errors": 218, "silent": 298, "coverage": 0.9499580184718723, "risk": 0.038536326674916035}, "alana02_nolobo": {"n": 5955, "answered": 5657, "correct": 5327, "errors": 330, "silent": 298, "coverage": 0.9499580184718723, "risk": 0.05833480643450592}, "alana02_single_tree": {"n": 5955, "answered": 5657, "correct": 5405, "errors": 252, "silent": 298, "coverage": 0.9499580184718723, "risk": 0.04454657945907725}, "alana02_lookup": {"n": 5955, "answered": 5657, "correct": 5344, "errors": 313, "silent": 298, "coverage": 0.9499580184718723, "risk": 0.05532968004242531}, "alana02_pred_lookup_rank": {"n": 5955, "answered": 5657, "correct": 5415, "errors": 242, "silent": 298, "coverage": 0.9499580184718723, "risk": 0.04277885805197101}, "lookup_pred_alana02_rank": {"n": 5955, "answered": 5657, "correct": 5358, "errors": 299, "silent": 298, "coverage": 0.9499580184718723, "risk": 0.05285487007247658}, "alana02_shuffled": {"n": 5955, "answered": 5657, "correct": 2584, "errors": 3073, "silent": 298, "coverage": 0.9499580184718723, "risk": 0.5432207884037475}, "perceptron": {"n": 5955, "answered": 5657, "correct": 5396, "errors": 261, "silent": 298, "coverage": 0.9499580184718723, "risk": 0.046137528725472866}, "majority": {"n": 5955, "answered": 5657, "correct": 2610, "errors": 3047, "silent": 298, "coverage": 0.9499580184718723, "risk": 0.5386247127452714}}, "100": {"alana02": {"n": 5955, "answered": 5955, "correct": 5602, "errors": 353, "silent": 0, "coverage": 1.0, "risk": 0.05927791771620487}, "alana02_best": {"n": 5955, "answered": 5955, "correct": 5602, "errors": 353, "silent": 0, "coverage": 1.0, "risk": 0.05927791771620487}, "alana02_nolobo": {"n": 5955, "answered": 5955, "correct": 5496, "errors": 459, "silent": 0, "coverage": 1.0, "risk": 0.07707808564231738}, "alana02_single_tree": {"n": 5955, "answered": 5955, "correct": 5547, "errors": 408, "silent": 0, "coverage": 1.0, "risk": 0.06851385390428212}, "alana02_lookup": {"n": 5955, "answered": 5955, "correct": 5481, "errors": 474, "silent": 0, "coverage": 1.0, "risk": 0.07959697732997481}, "alana02_pred_lookup_rank": {"n": 5955, "answered": 5955, "correct": 5602, "errors": 353, "silent": 0, "coverage": 1.0, "risk": 0.05927791771620487}, "lookup_pred_alana02_rank": {"n": 5955, "answered": 5955, "correct": 5481, "errors": 474, "silent": 0, "coverage": 1.0, "risk": 0.07959697732997481}, "alana02_shuffled": {"n": 5955, "answered": 5955, "correct": 2742, "errors": 3213, "silent": 0, "coverage": 1.0, "risk": 0.5395465994962216}, "perceptron": {"n": 5955, "answered": 5955, "correct": 5564, "errors": 391, "silent": 0, "coverage": 1.0, "risk": 0.0656591099916037}, "majority": {"n": 5955, "answered": 5955, "correct": 2760, "errors": 3195, "silent": 0, "coverage": 1.0, "risk": 0.5365239294710328}}}, "ci_note": "A cobertura objetivo (5.137/5.955): ventaja +0.84 pp. IC 95 % oraciones [+0.49. +1.10] pp, IC 95 % documentos [+0.39, +1.16] pp."}], "table": [{"corpus": "GSD test (regresión)", "answered": "1.079 / 1.215", "alana02": "17 (1.58 %)", "perceptron": "23 (2.13 %)", "nolobo": "26 (2.41 %)", "diff": "+0.56 pp", "ci": "[-0.28, +1.24]"}, {"corpus": "AnCora test (regresión)", "answered": "5.110 / 5.960", "alana02": "89 (1.74 %)", "perceptron": "113 (2.21 %)", "nolobo": "200 (3.91 %)", "diff": "+0.47 pp", "ci": "[+0.21, +0.78]"}, {"corpus": "PUD test (reservado)", "answered": "2.181 / 2.528", "alana02": "17 (0.78 %)", "perceptron": "31 (1.42 %)", "nolobo": "55 (2.52 %)", "diff": "+0.64 pp", "ci": "[+0.23, +1.00]"}, {"corpus": "AnCora dev (reservado)", "answered": "5.137 / 5.955", "alana02": "78 (1.52 %)", "perceptron": "121 (2.36 %)", "nolobo": "193 (3.76 %)", "diff": "+0.84 pp", "ci": "[+0.49, +1.10]"}, {"corpus": "Suma regresión (GSD + AnCora)", "answered": "6.189 / 7.175", "alana02": "106 (1.71 %)", "perceptron": "136 (2.20 %)", "nolobo": "—", "diff": "+0.48 pp", "ci": "[+0.28, +0.76]"}, {"corpus": "Suma reservados (PUD + AnCora dev)", "answered": "7.318 / 8.483", "alana02": "95 (1.30 %)", "perceptron": "152 (2.08 %)", "nolobo": "—", "diff": "+0.78 pp", "ci": "[+0.54, +1.01]"}]};
+const $ = id => document.getElementById(id);
+const ARTS = ['el','la','los','las'];
+const COV_KEYS = ['50','70','80','target','90','95','100'];
+
+// Hero KPIs
+const hero = $('hero-kpis');
+DATA.hero.forEach(item => {
+  const d = document.createElement('div');
+  const b = document.createElement('b');
+  b.textContent = item.value;
+  if (item.accent) b.className = 'bad';
+  d.append(b, document.createTextNode(item.label));
+  hero.append(d);
+});
+
+// Case explorer
+let curCase = 0, curTree = 0;
+function renderCase() {
+  const c = DATA.cases[curCase];
+  $('case-corpus').textContent = c.split_label;
+  $('case-item').textContent = c.item;
+  const sides = c.phrase.split('_');
+  $('phrase').replaceChildren(
+    sides[0],
+    Object.assign(document.createElement('mark'), {textContent: c.alana02_pred}),
+    sides[1]
+  );
+  const v = $('case-verdicts');
+  v.replaceChildren();
+  const cards = [
+    ['ALANA 0.2', c.alana02_pred + (c.override ? ' (corrigió)' : ''), c.alana02_pred === c.target ? 'ok' : 'err'],
+    ['Asociación inicial', c.initial_lookup, c.initial_lookup === c.target ? 'ok' : 'err'],
+    ['Perceptrón', c.perceptron_pred, c.perceptron_pred === c.target ? 'ok' : 'err'],
+    ['Texto real (oro)', c.target + ' · ALANA 0.1: ' + (c.alana01_pred || 'abst.'), 'ok'],
+  ];
+  cards.forEach(([lbl, val, cls]) => {
+    const box = document.createElement('div');
+    const s = document.createElement('small'); s.textContent = lbl;
+    const b = document.createElement('b'); b.textContent = val; b.className = cls;
+    box.append(s, b);
+    v.append(box);
+  });
+  $('case-margin').textContent = 'Margen: ' + (c.trust / 1e6).toFixed(3);
+  const bars = $('case-bars');
+  bars.replaceChildren();
+  c.scores.forEach((sc, idx) => {
+    const row = document.createElement('div'); row.className = 'bar-row';
+    const lbl = document.createElement('span'); lbl.textContent = ARTS[idx];
+    const track = document.createElement('div'); track.className = 'bar-track';
+    const fill = document.createElement('div');
+    fill.className = 'bar-fill ' + (ARTS[idx] === c.alana02_pred ? 'win' : 'init');
+    fill.style.width = Math.max(1, Math.round(sc / 1e4)) + '%';
+    track.append(fill);
+    const val = document.createElement('span'); val.textContent = (sc / 1e6).toFixed(3);
+    row.append(lbl, track, val);
+    bars.append(row);
+  });
+  $('case-note').textContent = c.note;
+
+  const tbtns = $('tree-btns');
+  tbtns.replaceChildren();
+  c.paths.forEach((_, ti) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = 'Circuito #' + (ti + 1);
+    b.setAttribute('aria-pressed', String(ti === curTree));
+    b.onclick = () => { curTree = ti; renderCase(); };
+    tbtns.append(b);
+  });
+  const gl = $('gate-list');
+  gl.replaceChildren();
+  (c.paths[curTree] || []).forEach(([feat, val, op, cut]) => {
+    const li = document.createElement('li');
+    const left = document.createElement('span'); left.textContent = feat;
+    const right = document.createElement('strong'); right.textContent = val + ' ' + op + ' ' + cut;
+    li.append(left, right);
+    gl.append(li);
+  });
+  Array.from($('case-tabs').children).forEach((el, j) => el.setAttribute('aria-selected', String(j === curCase)));
+}
+
+DATA.cases.forEach((c, j) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.role = 'tab'; b.textContent = c.title;
+  b.setAttribute('aria-selected', String(j === 0));
+  b.onclick = () => { curCase = j; curTree = 0; renderCase(); };
+  $('case-tabs').append(b);
+});
+
+// Coverage-risk interactive curve
+let curSplit = 0;
+const slider = $('cov-slider');
+function syncSlider() {
+  slider.style.setProperty('--attr-min', slider.min || 0);
+  slider.style.setProperty('--attr-max', slider.max || 6);
+  slider.style.setProperty('--control-value', slider.value);
+}
+
+function renderCurve() {
+  syncSlider();
+  const sp = DATA.splits[curSplit];
+  const ci = Number(slider.value);
+  const ck = COV_KEYS[ci];
+  const row = sp.curves[ck];
+  const covPct = (row.alana02.coverage * 100).toFixed(2) + '%';
+  $('cov-label').textContent = covPct + ' (' + row.alana02.answered.toLocaleString('es-ES') + ' / ' + row.alana02.n.toLocaleString('es-ES') + ')';
+  slider.setAttribute('aria-valuetext', covPct);
+
+  const kpis = $('cov-kpis');
+  kpis.replaceChildren();
+  const items = [
+    ['ALANA 0.2', row.alana02.errors + ' err. (' + (row.alana02.risk*100).toFixed(2) + '%)', 'ok'],
+    ['Perceptrón', row.perceptron.errors + ' err. (' + (row.perceptron.risk*100).toFixed(2) + '%)', row.alana02.errors <= row.perceptron.errors ? 'err' : 'ok'],
+    ['Ablación sin LOBO', row.alana02_nolobo.errors + ' err. (' + (row.alana02_nolobo.risk*100).toFixed(2) + '%)', 'err'],
+    ['Solo memoria inicial', row.alana02_lookup.errors + ' err. (' + (row.alana02_lookup.risk*100).toFixed(2) + '%)', 'err'],
+  ];
+  items.forEach(([l, val, cls]) => {
+    const box = document.createElement('div');
+    const s = document.createElement('small'); s.textContent = l;
+    const b = document.createElement('b'); b.textContent = val; b.className = cls;
+    box.append(s, b);
+    kpis.append(box);
+  });
+  $('cov-ci').textContent = sp.ci_note;
+
+  // Draw crisp inline SVG risk-coverage chart
+  const svg = $('curve-svg');
+  svg.replaceChildren();
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+    return n;
+  };
+  const W = 460, H = 250, pad = {l: 48, r: 18, t: 22, b: 34};
+  const xs = COV_KEYS.map(k => sp.curves[k].alana02.coverage * 100);
+  const series = [
+    {key: 'alana02_lookup', color: '#9aaea5', dash: '4 3', label: 'Memoria inicial'},
+    {key: 'alana02_nolobo', color: '#c4832c', dash: '6 3', label: 'Sin LOBO'},
+    {key: 'perceptron', color: '#b84125', dash: '', label: 'Perceptrón'},
+    {key: 'alana02', color: '#086d57', dash: '', label: 'ALANA 0.2'},
+  ];
+  const maxY = Math.max(8, ...series.flatMap(s => COV_KEYS.map(k => sp.curves[k][s.key].risk * 100))) * 1.1;
+  const xPos = pct => pad.l + ((pct - 48) / 54) * (W - pad.l - pad.r);
+  const yPos = r => H - pad.b - (r / maxY) * (H - pad.t - pad.b);
+
+  // Grid lines
+  for (let i = 0; i <= 4; i++) {
+    const r = (maxY * i) / 4;
+    const y = yPos(r);
+    svg.append(el('line', {x1: pad.l, y1: y, x2: W - pad.r, y2: y, stroke: '#dce5df', 'stroke-width': 1}));
+    const t = el('text', {x: pad.l - 6, y: y + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#49625b'});
+    t.textContent = r.toFixed(1) + '%';
+    svg.append(t);
+  }
+  [50, 70, 80, 90, 100].forEach(p => {
+    const x = xPos(p);
+    const t = el('text', {x, y: H - 10, 'text-anchor': 'middle', 'font-size': 11, fill: '#49625b'});
+    t.textContent = p + '%';
+    svg.append(t);
+  });
+
+  // Active coverage vertical indicator
+  const xCur = xPos(xs[ci]);
+  svg.append(el('line', {x1: xCur, y1: pad.t, x2: xCur, y2: H - pad.b, stroke: '#172d2a', 'stroke-width': 1.2, 'stroke-dasharray': '3 3'}));
+
+  series.forEach(s => {
+    const pts = COV_KEYS.map((k, idx) => xPos(xs[idx]).toFixed(1) + ',' + yPos(sp.curves[k][s.key].risk * 100).toFixed(1)).join(' ');
+    const attrs = {fill: 'none', stroke: s.color, 'stroke-width': s.key === 'alana02' ? 3 : 2, points: pts};
+    if (s.dash) attrs['stroke-dasharray'] = s.dash;
+    svg.append(el('polyline', attrs));
+    const cx = xPos(xs[ci]), cy = yPos(sp.curves[ck][s.key].risk * 100);
+    svg.append(el('circle', {cx, cy, r: s.key === 'alana02' ? 5 : 3.5, fill: s.color}));
+  });
+
+  // Legend
+  series.forEach((s, idx) => {
+    const lx = pad.l + idx * 100;
+    svg.append(el('rect', {x: lx, y: 6, width: 10, height: 10, rx: 2, fill: s.color}));
+    const t = el('text', {x: lx + 14, y: 15, 'font-size': 11, fill: '#172d2a'});
+    t.textContent = s.label;
+    svg.append(t);
+  });
+
+  Array.from($('split-tabs').children).forEach((b, j) => b.setAttribute('aria-selected', String(j === curSplit)));
+}
+
+DATA.splits.forEach((sp, j) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.role = 'tab'; b.textContent = sp.label;
+  b.setAttribute('aria-selected', String(j === 0));
+  b.onclick = () => { curSplit = j; renderCurve(); };
+  $('split-tabs').append(b);
+});
+slider.addEventListener('input', renderCurve);
+
+// Summary table
+const tbody = $('summary-body');
+DATA.table.forEach(r => {
+  const tr = document.createElement('tr');
+  const th = document.createElement('th'); th.scope = 'row'; th.textContent = r.corpus;
+  tr.append(th);
+  const cols = [
+    ['Respuestas / Total', r.answered],
+    ['ALANA 0.2 err.', r.alana02],
+    ['Perceptrón err.', r.perceptron],
+    ['Sin LOBO err.', r.nolobo],
+    ['Ventaja (pp)', r.diff],
+    ['IC 95 % oraciones', r.ci],
+  ];
+  cols.forEach(([label, val]) => {
+    const td = document.createElement('td');
+    td.dataset.label = label;
+    td.textContent = val;
+    tr.append(td);
+  });
+  tbody.append(tr);
+});
+
+renderCase();
+renderCurve();
+</script>
+</body>
+</html>

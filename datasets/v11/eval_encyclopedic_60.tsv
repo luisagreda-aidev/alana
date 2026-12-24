@@ -1,0 +1,61 @@
+qid	expected_intent	expected_titles	key_concepts	query
+enc_01_suite5_sky	explain_why	Dispersión de Rayleigh	dispersion|rayleigh|azul|longitud|onda|atmosfera	Explica de forma sencilla por qué el cielo es azul.
+enc_02_suite5_photo	compare_contrast	Fotosíntesis|Respiración celular	fotosintesis|respiracion|glucosa|oxigeno|atp|energia	Resume en una frase qué diferencia a la fotosíntesis de la respiración celular.
+enc_03_suite5_interview	how_to	Entrevista de trabajo	empresa|star|logro|pregunta|ensay|puntual	Dame 3 consejos prácticos para preparar una entrevista de trabajo.
+enc_04_suite5_db	define_analogy	Base de datos	base|datos|organiza|tabla|biblioteca|archivo|consulta	Explica con una analogía qué es una base de datos.
+enc_05	explain_why	Efecto Doppler	doppler|frecuencia|onda|movimiento|observador	Explica por qué cambia el tono de una sirena mediante el efecto Doppler.
+enc_06	explain_why	Efecto fotoeléctrico	fotoelectrico|electron|luz|foton|metal|radiacion	¿Cómo funciona el efecto fotoeléctrico descubierto en física?
+enc_07	compare_contrast	Fusión nuclear|Fisión nuclear	fusion|fision|nucleo|atomo|energia	¿Qué diferencia a la fusión nuclear de la fisión nuclear?
+enc_08	define_fact	Leyes de Newton	newton|movimiento|fuerza|inercia|aceleracion	¿Qué establecen las leyes de Newton sobre el movimiento?
+enc_09	define_fact	Entropía	entropia|termodinamica|sistema|energia|desorden	¿Qué significa el concepto de entropía en termodinámica?
+enc_10	define_fact	Superconductividad	superconductiv|resistencia|electrica|temperatura|magnetico	¿En qué consiste el fenómeno de la superconductividad?
+enc_11	explain_why	Refracción	refraccion|onda|medio|velocidad|direccion|luz	¿Por qué se desvía la luz al ocurrir la refracción entre dos medios?
+enc_12	define_fact	Principio de Arquímedes	arquimedes|fluido|empuje|peso|volumen|cuerpo	Explica qué afirma el principio de Arquímedes sobre los cuerpos sumergidos.
+enc_13	define_fact	Ácido desoxirribonucleico	adn|desoxirribonucleico|genetica|nucleotido|hereditari|celula	¿Qué es el ácido desoxirribonucleico y qué información almacena?
+enc_14	compare_contrast	Mitosis|Meiosis	mitosis|meiosis|division|celular|cromosoma|celula	¿Cuál es la diferencia entre la mitosis y la meiosis celular?
+enc_15	explain_why	Selección natural	seleccion|natural|evolucion|adaptacion|supervivencia|darwin	Explica cómo actúa la selección natural en la evolución biológica.
+enc_16	define_fact	Enzima	enzima|proteina|reaccion|quimica|cataliz|velocidad	¿Qué son las enzimas y cuál es su función en las reacciones químicas?
+enc_17	compare_contrast	Bacteria|Virus	bacteria|virus|celula|procariota|infeccion|organismo	¿En qué se diferencian una bacteria y un virus?
+enc_18	define_fact	Vacuna	vacuna|inmunidad|sistema|enfermedad|anticuerpo|inmunitario	¿Cómo protege una vacuna al organismo frente a enfermedades?
+enc_19	define_fact	Sinapsis	sinapsis|neurona|impulso|nervioso|senal|electrica|quimica	¿Qué ocurre durante la sinapsis entre neuronas?
+enc_20	define_fact	Agujero negro	agujero|negro|gravedad|luz|espacio|masa	¿Qué es un agujero negro y por qué no puede escapar la luz?
+enc_21	explain_why	Marea	marea|luna|gravedad|oceano|sol|nivel	¿Por qué se producen las mareas en los océanos de la Tierra?
+enc_22	explain_why	Efecto invernadero	invernadero|atmosfera|gases|radiacion|calor|temperatura	Explica cómo funciona el efecto invernadero en la atmósfera terrestre.
+enc_23	define_fact	Tectónica de placas	tectonica|placa|litosfera|continente|terremoto|corteza	¿Qué explica la teoría de la tectónica de placas?
+enc_24	explain_why	Aurora polar	aurora|polar|viento|solar|magnetosfera|atmosfera	¿Por qué aparecen las auroras polares cerca de los polos magnéticos?
+enc_25	define_fact	Capa de ozono	ozono|radiacion|ultravioleta|estratosfera|atmosfera	¿Qué función protectora cumple la capa de ozono?
+enc_26	explain_why	Estaciones del año	estacion|eje|inclinacion|tierra|sol|orbita	¿A qué se deben las estaciones del año en la Tierra?
+enc_27	define_analogy	Algoritmo	algoritmo|paso|instruccion|problema|receta|finito	Explica con una analogía sencilla qué es un algoritmo.
+enc_28	define_analogy	Tabla hash	tabla|hash|clave|valor|funcion|casillero|busqueda	Explica con una analogía cómo funciona una tabla hash.
+enc_29	define_analogy	Sistema operativo	sistema|operativo|hardware|software|recurso|orquesta	Explica con una analogía qué papel cumple un sistema operativo.
+enc_30	define_analogy	Criptografía	criptografia|cifrado|clave|seguridad|mensaje|buzon	Explica con una analogía qué es la criptografía.
+enc_31	define_analogy	API	api|interfaz|programa|comunicacion|camarero|software	Explica con una analogía qué es una interfaz de programación de aplicaciones.
+enc_32	define_analogy	Memoria de acceso aleatorio	ram|memoria|acceso|aleatorio|escritorio|procesador	Explica con una analogía qué es la memoria RAM de una computadora.
+enc_33	define_fact	Aprendizaje automático	aprendizaje|automatico|datos|patron|algoritmo|inteligencia	¿En qué consiste el aprendizaje automático en inteligencia artificial?
+enc_34	define_fact	Computación cuántica	cuantica|cubit|qubit|superposicion|computacion|calculo	¿Qué distingue a la computación cuántica de la computación clásica?
+enc_35	define_fact	Sistema de nombres de dominio	dns|dominio|ip|direccion|internet|nombre	¿Para qué sirve el sistema de nombres de dominio en Internet?
+enc_36	define_fact	Insulina	insulina|glucosa|pancreas|hormona|sangre	¿Qué función realiza la insulina en el metabolismo humano?
+enc_37	explain_why	Fiebre	fiebre|temperatura|corporal|infeccion|sistema|defensa	¿Por qué aparece la fiebre cuando el cuerpo combate una infección?
+enc_38	define_fact	Resistencia a antibióticos	resistencia|antibiotico|bacteria|medicamento|tratamiento	¿Qué es la resistencia a los antibióticos y por qué preocupa a la medicina?
+enc_39	define_fact	Microbiota humana	microbiota|microorganismo|intestino|cuerpo|bacteria	¿Qué es la microbiota humana y dónde habita principalmente?
+enc_40	define_fact	Anticuerpo	anticuerpo|inmunoglobulina|antigeno|sistema|inmunitario|proteina	¿Qué son los anticuerpos y cómo actúan en el sistema inmunitario?
+enc_41	define_fact	Hipertensión arterial	hipertension|presion|arterial|sangre|corazon|cardiovascular	¿En qué consiste la hipertensión arterial en medicina?
+enc_42	define_fact	Revolución Industrial	revolucion|industrial|maquina|vapor|produccion|siglo	¿Qué transformaciones provocó la Revolución Industrial?
+enc_43	define_fact	Imprenta	imprenta|gutenberg|libro|texto|papel|difusion	¿Por qué fue decisiva la invención de la imprenta?
+enc_44	define_fact	Renacimiento	renacimiento|europa|cultura|arte|ciencia|siglo	¿Qué caracterizó al movimiento cultural del Renacimiento?
+enc_45	define_fact	Guerra Fría	guerra|fria|estados|unidos|union|sovietica|ideolog	¿Qué fue la Guerra Fría durante el siglo XX?
+enc_46	define_fact	Ruta de la Seda	ruta|seda|comercio|asia|europa|china	¿Qué importancia histórica tuvo la Ruta de la Seda?
+enc_47	define_fact	Ilustración	ilustracion|razon|conocimiento|siglo|europa|movimiento	¿Qué defendía el movimiento intelectual de la Ilustración?
+enc_48	define_fact	Corriente del Golfo	corriente|golfo|oceano|atlantico|calida|clima	¿Cómo influye la corriente del Golfo en el clima del Atlántico?
+enc_49	define_fact	Arrecife de coral	arrecife|coral|marino|ecosistema|biodiversidad|carbonato	¿Por qué son importantes los arrecifes de coral en los océanos?
+enc_50	define_fact	Energía solar	energia|solar|radiacion|sol|electricidad|renovable	¿Cómo aprovecha el ser humano la energía solar?
+enc_51	define_fact	Huso horario	huso|horario|hora|meridiano|tierra|rotacion	¿Qué es un huso horario y cómo se divide el planeta?
+enc_52	define_fact	Inflación	inflacion|precio|aumento|dinero|poder|adquisitivo	¿Qué es la inflación en economía y cómo afecta al poder adquisitivo?
+enc_53	define_fact	Producto interno bruto	pib|producto|interno|bruto|bienes|servicios|pais	¿Qué mide el producto interno bruto de un país?
+enc_54	define_fact	Banco central	banco|central|monetaria|moneda|interes|inflacion	¿Cuáles son las funciones principales de un banco central?
+enc_55	define_fact	Economía circular	economia|circular|reciclaje|reutiliz|residuo|sostenible	¿En qué se basa el modelo de economía circular?
+enc_56	how_to	Técnicas de estudio	recuperacion|activa|espaciada|estudio|feynman|memoria	Dame consejos prácticos para mejorar mis técnicas de estudio.
+enc_57	how_to	Gestión del tiempo	prioridad|bloque|urgente|importante|tiempo|multitarea	¿Qué recomendaciones prácticas sirven para una mejor gestión del tiempo?
+enc_58	how_to	Depuración de software	reproduc|hipotesis|traza|prueba|causa|depuracion	¿Qué pasos prácticos se recomiendan para la depuración de software?
+enc_59	how_to	Seguridad de contraseñas	gestor|caracter|dos|factores|unic|contrasena	Dame consejos prácticos para mejorar la seguridad de contraseñas.
+enc_60	how_to	Respaldo de datos	3-2-1|copia|respaldo|cifrado|restauracion|externa	¿Cuáles son las mejores prácticas para hacer un respaldo de datos seguro?

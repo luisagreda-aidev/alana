@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALANA 0.6.1 Live · Motor Neuronal Discreto Sin Pesos (0 FLOPs en WebAssembly)</title>
+<style>
+:root {
+  --bg: #f5f2eb;
+  --surface: #ffffff;
+  --surface-alt: #ede9df;
+  --ink: #172026;
+  --muted: #4d5b68;
+  --border: #d5cfc1;
+  --accent: #0d5c5c;
+  --accent-soft: #e0f2f1;
+  --ep: #0b5ea8;
+  --ep-soft: #e3f0fc;
+  --ok: #196939;
+  --ok-soft: #e5f6ec;
+  --warn: #a35200;
+  --warn-soft: #fff2de;
+  --err: #a31f1f;
+  --err-soft: #fdeaea;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+.shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.25rem 1.15rem 4rem;
+}
+header.top {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+.badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.badge.status-ok { background: var(--ok-soft); color: var(--ok); }
+.badge.status-load { background: var(--warn-soft); color: var(--warn); }
+.badge.status-err { background: var(--err-soft); color: var(--err); }
+h1 { margin: 0.2rem 0 0.4rem; font-size: clamp(1.38rem, 2.7vw, 1.95rem); line-height: 1.2; }
+.sub { margin: 0 0 0.9rem; color: var(--muted); max-width: 78ch; font-size: 0.94rem; }
+
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.85rem;
+}
+.file-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+}
+
+/* Accessible single-row tablist (Modern Web Guidance) */
+.tablist {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  scroll-snap-type: inline proximity;
+  margin-top: 1rem;
+}
+.tablist [role="tab"] {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tablist [role="tab"]:hover { color: var(--ink); }
+.tablist [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 6px; }
+.tablist [role="tab"][aria-selected="true"] { color: var(--accent); }
+.tablist [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--accent);
+}
+.panels-grid { display: grid; }
+.panels-grid > [role="tabpanel"] { grid-area: 1 / 1; }
+.panel-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  padding: 1.25rem 1.4rem 1.65rem;
+}
+
+/* Controls */
+.ctrl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0 0.9rem;
+}
+.ctrl-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+}
+.ctrl-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.ctrl-val { font-family: var(--mono); color: var(--accent); }
+textarea, input[type="text"] {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 0.94rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fcfbf8;
+  color: var(--ink);
+  resize: vertical;
+}
+textarea:focus-visible, input[type="text"]:focus-visible {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.65rem 0 0.85rem;
+}
+button.primary {
+  appearance: none;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 9px;
+  padding: 0.62rem 1.15rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary:focus-visible, button.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.chip {
+  appearance: none;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+button.chip:hover { border-color: var(--accent); }
+.switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  align-items: center;
+  margin: 0.55rem 0 0.85rem;
+  padding: 0.6rem 0.85rem;
+  background: #faf7f0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.87rem;
+}
+.switch-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.switch-row input[type="checkbox"] {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.switch-row input[type="checkbox"][switch] {
+  inline-size: auto;
+  block-size: auto;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.switch-row input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.ctrl-card.is-disabled {
+  opacity: 0.48;
+}
+
+/* Native brand-consistent range slider (Modern Web Guidance) */
+input[type="range"] {
+  --slider-track-size: 0.45rem;
+  --slider-thumb-size: 1.15rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: #cfc8b8;
+  --slider-fill-color: var(--accent);
+  --slider-thumb-color: var(--accent);
+  --slider-direction: to right;
+  --attr-min: attr(min type(<number>), 0);
+  --attr-max: attr(max type(<number>), 100);
+  --control-value: attr(value type(<number>), 50);
+  --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.1rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+@supports not (opacity: progress(1, 0, 100)) {
+  input[type="range"] {
+    --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+  }
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(var(--slider-direction), var(--slider-fill-color) var(--slider-progress), var(--slider-track-color) var(--slider-progress));
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+input[type="range"]::-moz-range-track { block-size: var(--slider-track-size); border-radius: var(--slider-track-radius); background: var(--slider-track-color); }
+input[type="range"]::-moz-range-progress { block-size: var(--slider-track-size); border-radius: var(--slider-track-radius); background: var(--slider-fill-color); }
+input[type="range"]::-moz-range-thumb { inline-size: var(--slider-thumb-size); block-size: var(--slider-thumb-size); border: 0; border-radius: var(--slider-thumb-radius); background: var(--slider-thumb-color); }
+input[type="range"]:focus-visible { outline: 2px solid var(--slider-fill-color); outline-offset: 4px; }
+
+/* Telemetry & stages */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+}
+.kpi {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.65rem 0.8rem;
+}
+.kpi .v { font-size: 1.2rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.kpi .l { font-size: 0.77rem; color: var(--muted); }
+.kpi.bad .v { color: var(--err); }
+
+.stage {
+  background: #fcfbf8;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  font-family: var(--mono);
+  font-size: 0.98rem;
+  line-height: 1.95;
+  word-break: break-word;
+  min-height: 4.5rem;
+}
+.prompt-span { font-weight: 800; background: #e8e2d5; padding: 0.1rem 0.25rem; border-radius: 4px; }
+.tok { display: inline; padding: 0.08rem 0.03rem; border-radius: 3px; cursor: pointer; }
+.tok.high { background: #dff4e7; color: #0c3d20; }
+.tok.mid { background: #fff3d1; color: #5c3c00; }
+.tok.low { background: #fde0e0; color: #7a1414; text-decoration: underline wavy #c0392b; }
+.tok.ep { outline: 2px solid var(--ep); background: var(--ep-soft); color: #083b6e; }
+.tok.selected { outline: 2px solid var(--ink); }
+
+.inspect-box {
+  margin-top: 0.75rem;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.86rem;
+}
+.blank-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.95rem 1.1rem;
+  background: #fdfcfa;
+  margin-top: 0.85rem;
+}
+.score-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 0.6rem 0;
+}
+.sbar {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+}
+.sbar.win { background: var(--ok-soft); border-color: var(--ok); font-weight: 800; color: var(--ok); }
+.rule-chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+.gate {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.22rem 0.5rem;
+}
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: 320px;
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 0.65rem;
+}
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+thead th { position: sticky; inset-block-start: 0; background: var(--surface-alt); padding: 0.45rem 0.6rem; text-align: left; border-bottom: 1px solid var(--border); }
+tbody th, tbody td { padding: 0.4rem 0.6rem; border-bottom: 1px solid #ece7dc; text-align: left; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="badge-row">
+      <span class="badge">ALANA 0.6.1 · WebAssembly Nativo</span>
+      <span class="badge">Núcleo 0 FLOPs · Muestreo Entero 0 FLOPs · Cero GPU</span>
+      <span class="badge status-load" id="engine-status">Cargando alana06.wasm y modelo .alana…</span>
+    </div>
+    <h1>Prueba ALANA en vivo dentro de tu navegador</h1>
+    <p class="sub">
+      Este mismo binario Rust (<code>alana06.wasm</code>, compilado con cero dependencias externas) corre localmente en tu navegador
+      haciendo únicamente comparaciones enteras y búsquedas en tablas compactas de 8 bytes/entrada. Cero servidores, cero pesos continuos, caja de cristal total.
+    </p>
+    <div class="status-bar">
+      <div id="model-meta">Esperando carga de <code>alana_es_demo.alana</code>…</div>
+      <label class="file-pick">
+        <span>O cargar otro <code>.alana</code>:</span>
+        <input type="file" id="alana-file-input" accept=".alana">
+      </label>
+    </div>
+  </header>
+
+  <section aria-label="Modos interactivos de ALANA 0.6">
+    <div class="tablist" role="tablist" aria-label="Modos de prueba en vivo">
+      <button type="button" role="tab" id="t-gen" aria-selected="true" tabindex="0">1. Generador en vivo (0.6 LM)</button>
+      <button type="button" role="tab" id="t-bpb" aria-selected="false" tabindex="-1">2. Medidor BPB / Compresor</button>
+      <button type="button" role="tab" id="t-04" aria-selected="false" tabindex="-1">3. Caja de Cristal (0.4 Artículos)</button>
+    </div>
+
+    <div class="panels-grid">
+      <!-- TAB 1: LIVE GENERATOR -->
+      <div role="tabpanel" id="p-gen" aria-labelledby="t-gen">
+        <div class="panel-inner">
+          <label for="gen-prompt"><strong>Inicio de frase en español:</strong></label>
+          <input type="text" id="gen-prompt" value="El presidente de " style="margin-top:0.35rem">
+          <div class="btn-row">
+            <button type="button" class="chip" data-prompt="El presidente de ">El presidente de…</button>
+            <button type="button" class="chip" data-prompt="En la ciudad de ">En la ciudad de…</button>
+            <button type="button" class="chip" data-prompt="Durante el siglo XIX, ">Durante el siglo XIX,…</button>
+            <button type="button" class="chip" data-prompt="Según el informe publicado ">Según el informe publicado…</button>
+            <button type="button" class="chip" data-prompt="Los estudios científicos ">Los estudios científicos…</button>
+          </div>
+
+          <div class="switch-row">
+            <label>
+              <input type="checkbox" switch id="gen-pure-int" checked>
+              <span><strong>Muestreo ancestral entero puro (0 FLOPs totales)</strong> <small style="color:var(--muted)">(desmarca para Temperatura / Top-p: núcleo 0 FLOPs + muestreador f64)</small></span>
+            </label>
+          </div>
+          <div class="switch-row">
+            <label><input type="checkbox" id="gen-ep" checked> Memoria episódica del documento</label>
+            <label><input type="checkbox" id="gen-lobo" checked> Entrenamiento LOBO exacto <small style="color:var(--muted)">(apágalo para ver el colapso sin LOBO)</small></label>
+          </div>
+
+          <div class="ctrl-grid">
+            <div class="ctrl-card" id="card-temp">
+              <div class="ctrl-head"><label for="sl-temp">Temperatura (solo modo f64)</label><span class="ctrl-val" id="v-temp">1.00 (entero puro)</span></div>
+              <input type="range" id="sl-temp" min="25" max="130" step="1" value="68" disabled>
+            </div>
+            <div class="ctrl-card">
+              <div class="ctrl-head"><label for="sl-len">Longitud (bytes)</label><span class="ctrl-val" id="v-len">140</span></div>
+              <input type="range" id="sl-len" min="40" max="240" step="10" value="140">
+            </div>
+            <div class="ctrl-card">
+              <div class="ctrl-head"><label for="sl-hth" id="lbl-hth">Umbral alerta confianza</label><span class="ctrl-val" id="v-hth">2.50 b/B</span></div>
+              <input type="range" id="sl-hth" min="150" max="400" step="10" value="250">
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="primary" id="btn-gen" disabled>Generar con 0 FLOPs totales</button>
+            <button type="button" class="chip" id="btn-gen-reseed">Nueva semilla</button>
+          </div>
+
+          <div class="kpi-strip" id="gen-kpis"></div>
+          <div class="stage" id="gen-out" aria-live="polite">Pulsa «Generar con 0 FLOPs totales» cuando cargue el modelo.</div>
+          <div class="inspect-box" id="gen-inspect">Pasa el ratón o haz clic sobre cualquier carácter generado para ver su telemetría (margen entero 0 FLOPs o entropía f64) y canal causal dominante (los resaltados en azul usaron el caché episódico del propio texto).</div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LIVE BPB SCORER / COMPRESSOR -->
+      <div role="tabpanel" id="p-bpb" aria-labelledby="t-bpb" hidden="until-found">
+        <div class="panel-inner">
+          <label for="bpb-input"><strong>Pega cualquier texto (noticia, poema, párrafo con palabras repetidas o código):</strong></label>
+          <textarea id="bpb-input" rows="4" style="margin-top:0.35rem">En la ciudad de Zeltrón se presentó el informe del observatorio. Los investigadores de Zeltrón confirmaron que Zeltrón duplicó su capacidad este año.</textarea>
+          <div class="btn-row">
+            <button type="button" class="chip" data-bpb="En la ciudad de Zeltrón se presentó el informe del observatorio. Los investigadores de Zeltrón confirmaron que Zeltrón duplicó su capacidad este año.">Test episódico («Zeltrón» ×3)</button>
+            <button type="button" class="chip" data-bpb="El gobierno español anunció ayer nuevas medidas económicas para reducir el déficit público durante el próximo trimestre.">Noticia en español</button>
+            <button type="button" class="chip" data-bpb="def calcular_entropia(p0, p1):&#10;    return p0 + p1&#10;">Código fuente</button>
+          </div>
+
+          <div class="switch-row">
+            <label><input type="checkbox" id="bpb-ep" checked> Memoria episódica del texto pegado</label>
+            <label><input type="checkbox" id="bpb-lobo" checked> Circuitos con LOBO exacto <small style="color:var(--muted)">(desmarca para ver el colapso de BPB sin LOBO)</small></label>
+            <button type="button" class="primary" id="btn-bpb" disabled>Medir BPB y comparar vs Kneser-Ney</button>
+          </div>
+
+          <div class="kpi-strip" id="bpb-kpis"></div>
+          <div class="stage" id="bpb-stage" aria-live="polite"></div>
+          <div class="inspect-box" id="bpb-inspect">Haz clic en cualquier carácter de arriba para inspeccionar su coste en bits (ALANA vs Kneser-Ney), el canal ganador y la regla discreta exacta del circuito.</div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ALANA 0.4 GLASS-BOX -->
+      <div role="tabpanel" id="p-04" aria-labelledby="t-04" hidden="until-found">
+        <div class="panel-inner">
+          <label for="r04-input"><strong>Escribe una o varias frases en español colocando <code>_</code> donde falta el artículo (<code>el / la / los / las</code>):</strong></label>
+          <textarea id="r04-input" rows="3" style="margin-top:0.35rem">Pasaron de _ 12,3 millones de personas. El NYSE abrió hoy al alza. En el mercado paralelo de _ nyse subieron las acciones.</textarea>
+          <div class="btn-row">
+            <button type="button" class="chip" data-r04="Pasaron de _ 12,3 millones de personas.">Numeral + sustantivo</button>
+            <button type="button" class="chip" data-r04="El NYSE abrió hoy al alza. En el mercado paralelo de _ nyse subieron las acciones.">Memoria episódica (NYSE)</button>
+            <button type="button" class="chip" data-r04="Es evidente que _ virus necesitan células para reproducirse.">Caso límite honesto (virus)</button>
+            <button type="button" class="chip" data-r04="Nos reunimos en _ plaza de la ciudad.">Fácil (plaza)</button>
+          </div>
+          <div class="switch-row">
+            <label><input type="checkbox" id="r04-ep" checked> Memoria episódica entre oraciones</label>
+            <button type="button" class="primary" id="btn-r04" disabled>Restaurar y abrir caja de cristal</button>
+          </div>
+          <div id="r04-out"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const enc = new TextEncoder();
+const dec = new TextDecoder("utf-8");
+let wasm = null;
+let modelLoaded = false;
+let genSeed = 2026;
+let lastGenData = null;
+
+function callWasmString(fn, str, ...extraArgs) {
+  const bytes = enc.encode(str);
+  const ptr = wasm.alana_alloc(bytes.length);
+  new Uint8Array(wasm.memory.buffer, ptr, bytes.length).set(bytes);
+  const outLen = fn(ptr, bytes.length, ...extraArgs);
+  wasm.alana_dealloc(ptr, bytes.length);
+  const outPtr = wasm.alana_out_ptr();
+  return JSON.parse(dec.decode(new Uint8Array(wasm.memory.buffer, outPtr, outLen)));
+}
+
+function loadModelBuffer(buf, label) {
+  const t0 = performance.now();
+  const u8 = new Uint8Array(buf);
+  const ptr = wasm.alana_alloc(u8.length);
+  new Uint8Array(wasm.memory.buffer, ptr, u8.length).set(u8);
+  const outLen = wasm.alana_load_model(ptr, u8.length);
+  wasm.alana_dealloc(ptr, u8.length);
+  const outPtr = wasm.alana_out_ptr();
+  const info = JSON.parse(dec.decode(new Uint8Array(wasm.memory.buffer, outPtr, outLen)));
+  const dt = (performance.now() - t0).toFixed(1);
+  const badge = document.getElementById("engine-status");
+  const meta = document.getElementById("model-meta");
+  if (!info.ok) {
+    badge.textContent = "Error cargando modelo";
+    badge.className = "badge status-err";
+    meta.textContent = info.error;
+    return;
+  }
+  modelLoaded = true;
+  badge.textContent = `Listo en WASM · 0 FLOPs · ${dt} ms`;
+  badge.className = "badge status-ok";
+  meta.innerHTML = `<strong>${info.name}</strong> · ${(u8.length / 1048576).toFixed(2)} MB (${info.entries.toLocaleString("es-ES")} entradas de 8 B) · Verificado SHA-256 en ${dt} ms`;
+  ["btn-gen", "btn-bpb", "btn-r04"].forEach(id => { document.getElementById(id).disabled = false; });
+  runScore();
+  runRestore();
+}
+
+async function boot() {
+  try {
+    const resp = await fetch("./alana06.wasm");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} cargando alana06.wasm`);
+    const bytes = await resp.arrayBuffer();
+    const inst = await WebAssembly.instantiate(bytes, {});
+    wasm = inst.instance.exports;
+
+    const mResp = await fetch("./alana_es_demo.alana");
+    if (mResp.ok) {
+      const mBuf = await mResp.arrayBuffer();
+      loadModelBuffer(mBuf, "alana_es_demo.alana");
+    } else {
+      document.getElementById("engine-status").textContent = "WASM listo — selecciona un archivo .alana";
+    }
+  } catch (err) {
+    const badge = document.getElementById("engine-status");
+    badge.textContent = "Sirve esta carpeta por HTTP (ej. python -m http.server)";
+    badge.className = "badge status-err";
+    document.getElementById("model-meta").textContent = String(err);
+  }
+}
+
+document.getElementById("alana-file-input").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  if (!file || !wasm) return;
+  loadModelBuffer(await file.arrayBuffer(), file.name);
+});
+
+// Accessible Tabs (Modern Web Guidance)
+(function initTabs() {
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map(t => document.querySelector(`[aria-labelledby="${t.id}"]`));
+  function select(idx, focus = false) {
+    tabs.forEach((t, i) => {
+      const s = i === idx;
+      t.setAttribute("aria-selected", s ? "true" : "false");
+      t.tabIndex = s ? 0 : -1;
+      if (s) panels[i].removeAttribute("hidden");
+      else panels[i].setAttribute("hidden", "until-found");
+    });
+    if (focus) tabs[idx].focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(i));
+    t.addEventListener("keydown", e => {
+      let n = null;
+      if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") n = 0;
+      else if (e.key === "End") n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); select(n, true); }
+    });
+  });
+  panels.forEach((p, i) => p.addEventListener("beforematch", () => select(i)));
+})();
+
+function wireSlider(id, onVal) {
+  const el = document.getElementById(id);
+  function sync() {
+    el.style.setProperty("--attr-min", el.min || "0");
+    el.style.setProperty("--attr-max", el.max || "100");
+    el.style.setProperty("--control-value", el.value);
+    onVal(Number(el.value));
+  }
+  el.addEventListener("input", sync);
+  sync();
+}
+function syncSamplerUi() {
+  const pureInt = document.getElementById("gen-pure-int").checked;
+  const slTemp = document.getElementById("sl-temp");
+  const cardTemp = document.getElementById("card-temp");
+  const btnGen = document.getElementById("btn-gen");
+  slTemp.disabled = pureInt;
+  cardTemp.classList.toggle("is-disabled", pureInt);
+  document.getElementById("v-temp").textContent = pureInt
+    ? "1.00 (entero puro)"
+    : (Number(slTemp.value) / 100).toFixed(2);
+  btnGen.textContent = pureInt
+    ? "Generar con 0 FLOPs totales"
+    : "Generar (núcleo 0 FLOPs + muestreador f64)";
+}
+if (!("switch" in HTMLInputElement.prototype)) {
+  document.querySelectorAll('input[type="checkbox"][switch]').forEach(el => {
+    el.setAttribute("role", "switch");
+  });
+}
+wireSlider("sl-temp", v => {
+  if (!document.getElementById("gen-pure-int").checked) {
+    document.getElementById("v-temp").textContent = (v / 100).toFixed(2);
+  }
+});
+wireSlider("sl-len", v => { document.getElementById("v-len").textContent = `${v} B`; });
+wireSlider("sl-hth", v => {
+  document.getElementById("v-hth").textContent = `${(v / 100).toFixed(2)} b/B`;
+  if (lastGenData) renderGenStage(lastGenData);
+});
+syncSamplerUi();
+
+function escHtml(s) {
+  return s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+function renderGenStage(data) {
+  const th = Number(document.getElementById("sl-hth").value) / 100;
+  const isPure = data.sampler_mode === "ancestral_int_0flops";
+  const chars = Array.from(data.generated);
+  let bp = 0;
+  const html = chars.map(ch => {
+    const bl = enc.encode(ch).length;
+    const chName = data.channels[bp] || "ord0";
+    const isEp = chName.startsWith("ep_");
+    const disp = ch === "\n" ? "↵\n" : escHtml(ch);
+    if (isPure) {
+      let pmMin = 1000, mSum = 0;
+      for (let j = 0; j < bl && bp + j < data.margin_permille.length; j++) {
+        pmMin = Math.min(pmMin, data.margin_permille[bp + j]);
+        mSum += data.margins_int[bp + j];
+      }
+      bp += bl;
+      const cls = isEp ? "ep" : (pmMin < 450 ? "low" : (pmMin < 750 ? "mid" : "high"));
+      return `<span class="tok ${cls}" data-mode="int" data-pm="${pmMin}" data-mint="${mSum}" data-ch="${chName}" data-chstr="${escHtml(ch)}">${disp}</span>`;
+    } else {
+      let h = 0, pMin = 1;
+      for (let j = 0; j < bl && bp + j < data.entropies.length; j++) {
+        h += data.entropies[bp + j];
+        pMin = Math.min(pMin, data.top_probs[bp + j]);
+      }
+      bp += bl;
+      const cls = isEp ? "ep" : (h >= th ? "low" : (h >= th * 0.55 ? "mid" : "high"));
+      return `<span class="tok ${cls}" data-mode="f64" data-h="${h.toFixed(2)}" data-p="${(pMin * 100).toFixed(1)}" data-ch="${chName}" data-chstr="${escHtml(ch)}">${disp}</span>`;
+    }
+  }).join("");
+  const out = document.getElementById("gen-out");
+  out.innerHTML = `<span class="prompt-span">${escHtml(data.prompt)}</span>${html}`;
+}
+
+function runGen() {
+  if (!modelLoaded) return;
+  const prompt = document.getElementById("gen-prompt").value;
+  const maxB = Number(document.getElementById("sl-len").value);
+  const temp = Number(document.getElementById("sl-temp").value);
+  const pureInt = document.getElementById("gen-pure-int").checked ? 1 : 0;
+  const useEp = document.getElementById("gen-ep").checked ? 1 : 0;
+  const useLobo = document.getElementById("gen-lobo").checked ? 1 : 0;
+  const t0 = performance.now();
+  const data = callWasmString(wasm.alana_generate_v2, prompt, maxB, temp, 88, genSeed, useEp, useLobo, pureInt);
+  const dt = performance.now() - t0;
+  lastGenData = data;
+  renderGenStage(data);
+  const usPerB = (dt * 1000 / Math.max(data.bytes, 1)).toFixed(0);
+  if (data.sampler_mode === "ancestral_int_0flops") {
+    document.getElementById("gen-kpis").innerHTML = `
+      <div class="kpi"><div class="v">0 FLOPs totales</div><div class="l">Núcleo: 0 FLOPs · Muestreador: 0 FLOPs (${data.forest_queries_per_byte} consultas/B)</div></div>
+      <div class="kpi"><div class="v">${(data.mean_margin_permille / 10).toFixed(1)}%</div><div class="l">Margen entero medio (0 FLOPs)</div></div>
+      <div class="kpi"><div class="v">${dt.toFixed(0)} ms</div><div class="l">${data.bytes} B (${usPerB} µs/B · ${data.comparisons.toLocaleString("es-ES")} comp.)</div></div>
+      <div class="kpi"><div class="v">${data.valid_utf8 ? "100% UTF-8" : "Inválido"}</div><div class="l">LOBO=${useLobo ? "ON" : "OFF"} · Ep=${useEp ? "ON" : "OFF"}</div></div>
+    `;
+  } else {
+    document.getElementById("gen-kpis").innerHTML = `
+      <div class="kpi"><div class="v">Núcleo: 0 · f64: ${data.sampler_flops.toLocaleString("es-ES")}</div><div class="l">Núcleo: 0 FLOPs · Muestreador f64 (${data.forest_queries_per_byte} consultas/B)</div></div>
+      <div class="kpi ${data.mean_entropy > 3.2 ? "bad" : ""}"><div class="v">${data.mean_entropy.toFixed(2)} b/B</div><div class="l">Entropía media generada (f64)</div></div>
+      <div class="kpi"><div class="v">${dt.toFixed(0)} ms</div><div class="l">${data.bytes} B (${usPerB} µs/B · ${data.comparisons.toLocaleString("es-ES")} comp.)</div></div>
+      <div class="kpi"><div class="v">${data.valid_utf8 ? "100% UTF-8" : "Inválido"}</div><div class="l">LOBO=${useLobo ? "ON" : "OFF"} · Ep=${useEp ? "ON" : "OFF"}</div></div>
+    `;
+  }
+}
+
+document.getElementById("btn-gen").addEventListener("click", runGen);
+document.getElementById("btn-gen-reseed").addEventListener("click", () => { genSeed += 17; runGen(); });
+document.getElementById("gen-pure-int").addEventListener("change", () => { syncSamplerUi(); runGen(); });
+document.getElementById("gen-ep").addEventListener("change", runGen);
+document.getElementById("gen-lobo").addEventListener("change", runGen);
+document.querySelectorAll("[data-prompt]").forEach(b => b.addEventListener("click", () => {
+  document.getElementById("gen-prompt").value = b.dataset.prompt;
+  runGen();
+}));
+function inspectGenToken(e) {
+  const s = e.target.closest(".tok");
+  if (!s) return;
+  if (s.dataset.mode === "int") {
+    document.getElementById("gen-inspect").innerHTML =
+      `Carácter <code>${s.dataset.chstr}</code> · Margen entero (0 FLOPs): <strong>${(Number(s.dataset.pm) / 10).toFixed(1)}%</strong> (${Number(s.dataset.mint).toLocaleString("es-ES")} / 8.000.000) · Canal causal dominante: <code>${s.dataset.ch}</code>`;
+  } else {
+    document.getElementById("gen-inspect").innerHTML =
+      `Carácter <code>${s.dataset.chstr}</code> · Entropía (f64): <strong>${s.dataset.h} bits</strong> · Prob. top-1: <strong>${s.dataset.p}%</strong> · Canal causal dominante: <code>${s.dataset.ch}</code>`;
+  }
+}
+document.getElementById("gen-out").addEventListener("mouseover", inspectGenToken);
+document.getElementById("gen-out").addEventListener("click", inspectGenToken);
+
+// TAB 2: BPB Scorer
+let lastScore = null;
+function runScore() {
+  if (!modelLoaded) return;
+  const txt = document.getElementById("bpb-input").value;
+  const useEp = document.getElementById("bpb-ep").checked ? 1 : 0;
+  const useLobo = document.getElementById("bpb-lobo").checked ? 1 : 0;
+  const t0 = performance.now();
+  const data = callWasmString(wasm.alana_score_text, txt, useEp, useLobo);
+  const dt = performance.now() - t0;
+  lastScore = data;
+  const diffKn = data.kn_bpb !== null ? (data.kn_bpb - data.bpb) : null;
+  document.getElementById("bpb-kpis").innerHTML = `
+    <div class="kpi ${data.bpb > 3.5 ? "bad" : ""}"><div class="v">${data.bpb.toFixed(4)} BPB</div><div class="l">ALANA 0.6 (${data.compression_ratio.toFixed(2)}× compresión)</div></div>
+    <div class="kpi"><div class="v">${data.kn_bpb !== null ? data.kn_bpb.toFixed(4) : "—"} BPB</div><div class="l">Kneser-Ney-4 (${diffKn !== null ? (diffKn >= 0 ? `ALANA gana −${diffKn.toFixed(3)}` : `KN gana −${(-diffKn).toFixed(3)}`) : ""})</div></div>
+    <div class="kpi"><div class="v">Núcleo: 0 FLOPs</div><div class="l">${data.comparisons.toLocaleString("es-ES")} comp. · ${dt.toFixed(1)} ms (BPB en f64)</div></div>
+    <div class="kpi"><div class="v">${(data.channel_counts.ep_ord5 || 0) + (data.channel_counts.ep_ord3 || 0)} B</div><div class="l">Bytes acelerados por caché episódico</div></div>
+  `;
+  const chars = Array.from(txt);
+  let bp = 0;
+  const html = chars.map((ch, idx) => {
+    const bl = enc.encode(ch).length;
+    if (bp >= data.byte_losses.length) return escHtml(ch);
+    let loss = 0, knL = 0;
+    const chName = data.channels[bp] || "ord0";
+    const rule = data.rules[bp] || "";
+    for (let j = 0; j < bl && bp + j < data.byte_losses.length; j++) {
+      loss += data.byte_losses[bp + j];
+      knL += (data.kn_losses[bp + j] || 0);
+    }
+    bp += bl;
+    const isEp = chName.startsWith("ep_");
+    const cls = isEp ? "ep" : (loss >= 3.0 ? "low" : (loss >= 1.5 ? "mid" : "high"));
+    return `<span class="tok ${cls}" data-loss="${loss.toFixed(2)}" data-kn="${knL.toFixed(2)}" data-ch="${chName}" data-rule="${escHtml(rule)}" data-c="${escHtml(ch)}">${ch === "\n" ? "↵\n" : escHtml(ch)}</span>`;
+  }).join("");
+  document.getElementById("bpb-stage").innerHTML = html;
+}
+document.getElementById("btn-bpb").addEventListener("click", runScore);
+document.getElementById("bpb-ep").addEventListener("change", runScore);
+document.getElementById("bpb-lobo").addEventListener("change", runScore);
+document.querySelectorAll("[data-bpb]").forEach(b => b.addEventListener("click", () => {
+  document.getElementById("bpb-input").value = b.dataset.bpb;
+  runScore();
+}));
+document.getElementById("bpb-stage").addEventListener("click", e => {
+  const s = e.target.closest(".tok");
+  if (!s) return;
+  document.querySelectorAll("#bpb-stage .selected").forEach(el => el.classList.remove("selected"));
+  s.classList.add("selected");
+  document.getElementById("bpb-inspect").innerHTML =
+    `Carácter <code>${s.dataset.c}</code> · <strong>ALANA 0.6: ${s.dataset.loss} bits</strong> vs <strong>KN-4: ${s.dataset.kn} bits</strong> · Canal dominante: <code>${s.dataset.ch}</code><br>Regla discreta circuito bit-3: <code>${s.dataset.rule}</code>`;
+});
+
+// TAB 3: ALANA 0.4 Glass-Box
+function runRestore() {
+  if (!modelLoaded) return;
+  const txt = document.getElementById("r04-input").value;
+  const useEp = document.getElementById("r04-ep").checked ? 1 : 0;
+  const data = callWasmString(wasm.alana_restore04, txt, useEp);
+  const host = document.getElementById("r04-out");
+  if (!data.blanks || data.blanks.length === 0) {
+    host.innerHTML = `<div class="inspect-box">Añade al menos un guion bajo <code>_</code> donde quieras que ALANA 0.4 prediga el artículo (ej. <code>en _ plaza de</code>).</div>`;
+    return;
+  }
+  const arts = ["el", "la", "los", "las"];
+  host.innerHTML = data.blanks.map(b => {
+    const winIdx = arts.indexOf(b.pred);
+    const bars = arts.map((a, i) => `<div class="sbar ${i === winIdx ? "win" : ""}">${a}<br>${(b.scores[i] / 10000).toFixed(1)}%</div>`).join("");
+    const gates = b.rule0.map(g => `<span class="gate">${g.feat}=${g.val} ${g.op} ${g.cut}</span>`).join("");
+    const rows = b.active_slots.slice(0, 12).map(s =>
+      `<tr><th>${s.schema}</th><td>[${s.counts.join(", ")}]</td><td>[${s.blocks.join(", ")}]</td></tr>`
+    ).join("");
+    return `<article class="blank-card">
+      <div class="badge-row">
+        <span class="badge ${b.abstain ? "status-load" : "status-ok"}">${b.abstain ? `SE ABSTIENE (margen ${b.margin.toLocaleString("es-ES")} < ${b.abstain_thresh.toLocaleString("es-ES")})` : `RESPONDE: "${b.pred}" (margen ${b.margin.toLocaleString("es-ES")})`}</span>
+        <span class="badge">0 FLOPs · ${b.comparisons} comparaciones</span>
+      </div>
+      <div style="font-family:var(--mono);font-weight:700;margin:0.25rem 0">${escHtml(b.ctx)}</div>
+      <div style="font-size:0.84rem;color:var(--muted)">Registro clausal der (+10 tok): <code>${escHtml(b.claus_right)}</code> · Episódico doc [el,la,los,las]: <code>[${b.ep_counts.join(",")}]</code></div>
+      <div class="score-bars">${bars}</div>
+      <div style="font-size:0.83rem;font-weight:700;margin-top:0.5rem">Cadena exacta de compuertas (circuito #0):</div>
+      <div class="rule-chain">${gates}</div>
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="Evidencia de ranuras activas">
+        <table>
+          <thead><tr><th>Ranura activa</th><th>Conteos [el, la, los, las]</th><th>Bloques distintos</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </article>`;
+  }).join("");
+}
+document.getElementById("btn-r04").addEventListener("click", runRestore);
+document.getElementById("r04-ep").addEventListener("change", runRestore);
+document.querySelectorAll("[data-r04]").forEach(b => b.addEventListener("click", () => {
+  document.getElementById("r04-input").value = b.dataset.r04;
+  runRestore();
+}));
+
+boot();
+</script>
+</body>
+</html>

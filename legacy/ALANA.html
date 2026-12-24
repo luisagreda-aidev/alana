@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALANA 0.1 · Retirar una fuente</title>
+<style>
+:root{--ink:#172d2a;--paper:#f4f3ed;--hair:#c7d0c9;--accent:#b84125;--green:#086d57;--cream:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1140px;margin:auto;padding:30px 4%}
+header,.head,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--ink);padding:0 0 18px}header b{letter-spacing:.19em;font-size:23px}
+small,.label{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase}
+h1{font:normal clamp(34px,4.3vw,60px)/1.08 Georgia,serif;margin:36px 0 14px;letter-spacing:-.035em}
+p{margin:8px 0 18px;max-width:75ch}.dim{color:#49625b}
+button{font:inherit;cursor:pointer;background:transparent;color:inherit;border:1px solid var(--hair);border-radius:6px;padding:8px 13px}
+button:hover{border-color:var(--ink)}button:focus-visible{outline:3px solid #daa02c}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#tabs{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 12px}#tabs button{flex:auto;font-size:14px;font-weight:600}
+.board{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--hair);border-radius:12px;background:var(--cream);overflow:hidden}
+.board>section{padding:26px}
+aside{padding:26px;background:#e7efe9}
+#phrase{font:normal clamp(26px,3.2vw,43px)/1.3 Georgia,serif;margin:12px 0 20px}
+mark{color:var(--accent);background:#fbe4d9;padding:1px 6px;border-radius:4px}
+#groups{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:12px 0}#groups button{font:14px/1.35 Consolas,monospace;padding:8px 1px}
+button.hot{border-color:var(--accent);color:var(--accent);background:#ffede5}button.hot[aria-pressed=true]{background:var(--accent);color:white}
+#source{color:var(--accent)}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+td,th{border-bottom:1px solid #b7cabe;text-align:right;padding:9px 4px}td:first-child,th:first-child{text-align:left}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}
+.out div{background:#fffefa;padding:12px;border-radius:8px}.out b{display:block;font-size:22px;color:var(--green)}
+#note{font-size:15px;min-height:4.5em;margin:0}
+footer{padding:16px 0 30px;font-size:13px;color:#47615c}
+a{color:var(--green)}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:24px 0}
+.numbers div{border-top:1px solid var(--ink);padding:10px 0;font-size:14px}.numbers b{display:block;font:30px Georgia;margin-bottom:4px}
+@media(max-width:740px){.board{grid-template-columns:1fr}.board>section,aside{padding:18px}.numbers{grid-template-columns:1fr}#tabs button{width:46%}#note{min-height:0}}
+</style>
+<main>
+<header><b>ALANA <span style="font-size:14px">0.1</span></b><small>Laboratorio de aprendizaje discreto · CPU</small></header>
+<h1>¿Qué cambia si retiramos una fuente?</h1>
+<p class="dim">La red reconstruye un artículo oculto. Elige un caso real y retira un bloque del entrenamiento. Los números en naranja señalan los bloques que cambian la predicción.</p>
+<nav id="tabs" aria-label="Ejemplos"></nav>
+<div class="board">
+<section>
+<div class="head"><small>Predicción simulada</small><small id="source"></small></div>
+<div id="phrase" aria-live="polite"></div>
+<div class="row"><small>Quitar un bloque</small><span class="dim" style="font-size:13px">0 conserva todos</span></div>
+<div id="groups" aria-label="Bloques disponibles"></div>
+<div id="item" class="dim" style="font:12px Consolas,monospace"></div>
+</section>
+<aside>
+<div class="head"><small>Señales internas</small><span style="font-size:12px">— sin acuerdo</span></div>
+<table><thead><tr><th>Rama</th><th>Género</th><th>Número</th></tr></thead><tbody id="signals"></tbody></table>
+<div class="out"><div><small>Decisión original</small><b id="answer"></b></div><div><small>Texto real</small><b id="gold"></b></div></div>
+<p id="note"></p>
+</aside>
+</div>
+<p style="font-size:14px;margin:14px 0" class="dim">La palabra siguiente tiene prioridad. Si una de sus señales falta, votan las otras tres ramas. La decisión original se abstiene si algún bloque cambia el resultado o si faltan señales. La simulación solo altera la vista de la predicción.</p>
+<div class="numbers"><div><b>7.175</b>huecos evaluados en dos corpus</div><div><b>6.039 / 6.189</b>aciertos entre las respuestas emitidas</div><div><b>150</b>errores resistentes a las 29 retiradas</div></div>
+<footer>Cuatro casos seleccionados de <a href="https://universaldependencies.org/treebanks/es_gsd/index.html">UD Spanish GSD</a> y <a href="https://universaldependencies.org/treebanks/es_ancora/index.html">AnCora</a>, versión 2.15. La red se entrenó con GSD. Las señales se calcularon localmente. Los bloques agrupan oraciones y pueden compartir información. <a href="https://creativecommons.org/licenses/by-sa/4.0/">Datos derivados de GSD, CC BY-SA 4.0</a>.</footer>
+</main>
+<script>
+const cases=[{"title": "Evita un error", "phrase": "que _ millones de", "reason": "Al retirar el bloque 19, «las» cambia a «los». La regla de estabilidad evita aquí un error.", "item": "es-test-001-s165:21", "corpus": "gsd", "target": "los", "states": [[[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[null, null], [0, 1], [null, 1], [null, null]], "los"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"], [[[1, 1], [null, 1], [null, 1], [null, null]], "las"]], "choices": [19]}, {"title": "Conserva un acierto", "phrase": "en _ plaza de", "reason": "Hay cambios en ramas internas. El circuito conserva «la» en las 29 retiradas.", "item": "es-dev-003-s414:18", "corpus": "gsd", "target": "la", "states": [[[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [1, 0], [1, 0], [1, 0]], "la"], [[[1, 0], [null, 0], [1, 0], [1, 0]], "la"]], "choices": []}, {"title": "Se equivoca con firmeza", "phrase": "que _ virus necesitan", "reason": "«Virus» admite ambos números. Tres ramas sugieren singular y la del contexto derecho no reconoce la pista plural de «necesitan». La estabilidad no garantiza verdad.", "item": "3LB-CAST-dc10-1-s10:4", "corpus": "ancora", "target": "los", "states": [[[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [null, null], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"], [[[0, 0], [0, 0], [0, 0], [null, null]], "el"]], "choices": []}, {"title": "Pierde un acierto", "phrase": "de _ califa le", "reason": "La predicción inicial coincide con el texto. Retirar el bloque 13 la cambia. Abstenerse también tiene un coste.", "item": "es-dev-003-s450:18", "corpus": "gsd", "target": "el", "states": [[[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[null, null], [null, null], [1, 0], [null, null]], "la"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"], [[[0, 0], [0, 0], [1, 0], [null, null]], "el"]], "choices": [13]}];
+const $=s=>document.getElementById(s);
+const names=['Palabra siguiente','Sufijo','Contexto izquierdo','Contexto derecho'];
+let chosen=0;
+function render(i){
+ const c=cases[chosen], state=c.states[i], sides=c.phrase.split('_');
+ $('source').textContent=i?'Sin bloque '+i:'Con todos';
+ $('phrase').replaceChildren(sides[0],Object.assign(document.createElement('mark'),{textContent:state[1]}),sides[1]);
+ $('item').textContent=c.corpus.toUpperCase()+' · '+c.item;
+ $('signals').replaceChildren();
+ state[0].forEach((pair,j)=>{
+ const row=document.createElement('tr');
+ [names[j],['masc.','fem.'][pair[0]]||'—',['sing.','plur.'][pair[1]]||'—'].forEach(v=>row.append(Object.assign(document.createElement('td'),{textContent:v})));
+ $('signals').append(row);
+ });
+ $('note').textContent=c.reason;
+ $('gold').textContent=c.target;
+ $('answer').textContent=c.choices.length?'Abstención':c.states[0][1];
+ Array.from($('tabs').children).forEach((e,j)=>e.setAttribute('aria-pressed',j===chosen));
+ Array.from($('groups').children).forEach((e,j)=>{e.className=c.choices.includes(j)?'hot':'';e.setAttribute('aria-pressed',j===i);e.setAttribute('aria-label',j?'Omitir bloque '+j+(e.className?' (cambia la predicción)':''):'Todos los bloques')});
+}
+cases.forEach((c,j)=>{const b=document.createElement('button');b.textContent=c.title;b.onclick=()=>{chosen=j;render(0)};$('tabs').append(b)});
+for(let i=0;i<=29;i++){const b=document.createElement('button');b.textContent=i;b.onclick=()=>render(i);$('groups').append(b)}
+render(0);
+</script>
+</html>

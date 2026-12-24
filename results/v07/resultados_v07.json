@@ -1,0 +1,101 @@
+{
+  "train_ms": 2390,
+  "zero_flops_core": true,
+  "dev_selected_low_margin_threshold": 0,
+  "spanish_induction": {"train_correct": 360, "train_total": 360, "indexed_evals": 7560, "naive_evals": 71280, "n_pred_sigs": 22},
+  "dev_calibration": [
+    {"threshold": 0, "pair_both_pct": 95.83, "coverage_pct": 100.00, "selective_precision_pct": 97.92, "errors": 5, "abstained": 0},
+    {"threshold": 50000, "pair_both_pct": 87.50, "coverage_pct": 93.33, "selective_precision_pct": 97.77, "errors": 5, "abstained": 16},
+    {"threshold": 100000, "pair_both_pct": 79.17, "coverage_pct": 87.08, "selective_precision_pct": 97.61, "errors": 5, "abstained": 31},
+    {"threshold": 150000, "pair_both_pct": 75.00, "coverage_pct": 84.17, "selective_precision_pct": 97.52, "errors": 5, "abstained": 38},
+    {"threshold": 200000, "pair_both_pct": 65.83, "coverage_pct": 75.42, "selective_precision_pct": 97.24, "errors": 5, "abstained": 59},
+    {"threshold": 300000, "pair_both_pct": 65.83, "coverage_pct": 75.42, "selective_precision_pct": 97.24, "errors": 5, "abstained": 59}
+  ],
+  "suite1_astra48": {
+    "alana06_reference_pair_both": 0,
+    "positive_controls_oracle": 12,
+    "positive_controls_freetext": 12,
+    "systems": [
+      {"system": "Recency-Entity", "pair_both": 24, "total_pairs": 48, "query_ok": 48, "query_total": 96, "abstained": 0, "sel_errors": 48, "us_per_turn": 8.267},
+      {"system": "Lexical-Search", "pair_both": 24, "total_pairs": 48, "query_ok": 48, "query_total": 96, "abstained": 0, "sel_errors": 48, "us_per_turn": 14.503},
+      {"system": "ALANA-0.7-OracleEvents", "pair_both": 48, "total_pairs": 48, "query_ok": 96, "query_total": 96, "abstained": 0, "sel_errors": 0, "us_per_turn": 1.074},
+      {"system": "ALANA-0.7-FreeText", "pair_both": 48, "total_pairs": 48, "query_ok": 96, "query_total": 96, "abstained": 0, "sel_errors": 0, "us_per_turn": 40.675},
+      {"system": "ALANA-0.7-NoCommittee", "pair_both": 48, "total_pairs": 48, "query_ok": 96, "query_total": 96, "abstained": 0, "sel_errors": 0, "us_per_turn": 44.748}
+    ]
+  },
+  "suite2_heldout_600": {
+    "systems": [
+      {"system": "Recency-Entity", "pair_both": 228, "total_pairs": 600, "pair_both_pct": 38.00, "ci_lo_pct": 34.17, "ci_hi_pct": 42.00, "dom_a_both": 114, "dom_b_both": 114, "must_change_both": 178, "must_change_total": 400, "must_preserve_both": 50, "must_preserve_total": 200, "query_ok": 626, "query_total": 1200, "coverage_pct": 100.00, "selective_precision_pct": 52.17, "abstained": 0, "sel_errors": 574, "max_turn_ops": 6, "us_per_turn": 4.943},
+      {"system": "Lexical-Search", "pair_both": 246, "total_pairs": 600, "pair_both_pct": 41.00, "ci_lo_pct": 37.17, "ci_hi_pct": 45.00, "dom_a_both": 126, "dom_b_both": 120, "must_change_both": 96, "must_change_total": 400, "must_preserve_both": 150, "must_preserve_total": 200, "query_ok": 570, "query_total": 1200, "coverage_pct": 100.00, "selective_precision_pct": 47.50, "abstained": 0, "sel_errors": 630, "max_turn_ops": 6, "us_per_turn": 9.577},
+      {"system": "ALANA-0.7-OracleEvents", "pair_both": 600, "total_pairs": 600, "pair_both_pct": 100.00, "ci_lo_pct": 100.00, "ci_hi_pct": 100.00, "dom_a_both": 300, "dom_b_both": 300, "must_change_both": 400, "must_change_total": 400, "must_preserve_both": 200, "must_preserve_total": 200, "query_ok": 1200, "query_total": 1200, "coverage_pct": 100.00, "selective_precision_pct": 100.00, "abstained": 0, "sel_errors": 0, "max_turn_ops": 7, "us_per_turn": 0.960},
+      {"system": "ALANA-0.7-FreeText", "pair_both": 563, "total_pairs": 600, "pair_both_pct": 93.83, "ci_lo_pct": 91.83, "ci_hi_pct": 95.67, "dom_a_both": 279, "dom_b_both": 284, "must_change_both": 387, "must_change_total": 400, "must_preserve_both": 176, "must_preserve_total": 200, "query_ok": 1153, "query_total": 1200, "coverage_pct": 100.00, "selective_precision_pct": 96.08, "abstained": 0, "sel_errors": 47, "max_turn_ops": 40, "us_per_turn": 47.977},
+      {"system": "ALANA-0.7-NoCommittee", "pair_both": 563, "total_pairs": 600, "pair_both_pct": 93.83, "ci_lo_pct": 91.67, "ci_hi_pct": 95.67, "dom_a_both": 279, "dom_b_both": 284, "must_change_both": 387, "must_change_total": 400, "must_preserve_both": 176, "must_preserve_total": 200, "query_ok": 1153, "query_total": 1200, "coverage_pct": 100.00, "selective_precision_pct": 96.08, "abstained": 0, "sel_errors": 47, "max_turn_ops": 8, "us_per_turn": 40.063}
+    ],
+    "paired_bootstraps_2000": {
+      "freetext_vs_recency_all": {"clusters": 600, "diff_pp": 55.78, "ci_lo_pp": 51.50, "ci_hi_pp": 60.00, "prob_gt_0": 1.0000},
+      "freetext_vs_lexical_all": {"clusters": 600, "diff_pp": 52.79, "ci_lo_pp": 48.00, "ci_hi_pp": 57.67, "prob_gt_0": 1.0000},
+      "freetext_vs_recency_dom_a": {"clusters": 300, "diff_pp": 55.06, "ci_lo_pp": 48.67, "ci_hi_pp": 61.00, "prob_gt_0": 1.0000},
+      "freetext_vs_recency_dom_b": {"clusters": 300, "diff_pp": 56.66, "ci_lo_pp": 51.00, "ci_hi_pp": 62.00, "prob_gt_0": 1.0000},
+      "oracle_vs_freetext_all": {"clusters": 600, "diff_pp": 6.16, "ci_lo_pp": 4.33, "ci_hi_pp": 8.17, "prob_gt_0": 1.0000},
+      "freetext_vs_nocommittee_all": {"clusters": 600, "diff_pp": 0.00, "ci_lo_pp": 0.00, "ci_hi_pp": 0.00, "prob_gt_0": 0.0000}
+    },
+    "per_category": {
+      "multihop_before": {"total": 32, "oracle": 32, "freetext": 32, "nocommittee": 32, "recency": 0, "lexical": 0},
+      "multihop_carry_drop": {"total": 34, "oracle": 34, "freetext": 34, "nocommittee": 34, "recency": 0, "lexical": 0},
+      "negation_revoke": {"total": 66, "oracle": 66, "freetext": 64, "nocommittee": 64, "recency": 0, "lexical": 0},
+      "order_swap_first": {"total": 68, "oracle": 68, "freetext": 68, "nocommittee": 68, "recency": 0, "lexical": 16},
+      "order_swap_now": {"total": 68, "oracle": 68, "freetext": 68, "nocommittee": 68, "recency": 68, "lexical": 46},
+      "preserve_distractor": {"total": 50, "oracle": 50, "freetext": 50, "nocommittee": 50, "recency": 50, "lexical": 50},
+      "preserve_modal_rumor": {"total": 50, "oracle": 50, "freetext": 26, "nocommittee": 26, "recency": 0, "lexical": 50},
+      "preserve_nonmatch_neg": {"total": 50, "oracle": 50, "freetext": 50, "nocommittee": 50, "recency": 0, "lexical": 50},
+      "preserve_unanswerable": {"total": 50, "oracle": 50, "freetext": 50, "nocommittee": 50, "recency": 0, "lexical": 0},
+      "retro_correct": {"total": 66, "oracle": 66, "freetext": 55, "nocommittee": 55, "recency": 66, "lexical": 34},
+      "transfer_3arg": {"total": 44, "oracle": 44, "freetext": 44, "nocommittee": 44, "recency": 44, "lexical": 0},
+      "transfer_hard_inv": {"total": 22, "oracle": 22, "freetext": 22, "nocommittee": 22, "recency": 0, "lexical": 0}
+    }
+  },
+  "suite2b_o1_scaling": [
+    {"tokens": 128, "avg_turns": 19.7, "oracle_us_per_turn": 0.220, "oracle_max_ops": 7, "oracle_pair_both": 24, "freetext_us_per_turn": 34.000, "freetext_max_ops": 64, "freetext_pair_both": 0, "recency_us_per_turn": 1.009, "lexical_us_per_turn": 4.832},
+    {"tokens": 512, "avg_turns": 77.7, "oracle_us_per_turn": 0.068, "oracle_max_ops": 7, "oracle_pair_both": 24, "freetext_us_per_turn": 36.138, "freetext_max_ops": 64, "freetext_pair_both": 0, "recency_us_per_turn": 0.892, "lexical_us_per_turn": 6.368},
+    {"tokens": 2048, "avg_turns": 309.7, "oracle_us_per_turn": 0.031, "oracle_max_ops": 7, "oracle_pair_both": 24, "freetext_us_per_turn": 37.012, "freetext_max_ops": 64, "freetext_pair_both": 0, "recency_us_per_turn": 0.312, "lexical_us_per_turn": 5.317},
+    {"tokens": 8192, "avg_turns": 1237.1, "oracle_us_per_turn": 0.012, "oracle_max_ops": 7, "oracle_pair_both": 24, "freetext_us_per_turn": 36.458, "freetext_max_ops": 64, "freetext_pair_both": 0, "recency_us_per_turn": 0.499, "lexical_us_per_turn": 5.503}
+  ],
+  "suite3a_spanish_active_doubt": [
+    {"verb": "marcho", "true_op": "MoveFollow", "turns_to_learn": 0, "surviving_ops": "unbranched", "ignore": [10,10,0], "blanket": [0,9,11], "committee": [10,10,0], "after_clarify": [10,10,0]},
+    {"verb": "levanto", "true_op": "PickUp", "turns_to_learn": 1, "surviving_ops": "SetFact,PickUp", "ignore": [10,0,10], "blanket": [10,0,10], "committee": [10,4,6], "after_clarify": [16,4,0]},
+    {"verb": "abandono", "true_op": "DropFreeze", "turns_to_learn": 1, "surviving_ops": "DropFreeze", "ignore": [10,10,0], "blanket": [4,10,6], "committee": [10,10,0], "after_clarify": [10,10,0]},
+    {"verb": "cedio", "true_op": "Transfer", "turns_to_learn": 1, "surviving_ops": "Transfer", "ignore": [10,10,0], "blanket": [9,2,9], "committee": [10,2,8], "after_clarify": [18,2,0]},
+    {"verb": "custodia", "true_op": "SetFact", "turns_to_learn": 1, "surviving_ops": "SetFact,PickUp", "ignore": [10,10,0], "blanket": [8,4,8], "committee": [10,4,6], "after_clarify": [16,4,0]},
+    {"verb": "examino", "true_op": "Skip", "turns_to_learn": 1, "surviving_ops": "Skip,DropFreeze", "ignore": [20,0,0], "blanket": [11,0,9], "committee": [18,0,2], "after_clarify": [20,0,0]}
+  ],
+  "sample_clarifying_questions": [
+    {"verb": "levanto", "question": "El predicado 'levanto' admite interpretaciones incompatibles para 'informe' (location): [desconocido/ninguno | cafetería | auditorio]. ¿Cuál es el valor correcto?"},
+    {"verb": "abandono", "question": "El predicado 'abandono' admite interpretaciones incompatibles para 'expediente' (location): [comedor | azotea]. ¿Cuál es el valor correcto?"},
+    {"verb": "cedio", "question": "El predicado 'cedio' admite interpretaciones incompatibles para 'portátil' (owner): [Marcos | Natalia]. ¿Cuál es el valor correcto?"},
+    {"verb": "custodia", "question": "El predicado 'custodia' admite interpretaciones incompatibles para 'credencial' (owner): [Natalia | Félix]. ¿Cuál es el valor correcto?"},
+    {"verb": "examino", "question": "El predicado 'examino' admite interpretaciones incompatibles para 'credencial' (owner): [Natalia | Félix]. ¿Cuál es el valor correcto?"}
+  ],
+  "suite4_babi": {
+    "induction": {"train_correct": 2000, "train_total": 2000, "indexed_ep_evals": 19692, "naive_ep_evals": 62400, "n_rules": 13},
+    "tasks": [
+      {"task": "QA1", "full_state": 1000, "max_turn_ops": 3, "last_mentioned": 527, "no_follow": 1000, "only_now": 1000},
+      {"task": "QA2", "full_state": 1000, "max_turn_ops": 9, "last_mentioned": 399, "no_follow": 680, "only_now": 1000},
+      {"task": "QA3", "full_state": 1000, "max_turn_ops": 9, "last_mentioned": 140, "no_follow": 57, "only_now": 31}
+    ],
+    "active_doubt_13_predicates": [
+      {"predicate": "discarded the", "op": "DropFreeze", "turns_to_learn": 1, "ignore": [2966,34,0], "blanket": [1777,0,1223], "committee": [2782,0,218], "after_clarify": [3000,0,0]},
+      {"predicate": "dropped the", "op": "DropFreeze", "turns_to_learn": 2, "ignore": [2961,39,0], "blanket": [1816,0,1184], "committee": [2799,0,201], "after_clarify": [3000,0,0]},
+      {"predicate": "got the", "op": "PickUp", "turns_to_learn": 1, "ignore": [2700,116,184], "blanket": [1621,0,1379], "committee": [2573,0,427], "after_clarify": [3000,0,0]},
+      {"predicate": "grabbed the", "op": "PickUp", "turns_to_learn": 2, "ignore": [2661,146,193], "blanket": [1575,0,1425], "committee": [2510,0,490], "after_clarify": [3000,0,0]},
+      {"predicate": "journeyed to the", "op": "MoveFollow", "turns_to_learn": 1, "ignore": [2278,399,323], "blanket": [508,0,2492], "committee": [2278,0,722], "after_clarify": [3000,0,0]},
+      {"predicate": "left the", "op": "DropFreeze", "turns_to_learn": 2, "ignore": [2948,52,0], "blanket": [1745,0,1255], "committee": [2757,0,243], "after_clarify": [3000,0,0]},
+      {"predicate": "moved to the", "op": "MoveFollow", "turns_to_learn": 1, "ignore": [2246,439,315], "blanket": [547,0,2453], "committee": [2246,0,754], "after_clarify": [3000,0,0]},
+      {"predicate": "picked up the", "op": "PickUp", "turns_to_learn": 2, "ignore": [2650,136,214], "blanket": [1558,0,1442], "committee": [2518,0,482], "after_clarify": [3000,0,0]},
+      {"predicate": "put down the", "op": "DropFreeze", "turns_to_learn": 2, "ignore": [2966,34,0], "blanket": [1836,0,1164], "committee": [2799,0,201], "after_clarify": [3000,0,0]},
+      {"predicate": "took the", "op": "PickUp", "turns_to_learn": 1, "ignore": [2709,123,168], "blanket": [1623,0,1377], "committee": [2585,0,415], "after_clarify": [3000,0,0]},
+      {"predicate": "travelled to the", "op": "MoveFollow", "turns_to_learn": 1, "ignore": [2233,437,330], "blanket": [526,0,2474], "committee": [2233,0,767], "after_clarify": [3000,0,0]},
+      {"predicate": "went back to the", "op": "MoveFollow", "turns_to_learn": 1, "ignore": [2254,419,327], "blanket": [540,0,2460], "committee": [2254,0,746], "after_clarify": [3000,0,0]},
+      {"predicate": "went to the", "op": "MoveFollow", "turns_to_learn": 1, "ignore": [2286,401,313], "blanket": [563,0,2437], "committee": [2286,0,714], "after_clarify": [3000,0,0]}
+    ]
+  }
+}

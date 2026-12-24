@@ -1,0 +1,7 @@
+'Alana08.entityGatePreservesTracked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana08.copyGateExactEmission' depends on axioms: [propext]
+'Alana08.revokedNeverAsserted' depends on axioms: [propext]
+'Alana08.anyNonValidBlocksCopyCite' depends on axioms: [propext, Quot.sound]
+'Alana08.incompleteBlocksAssertion' depends on axioms: [propext]
+'Alana08.segmentChannelCausalNonLeakage' depends on axioms: [propext]
+'Alana08.coupledPipelineLinearWork' depends on axioms: [propext, Quot.sound]

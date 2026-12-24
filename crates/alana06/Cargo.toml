@@ -1,0 +1,17 @@
+[package]
+name = "alana06"
+version = "0.6.1"
+edition = "2021"
+description = "ALANA 0.6.1: Scalable weightless discrete neural engine (0 FLOPs core + 0 FLOPs ancestral integer sampler) with 8-byte compact LOBO tables, strictly causal selective metrics, .alana binary format, and WebAssembly target"
+
+[lib]
+name = "alana06"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "alana06"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3

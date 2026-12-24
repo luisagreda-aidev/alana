@@ -1,0 +1,17 @@
+{
+  "model": "LightGBM-GBDT-120x63-parity",
+  "n_test_bytes_parity": 250000,
+  "bpb": 1.5218,
+  "per_bit_test_loss_parity": [0.0065, 0.2162, 0.0697, 0.3482, 0.2628, 0.2893, 0.1922, 0.1369],
+  "n_test_bytes_unclipped_full": 1256449,
+  "bpb_unclipped_full": 1.91715,
+  "bpb_unclipped_250k": 1.8624,
+  "bpb_sel80_unclipped_full": 1.27394,
+  "hc80_acc_unclipped_full": 0.99123,
+  "train_secs": 33.18,
+  "infer_secs_1core_full": 58.854,
+  "bps_1core": 21348.6,
+  "us_per_byte_1core": 46.841,
+  "model_text_mb": 6.353,
+  "audit_note": "Unclipped GBDT overfits 12-bit CompactBitMemory06 count ceiling (bit 3: 0.349->0.615 b, bit 0: 0.011->0.055 b -> 1.9172 full / 1.8624 250k). With exact pack_bit_stats parity clipping + categorical pstate/prev_class on the 250k slice (matching ByteGPT eval slice), LightGBM achieves fair 1.5218 BPB (bit 3: 0.3482 b, bit 0: 0.0065 b)."
+}

@@ -1,0 +1,22 @@
+{
+  "corpus": "text8_100m",
+  "model": "ByteGPT-4L-192d-fp32",
+  "params": 1850496,
+  "model_fp32_mb": 7.059,
+  "flops_per_byte": 4094208,
+  "train_bytes": 90000000,
+  "train_steps": 1200,
+  "tokens_seen": 4915200,
+  "train_secs": 757.01,
+  "splits": {
+    "text8": {
+      "eval_bytes": 250014,
+      "bpb": 2.57886,
+      "bpb_sel80": 2.21757,
+      "us_per_byte_1core_ar": 8752.15,
+      "us_per_byte_1core_chunk": 68.38,
+      "bps_1core_ar": 114.3,
+      "bps_1core_chunk": 14625.0
+    }
+  }
+}

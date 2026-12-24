@@ -1,0 +1,66 @@
+{
+  "de_gsd_test.txt": {
+    "bytes": 99486,
+    "sha256": "1b1ba2a5fca814287169f8efc4e6effb52e391f359ab85d8dc1699b5009a5389"
+  },
+  "de_gsd_train.txt": {
+    "bytes": 1614382,
+    "sha256": "ab9ea799e524dc7214e2416bc6aead51bffefb6ffa0a4875c12871787b2cd59f"
+  },
+  "es_ancora_test.txt": {
+    "bytes": 285782,
+    "sha256": "19ff1c18abd54731b0ee30a50f5523d489b4a281a66463e377df2b9af8c36de9"
+  },
+  "es_coser_test.txt": {
+    "bytes": 33832,
+    "sha256": "5c38e22880b30ba8585f9a657a8e07ae9226ffdeecbd4276933383e691a73361"
+  },
+  "es_gsd_train.txt": {
+    "bytes": 2024059,
+    "sha256": "47db2313d1a57b6f24071d61230c644e2924f297a8ce4ddff49a5b9f7440ed2b"
+  },
+  "ja_gsd_test.txt": {
+    "bytes": 68222,
+    "sha256": "a5a01cb2c6e25655fe2a6017cf29d781ec779b2f35839a320008352474bb2c09"
+  },
+  "ja_gsd_train.txt": {
+    "bytes": 809625,
+    "sha256": "675515e1d8e93b7697fbbf894f28efd8915fc77661b96ba74db85ff6d4f9a297"
+  },
+  "pycode_test.txt": {
+    "bytes": 965628,
+    "sha256": "ee8b3256270892d0f7f1cf57e73eda47244cae09d746d9942d89b8500c828f7e"
+  },
+  "pycode_train.txt": {
+    "bytes": 9596468,
+    "sha256": "7f46d9a1a3f37120c57270be4ff015de5971c89d12fe5fb9367a946f1c44df6f"
+  },
+  "ru_syntagrus_test.txt": {
+    "bytes": 1638554,
+    "sha256": "3647d06bdeb9810e2a97d89c0a9d8ffa8441ab267ee73487664eabb7776e9c8f"
+  },
+  "ru_syntagrus_train.txt": {
+    "bytes": 4610492,
+    "sha256": "d78db4e6a53643adfd6de4d40136c652249cb1970acbcc542d76eacd2526a18d"
+  },
+  "text8_test.txt": {
+    "bytes": 5000000,
+    "sha256": "b336f67a7616a0d94ed6cc2049437928aafe01318e76a84abe6918320660f98c"
+  },
+  "text8_test500k.txt": {
+    "bytes": 500000,
+    "sha256": "c84da875f8753848949d8899029308e9391377a920379f55515618d24813f8a5"
+  },
+  "text8_train.txt": {
+    "bytes": 90000000,
+    "sha256": "af83e65b7d7aa95dfe2c571da8f3e2d1b0c385f177140a21f3db07520a3ac6f4"
+  },
+  "wikitext2_test.txt": {
+    "bytes": 1256449,
+    "sha256": "d790b833ef8cf03a90db7bf1271b7520b83c45ce07ba3c1a9699df81e239eca0"
+  },
+  "wikitext2_train.txt": {
+    "bytes": 10797148,
+    "sha256": "9e9fa1ad55b1c2c95b08e37dd8e653f638fac2c6de904b79e813611eefbc985f"
+  }
+}

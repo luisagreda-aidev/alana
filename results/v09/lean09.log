@@ -1,0 +1,7 @@
+'Alana09.epistemicFrameGateBlocksOov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana09.epistemicFrame1TurnCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana09.mphBijectionFullOccupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana09.pack4ByteExact' depends on axioms: [propext, Quot.sound]
+'Alana09.infoGainPruneBoundedShift' depends on axioms: [propext, Quot.sound]
+'Alana09.infoGainThresholdImpliesDelta' does not depend on any axioms
+'Alana09.frameGateBoundedO1Work' depends on axioms: [propext, Quot.sound]

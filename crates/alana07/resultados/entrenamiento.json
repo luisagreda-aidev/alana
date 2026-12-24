@@ -1,0 +1,13 @@
+{
+  "training": 15036,
+  "skipped": 0,
+  "training_tokens_with_repetitions": 3793771,
+  "cut": 280479,
+  "dev_n": 1864,
+  "trees": [
+    12,
+    12
+  ],
+  "bytes": 153567,
+  "seconds": 65.80460229999153
+}

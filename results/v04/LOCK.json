@@ -1,0 +1,28 @@
+{
+  "version": "0.4-0.5",
+  "locked_before_exam": true,
+  "config": {
+    "alana04_oblivious": false,
+    "alana04_trees": 128,
+    "alana04_depth": 11,
+    "alana04_min_leaf": 10,
+    "alana04_max_feats": 22,
+    "alana05_oblivious": false,
+    "alana05_trees": 48,
+    "alana05_depth": 12,
+    "alana05_min_leaf": 14,
+    "alana05_max_feats": 24,
+    "alana05_stride": 7
+  },
+  "files_sha256": {
+    "PROTOCOLO_04_05.md": "c65cbd026536eec27a62869c46569fa0b765f82f5a478d786f47bd5e5634abca",
+    "Alana04.lean": "cc5b568af3f85f74447dcfa1242e485a061b8527a57906681e96abdbd2754ce6",
+    "rust/Cargo.toml": "f4fcd3e7c5ed3f42d9497521ad85333ec8d14303f9f792c21246b635b6d462c0",
+    "rust/src/hash_sha.rs": "ffcaa3b886fc708f05783955b267b05e2283dc166b45211c934a7728e42eac2e",
+    "rust/src/corpus.rs": "0af6d3850dbb6e3dd38e80b5adbe33d64be899d0d668a8a1a48a1eb699896e45",
+    "rust/src/circuits.rs": "fa214618ff3fc4ae9d90bc20789152c21da4cf2b1a71fc55b1d3773183f1d60b",
+    "rust/src/alana04.rs": "fed53ac15bbbac3c1067757086d2599dbe013e46ed9aa240b6d29121714b4c42",
+    "rust/src/alana05.rs": "20bf5499c93fdd283f1e094018c452611dd4c2e9e1d07c23779d76c387766b93",
+    "rust/src/main.rs": "7bae56d5ee8e9a06c83f7dbae409ba497e9328af2306e597d8a903d595ab9b8e"
+  }
+}

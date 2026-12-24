@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALANA 0.3 · Neurogénesis discreta y poda autónoma sin pesos</title>
+<style>
+:root{
+  --ink:#172d2a;--paper:#f4f3ed;--hair:#c7d0c9;--accent:#b84125;
+  --green:#086d57;--sage:#e7efe9;--cream:#fffefa;--muted:#49625b;
+  --blue:#1c5d7a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1180px;margin:auto;padding:28px 4% 48px}
+header,.head,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--ink);padding-bottom:16px}
+header b{letter-spacing:.18em;font-size:23px}
+small,.label{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase}
+h1{font:normal clamp(32px,4.2vw,54px)/1.08 Georgia,serif;margin:28px 0 12px;letter-spacing:-.03em}
+h2{font:normal clamp(22px,2.5vw,30px)/1.18 Georgia,serif;margin:38px 0 12px;letter-spacing:-.02em}
+p{margin:8px 0 16px;max-width:78ch}
+.dim{color:var(--muted)}
+a{color:var(--green)}
+button{font:inherit;cursor:pointer;background:transparent;color:inherit;border:1px solid var(--hair);border-radius:6px;padding:8px 13px}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid #daa02c;outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.kpis div{border-top:2px solid var(--ink);padding:10px 0 6px}
+.kpis b{display:block;font:normal 27px/1.15 Georgia,serif;margin-bottom:3px;color:var(--green)}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}
+.pill{font:600 13px/1.3 ui-monospace,Consolas,monospace;padding:6px 10px;border-radius:999px;border:1px solid var(--hair);background:var(--cream)}
+.pill.novel{border-color:var(--green);background:#e3f3ec;color:#054d3d}
+.pill.pruned{border-color:var(--accent);background:#fceae2;color:var(--accent);text-decoration:line-through}
+.tablist{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:16px 0 12px;scroll-snap-type:inline proximity}
+.tablist [role="tab"]{flex:none;position:relative;font-size:14px;font-weight:600;background:var(--cream);scroll-snap-align:start}
+.tablist [role="tab"][aria-selected="true"]{color:var(--green);border-color:var(--ink);background:#eef6f2}
+.tablist [role="tab"][aria-selected="true"]::after{content:"";position:absolute;inset:auto 8px -1px;border-block-end:3px solid var(--green)}
+.board{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--hair);border-radius:12px;background:var(--cream);overflow:hidden}
+.board>section{padding:24px}
+aside{padding:24px;background:var(--sage)}
+#phrase{font:normal clamp(24px,3vw,38px)/1.28 Georgia,serif;margin:10px 0 18px}
+mark{color:var(--accent);background:#fbe4d9;padding:1px 7px;border-radius:4px}
+.bars{display:grid;gap:8px;margin:14px 0}
+.bar-row{display:grid;grid-template-columns:44px 1fr 64px;align-items:center;gap:10px;font:600 14px ui-monospace,Consolas,monospace}
+.bar-track{height:14px;background:#dce5df;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+.bar-fill.win{background:var(--green)}
+.bar-fill.init{background:#8ea39a}
+.verdicts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+.verdicts div{background:var(--paper);border:1px solid var(--hair);padding:10px 12px;border-radius:8px}
+.verdicts b{display:block;font-size:18px}
+.verdicts .ok{color:var(--green)}
+.verdicts .err{color:var(--accent)}
+.gates{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:5px;font:13px/1.4 ui-monospace,Consolas,monospace}
+.gates li{background:var(--cream);border:1px solid #c3d5cb;border-radius:6px;padding:6px 10px;display:flex;justify-content:space-between;gap:8px}
+.tree-btns{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.tree-btns button{font:12px ui-monospace,Consolas,monospace;padding:4px 9px;background:var(--cream)}
+.tree-btns button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slider-box{background:var(--cream);border:1px solid var(--hair);border-radius:12px;padding:22px;margin:14px 0}
+.slider-wrap{margin:12px 0 18px}
+input[type="range"]{
+  --slider-track-size:0.5rem;--slider-thumb-size:1.3rem;
+  --slider-track-radius:999px;--slider-thumb-radius:50%;
+  --slider-track-color:#c9d6cf;--slider-fill-color:var(--green);
+  --slider-thumb-color:var(--ink);
+  --attr-min:0;--attr-max:6;--control-value:3;
+  --slider-progress:calc(progress(var(--control-value),var(--attr-min),var(--attr-max)) * 100%);
+  appearance:none;inline-size:100%;block-size:2.5rem;margin:0;padding:0;border:0;background:transparent;cursor:pointer;
+}
+@supports not (opacity:progress(1,0,100)){
+  input[type="range"]{
+    --slider-progress:calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+  }
+}
+input[type="range"]::-webkit-slider-runnable-track{
+  block-size:var(--slider-track-size);border:0;border-radius:var(--slider-track-radius);
+  background:linear-gradient(to right,var(--slider-fill-color) var(--slider-progress),var(--slider-track-color) var(--slider-progress));
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;inline-size:var(--slider-thumb-size);block-size:var(--slider-thumb-size);
+  margin-block-start:calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border:2px solid var(--cream);border-radius:var(--slider-thumb-radius);background:var(--slider-thumb-color);
+}
+input[type="range"]::-moz-range-track{block-size:var(--slider-track-size);border:0;border-radius:var(--slider-track-radius);background:var(--slider-track-color)}
+input[type="range"]::-moz-range-progress{block-size:var(--slider-track-size);border-radius:var(--slider-track-radius);background:var(--slider-fill-color)}
+input[type="range"]::-moz-range-thumb{inline-size:var(--slider-thumb-size);block-size:var(--slider-thumb-size);border:2px solid var(--cream);border-radius:var(--slider-thumb-radius);background:var(--slider-thumb-color)}
+input[type="range"]:focus-visible{outline:3px solid #daa02c;outline-offset:4px}
+.curve-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}
+svg.chart{width:100%;height:auto;background:var(--paper);border:1px solid var(--hair);border-radius:8px;display:block}
+.table-wrapper{overflow:auto;max-inline-size:100%;container-type:inline-size;border:1px solid var(--hair);border-radius:10px;background:var(--cream);margin:14px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+caption{text-align:left;padding:12px 14px 4px;font:600 12px ui-monospace,Consolas,monospace;text-transform:uppercase;color:var(--muted)}
+thead{position:sticky;inset-block-start:0;z-index:1;background:var(--sage)}
+th,td{padding:10px 12px;border-bottom:1px solid #d4dfd8;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tbody th{position:sticky;inset-inline-start:0;background:var(--cream);font-weight:600}
+@container (width < 660px){
+  table,thead,tbody,tr,th,td{display:block;white-space:normal}
+  thead{display:none}
+  tr{margin:10px;border:1px solid var(--hair);border-radius:8px;overflow:hidden}
+  tbody th{position:sticky;inset-block-start:0;z-index:2;background:var(--sage);text-align:left}
+  td{display:flex;justify-content:space-between;gap:12px;text-align:right}
+  td::before{content:attr(data-label);font-weight:600;color:var(--muted);text-align:left}
+}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-size:13px;color:var(--muted)}
+@media(max-width:780px){.board,.curve-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <b>ALANA <span style="font-size:14px">0.3</span></b>
+  <small>Neurogénesis autónoma · Poda sináptica · Sin pesos · Lean 4</small>
+</header>
+
+<h1>Descubrir y podar sus propias conexiones sin pesos</h1>
+<p class="dim">ALANA 0.3 sustituye las 12 ranuras diseñadas a mano de 0.1 y 0.2 por un bucle autónomo de neurogénesis guiada por errores obstinados bajo LOBO y poda sináptica. Todo el experimento se bloqueó por huella SHA-256 antes de evaluar los 6 corpus (4 de regresión y 2 ciegos nuevos, incluido español hablado COSER).</p>
+
+<div class="kpis" id="hero-kpis"></div>
+
+<h2>1. Topología autónoma descubierta y podada</h2>
+<p id="topo-summary" class="dim"></p>
+<div class="pills" id="topo-pills" aria-label="Conexiones descubiertas y podadas"></div>
+
+<h2>2. Casos reales: qué resuelven las conexiones descubiertas</h2>
+<div class="tablist" role="tablist" aria-label="Casos reales de examen" id="case-tabs"></div>
+
+<div class="board" role="tabpanel" id="case-panel">
+  <section>
+    <div class="head"><small id="case-corpus"></small><small id="case-item" class="dim"></small></div>
+    <div id="phrase" aria-live="polite"></div>
+    <div class="verdicts" id="case-verdicts"></div>
+    <div class="head"><small>Confianza discreta por candidato (0 – 1)</small><small id="case-margin" class="dim"></small></div>
+    <div class="bars" id="case-bars"></div>
+    <p id="case-note" class="dim" style="font-size:14px;margin-bottom:0"></p>
+  </section>
+  <aside>
+    <div class="head"><small>Compuertas discretas activadas</small><small class="dim">profundidad ≤ 12</small></div>
+    <div class="tree-btns" id="tree-btns" aria-label="Elegir circuito"></div>
+    <ul class="gates" id="gate-list"></ul>
+  </aside>
+</div>
+
+<h2>3. Curva cobertura–riesgo frente a controles justos (6 corpus)</h2>
+<div class="tablist" role="tablist" aria-label="Corpus de evaluación" id="split-tabs"></div>
+<div class="slider-box">
+  <div class="curve-grid">
+    <div>
+      <div class="head">
+        <label for="cov-slider" class="label">Cobertura emparejada</label>
+        <b id="cov-label" style="font:600 18px Georgia,serif;color:var(--green)"></b>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="cov-slider" min="0" max="6" step="1" value="3">
+      </div>
+      <div class="verdicts" id="cov-kpis"></div>
+      <p id="cov-ci" class="dim" style="font-size:13px;margin:8px 0 0"></p>
+    </div>
+    <div>
+      <svg class="chart" id="curve-svg" viewBox="0 0 460 250" role="img" aria-label="Curva de tasa de error frente a cobertura"></svg>
+    </div>
+  </div>
+</div>
+
+<h2>4. Resumen bloqueado en 6 corpus (regresión y confirmación ciega)</h2>
+<div tabindex="0" role="region" aria-labelledby="summary-caption" class="table-wrapper">
+  <table>
+    <caption id="summary-caption">ALANA 0.3 (sin pesos) frente a ALANA 0.2, Perceptrón con topología igualada, Perceptrón 76 esquemas y ablación aleatoria</caption>
+    <thead>
+      <tr>
+        <th scope="col">Corpus</th>
+        <th scope="col">Resp. / Total</th>
+        <th scope="col">ALANA 0.3</th>
+        <th scope="col">ALANA 0.2</th>
+        <th scope="col">Perc. igualado</th>
+        <th scope="col">Perc. 76 esq.</th>
+        <th scope="col">Topol. azar</th>
+        <th scope="col">IC 95 % vs Perc. ig.</th>
+      </tr>
+    </thead>
+    <tbody id="summary-body"></tbody>
+  </table>
+</div>
+
+<footer>
+  Datos públicos de Universal Dependencies r2.15 (GSD, AnCora, PUD y COSER hablado). Entrenamiento exclusivo en GSD train; evaluación bloqueada por SHA-256 en <code>resultados/v03/LOCK.json</code>. 13 teoremas de topología dinámica en <code>Alana03.lean</code> (Lean 4.36.0) y 0 discrepancias en <code>oraculo03.py</code>.
+</footer>
+</main>
+<script>
+const DATA = __DATA__;
+const $ = id => document.getElementById(id);
+const ARTS = ['el','la','los','las'];
+const COV_KEYS = ['50','70','80','target','90','95','100'];
+
+const hero = $('hero-kpis');
+DATA.hero.forEach(item => {
+  const d = document.createElement('div');
+  const b = document.createElement('b');
+  b.textContent = item.value;
+  d.append(b, document.createTextNode(item.label));
+  hero.append(d);
+});
+
+$('topo-summary').textContent = DATA.topology_summary;
+const pills = $('topo-pills');
+DATA.topology_pills.forEach(p => {
+  const span = document.createElement('span');
+  span.className = 'pill ' + p.kind;
+  span.textContent = p.label;
+  span.title = p.title;
+  pills.append(span);
+});
+
+let curCase = 0, curTree = 0;
+function renderCase() {
+  const c = DATA.cases[curCase];
+  $('case-corpus').textContent = c.split_label;
+  $('case-item').textContent = c.item;
+  const sides = c.phrase.split('_');
+  $('phrase').replaceChildren(
+    sides[0],
+    Object.assign(document.createElement('mark'), {textContent: c.alana03_pred}),
+    sides[1]
+  );
+  const v = $('case-verdicts');
+  v.replaceChildren();
+  const cards = [
+    ['ALANA 0.3', c.alana03_pred, c.alana03_pred === c.target ? 'ok' : 'err'],
+    ['ALANA 0.2 (12 fijas)', c.alana02_pred, c.alana02_pred === c.target ? 'ok' : 'err'],
+    ['Perceptrón igualado', c.perc_matched_pred, c.perc_matched_pred === c.target ? 'ok' : 'err'],
+    ['Texto real (oro)', c.target, 'ok'],
+  ];
+  cards.forEach(([lbl, val, cls]) => {
+    const box = document.createElement('div');
+    const s = document.createElement('small'); s.textContent = lbl;
+    const b = document.createElement('b'); b.textContent = val; b.className = cls;
+    box.append(s, b);
+    v.append(box);
+  });
+  $('case-margin').textContent = 'Margen: ' + (c.trust / 1e6).toFixed(3);
+  const bars = $('case-bars');
+  bars.replaceChildren();
+  c.scores.forEach((sc, idx) => {
+    const row = document.createElement('div'); row.className = 'bar-row';
+    const lbl = document.createElement('span'); lbl.textContent = ARTS[idx];
+    const track = document.createElement('div'); track.className = 'bar-track';
+    const fill = document.createElement('div');
+    fill.className = 'bar-fill ' + (ARTS[idx] === c.alana03_pred ? 'win' : 'init');
+    fill.style.width = Math.max(1, Math.round(sc / 1e4)) + '%';
+    track.append(fill);
+    const val = document.createElement('span'); val.textContent = (sc / 1e6).toFixed(3);
+    row.append(lbl, track, val);
+    bars.append(row);
+  });
+  $('case-note').textContent = c.note;
+
+  const tbtns = $('tree-btns');
+  tbtns.replaceChildren();
+  c.paths.forEach((_, ti) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = 'Circuito #' + (ti + 1);
+    b.setAttribute('aria-pressed', String(ti === curTree));
+    b.onclick = () => { curTree = ti; renderCase(); };
+    tbtns.append(b);
+  });
+  const gl = $('gate-list');
+  gl.replaceChildren();
+  (c.paths[curTree] || []).forEach(([feat, val, op, cut]) => {
+    const li = document.createElement('li');
+    const left = document.createElement('span'); left.textContent = feat;
+    const right = document.createElement('strong'); right.textContent = val + ' ' + op + ' ' + cut;
+    li.append(left, right);
+    gl.append(li);
+  });
+  Array.from($('case-tabs').children).forEach((el, j) => el.setAttribute('aria-selected', String(j === curCase)));
+}
+
+DATA.cases.forEach((c, j) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.role = 'tab'; b.textContent = c.title;
+  b.setAttribute('aria-selected', String(j === 0));
+  b.onclick = () => { curCase = j; curTree = 0; renderCase(); };
+  $('case-tabs').append(b);
+});
+
+let curSplit = 0;
+const slider = $('cov-slider');
+function syncSlider() {
+  slider.style.setProperty('--attr-min', slider.min || 0);
+  slider.style.setProperty('--attr-max', slider.max || 6);
+  slider.style.setProperty('--control-value', slider.value);
+}
+
+function renderCurve() {
+  syncSlider();
+  const sp = DATA.splits[curSplit];
+  const ci = Number(slider.value);
+  const ck = COV_KEYS[ci];
+  const row = sp.curves[ck];
+  const covPct = (row.alana03.coverage * 100).toFixed(2) + '%';
+  $('cov-label').textContent = covPct + ' (' + row.alana03.answered.toLocaleString('es-ES') + ' / ' + row.alana03.n.toLocaleString('es-ES') + ')';
+  slider.setAttribute('aria-valuetext', covPct);
+
+  const kpis = $('cov-kpis');
+  kpis.replaceChildren();
+  const items = [
+    ['ALANA 0.3', row.alana03.errors + ' err. (' + (row.alana03.risk*100).toFixed(2) + '%)', 'ok'],
+    ['Perceptrón igualado', row.perc_matched.errors + ' err. (' + (row.perc_matched.risk*100).toFixed(2) + '%)', row.alana03.errors <= row.perc_matched.errors ? 'err' : 'ok'],
+    ['ALANA 0.2 (12 fijas)', row.alana02.errors + ' err. (' + (row.alana02.risk*100).toFixed(2) + '%)', row.alana03.errors <= row.alana02.errors ? 'err' : 'ok'],
+    ['Topología aleatoria', row.alana03_random.errors + ' err. (' + (row.alana03_random.risk*100).toFixed(2) + '%)', 'err'],
+  ];
+  items.forEach(([l, val, cls]) => {
+    const box = document.createElement('div');
+    const s = document.createElement('small'); s.textContent = l;
+    const b = document.createElement('b'); b.textContent = val; b.className = cls;
+    box.append(s, b);
+    kpis.append(box);
+  });
+  $('cov-ci').textContent = sp.ci_note;
+
+  const svg = $('curve-svg');
+  svg.replaceChildren();
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+    return n;
+  };
+  const W = 460, H = 250, pad = {l: 48, r: 18, t: 22, b: 34};
+  const xs = COV_KEYS.map(k => sp.curves[k].alana03.coverage * 100);
+  const series = [
+    {key: 'alana03_random', color: '#9aaea5', dash: '4 3', label: 'Azar'},
+    {key: 'alana02', color: '#1c5d7a', dash: '6 3', label: 'ALANA 0.2'},
+    {key: 'perc_matched', color: '#b84125', dash: '', label: 'Perc. ig.'},
+    {key: 'alana03', color: '#086d57', dash: '', label: 'ALANA 0.3'},
+  ];
+  const maxY = Math.max(6, ...series.flatMap(s => COV_KEYS.map(k => sp.curves[k][s.key].risk * 100))) * 1.1;
+  const xPos = pct => pad.l + ((pct - 48) / 54) * (W - pad.l - pad.r);
+  const yPos = r => H - pad.b - (r / maxY) * (H - pad.t - pad.b);
+
+  for (let i = 0; i <= 4; i++) {
+    const r = (maxY * i) / 4;
+    const y = yPos(r);
+    svg.append(el('line', {x1: pad.l, y1: y, x2: W - pad.r, y2: y, stroke: '#dce5df', 'stroke-width': 1}));
+    const t = el('text', {x: pad.l - 6, y: y + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#49625b'});
+    t.textContent = r.toFixed(1) + '%';
+    svg.append(t);
+  }
+  [50, 70, 80, 90, 100].forEach(p => {
+    const t = el('text', {x: xPos(p), y: H - 10, 'text-anchor': 'middle', 'font-size': 11, fill: '#49625b'});
+    t.textContent = p + '%';
+    svg.append(t);
+  });
+
+  const xCur = xPos(xs[ci]);
+  svg.append(el('line', {x1: xCur, y1: pad.t, x2: xCur, y2: H - pad.b, stroke: '#172d2a', 'stroke-width': 1.2, 'stroke-dasharray': '3 3'}));
+
+  series.forEach(s => {
+    const pts = COV_KEYS.map((k, idx) => xPos(xs[idx]).toFixed(1) + ',' + yPos(sp.curves[k][s.key].risk * 100).toFixed(1)).join(' ');
+    const attrs = {fill: 'none', stroke: s.color, 'stroke-width': s.key === 'alana03' ? 3 : 2, points: pts};
+    if (s.dash) attrs['stroke-dasharray'] = s.dash;
+    svg.append(el('polyline', attrs));
+    svg.append(el('circle', {cx: xPos(xs[ci]), cy: yPos(sp.curves[ck][s.key].risk * 100), r: s.key === 'alana03' ? 5 : 3.5, fill: s.color}));
+  });
+
+  series.forEach((s, idx) => {
+    const lx = pad.l + idx * 100;
+    svg.append(el('rect', {x: lx, y: 6, width: 10, height: 10, rx: 2, fill: s.color}));
+    const t = el('text', {x: lx + 14, y: 15, 'font-size': 11, fill: '#172d2a'});
+    t.textContent = s.label;
+    svg.append(t);
+  });
+
+  Array.from($('split-tabs').children).forEach((b, j) => b.setAttribute('aria-selected', String(j === curSplit)));
+}
+
+DATA.splits.forEach((sp, j) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.role = 'tab'; b.textContent = sp.label;
+  b.setAttribute('aria-selected', String(j === 0));
+  b.onclick = () => { curSplit = j; renderCurve(); };
+  $('split-tabs').append(b);
+});
+slider.addEventListener('input', renderCurve);
+
+const tbody = $('summary-body');
+DATA.table.forEach(r => {
+  const tr = document.createElement('tr');
+  const th = document.createElement('th'); th.scope = 'row'; th.textContent = r.corpus;
+  tr.append(th);
+  [
+    ['Resp. / Total', r.answered],
+    ['ALANA 0.3', r.a03],
+    ['ALANA 0.2', r.a02],
+    ['Perc. igualado', r.pm],
+    ['Perc. 76 esq.', r.pa],
+    ['Topol. azar', r.rand],
+    ['IC 95 % vs Perc. ig.', r.ci],
+  ].forEach(([lbl, val]) => {
+    const td = document.createElement('td');
+    td.dataset.label = lbl;
+    td.textContent = val;
+    tr.append(td);
+  });
+  tbody.append(tr);
+});
+
+renderCase();
+renderCurve();
+</script>
+</body>
+</html>

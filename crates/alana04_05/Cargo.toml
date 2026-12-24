@@ -1,0 +1,8 @@
+[package]
+name = "alana"
+version = "0.5.0"
+edition = "2021"
+description = "ALANA 0.4 + 0.5 unified native Rust discrete weightless neural engine"
+
+[profile.release]
+opt-level = 3

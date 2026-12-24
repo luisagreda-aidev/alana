@@ -1,0 +1,44 @@
+=== neg_insufficient_funds_commits (EXPECTED REJECTION, rc=1) ===
+'Alana10.purchaseConservesTotalMoney' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.guardedPurchaseConservesTotalMoney' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.guardedPurchaseNonNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.atomicSwapInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.simulatorNonMutating' depends on axioms: [propext]
+'Alana10.contradictionGuardPreservesState' depends on axioms: [propext]
+'Alana10.programCommitteeSoundness' depends on axioms: [propext, Quot.sound]
+'Alana10.microOpEngineLinearWork' depends on axioms: [propext, Quot.sound]
+C:\Users\luisa\AppData\Local\Temp\tmpdv83j9m4.lean:365:87: error: Tactic `decide` proved that the proposition
+  (Alana10.execPurchaseGuarded wNeg 1 2 1 15).state.money 1 = -5
+is false
+
+
+
+=== neg_swap_clobbers_owner (EXPECTED REJECTION, rc=1) ===
+'Alana10.purchaseConservesTotalMoney' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.guardedPurchaseConservesTotalMoney' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.guardedPurchaseNonNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.atomicSwapInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.simulatorNonMutating' depends on axioms: [propext]
+'Alana10.contradictionGuardPreservesState' depends on axioms: [propext]
+'Alana10.programCommitteeSoundness' depends on axioms: [propext, Quot.sound]
+'Alana10.microOpEngineLinearWork' depends on axioms: [propext, Quot.sound]
+C:\Users\luisa\AppData\Local\Temp\tmp3mx0746h.lean:365:74: error: Tactic `decide` proved that the proposition
+  (Alana10.atomicSwap wSwap 1 2).owner 2 = some 20
+is false
+
+
+
+=== neg_disagreeing_committee_answers (EXPECTED REJECTION, rc=1) ===
+'Alana10.purchaseConservesTotalMoney' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.guardedPurchaseConservesTotalMoney' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.guardedPurchaseNonNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.atomicSwapInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana10.simulatorNonMutating' depends on axioms: [propext]
+'Alana10.contradictionGuardPreservesState' depends on axioms: [propext]
+'Alana10.programCommitteeSoundness' depends on axioms: [propext, Quot.sound]
+'Alana10.microOpEngineLinearWork' depends on axioms: [propext, Quot.sound]
+C:\Users\luisa\AppData\Local\Temp\tmpy2_gob4r.lean:364:105: error: Tactic `decide` proved that the proposition
+  Alana10.decideCommittee false [10, 20] = Alana10.ProgramDecision.answer 10
+is false
+
+

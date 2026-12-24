@@ -1,0 +1,20 @@
+{
+  "version": "ALANA 0.10",
+  "zero_flops_inference": true,
+  "zero_external_crates": true,
+  "locked_files": {
+    "alana10/Cargo.toml": "d29e005e4dc29f30fa626bb59de978e6698e62c82059906f9352c0341ee6d715",
+    "alana10/src/main.rs": "75e12923597f0c98bf0790fde55c75b706ed02bb69a74dbb973f2d5971a0b0da",
+    "alana10/src/hash_sha.rs": "9644d032f69d03d89099ea2f35a94ba4063dcea96ae5ca2fc07d9c961e38e01c",
+    "alana10/src/circuits.rs": "56ba7fb018b5aaeab1796777fe75be55d9dac496618e19e95908e45b1b915d7a",
+    "alana10/src/algebra.rs": "b15a92efdce10bfff3ab8cb05daf7f168fd3fd7537eeaba992f22ff320c0d298",
+    "alana10/src/simulator.rs": "f7bf0e4b947eb704b91f76bb973010e56038364cdc1b71078dba961f7237fba2",
+    "alana10/src/extractor10.rs": "77e81ef202d0b134ea67c11324a5615ab76bc5c5e0480fce9d5d78fa29d1a5fa",
+    "alana10/src/synthesizer.rs": "3ac79a3e078c788358b4d2cf8797a5043c8a25acb788379173a891e434020308",
+    "alana10/src/corpus10.rs": "690f35e439e94e74854b4f0101bd101c76f5e6e977f90db5f4b0e98681c84cc2",
+    "alana10/src/benchmark10.rs": "0f39f69ea5eaeb50f7abfb70424b5126ab3e38d14f252ceffe5fcaab98b28394",
+    "PROTOCOLO_10.md": "9f8258b95154e3f2e66730de50481836b3bf018667bc9b6b35df586a49d6b19b",
+    "Alana10.lean": "6125aa60ee653e578bf6b20e4381ef86fb145fe5fd90f45e881cf25eed7084e5",
+    "verificar_lean10.py": "fca98d2c629bb0c4f6bb2889517bc03fa80fc565cdf85afaccb6cc8ae58fdde3"
+  }
+}

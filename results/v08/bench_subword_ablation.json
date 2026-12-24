@@ -1,0 +1,23 @@
+{
+  "version": "ALANA 0.8",
+  "train_file": "datos_v06/es_gsd_train.txt", "train_bytes": 2024059, "train_sha256": "47db2313d1a57b6f24071d61230c644e2924f297a8ce4ddff49a5b9f7440ed2b",
+  "lobo_blocks": 24, "stride": 7, "trees": 32, "depth": 11,
+  "bpe_merges": 2048, "bpe_vocab_size": 2304, "bpe_trie_bytes": 148512, "bpe_train_secs": 0.56,
+  "memory_budget_matched_seg12": true, "memory_budget_matched_seg15": true,
+  "es_ancora": {
+    "test_sha256": "19ff1c18abd54731b0ee30a50f5523d489b4a281a66463e377df2b9af8c36de9",
+    "byte_only": {"variant": "Byte-Only (0.6.1 ref, 12ch)", "channels": 12, "compact_entries": 6315496, "compact_mem_mb": 83.251, "trie_bytes": 0, "bytes_per_occupied_entry": 13.82, "min_counts": [1,1,2,2,2,1,1,2], "train_secs": 79.65, "bytes": 283945, "docs": 168, "bpb": 1.90295, "bpb_sel80_pre": 1.36082, "top1_acc_all": 0.59392, "top1_acc_sel80_pre": 0.70207, "hc80_acc": 0.98601, "us_per_byte": 52.624, "bps": 19002.7, "avg_comps_per_byte": 2490.4, "core_flops_per_byte": 0},
+    "seg_swap12": {"variant": "Byte+Seg-Swap (0.8-Seg12, matched mem & lat)", "channels": 12, "compact_entries": 4735298, "compact_mem_mb": 73.393, "trie_bytes": 148512, "bytes_per_occupied_entry": 16.25, "min_counts": [1,1,2,3,3,2,2,3], "train_secs": 76.37, "bytes": 283945, "docs": 168, "bpb": 1.93654, "bpb_sel80_pre": 1.40695, "top1_acc_all": 0.58512, "top1_acc_sel80_pre": 0.69132, "hc80_acc": 0.98500, "us_per_byte": 49.279, "bps": 20292.6, "avg_comps_per_byte": 2486.8, "core_flops_per_byte": 0},
+    "seg_add15": {"variant": "Byte+Seg-Add (0.8-Seg15, matched mem)", "channels": 15, "compact_entries": 5025115, "compact_mem_mb": 82.393, "trie_bytes": 148512, "bytes_per_occupied_entry": 17.19, "min_counts": [1,1,3,3,4,2,2,3,3,3], "train_secs": 90.27, "bytes": 283945, "docs": 168, "bpb": 1.92709, "bpb_sel80_pre": 1.39427, "top1_acc_all": 0.58722, "top1_acc_sel80_pre": 0.69416, "hc80_acc": 0.98538, "us_per_byte": 54.963, "bps": 18194.1, "avg_comps_per_byte": 2486.8, "core_flops_per_byte": 0},
+    "boot_seg12_vs_byte_2000": {"bpb_gain_mean": -0.03361, "ci_lo": -0.03516, "ci_hi": -0.03196, "prob_seg_better": 0.0000},
+    "boot_seg15_vs_byte_2000": {"bpb_gain_mean": -0.02417, "ci_lo": -0.02584, "ci_hi": -0.02254, "prob_seg_better": 0.0000}
+  },
+  "es_coser": {
+    "test_sha256": "5c38e22880b30ba8585f9a657a8e07ae9226ffdeecbd4276933383e691a73361",
+    "byte_only": {"variant": "Byte-Only (0.6.1 ref, 12ch)", "channels": 12, "compact_entries": 6315496, "compact_mem_mb": 83.251, "trie_bytes": 0, "bytes_per_occupied_entry": 13.82, "min_counts": [1,1,2,2,2,1,1,2], "train_secs": 79.65, "bytes": 33832, "docs": 54, "bpb": 2.43558, "bpb_sel80_pre": 1.97594, "top1_acc_all": 0.50177, "top1_acc_sel80_pre": 0.59447, "hc80_acc": 0.97136, "us_per_byte": 52.026, "bps": 19221.2, "avg_comps_per_byte": 2483.3, "core_flops_per_byte": 0},
+    "seg_swap12": {"variant": "Byte+Seg-Swap (0.8-Seg12, matched mem & lat)", "channels": 12, "compact_entries": 4735298, "compact_mem_mb": 73.393, "trie_bytes": 148512, "bytes_per_occupied_entry": 16.25, "min_counts": [1,1,2,3,3,2,2,3], "train_secs": 76.37, "bytes": 33832, "docs": 54, "bpb": 2.46092, "bpb_sel80_pre": 2.00668, "top1_acc_all": 0.49548, "top1_acc_sel80_pre": 0.58782, "hc80_acc": 0.97045, "us_per_byte": 65.152, "bps": 15348.8, "avg_comps_per_byte": 2479.1, "core_flops_per_byte": 0},
+    "seg_add15": {"variant": "Byte+Seg-Add (0.8-Seg15, matched mem)", "channels": 15, "compact_entries": 5025115, "compact_mem_mb": 82.393, "trie_bytes": 148512, "bytes_per_occupied_entry": 17.19, "min_counts": [1,1,3,3,4,2,2,3,3,3], "train_secs": 90.27, "bytes": 33832, "docs": 54, "bpb": 2.44799, "bpb_sel80_pre": 1.99255, "top1_acc_all": 0.49666, "top1_acc_sel80_pre": 0.58815, "hc80_acc": 0.97112, "us_per_byte": 54.827, "bps": 18239.0, "avg_comps_per_byte": 2482.3, "core_flops_per_byte": 0},
+    "boot_seg12_vs_byte_2000": {"bpb_gain_mean": -0.02535, "ci_lo": -0.03159, "ci_hi": -0.01930, "prob_seg_better": 0.0000},
+    "boot_seg15_vs_byte_2000": {"bpb_gain_mean": -0.01245, "ci_lo": -0.01723, "ci_hi": -0.00742, "prob_seg_better": 0.0000}
+  }
+}

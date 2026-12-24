@@ -1,0 +1,9 @@
+{
+  "lock_sha256": "a5541a4f739a43c8c37a48ba5ae4f36e6be0daf27d77f54dba4bf601322a01c2",
+  "schemas": 24,
+  "blocks": 29,
+  "checks": 215250,
+  "slot_checks": 5166000,
+  "mismatches": 0,
+  "elapsed_secs": 1.832
+}

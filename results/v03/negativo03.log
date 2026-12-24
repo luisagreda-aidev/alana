@@ -1,0 +1,53 @@
+=== neg_exceed_max_slots ===
+'Alana03.exactCellLobo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.dynSlotLoboExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.dynTopologyLoboExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.schemaLocality' depends on axioms: [propext, Quot.sound]
+'Alana03.tabulaRasaValid' does not depend on any axioms
+'Alana03.growStep_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.growLoop_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.pruneStep_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.pruneLoop_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.neurogenesisEndToEndBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.treeBoundedWork' depends on axioms: [propext, Quot.sound]
+'Alana03.boundedQueryWork03' depends on axioms: [propext, Quot.sound]
+'Alana03.trustLtUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+neg_exceed_max_slots.lean:508:83: error: Tactic `decide` proved that the proposition
+  (growStep (List.range MAX_SLOTS) (some 99)).length = MAX_SLOTS + 1
+is false
+
+=== neg_duplicate_schema ===
+'Alana03.exactCellLobo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.dynSlotLoboExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.dynTopologyLoboExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.schemaLocality' depends on axioms: [propext, Quot.sound]
+'Alana03.tabulaRasaValid' does not depend on any axioms
+'Alana03.growStep_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.growLoop_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.pruneStep_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.pruneLoop_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.neurogenesisEndToEndBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.treeBoundedWork' depends on axioms: [propext, Quot.sound]
+'Alana03.boundedQueryWork03' depends on axioms: [propext, Quot.sound]
+'Alana03.trustLtUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+neg_duplicate_schema.lean:508:54: error: Tactic `decide` proved that the proposition
+  (growStep [3, 5] (some 3)).length = 3
+is false
+
+=== neg_single_block_survives ===
+'Alana03.exactCellLobo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.dynSlotLoboExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.dynTopologyLoboExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.schemaLocality' depends on axioms: [propext, Quot.sound]
+'Alana03.tabulaRasaValid' does not depend on any axioms
+'Alana03.growStep_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.growLoop_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.pruneStep_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.pruneLoop_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.neurogenesisEndToEndBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alana03.treeBoundedWork' depends on axioms: [propext, Quot.sound]
+'Alana03.boundedQueryWork03' depends on axioms: [propext, Quot.sound]
+'Alana03.trustLtUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+neg_single_block_survives.lean:508:63: error: Tactic `decide` proved that the proposition
+  (readOmit (learnAll [4, 4, 4]) (some 4)).snd = 1
+is false

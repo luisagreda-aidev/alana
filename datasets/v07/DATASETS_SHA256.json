@@ -1,0 +1,17 @@
+{
+  "disjoint_pools_verified": true,
+  "files": {
+    "es_train.tsv": {"bytes": 102520, "sha256": "67e7359b93b212c31c8c96af0aaf4981e0dbcaee31b2a17a60a7a4f97f718d72"},
+    "es_dev.tsv": {"bytes": 46816, "sha256": "a72cf453853394ab0e048ff6c27ca65f2e21cb1f1c8210a4bceb6761605e9cf9"},
+    "es_test_600.tsv": {"bytes": 251641, "sha256": "2b205bc5f9cc2fd2f83343cc27ee06b8a6a01ed9503e650929153dea4d949bfe"},
+    "astra_48.tsv": {"bytes": 24758, "sha256": "83a5871c5f2ecdb4f6e0a907fe8573709974cdf3b66c2d79febb93b7c9735a78"},
+    "es_active_doubt.tsv": {"bytes": 17630, "sha256": "7a8ca3a2f4184e1f7d51fde3b763d17be0f2c6738874d78f23079b3d2d8db173"},
+    "babi/qa1_train.txt": {"bytes": 94346, "sha256": "c64ba9b1a49bbb111ffc4cd2ae4f129d25c012399dd7ade9679eea464b9afb05"},
+    "babi/qa1_test.txt": {"bytes": 94477, "sha256": "55acf66cef2f6d798e2aa1d056e1ec8f24e910ea9215b639450574321132959b"},
+    "babi/qa2_train.txt": {"bytes": 177412, "sha256": "a4978af5bc0dc30191810e7c9949aaa6eae939ed0f6beb9fcb5f4330c2a27860"},
+    "babi/qa2_test.txt": {"bytes": 179835, "sha256": "eff93fb9cd81ba02eb765772cf7cc269769ed44ec71cbbbc19cfb16ee5eba0f6"},
+    "babi/qa3_train.txt": {"bytes": 529204, "sha256": "a6e78019f36a02a7ed71fe6aaded0b563ff09c8deec392931801fcd9c6af4d60"},
+    "babi/qa3_test.txt": {"bytes": 526527, "sha256": "17795c977100baf8188f386522ae301b62d6c1a13efc01b3aea781e588b4d57f"},
+    "babi/babi_manifest.json": {"bytes": 1036, "sha256": "19305efcec07cd0fb14333effc5c452cc96f1ea3092831fe9b929c79b08d8a46"}
+  }
+}
